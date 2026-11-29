@@ -84,7 +84,7 @@ function vPlan(){
  <div class="card"><h2>✨ تحضير بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من بيانات الدرس الأساسية، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُملأ الخانات. لا يُرسل التطبيق شيئاً بنفسه.</p><div class="row"><button class="btn" data-ai>✨ تجهيز النص</button><button class="btn g" data-aipaste>📥 لصق رد الذكاء الاصطناعي</button></div></div>
  <div class="card"><div class="row"><button class="btn" data-word>📘 تصدير Word</button><button class="btn g" data-wdl>⬇️ تنزيل Word مباشرة</button><button class="btn g" data-pdf>📄 PDF / طباعة</button></div><button class="btn g" data-save style="width:100%">💾 حفظ الخطة</button><button class="btn g" data-back style="width:100%;margin-top:8px">← رجوع إلى الخطط</button><p class="mu">ملف Word يملأ قالب الوزارة نفسه. وفي ملف PDF اختر «حفظ في الملفات» من قائمة المشاركة.</p></div>`}
 function vSoon(t,d){return `<div class="card"><h2>${t}</h2><p class="mu">${d}</p><p class="mu">هذا القسم قيد البناء، وسيأتي في المرحلة التالية.</p></div>`}
-function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():vSoon('🤝 الخطة العلاجية وأصحاب الهمم','الخطة العلاجية الفردية وتكييفات أصحاب الهمم.')}
+function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():vRem()}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&cur){setv(k,e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.c&&cur){const k=t.dataset.c;cur.chk[k]=[...document.querySelectorAll(`input[data-c="${k}"]:checked`)].map(x=>x.value)}
  if(t.dataset&&t.dataset.k==='dur'&&cur){render()}});
@@ -187,8 +187,8 @@ function classText(p){return [p.grade?'الصف '+p.grade:'',p.track,p.section?'
 function fmtDate(v){if(!v)return'____________';const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:'____________'}
 function seq(p){const mins=MIN[p.dur]||MIN[45];let el=0;const out=[];PH.forEach((ph,i)=>{const x=p.ph[i],s=el,e=el+mins[i];el=e;out.push(`${s}–${e} د — ${ph[1]}: ${cp(x.t,70)}\nمتعلم: ${cp(x.l,50)}؛ استراتيجية: ${cp(x.s,35)}؛ سؤال: ${cp(x.q,55)}؛ دليل: ${cp(x.e,45)}`)});return{text:out.join('\n'),total:el,split:mins.join(' + ')}}
 /* ===== PDF / طباعة ===== */
-function closePv(){if(history.state&&history.state.z===2)history.back();else document.getElementById('pv').style.display='none'}
-window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}});
+function closePv(){const pv=document.getElementById('pv');pv.style.display='none';pv.innerHTML='';if(history.state&&history.state.z===2)history.replaceState({z:1},'');try{if(!document.getElementById('m').children.length)render()}catch(e){}}
+window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,0)}});
 function showPrint(p){const mins=MIN[p.dur]||MIN[45],sq=seq(p);
  const ck=k=>`<tr><th>${OPTN[k]}</th><td colspan="3">${OPT[k].map(o=>((p.chk[k]||[]).includes(o)?'☑ ':'☐ ')+esc(o)).join(' &nbsp; ')}</td></tr>`;
  const nl=s=>esc(s).replace(/\n/g,'<br>');
@@ -372,7 +372,7 @@ function vTest(){
  ${Object.keys(QT).map(t=>{const n=+ex.cnt[t]||0;return `<div class="row" style="align-items:center"><label style="flex:1;display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" data-xck="${t}" ${n>0?'checked':''} style="width:22px;height:22px;flex:none">${QT[t][0]}</label><input type="number" min="0" max="20" data-e="cnt.${t}" value="${n}" style="max-width:80px;flex:none" ${n>0?'':'disabled'}></div>`}).join('')}
  ${eSel('diff','مستوى الصعوبة',['سهل','متوسط','صعب','متدرج'])}</div>
  <div class="card"><h2>③ توليد الأسئلة</h2><p class="mu">اضغط «جهّز النص» ثم الصقه في Claude (الأفضل) أو Gemini أو ChatGPT، وأعد الرد هنا بزر «الصق الرد» فتظهر الأسئلة مع إجاباتها.</p><div class="row"><button class="btn" data-xai>✨ جهّز النص</button><button class="btn g" data-xpaste>📥 الصق الرد</button></div></div>
- ${nq?`<div class="card"><h2>④ الأسئلة: ${nq} سؤال · ${fmtN(eTotal(ex))} درجة</h2><div class="row"><button class="btn" data-xp="paper">🖨️ ورقة الاختبار</button><button class="btn g" data-xp="key">✅ نموذج الإجابة</button></div><div class="row"><button class="btn g" data-xp="spec">📊 جدول المواصفات</button><button class="btn g" data-xsave>💾 حفظ</button></div><p class="mu">في طباعة PDF اختر «حفظ في الملفات» من قائمة المشاركة. تصدير Word يأتي لاحقاً.</p></div>`:''}
+ ${nq?`<div class="card"><h2>④ الأسئلة: ${nq} سؤال · ${fmtN(eTotal(ex))} درجة</h2><div class="it"><b>📝 ورقة الاختبار</b><div class="row"><button class="btn" data-xw="paper">📘 Word</button><button class="btn g" data-xwd="paper">⬇️ تنزيل</button><button class="btn g" data-xp="paper">📄 PDF / طباعة</button></div></div><div class="it"><b>✅ نموذج الإجابة</b><div class="row"><button class="btn" data-xw="key">📘 Word</button><button class="btn g" data-xwd="key">⬇️ تنزيل</button><button class="btn g" data-xp="key">📄 PDF / طباعة</button></div></div><div class="it"><b>📊 جدول المواصفات</b><div class="row"><button class="btn" data-xw="spec">📘 Word</button><button class="btn g" data-xwd="spec">⬇️ تنزيل</button><button class="btn g" data-xp="spec">📄 PDF / طباعة</button></div></div><button class="btn g" data-xsave style="width:100%">💾 حفظ</button><p class="mu">Word: يفتح قائمة المشاركة (اختر «حفظ في الملفات»)، و«تنزيل» يحفظ الملف مباشرة. PDF: من شاشة المعاينة اختر طباعة ثم «حفظ في الملفات».</p></div>`:''}
  <details ${nq?'':'open'}><summary>✏️ مراجعة وتعديل الأسئلة يدوياً ${nq?'<span class="tag">'+nq+'</span>':''}</summary><div>${nq?'':'<p class="mu">لا توجد أسئلة بعد. يمكنك لصق رد الذكاء الاصطناعي أو إضافة أسئلة يدوياً من الأسفل.</p>'}
  ${ex.sections.map((s,si)=>`<details open><summary>${si+1}. ${esc(s.title)} <span class="tag">${s.items.length} سؤال</span></summary><div>
   <label class="l">عنوان الفقرة</label><input data-e="sections.${si}.title" value="${esc(s.title)}">${s.type==='read'?`<label class="l">النص المقروء (Passage)</label><textarea data-e="sections.${si}.passage" style="min-height:140px">${esc(s.passage||'')}</textarea>`:''}<label class="l">التعليمات</label><input data-e="sections.${si}.instr" value="${esc(s.instr)}" placeholder="مثال: اختر الإجابة الصحيحة">
@@ -521,6 +521,245 @@ function exAiPaste(){const m=document.createElement('div');m.className='bx';m.in
   const n=exApply(j,ex);if(!n){alert('لم أتعرف على أي سؤال صالح في الرد.');return}
   if(ex.sections.length>1&&ex.sections[0].items.length===1&&!plain(ex.sections[0].items[0].q)&&ex.sections[0].type==='mcq'){ex.sections.shift()}
   exPersist();m.remove();render();alert('تمت إضافة '+n+' سؤالاً. راجع الأسئلة والإجابات ثم اطبع.')}}
+
+/* ===== العلاجية والهمم: الخطة العلاجية وأوراق العمل المتمايزة ===== */
+let rems=LS('ms_zone_rem',[]),rm=null;
+const WLV=[['sup','△','داعم'],['core','○','متوسط'],['adv','□','متقدم']];
+const emptyWs=()=>({title:'',instr:'',items:[]});
+const blankRm=()=>({id:uid(),ts:Date.now(),teacher:LS('ms_zone_prof',{}).teacher||'',subject:LS('ms_zone_prof',{}).subject||'',school:LS('ms_zone_exprof',{}).school||'',grade:'',section:'',track:'',unit:'',lesson:'',skill:'',lang:(window.I18N&&I18N.lang==='en')?'en':'ar',weeks:'3',per:'3',dur:'20',n:'6',stuTxt:'',diag:'',goals:'',strat:'',acts:'',assess:'',crit:'',parent:'',ws:{sup:emptyWs(),core:emptyWs(),adv:emptyWs()}});
+const rget=k=>{let o=rm;for(const x of k.split('.'))o=o==null?'':o[x];return o==null?'':o};
+const rset=(k,v)=>{const p=k.split('.');let o=rm;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v};
+const rFld=(k,lab,rows,ph)=>`<label class="l">${lab}</label>${rows?`<textarea data-r="${k}" placeholder="${esc(ph||'')}" style="min-height:${rows}px">${esc(rget(k))}</textarea>`:`<input data-r="${k}" value="${esc(rget(k))}" placeholder="${esc(ph||'')}">`}`;
+const rSel=(k,lab,opts)=>`<label class="l">${lab}</label><select data-r="${k}">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;return`<option value="${esc(v)}" ${String(rget(k))===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select>`;
+function rmPersist(){if(!rm)return;const i=rems.findIndex(p=>p.id===rm.id);rm.ts=Date.now();if(i<0)rems.push(rm);else rems[i]=rm;SV('ms_zone_rem',rems);SV('ms_zone_prof',{teacher:rm.teacher,subject:rm.subject});if(rm.school)SV('ms_zone_exprof',{school:rm.school})}
+function rmRerender(){const y=scrollY,open=[...document.querySelectorAll('#m details')].map(d=>d.open);render();document.querySelectorAll('#m details').forEach((d,i)=>{if(open[i]!=null)d.open=open[i]});scrollTo(0,y)}
+const wsCount=r=>WLV.reduce((a,l)=>a+r.ws[l[0]].items.length,0);
+function wsHtml(l){const w=rm.ws[l[0]];
+ return `<details><summary>${l[1]} ${l[2]} <span class="tag">${w.items.length}</span></summary><div>
+ ${rFld('ws.'+l[0]+'.title','عنوان ورقة العمل')}${rFld('ws.'+l[0]+'.instr','تعليمات الورقة',0,'')}
+ ${w.items.map((it,i)=>`<div class="it"><b>${i+1}.</b> <button class="btn r fe" data-rdelit="${l[0]}.${i}" style="flex:0;padding:4px 10px">🗑️</button>
+  ${rFld('ws.'+l[0]+'.items.'+i+'.q','نص السؤال',70)}${rFld('ws.'+l[0]+'.items.'+i+'.a','الإجابة')}${rFld('ws.'+l[0]+'.items.'+i+'.hint','تلميح (اختياري)')}</div>`).join('')}
+ <button class="btn g" data-radd="${l[0]}" style="width:100%">➕ إضافة سؤال</button></div></details>`}
+function vRem(){
+ if(!rm){
+  return `<div class="card"><h2>🤝 الخطة العلاجية وأوراق العمل المتمايزة</h2><p class="mu">أنشئ خطة علاجية لمهارة ضعيفة، مع ثلاث أوراق عمل (داعم / متوسط / متقدم) للطباعة. أسماء الطلبة تبقى على جهازك ولا تدخل في نص الذكاء الاصطناعي.</p><button class="btn" data-rnew>➕ خطة علاجية جديدة</button></div>`+
+  (rems.length?`<div class="card"><h2>خططك العلاجية المحفوظة (${rems.length})</h2>${rems.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.skill||p.lesson||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} · ${wsCount(p)} سؤال</div><div class="row"><button class="btn g" data-ropen="${p.id}">فتح</button><button class="btn g" data-rdup="${p.id}">نسخ</button><button class="btn r" data-rdel="${p.id}">حذف</button></div></div>`).join('')}</div>`:'')}
+ return `<button class="btn g" data-rback>← رجوع إلى الخطط العلاجية</button>
+ <div class="card"><h2>① بيانات الخطة</h2>
+ ${rFld('school','المدرسة')}${rFld('subject','المادة')}
+ <div class="row"><div>${rSel('grade','الصف',[['',''],...[1,2,3,4,5,6,7,8,9,10,11,12].map(String)])}</div><div>${rFld('section','الشعبة')}</div></div>
+ ${rSel('track','المسار',[['',''],'عام','متقدم','نخبة'])}${rSel('lang','لغة الخطة وأوراق العمل',[['ar','العربية'],['en','English — الإنجليزية']])}
+ ${rFld('unit','عنوان الوحدة')}${rFld('lesson','عنوان الدرس')}
+ ${rFld('skill','المهارة أو الناتج الذي يحتاج علاجاً',70,'')}
+ <details><summary>بيانات إضافية (اختياري)</summary><div>${rFld('teacher','المعلم')}
+ <div class="row"><div>${rFld('weeks','عدد أسابيع العلاج')}</div><div>${rFld('per','حصص أسبوعياً')}</div></div>
+ <div class="row"><div>${rFld('dur','مدة الحصة العلاجية (دقيقة)')}</div><div>${rFld('n','عدد أسئلة كل ورقة عمل')}</div></div></div></details></div>
+ <div class="card"><h2>② الطلبة المستهدفون (اختياري)</h2><p class="mu">أسماؤهم تظهر في الخطة المطبوعة فقط، ولا تُرسل إلى أي تطبيق.</p>${rFld('stuTxt','أسماء الطلبة: اسم في كل سطر',110)}</div>
+ <div class="card"><h2>③ توليد الخطة وأوراق العمل</h2><p class="mu">اضغط «جهّز النص» ثم الصقه في Claude (الأفضل) أو Gemini أو ChatGPT، وأعد الرد هنا بزر «الصق الرد» فتُملأ الخطة وأوراق العمل الثلاث.</p>
+ <div class="row"><button class="btn" data-rai>✨ جهّز النص</button><button class="btn g" data-rpaste>📥 الصق الرد</button></div></div>
+ <div class="card"><h2>④ الخطة العلاجية</h2>
+ ${rFld('diag','التشخيص: الأسباب أو المفاهيم الخاطئة المحتملة',80)}${rFld('goals','الأهداف العلاجية (سطر لكل هدف)',90)}${rFld('strat','الاستراتيجيات (سطر لكل استراتيجية)',90)}${rFld('acts','الأنشطة حسب الأسبوع (سطر لكل نشاط)',120)}${rFld('assess','قياس التقدم',70)}${rFld('crit','معيار النجاح',60)}${rFld('parent','دعم ولي الأمر',60)}
+ <button class="btn" data-rp="plan" style="width:100%">📄 طباعة الخطة العلاجية</button></div>
+ <div class="card"><h2>⑤ أوراق العمل المتمايزة</h2><p class="mu">تُطبع أوراق الطلبة بعلامة (△ ○ □) دون ذكر المستوى، ويظهر المستوى في نموذج إجابة المعلم فقط.</p>
+ ${WLV.map(wsHtml).join('')}
+ <div class="row"><button class="btn" data-rp="ws_sup">△ طباعة</button><button class="btn" data-rp="ws_core">○ طباعة</button><button class="btn" data-rp="ws_adv">□ طباعة</button></div>
+ <button class="btn g" data-rp="ws_all" style="width:100%">طباعة الأوراق الثلاث</button><button class="btn g" data-rp="ws_key" style="width:100%">نموذج إجابة المعلم</button></div>
+ <button class="btn" data-rsave style="width:100%">💾 حفظ</button><button class="btn g" data-rback style="width:100%">← رجوع إلى الخطط العلاجية</button>`}
+/* طباعة */
+const RT={ar:{plan:'الخطة العلاجية',skill:'المهارة المستهدفة',grade:'الصف',sec:'الشعبة',track:'المسار',teacher:'المعلم',unit:'الوحدة',lesson:'الدرس',dur:'مدة العلاج',weeks:'أسابيع',per:'حصص أسبوعياً',min:'دقيقة',diag:'التشخيص',goals:'الأهداف العلاجية',strat:'الاستراتيجيات',acts:'الأنشطة حسب الأسبوع',assess:'قياس التقدم',crit:'معيار النجاح',parent:'دعم ولي الأمر',stu:'الطلبة المستهدفون',nm:'الاسم',pre:'القياس القبلي',post:'القياس البعدي',nt:'ملاحظات',sg1:'المعلم',sg2:'رئيس القسم / المنسق',sig:'التوقيع',ws:'ورقة عمل',sn:'اسم الطالب',dt:'التاريخ',cl:'الصف والشعبة',hint:'تلميح',key:'نموذج إجابة المعلم',lv:{sup:'داعم',core:'متوسط',adv:'متقدم'},ans:'الإجابة'},
+ en:{plan:'Remedial Plan',skill:'Target skill',grade:'Grade',sec:'Section',track:'Track',teacher:'Teacher',unit:'Unit',lesson:'Lesson',dur:'Duration',weeks:'weeks',per:'sessions per week',min:'min',diag:'Diagnosis',goals:'Remedial goals',strat:'Strategies',acts:'Weekly activities',assess:'Progress monitoring',crit:'Success criteria',parent:'Parent support',stu:'Target students',nm:'Name',pre:'Pre-check',post:'Post-check',nt:'Notes',sg1:'Teacher',sg2:'Head of department / Coordinator',sig:'Signature',ws:'Worksheet',sn:'Student name',dt:'Date',cl:'Class',hint:'Hint',key:'Teacher answer key',lv:{sup:'Support',core:'Core',adv:'Advanced'},ans:'Answer'}};
+const rLines=s=>String(s||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+function rHead(r,t,title){const sch=esc(r.school)||'____________________';
+ return `<h1>${sch}</h1><h2>${title}</h2><table class="hd"><tr><td>${esc(r.subject)||'—'}</td><td>${t.grade}: ${esc(r.grade)||'—'} ${r.section?'/ '+t.sec+' '+esc(r.section):''}</td><td>${t.track}: ${esc(r.track)||'—'}</td></tr>${r.unit||r.lesson?`<tr><td colspan="3">${r.unit?t.unit+': '+esc(r.unit):''} ${r.lesson?' | '+t.lesson+': '+esc(r.lesson):''}</td></tr>`:''}</table>`}
+function rPlanHtml(r){const t=RT[r.lang==='en'?'en':'ar'];
+ const ul=(s,ord)=>{const l=rLines(s);return l.length?`<${ord?'ol':'ul'} style="margin:4px 20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</${ord?'ol':'ul'}>`:'<div class="ln"></div>'};
+ const row=(lab,body)=>`<tr><th>${lab}</th><td>${body}</td></tr>`;
+ const stu=rLines(r.stuTxt);
+ return rHead(r,t,t.plan)+`<table><tr><th>${t.skill}</th><td>${nlb(r.skill)||'—'}</td></tr><tr><th>${t.dur}</th><td>${esc(r.weeks)} ${t.weeks} × ${esc(r.per)} ${t.per} × ${esc(r.dur)} ${t.min}${r.teacher?' &nbsp;|&nbsp; '+t.teacher+': '+esc(r.teacher):''}</td></tr>
+ ${row(t.diag,r.diag?nlb(r.diag):'<div class="ln"></div>')}${row(t.goals,ul(r.goals,1))}${row(t.strat,ul(r.strat))}${row(t.acts,ul(r.acts,1))}${row(t.assess,r.assess?nlb(r.assess):'<div class="ln"></div>')}${row(t.crit,r.crit?nlb(r.crit):'<div class="ln"></div>')}${row(t.parent,r.parent?nlb(r.parent):'<div class="ln"></div>')}</table>
+ <div class="sec"><h3>${t.stu}</h3><table><tr><th style="width:6%">#</th><th>${t.nm}</th><th style="width:16%">${t.pre}</th><th style="width:16%">${t.post}</th><th style="width:24%">${t.nt}</th></tr>${(stu.length?stu:['','','','','']).map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td><td></td><td></td><td></td></tr>`).join('')}</table></div>
+ <table class="hd" style="margin-top:24px"><tr><td>${t.sg1}: ____________________<br>${t.sig}: ____________</td><td>${t.sg2}: ____________________<br>${t.sig}: ____________</td></tr></table>`}
+function rWsHtml(r,l,key){const t=RT[r.lang==='en'?'en':'ar'],w=r.ws[l[0]],en=r.lang==='en';
+ return `<div class="wsp" style="page-break-after:always">${rHead(r,t,esc(w.title)||t.ws)}
+ ${key?`<div class="ins"><b>${t.key} — ${t.lv[l[0]]}</b></div>`:`<table class="hd"><tr><td>${t.sn}: ______________________</td><td>${t.cl}: ________</td><td>${t.dt}: ________ <span style="float:${en?'right':'left'}">${l[1]}</span></td></tr></table>`}
+ ${w.instr?`<div class="ins">${nlb(w.instr)}</div>`:''}
+ ${w.items.map((it,i)=>`<div class="q"><b>${i+1}.</b> ${nlb(it.q)||'…'}${!key&&it.hint?`<div class="ins"><i>${t.hint}: ${nlb(it.hint)}</i></div>`:''}${key?`<div class="an"><b>${t.ans}:</b> ${nlb(it.a)||'—'}${it.hint?`<br><i>${t.hint}: ${nlb(it.hint)}</i>`:''}</div>`:`<div class="ln"></div><div class="ln"></div>`}</div>`).join('')||'<p class="mu">—</p>'}</div>`}
+function showRem(kind){const r=rm;let body;
+ if(kind==='plan')body=rPlanHtml(r);
+ else if(kind==='ws_key')body=WLV.map(l=>rWsHtml(r,l,true)).join('');
+ else if(kind==='ws_all')body=WLV.map(l=>rWsHtml(r,l,false)).join('');
+ else body=rWsHtml(r,WLV.find(l=>'ws_'+l[0]===kind),false);
+ $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp" dir="${r.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+/* الذكاء الاصطناعي */
+function rmPrompt(r){const en=r.lang==='en',n=parseInt(r.n)||6,wk=parseInt(r.weeks)||3;
+ const ws=k=>`{"title":"${en?'worksheet title':'عنوان ورقة العمل'}","instr":"${en?'short student instructions (up to 120 chars)':'تعليمات قصيرة للطالب (حتى 120 حرفاً)'}","items":[{"q":"${en?'question text':'نص السؤال'}","a":"${en?'correct answer / model answer':'الإجابة الصحيحة'}","hint":"${en?'short hint (support level only, else empty)':'تلميح قصير (للمستوى الداعم فقط وإلا اتركه فارغاً)'}"}]}`;
+ const sch=`{
+ "diagnosis":"${en?'likely causes / misconceptions (up to 250 chars)':'الأسباب أو المفاهيم الخاطئة المحتملة (حتى 250 حرفاً)'}",
+ "goals":["${en?'2 to 3 measurable remedial goals, each up to 120 chars':'2 إلى 3 أهداف علاجية قابلة للقياس، كل هدف حتى 120 حرفاً'}"],
+ "strategies":["${en?'3 to 4 teaching strategies, each up to 100 chars':'3 إلى 4 استراتيجيات تدريس، كل واحدة حتى 100 حرف'}"],
+ "activities":[{"week":1,"title":"${en?'activity title (up to 50 chars)':'عنوان النشاط (حتى 50 حرفاً)'}","desc":"${en?'what the teacher and students do (up to 150 chars)':'ما يفعله المعلم والطلبة (حتى 150 حرفاً)'}","min":${parseInt(r.dur)||20}}],
+ "assessment":"${en?'how progress is checked (up to 200 chars)':'كيف يُقاس التقدم (حتى 200 حرف)'}",
+ "criteria":"${en?'success criteria (up to 150 chars)':'معيار النجاح (حتى 150 حرفاً)'}",
+ "parent":"${en?'short tip for parents (up to 150 chars)':'نصيحة قصيرة لولي الأمر (حتى 150 حرفاً)'}",
+ "worksheets":{"support":${ws()},"core":${ws()},"advanced":${ws()}}
+}`;
+ if(en)return `You are an expert teacher and remedial-education specialist in UAE schools (Ministry of Education). Task: write a short remedial plan and three differentiated worksheets, IN ENGLISH.
+
+Details:
+- Subject: ${r.subject||'—'}
+- Grade: ${r.grade||'—'} | Track: ${r.track||'—'}
+- Unit: ${r.unit||'—'}
+- Lesson: ${r.lesson||'—'}
+- Skill / outcome needing remediation: ${r.skill||'—'}
+- Plan length: ${wk} weeks, ${r.per||3} sessions per week, ${r.dur||20} minutes each
+
+Strict rules:
+1. No textbook is available: do not invent page numbers or book-specific content. Rely on well-established concepts for this grade; be accurate; include nothing you are unsure of.
+2. No student names or personal data. Use Western digits (0123456789).
+3. Worksheets: "support" = scaffolded and guided (simpler wording, worked step or hint in every item); "core" = standard grade-level practice; "advanced" = higher-order (analysis, application, reasoning). Each worksheet has exactly ${n} items on the SAME skill, each with a correct answer.
+4. Provide exactly ${wk} activities (one per week, weeks numbered 1 to ${wk}).
+5. Keep text short and printable. Reply with ONE JSON object only inside a code block, no text before or after.
+
+Required JSON structure:
+${sch}`;
+ return `أنت معلم خبير ومختص في التعليم العلاجي في مدارس دولة الإمارات العربية المتحدة (وزارة التربية والتعليم). المطلوب: إعداد خطة علاجية قصيرة وثلاث أوراق عمل متمايزة باللغة العربية الفصحى المبسطة.
+
+البيانات:
+- المادة: ${r.subject||'—'}
+- الصف: ${r.grade||'—'} | المسار: ${r.track||'—'}
+- الوحدة: ${r.unit||'—'}
+- الدرس: ${r.lesson||'—'}
+- المهارة أو الناتج المطلوب علاجه: ${r.skill||'—'}
+- مدة الخطة: ${wk} أسابيع، ${r.per||3} حصص أسبوعياً، ${r.dur||20} دقيقة للحصة
+
+قواعد صارمة:
+1. لا يتوفر كتاب الطالب: لا تختلق أرقام صفحات ولا محتوى منسوباً للكتاب. اعتمد على المفاهيم المستقرة لهذا الصف، وتحرَّ الدقة، ولا تضع معلومة لست متأكداً منها.
+2. لا تذكر أسماء طلاب أو بيانات شخصية. استخدم الأرقام الغربية (0123456789) فقط.
+3. أوراق العمل: "support" الداعم = مبسّط ومُوجَّه (صياغة أسهل وتلميح أو خطوة محلولة في كل سؤال)، "core" المتوسط = تدريب عادي بمستوى الصف، "advanced" المتقدم = أسئلة عليا (تحليل وتطبيق واستدلال). في كل ورقة ${n} أسئلة بالضبط على المهارة نفسها، ولكل سؤال إجابة صحيحة.
+4. أعطِ ${wk} أنشطة بالضبط (نشاط لكل أسبوع، والأسابيع مرقمة من 1 إلى ${wk}).
+5. اجعل النصوص موجزة قابلة للطباعة. أعد الرد كائن JSON واحداً فقط داخل كتلة كود دون أي شرح قبله أو بعده.
+
+بنية JSON المطلوبة (المفاتيح بالإنجليزية كما هي والقيم بالعربية):
+${sch}`}
+function rmApply(j,r){if(!j||typeof j!=='object')return 0;let n=0;const en=r.lang==='en';
+ const set=(k,v)=>{if(v){r[k]=v;n++}};
+ set('diag',TXT(j.diagnosis||j.diag,600));set('goals',TXT(j.goals,900));set('strat',TXT(j.strategies||j.strat,900));
+ if(Array.isArray(j.activities)){set('acts',j.activities.map((a,i)=>{if(typeof a==='string')return TXT(a,260);const w=parseInt(a.week)||i+1,tt=TXT(a.title,80),d=TXT(a.desc,260),m=parseInt(a.min);return (en?'Week ':'الأسبوع ')+w+' — '+tt+(d?': '+d:'')+(m?' ('+m+' '+(en?'min':'د')+')':'')}).filter(Boolean).join('\n'))}
+ set('assess',TXT(j.assessment||j.assess,500));set('crit',TXT(j.criteria||j.crit,400));set('parent',TXT(j.parent,400));
+ const W=j.worksheets||{},map={sup:W.support||W.sup,core:W.core,adv:W.advanced||W.adv};
+ WLV.forEach(l=>{const s=map[l[0]];if(!s||!Array.isArray(s.items))return;const items=[];
+  s.items.forEach(x=>{if(!x||typeof x!=='object')return;const q=TXT(x.q,600);if(!q)return;items.push({q,a:TXT(x.a,500),hint:TXT(x.hint,200)})});
+  if(items.length){r.ws[l[0]]={title:TXT(s.title,120),instr:TXT(s.instr,300),items};n+=items.length}});
+ return n}
+function rmAiDialog(){const r=rm;if(!plain(r.subject)||!r.grade||!plain(r.skill)){alert('اكتب المادة والصف والمهارة المطلوب علاجها أولاً.');return}
+ const apps=[['Claude','https://claude.ai/new'],['Gemini','https://gemini.google.com/app'],['ChatGPT','https://chatgpt.com/']];
+ const m=document.createElement('div');m.className='bx';
+ m.innerHTML=`<div><h2>✨ جهّز النص</h2><p class="mu"><b>تنبيه الخصوصية:</b> النص يحتوي المادة والصف والمهارة فقط. أسماء الطلبة لا تدخل فيه، ولا تضف إليه أسماء.</p>
+ <p class="mu">اختر التطبيق: يُنسخ النص تلقائياً ويُفتح التطبيق، فالصقه هناك ثم عد إلى هنا واضغط «الصق الرد».</p><div class="row">${apps.map(a=>`<button class="btn" data-raiapp="${a[1]}">${a[0]}</button>`).join('')}</div>
+ <details><summary>عرض النص / نسخه يدوياً</summary><textarea id="raitx" style="min-height:160px" readonly></textarea></details><button class="btn g" style="width:100%;margin-top:10px" data-rclose>إغلاق</button></div>`;
+ m.querySelector('#raitx').value=rmPrompt(r);
+ m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.rclose!=null))m.remove()};document.body.appendChild(m)}
+function rmAiPaste(){const m=document.createElement('div');m.className='bx';m.innerHTML=`<div><h2>📥 لصق رد الذكاء الاصطناعي</h2><p class="mu">الصق الرد كاملاً (كتلة JSON). سيملأ الخطة وأوراق العمل، وما كتبته بنفسك في هذه الحقول سيُستبدل، فراجع بعدها.</p><textarea id="rpt" style="min-height:200px" placeholder="الصق هنا"></textarea><button class="btn" id="rok">تعبئة الخطة</button><button class="btn g" style="width:100%;margin-top:6px" data-rclose>إغلاق</button></div>`;
+ m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.rclose!=null))m.remove()};document.body.appendChild(m);
+ m.querySelector('#rok').onclick=()=>{const t=m.querySelector('#rpt').value;const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a){alert('لم أجد بيانات JSON في النص. تأكد من لصق الرد كاملاً.');return}
+  let j;try{j=JSON.parse(t.slice(a,b+1))}catch(er){alert('الرد غير مكتمل أو فيه خطأ في الصيغة. اطلب من الذكاء الاصطناعي: «أعد الرد JSON صحيحاً فقط».');return}
+  const n=rmApply(j,rm);if(!n){alert('لم أتعرف على أي حقل في الرد.');return}rmPersist();m.remove();render();alert('تمت تعبئة '+n+' حقلاً. راجع الخطة وأوراق العمل ثم اطبع.')}}
+/* الأحداث */
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.r;if(k&&rm)rset(k,e.target.value)});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.r;if(k&&rm){rset(k,t.value)}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='rem')return;const d=b.dataset;
+ if(d.rnew!=null){rm=blankRm();history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.ropen){rm=JSON.parse(JSON.stringify(rems.find(p=>p.id===d.ropen)));history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.rdup){const p=JSON.parse(JSON.stringify(rems.find(p=>p.id===d.rdup)));p.id=uid();p.skill+=' (نسخة)';rems.push(p);SV('ms_zone_rem',rems);render()}
+ else if(d.rdel){if(confirm('حذف الخطة العلاجية؟')){rems=rems.filter(p=>p.id!==d.rdel);SV('ms_zone_rem',rems);render()}}
+ else if(d.rback!=null){if(history.state&&history.state.z===1)history.back();else{rmPersist();rm=null;render();scrollTo(0,0)}}
+ else if(d.rsave!=null){rmPersist();alert('تم حفظ الخطة العلاجية')}
+ else if(d.rp){rmPersist();history.pushState({z:2},'');showRem(d.rp)}
+ else if(d.rai!=null)rmAiDialog();
+ else if(d.rpaste!=null)rmAiPaste();
+ else if(d.radd){rm.ws[d.radd].items.push({q:'',a:'',hint:''});rmRerender()}
+ else if(d.rdelit){const [l,i]=d.rdelit.split('.');if(confirm('حذف السؤال؟')){rm.ws[l].items.splice(+i,1);rmRerender()}}
+ else if(d.raiapp){const tx=rmPrompt(rm);let ok=false;navigator.clipboard.writeText(tx).then(()=>{alert('تم نسخ النص. الصقه في التطبيق ثم أعد الرد هنا بزر «الصق الرد».');window.open(d.raiapp,'_blank')},()=>{const ta=$('#raitx');if(ta){ta.select();try{document.execCommand('copy');ok=true}catch(er){}}alert(ok?'تم نسخ النص. الصقه في التطبيق.':'انسخ النص من الخانة يدوياً.');window.open(d.raiapp,'_blank')})}
+});
+
+/* ===== تصدير Word للاختبارات (من نفس HTML الطباعة) ===== */
+function html2docx(root,ar){
+ const X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const AR=/[؀-ۿ]/,JC=ar?'right':'left';
+ const F='<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>';
+ function runs(n,st,out){
+  if(n.nodeType===3){const t=n.nodeValue.replace(/[\n\r\t ]+/g,' ');if(t)out.push(Object.assign({t},st));return}
+  if(n.nodeType!==1)return;const tg=n.tagName;
+  if(tg==='BR'){out.push({br:1});return}
+  const s=Object.assign({},st);
+  if(tg==='B'||tg==='STRONG'||tg==='TH')s.b=1;if(tg==='I'||tg==='EM')s.i=1;if(tg==='SMALL')s.sz=Math.round((s.sz||22)*0.85);
+  if(n.classList&&n.classList.contains('mk'))s.col='555555';
+  if(n.classList&&n.classList.contains('bx2')){out.push(Object.assign({t:'(          )'},s));return}
+  for(const c of n.childNodes)runs(c,s,out)}
+ function run(r){let rp=F;if(r.b)rp+='<w:b/><w:bCs/>';if(r.i)rp+='<w:i/><w:iCs/>';if(r.col)rp+=`<w:color w:val="${r.col}"/>`;const z=r.sz||22;rp+=`<w:sz w:val="${z}"/><w:szCs w:val="${z}"/>`;
+  return `<w:r><w:rPr>${rp}</w:rPr><w:t xml:space="preserve">${X(r.t)}</w:t></w:r>`}
+ function para(rs,o){o=o||{};
+  // trim spaces at ends, wrap Arabic line segments with RLE...PDF
+  const segs=[[]];rs.forEach(r=>{if(r.br)segs.push([]);else segs[segs.length-1].push(Object.assign({},r))});
+  segs.forEach(sg=>{if(!sg.length)return;sg[0].t=sg[0].t.replace(/^\s+/,'');sg[sg.length-1].t=sg[sg.length-1].t.replace(/\s+$/,'')});
+  if(ar)segs.forEach(sg=>{const all=sg.map(r=>r.t).join('');if(!sg.length||!AR.test(all))return;sg[0].t='‫'+sg[0].t;sg[sg.length-1].t+='‬'});
+  let body='';segs.forEach((sg,i)=>{if(i)body+='<w:r><w:br/></w:r>';sg.forEach(r=>{if(r.t!=='')body+=run(r)})});
+  let pp='';if(o.keep)pp+='<w:keepNext/>';
+  const bd=o.border?`<w:pBdr><w:bottom w:val="dotted" w:sz="6" w:space="1" w:color="444444"/></w:pBdr>`:'';
+  const box=o.box?`<w:pBdr><w:top w:val="single" w:sz="4" w:space="3" w:color="777777"/><w:left w:val="single" w:sz="4" w:space="3" w:color="777777"/><w:bottom w:val="single" w:sz="4" w:space="3" w:color="777777"/><w:right w:val="single" w:sz="4" w:space="3" w:color="777777"/></w:pBdr>`:'';
+  const sh=o.shade?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>`:'';
+  const ind=o.ind?`<w:ind w:left="${o.ind}" w:right="${o.ind}"/>`:'';
+  pp+=bd+box+sh+`<w:spacing w:before="${o.before||0}" w:after="${o.after==null?80:o.after}"/>`+ind+`<w:jc w:val="${o.jc||JC}"/>`;
+  return `<w:p><w:pPr>${pp}</w:pPr>${body}</w:p>`}
+ function inl(n,st){const o=[];for(const c of n.childNodes){if(c.nodeType===1&&/^(DIV|TABLE|P|H1|H2|H3|UL|OL)$/.test(c.tagName))continue;runs(c,st||{},o)}return o}
+ function cellParas(td,st){const out=[];let buf=[];const flush=()=>{if(buf.some(r=>r.br||(r.t&&r.t.trim()))){out.push(para(buf,{after:20}))}buf=[]};
+  for(const c of td.childNodes){if(c.nodeType===1&&/^(DIV|P|UL|OL)$/.test(c.tagName)){flush();if(c.classList.contains('ln'))out.push(para([],{border:1,after:60}));else out.push(para(inl(c,st),{after:20}))}else runs(c,st,buf)}
+  flush();return out.length?out.join(''):para([],{after:0})}
+ function table(t){const rows=[...t.querySelectorAll(':scope>tbody>tr,:scope>tr')];let nc=0;
+  const trs=rows.map(tr=>{let cells=[...tr.children].map(td=>({th:td.tagName==='TH',span:parseInt(td.getAttribute('colspan'))||1,td}));nc=Math.max(nc,cells.reduce((a,c)=>a+c.span,0));if(ar)cells.reverse();return cells});
+  const isHd=t.classList.contains('hd');const bd=isHd?'single':'single';
+  const grid=Array.from({length:nc},()=>`<w:gridCol w:w="${Math.floor(10500/nc)}"/>`).join('');
+  const xml=trs.map(cells=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.map(c=>{const sp=c.span>1?`<w:gridSpan w:val="${c.span}"/>`:'';const w=Math.floor(10500/nc)*c.span;
+   return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${sp}${c.th&&!isHd?'<w:shd w:val="clear" w:color="auto" w:fill="E8EDF7"/>':''}</w:tcPr>${cellParas(c.td,c.th?{b:1}:{})}</w:tc>`}).join('')}</w:tr>`).join('');
+  return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="${bd}" w:sz="4" w:space="0" w:color="444444"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${xml}</w:tbl>`+para([],{after:60})}
+ const out=[];
+ function blk(n){
+  for(const c of n.childNodes){
+   if(c.nodeType!==1)continue;const tg=c.tagName,cl=c.classList;
+   if(tg==='H1')out.push(para(inl(c,{b:1,sz:30}),{jc:'center',after:40}));
+   else if(tg==='H2')out.push(para(inl(c,{b:1,sz:26}),{jc:'center',after:80}));
+   else if(tg==='H3')out.push(para(inl(c,{b:1,sz:24}),{keep:1,before:160,after:60,border:1}));
+   else if(tg==='TABLE')out.push(table(c));
+   else if(tg==='P'){out.push(para(inl(c,cl.contains('ins')?{i:1}:{}),{jc:cl.contains('ctr')?'center':JC}))}
+   else if(tg==='DIV'){
+    if(cl.contains('sec')||cl.contains('xp')||cl.contains('wsp'))blk(c);
+    else if(cl.contains('q')){const o=[];for(const k of c.childNodes){if(k.nodeType===1&&/^(DIV)$/.test(k.tagName))continue;runs(k,{},o)}out.push(para(o,{after:40,keep:1}));
+     for(const k of c.children){if(k.tagName!=='DIV')continue;
+      if(k.classList.contains('op'))[...k.children].forEach(sp=>out.push(para(inl(sp,sp.classList.contains('ok')?{b:1}:{}),{ind:360,after:10})));
+      else if(k.classList.contains('ln'))out.push(para([],{border:1,after:100}));
+      else if(k.classList.contains('an'))out.push(para(inl(k,{b:1,sz:21}),{shade:'E3F6E8',ind:200,after:80}));
+      else if(k.classList.contains('ins'))out.push(para(inl(k,{i:1}),{ind:200,after:40}));
+      else out.push(para(inl(k,{}),{after:40}))}
+     out.push(para([],{after:40}))}
+    else if(cl.contains('ps')){out.push(para(inl(c,{}),{box:1,shade:'F4F4F4',ind:120,after:120}))}
+    else if(cl.contains('ln'))out.push(para([],{border:1,after:100}));
+    else if(cl.contains('ins'))out.push(para(inl(c,{i:1}),{after:60}));
+    else if(cl.contains('an'))out.push(para(inl(c,{b:1}),{shade:'E3F6E8',after:80}));
+    else blk(c)}}}
+ blk(root);
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${out.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`}
+async function exWord(kind,direct){const e=ex;exPersist();
+ const html=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
+ const doc=new DOMParser().parseFromString('<div class="xp">'+html+'</div>','text/html').body.firstElementChild;
+ const xml=html2docx(doc,e.lang!=='en'),enc=new TextEncoder();
+ const files=[{name:'[Content_Types].xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')},
+  {name:'_rels/.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')},
+  {name:'word/document.xml',data:enc.encode(xml)}];
+ const blob=zipWrite(files),fn='exam-'+kind+'-'+(e.date||'')+(e.grade?'-g'+e.grade:'')+(e.section?'-s'+String(e.section).replace(/[^\w]/g,''):'')+'.docx';
+ const file=new File([blob],fn,{type:blob.type});
+ try{if(!direct&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(er){if(er&&er.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),800)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset||(b.dataset.xw==null&&b.dataset.xwd==null))return;const k=b.dataset.xw||b.dataset.xwd;try{await exWord(k,b.dataset.xwd!=null)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}});
 
 /* ===== English mode: lesson-plan prompt asks for English values ===== */
 {const _ap=aiPrompt;aiPrompt=function(p){const ar=_ap(p);if(!(window.I18N&&I18N.lang==='en'))return ar;const mins=MIN[p.dur]||MIN[45];const i=ar.indexOf('بنية JSON المطلوبة');
