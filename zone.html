@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=28"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=29"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -34,7 +34,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v28</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v29</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -82,7 +82,7 @@ function vPlan(){
  <details><summary>مراحل الحصة (${c.dur} دقيقة)</summary><div>${PH.map((p,i)=>`<div class="it"><b>${i+1}. ${p[1]}</b> <span class="tag">${mins[i]} د</span>${fld('ph.'+i+'.t','إجراء المعلم','',1)}${fld('ph.'+i+'.l','نشاط المتعلم')}${fld('ph.'+i+'.s','الاستراتيجية')}${fld('ph.'+i+'.q','سؤال محوري')}${fld('ph.'+i+'.e','دليل النجاح')}</div>`).join('')}</div></details>
  <details><summary>التقويم والدعم</summary><div>${fld('as.d','التقييم القبلي','',1)}${fld('as.f','التقييم التكويني','',1)}${fld('as.p','مهمة أداء')}${fld('as.w','نشاط كتابي')}${fld('as.q','اختبار قصير')}${fld('as.s','التقييم التحصيلي')}${fld('lang','دعم اللغة','',1)}${fld('diff','التدريس المتمايز','',1)}${fld('hw','الواجب المنزلي','',1)}${fld('support','الطلبة المستهدفون والدعم (أصحاب الهمم والموهوبون)','',1)}<label class="l">ترتيب جلوس الطلبة</label><select data-k="seat"><option value=""></option>${OPT.seatingArrangement.map(o=>`<option ${c.seat===o?'selected':''}>${o}</option>`).join('')}</select>${fld('refl','سؤال التأمل بعد التنفيذ','',1)}${fld('next','الخطوة التالية','',1)}</div></details>
  <div class="card"><h2>✨ تحضير بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من بيانات الدرس الأساسية، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُملأ الخانات. لا يُرسل التطبيق شيئاً بنفسه.</p><div class="row"><button class="btn" data-ai>✨ تجهيز النص</button><button class="btn g" data-aipaste>📥 لصق رد الذكاء الاصطناعي</button></div></div>
- <div class="card"><div class="row"><button class="btn" data-word>📘 تصدير Word</button><button class="btn g" data-wdl>⬇️ تنزيل Word مباشرة</button><button class="btn g" data-pdf>📄 PDF / طباعة</button></div><button class="btn g" data-save style="width:100%">💾 حفظ الخطة</button><button class="btn g" data-back style="width:100%;margin-top:8px">← رجوع إلى الخطط</button><p class="mu">ملف Word يملأ قالب الوزارة نفسه. وفي ملف PDF اختر «حفظ في الملفات» من قائمة المشاركة.</p></div>`}
+ <div class="card"><div class="row"><button class="btn g" data-pdf>👁️ معاينة</button><button class="btn" data-word>💾 Word</button><button class="btn" data-ppd>💾 PDF</button></div><button class="btn g" data-save style="width:100%">💾 حفظ الخطة</button><button class="btn g" data-back style="width:100%;margin-top:8px">← رجوع إلى الخطط</button><p class="mu">ملف Word يملأ قالب الوزارة نفسه. اضغط حفظ فيظهر خيار الحفظ في «الملفات» ومنه ترسله أو تطبعه من جهازك.</p></div>`}
 function vSoon(t,d){return `<div class="card"><h2>${t}</h2><p class="mu">${d}</p><p class="mu">هذا القسم قيد البناء، وسيأتي في المرحلة التالية.</p></div>`}
 function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():vRem()}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&cur){setv(k,e.target.value)}});
@@ -187,12 +187,12 @@ function classText(p){return [p.grade?'الصف '+p.grade:'',p.track,p.section?'
 function fmtDate(v){if(!v)return'____________';const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:'____________'}
 function seq(p){const mins=MIN[p.dur]||MIN[45];let el=0;const out=[];PH.forEach((ph,i)=>{const x=p.ph[i],s=el,e=el+mins[i];el=e;out.push(`${s}–${e} د — ${ph[1]}: ${cp(x.t,70)}\nمتعلم: ${cp(x.l,50)}؛ استراتيجية: ${cp(x.s,35)}؛ سؤال: ${cp(x.q,55)}؛ دليل: ${cp(x.e,45)}`)});return{text:out.join('\n'),total:el,split:mins.join(' + ')}}
 /* ===== PDF / طباعة ===== */
-function closePv(){const pv=document.getElementById('pv');pv.style.display='none';pv.innerHTML='';if(history.state&&history.state.z===2)history.replaceState({z:1},'');try{if(!document.getElementById('m').children.length)render()}catch(e){}}
+function closePv(){PV=null;const pv=document.getElementById('pv');pv.style.display='none';pv.innerHTML='';if(history.state&&history.state.z===2)history.replaceState({z:1},'');try{if(!document.getElementById('m').children.length)render()}catch(e){}}
 window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,0)}});
-function showPrint(p){const mins=MIN[p.dur]||MIN[45],sq=seq(p);
+function showPrint(p){PV={n:'lesson-plan',w:()=>exportWord(p,'ret')};const mins=MIN[p.dur]||MIN[45],sq=seq(p);
  const ck=k=>`<tr><th>${OPTN[k]}</th><td colspan="3">${OPT[k].map(o=>((p.chk[k]||[]).includes(o)?'☑ ':'☐ ')+esc(o)).join(' &nbsp; ')}</td></tr>`;
  const nl=s=>esc(s).replace(/\n/g,'<br>');
- $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع للخطة</button></div>
+ $('#pv').innerHTML=`${docBar("← رجوع للخطة")}
  <h1>قالب تخطيط الدرس اليومي — ${esc(p.subject)} — ${esc(p.title)}</h1><div class="m">المادة: ${esc(p.subject)} | الصف: ${esc(classText(p))} | التاريخ: ${fmtDate(p.date)} | المعلم: ${esc(p.teacher)} | مدة الحصة: ${p.dur} دقيقة</div>
  <table><tr><th style="width:22%">عنوان الوحدة</th><td colspan="3">${esc(p.unit||p.title)}</td></tr>
  <tr><th>عنوان القسم</th><td colspan="3">${esc(p.secTitle||p.title)}</td></tr><tr><th>الموارد</th><td colspan="3">${nl(p.resources)}</td></tr><tr><th>المواد والأدوات</th><td colspan="3">${nl(p.materials)}</td></tr>
@@ -319,9 +319,8 @@ async function exportWord(p,direct){
   if(/^word\/(styles|header\d*|footer\d*|numbering)\.xml$/.test(f.name))return{name:f.name,data:enc.encode(fix(dec.decode(f.data)))};
   return f});
  const blob=zipWrite(out),fn='lesson-plan-'+(p.date||'')+(p.grade?'-g'+p.grade:'')+(p.section?'-s'+String(p.section).replace(/[^\w]/g,''):'')+'.docx';
- const file=new File([blob],fn,{type:blob.type});
- try{if(!direct&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),800)}
+ const file=new File([blob],fn,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+ if(direct==='ret')return file;await deliverFile(file)}
 /* ===== الاختبارات ===== */
 const QT={mcq:['اختيار من متعدد',1],tf:['صح وخطأ',1],fill:['أكمل الفراغ',1],short:['إجابة قصيرة',2],why:['علّل / فسّر / صنّف',2],essay:['مقالي / مسائل',4],write:['كتابة تعبير أو موضوع',5],read:['فهم المقروء (نص + أسئلة)',2]};
 const QTE={mcq:'Multiple choice',tf:'True or false',fill:'Fill in the blanks',short:'Short answer',why:'Explain / Justify / Classify',essay:'Essay / Problems',write:'Writing task',read:'Reading comprehension'};
@@ -372,7 +371,7 @@ function vTest(){
  ${Object.keys(QT).map(t=>{const n=+ex.cnt[t]||0;return `<div class="row" style="align-items:center"><label style="flex:1;display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" data-xck="${t}" ${n>0?'checked':''} style="width:22px;height:22px;flex:none">${QT[t][0]}</label><input type="number" min="0" max="20" data-e="cnt.${t}" value="${n}" style="max-width:80px;flex:none" ${n>0?'':'disabled'}></div>`}).join('')}
  ${eSel('diff','مستوى الصعوبة',['سهل','متوسط','صعب','متدرج'])}</div>
  <div class="card"><h2>③ توليد الأسئلة</h2><p class="mu">اضغط «جهّز النص» ثم الصقه في Claude (الأفضل) أو Gemini أو ChatGPT، وأعد الرد هنا بزر «الصق الرد» فتظهر الأسئلة مع إجاباتها.</p><div class="row"><button class="btn" data-xai>✨ جهّز النص</button><button class="btn g" data-xpaste>📥 الصق الرد</button></div></div>
- ${nq?`<div class="card"><h2>④ الأسئلة: ${nq} سؤال · ${fmtN(eTotal(ex))} درجة</h2><div class="it"><b>📝 ورقة الاختبار</b><div class="row"><button class="btn" data-xw="paper">📘 Word</button><button class="btn g" data-xwd="paper">⬇️ تنزيل</button><button class="btn g" data-xp="paper">📄 PDF / طباعة</button></div></div><div class="it"><b>✅ نموذج الإجابة</b><div class="row"><button class="btn" data-xw="key">📘 Word</button><button class="btn g" data-xwd="key">⬇️ تنزيل</button><button class="btn g" data-xp="key">📄 PDF / طباعة</button></div></div><div class="it"><b>📊 جدول المواصفات</b><div class="row"><button class="btn" data-xw="spec">📘 Word</button><button class="btn g" data-xwd="spec">⬇️ تنزيل</button><button class="btn g" data-xp="spec">📄 PDF / طباعة</button></div></div><button class="btn g" data-xsave style="width:100%">💾 حفظ</button><p class="mu">Word: يفتح قائمة المشاركة (اختر «حفظ في الملفات»)، و«تنزيل» يحفظ الملف مباشرة. PDF: من شاشة المعاينة اختر طباعة ثم «حفظ في الملفات».</p></div>`:''}
+ ${nq?`<div class="card"><h2>④ الأسئلة: ${nq} سؤال · ${fmtN(eTotal(ex))} درجة</h2><div class="it"><b>📝 ورقة الاختبار</b><div class="row"><button class="btn g" data-xp="paper">👁️ معاينة</button><button class="btn" data-xw="paper">💾 Word</button><button class="btn" data-xpd="paper">💾 PDF</button></div></div><div class="it"><b>✅ نموذج الإجابة</b><div class="row"><button class="btn g" data-xp="key">👁️ معاينة</button><button class="btn" data-xw="key">💾 Word</button><button class="btn" data-xpd="key">💾 PDF</button></div></div><div class="it"><b>📊 جدول المواصفات</b><div class="row"><button class="btn g" data-xp="spec">👁️ معاينة</button><button class="btn" data-xw="spec">💾 Word</button><button class="btn" data-xpd="spec">💾 PDF</button></div></div><button class="btn g" data-xsave style="width:100%">💾 حفظ</button><p class="mu">اضغط «💾 Word» أو «💾 PDF» فيظهر خيار الحفظ في «الملفات» (أو سطح المكتب في الكمبيوتر) ومنه ترسله أو تطبعه من جهازك. «معاينة» لرؤية الملف قبل الحفظ.</p></div>`:''}
  <details ${nq?'':'open'}><summary>✏️ مراجعة وتعديل الأسئلة يدوياً ${nq?'<span class="tag">'+nq+'</span>':''}</summary><div>${nq?'':'<p class="mu">لا توجد أسئلة بعد. يمكنك لصق رد الذكاء الاصطناعي أو إضافة أسئلة يدوياً من الأسفل.</p>'}
  ${ex.sections.map((s,si)=>`<details open><summary>${si+1}. ${esc(s.title)} <span class="tag">${s.items.length} سؤال</span></summary><div>
   <label class="l">عنوان الفقرة</label><input data-e="sections.${si}.title" value="${esc(s.title)}">${s.type==='read'?`<label class="l">النص المقروء (Passage)</label><textarea data-e="sections.${si}.passage" style="min-height:140px">${esc(s.passage||'')}</textarea>`:''}<label class="l">التعليمات</label><input data-e="sections.${si}.instr" value="${esc(s.instr)}" placeholder="مثال: اختر الإجابة الصحيحة">
@@ -426,8 +425,8 @@ function specHtml(e){const en=e.lang==='en',t=TS[en?'en':'ar'];const LVX=LV.conc
  const rows=objs.map(o=>{let rn=0,rm=0;const tds=cols.map((l,li)=>{const c=cell[o+'|'+l];if(c){rn+=c.n;rm+=c.m;ct[li].n+=c.n;ct[li].m+=c.m}return `<td>${c?c.n+' ('+fmtN(c.m)+')':'—'}</td>`}).join('');gn+=rn;gm+=rm;return `<tr><th>${esc(o)}</th>${tds}<td><b>${rn} (${fmtN(rm)})</b></td></tr>`}).join('');
  return exHead(e,t.spec)+`<p class="ins">${t.cellNote}</p><table class="spec"><tr><th>${t.specObj}</th>${cols.map(l=>`<th>${en?LVE[l]:l}</th>`).join('')}<th>${t.sum}</th></tr>${rows}<tr><th>${t.sum}</th>${ct.map(c=>`<td><b>${c.n} (${fmtN(c.m)})</b></td>`).join('')}<td><b>${gn} (${fmtN(gm)})</b></td></tr></table>`+
  `<h3>${t.byType}</h3><table><tr><th>${t.type}</th><th>${t.cnt}</th><th>${t.marks}</th></tr>${e.sections.map(s=>`<tr><th>${esc(s.title)}</th><td>${s.items.length}</td><td>${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))}</td></tr>`).join('')}</table>`}
-function showExam(kind){const e=ex,body=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
- $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp" dir="${e.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+function showExam(kind){PV={n:'exam-'+kind,w:()=>exWord(kind,'ret')};const e=ex,body=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
+ $('#pv').innerHTML=`${docBar()}<div class="xp" dir="${e.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
 /* ===== ذكاء اصطناعي للاختبارات ===== */
 function exCounts(){return Object.assign({},ex.cnt,{diff:ex.diff||'متوسط'})}
 function exPrompt(e,c){const en=e.lang==='en';const isEn=/english|إنجليز|انجليز/i.test(e.subject||''),isAr=/عربي|العربية/.test(e.subject||'')&&!en;
@@ -559,11 +558,10 @@ function vRem(){
  <div class="row"><button class="btn" data-rai>✨ جهّز النص</button><button class="btn g" data-rpaste>📥 الصق الرد</button></div></div>
  <div class="card"><h2>④ الخطة العلاجية</h2>
  ${rFld('diag','التشخيص: الأسباب أو المفاهيم الخاطئة المحتملة',80)}${rFld('goals','الأهداف العلاجية (سطر لكل هدف)',90)}${rFld('strat','الاستراتيجيات (سطر لكل استراتيجية)',90)}${rFld('acts','الأنشطة حسب الأسبوع (سطر لكل نشاط)',120)}${rFld('assess','قياس التقدم',70)}${rFld('crit','معيار النجاح',60)}${rFld('parent','دعم ولي الأمر',60)}
- <button class="btn" data-rp="plan" style="width:100%">📄 طباعة الخطة العلاجية</button></div>
+ <div class="it"><b>📄 الخطة العلاجية</b><div class="row"><button class="btn g" data-rp="plan">👁️ معاينة</button><button class="btn" data-rw="plan">💾 Word</button><button class="btn" data-rpd="plan">💾 PDF</button></div></div></div>
  <div class="card"><h2>⑤ أوراق العمل المتمايزة</h2><p class="mu">تُطبع أوراق الطلبة بعلامة (△ ○ □) دون ذكر المستوى، ويظهر المستوى في نموذج إجابة المعلم فقط.</p>
  ${WLV.map(wsHtml).join('')}
- <div class="row"><button class="btn" data-rp="ws_sup">△ طباعة</button><button class="btn" data-rp="ws_core">○ طباعة</button><button class="btn" data-rp="ws_adv">□ طباعة</button></div>
- <button class="btn g" data-rp="ws_all" style="width:100%">طباعة الأوراق الثلاث</button><button class="btn g" data-rp="ws_key" style="width:100%">نموذج إجابة المعلم</button></div>
+ <div class="it"><b>△ ورقة المستوى الأول</b><div class="row"><button class="btn g" data-rp="ws_sup">👁️ معاينة</button><button class="btn" data-rw="ws_sup">💾 Word</button><button class="btn" data-rpd="ws_sup">💾 PDF</button></div></div><div class="it"><b>○ ورقة المستوى الثاني</b><div class="row"><button class="btn g" data-rp="ws_core">👁️ معاينة</button><button class="btn" data-rw="ws_core">💾 Word</button><button class="btn" data-rpd="ws_core">💾 PDF</button></div></div><div class="it"><b>□ ورقة المستوى الثالث</b><div class="row"><button class="btn g" data-rp="ws_adv">👁️ معاينة</button><button class="btn" data-rw="ws_adv">💾 Word</button><button class="btn" data-rpd="ws_adv">💾 PDF</button></div></div><div class="it"><b>الأوراق الثلاث معاً</b><div class="row"><button class="btn g" data-rp="ws_all">👁️ معاينة</button><button class="btn" data-rw="ws_all">💾 Word</button><button class="btn" data-rpd="ws_all">💾 PDF</button></div></div><div class="it"><b>نموذج إجابة المعلم</b><div class="row"><button class="btn g" data-rp="ws_key">👁️ معاينة</button><button class="btn" data-rw="ws_key">💾 Word</button><button class="btn" data-rpd="ws_key">💾 PDF</button></div></div></div>
  <button class="btn" data-rsave style="width:100%">💾 حفظ</button><button class="btn g" data-rback style="width:100%">← رجوع إلى الخطط العلاجية</button>`}
 /* طباعة */
 const RT={ar:{plan:'الخطة العلاجية',skill:'المهارة المستهدفة',grade:'الصف',sec:'الشعبة',track:'المسار',teacher:'المعلم',unit:'الوحدة',lesson:'الدرس',dur:'مدة العلاج',weeks:'أسابيع',per:'حصص أسبوعياً',min:'دقيقة',diag:'التشخيص',goals:'الأهداف العلاجية',strat:'الاستراتيجيات',acts:'الأنشطة حسب الأسبوع',assess:'قياس التقدم',crit:'معيار النجاح',parent:'دعم ولي الأمر',stu:'الطلبة المستهدفون',nm:'الاسم',pre:'القياس القبلي',post:'القياس البعدي',nt:'ملاحظات',sg1:'المعلم',sg2:'رئيس القسم / المنسق',sig:'التوقيع',ws:'ورقة عمل',sn:'اسم الطالب',dt:'التاريخ',cl:'الصف والشعبة',hint:'تلميح',key:'نموذج إجابة المعلم',lv:{sup:'داعم',core:'متوسط',adv:'متقدم'},ans:'الإجابة'},
@@ -584,12 +582,12 @@ function rWsHtml(r,l,key){const t=RT[r.lang==='en'?'en':'ar'],w=r.ws[l[0]],en=r.
  ${key?`<div class="ins"><b>${t.key} — ${t.lv[l[0]]}</b></div>`:`<table class="hd"><tr><td>${t.sn}: ______________________</td><td>${t.cl}: ________</td><td>${t.dt}: ________ <span style="float:${en?'right':'left'}">${l[1]}</span></td></tr></table>`}
  ${w.instr?`<div class="ins">${nlb(w.instr)}</div>`:''}
  ${w.items.map((it,i)=>`<div class="q"><b>${i+1}.</b> ${nlb(it.q)||'…'}${!key&&it.hint?`<div class="ins"><i>${t.hint}: ${nlb(it.hint)}</i></div>`:''}${key?`<div class="an"><b>${t.ans}:</b> ${nlb(it.a)||'—'}${it.hint?`<br><i>${t.hint}: ${nlb(it.hint)}</i>`:''}</div>`:`<div class="ln"></div><div class="ln"></div>`}</div>`).join('')||'<p class="mu">—</p>'}</div>`}
-function showRem(kind){const r=rm;let body;
+function showRem(kind){PV={n:'remedial-'+kind,w:()=>remWord(kind)};const r=rm;let body;
  if(kind==='plan')body=rPlanHtml(r);
  else if(kind==='ws_key')body=WLV.map(l=>rWsHtml(r,l,true)).join('');
  else if(kind==='ws_all')body=WLV.map(l=>rWsHtml(r,l,false)).join('');
  else body=rWsHtml(r,WLV.find(l=>'ws_'+l[0]===kind),false);
- $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp" dir="${r.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+ $('#pv').innerHTML=`${docBar()}<div class="xp" dir="${r.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
 /* الذكاء الاصطناعي */
 function rmPrompt(r){const en=r.lang==='en',n=parseInt(r.n)||6,wk=parseInt(r.weeks)||3;
  const ws=k=>`{"title":"${en?'worksheet title':'عنوان ورقة العمل'}","instr":"${en?'short student instructions (up to 120 chars)':'تعليمات قصيرة للطالب (حتى 120 حرفاً)'}","items":[{"q":"${en?'question text':'نص السؤال'}","a":"${en?'correct answer / model answer':'الإجابة الصحيحة'}","hint":"${en?'short hint (support level only, else empty)':'تلميح قصير (للمستوى الداعم فقط وإلا اتركه فارغاً)'}"}]}`;
@@ -733,7 +731,7 @@ function html2docx(root,ar){
    else if(tg==='TABLE')out.push(table(c));
    else if(tg==='P'){out.push(para(inl(c,cl.contains('ins')?{i:1}:{}),{jc:cl.contains('ctr')?'center':JC}))}
    else if(tg==='DIV'){
-    if(cl.contains('sec')||cl.contains('xp')||cl.contains('wsp'))blk(c);
+    if(cl.contains('wsp')&&out.length)out.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');if(cl.contains('sec')||cl.contains('xp')||cl.contains('wsp'))blk(c);
     else if(cl.contains('q')){const o=[];for(const k of c.childNodes){if(k.nodeType===1&&/^(DIV)$/.test(k.tagName))continue;runs(k,{},o)}out.push(para(o,{after:40,keep:1}));
      for(const k of c.children){if(k.tagName!=='DIV')continue;
       if(k.classList.contains('op'))[...k.children].forEach(sp=>out.push(para(inl(sp,sp.classList.contains('ok')?{b:1}:{}),{ind:360,after:10})));
@@ -749,18 +747,90 @@ function html2docx(root,ar){
     else blk(c)}}}
  blk(root);
  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${out.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`}
-async function exWord(kind,direct){const e=ex;exPersist();
- const html=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
+async function docxFile(html,ar,fn){
  const doc=new DOMParser().parseFromString('<div class="xp">'+html+'</div>','text/html').body.firstElementChild;
- const xml=html2docx(doc,e.lang!=='en'),enc=new TextEncoder();
+ const xml=html2docx(doc,ar),enc=new TextEncoder();
  const files=[{name:'[Content_Types].xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')},
   {name:'_rels/.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')},
   {name:'word/document.xml',data:enc.encode(xml)}];
- const blob=zipWrite(files),fn='exam-'+kind+'-'+(e.date||'')+(e.grade?'-g'+e.grade:'')+(e.section?'-s'+String(e.section).replace(/[^\w]/g,''):'')+'.docx';
- const file=new File([blob],fn,{type:blob.type});
- try{if(!direct&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(er){if(er&&er.name==='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),800)}
+ const blob=zipWrite(files);
+ const file=new File([blob],fn,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+ return file}
+async function exWord(kind,direct){const e=ex;exPersist();const html=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
+ const fn='exam-'+kind+'-'+(e.date||'')+(e.grade?'-g'+e.grade:'')+(e.section?'-s'+String(e.section).replace(/[^\w]/g,''):'')+'.docx';
+ const file=await docxFile(html,e.lang!=='en',fn);if(direct==='ret')return file;await deliverFile(file)}
+function remBody(kind){const r=rm;if(kind==='plan')return rPlanHtml(r);if(kind==='ws_key')return WLV.map(l=>rWsHtml(r,l,true)).join('');if(kind==='ws_all')return WLV.map(l=>rWsHtml(r,l,false)).join('');return rWsHtml(r,WLV.find(l=>'ws_'+l[0]===kind),false)}
+async function remWord(kind){rmPersist();return docxFile(remBody(kind),rm.lang!=='en','remedial-'+kind+'-'+(rm.date||'')+'.docx')}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset||(b.dataset.xw==null&&b.dataset.xwd==null))return;const k=b.dataset.xw||b.dataset.xwd;try{await exWord(k,b.dataset.xwd!=null)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}});
+
+/* ===== إخراج المستندات: معاينة + حفظ Word + حفظ PDF + طباعة ===== */
+let PV=null;
+const isTouch=()=>/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function askSave(file){return new Promise(res=>{const m=document.createElement('div');m.className='bx';
+ m.innerHTML=`<div><h2>✅ الملف جاهز</h2><p class="mu" dir="ltr" style="text-align:center">${esc(file.name)}</p><button class="btn" data-fsave style="width:100%">💾 حفظ / مشاركة</button><button class="btn g" data-fdl style="width:100%;margin-top:8px">⬇️ تنزيل على الجهاز</button><button class="btn g" data-fclose style="width:100%;margin-top:8px">إغلاق</button></div>`;
+ m.onclick=async ev=>{const d=ev.target.dataset||{};
+  if(d.fsave!=null){try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});m.remove();res(true)}else dl()}catch(e){if(!e||e.name!=='AbortError')dl()}}
+  else if(d.fdl!=null)dl();else if(d.fclose!=null||ev.target===m){m.remove();res(false)}};
+ const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),800);m.remove();res(true)};
+ document.body.appendChild(m)})}
+async function deliverFile(file){
+ if(window.showSaveFilePicker&&!isTouch()){try{const ext=file.name.split('.').pop(),h=await showSaveFilePicker({suggestedName:file.name,types:[{description:ext.toUpperCase(),accept:{[file.type||'application/octet-stream']:['.'+ext]}}]});const w=await h.createWritable();await w.write(file);await w.close();return true}catch(e){if(e&&e.name==='AbortError')return false}}
+ if(isTouch()){try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return true}}catch(e){if(e&&e.name==='AbortError')return false;return askSave(file)}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),800);return true}
+/* HTML -> PDF (صفحات صور JPEG داخل ملف PDF، بلا أي مكتبة خارجية) */
+function pdfFromJpegs(pg){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=u=>{parts.push(u);len+=u.length},str=s=>push(enc.encode(s));
+ str('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const n=pg.length,W=595.28,H=841.89;
+ const obj=(i,body)=>{offs[i]=len;str(i+' 0 obj\n'+body+'\nendobj\n')};
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+pg.map((_,k)=>(3+k*3)+' 0 R').join(' ')+']/Count '+n+'>>');
+ pg.forEach((p,k)=>{const a=3+k*3;obj(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</Im0 ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`);
+  const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;obj(a+1,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+  offs[a+2]=len;str(`${a+2} 0 obj\n<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.data.length}>>\nstream\n`);push(p.data);str('\nendstream\nendobj\n')});
+ const total=3+n*3;const xr=len;str('xref\n0 '+total+'\n0000000000 65535 f \n');for(let i=1;i<total;i++)str(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+ str(`trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+async function renderPdf(node,fn){
+ const PW=794,PH=1123,MX=45,MY=48,CW=PW-2*MX,CH=PH-2*MY,SC=2;
+ const css=[...document.styleSheets].map(s=>{try{return[...s.cssRules].map(r=>r.cssText).join('\n')}catch(e){return''}}).join('\n').replace(/@media print\{.*?\}\}/gs,'');
+ const host=document.createElement('div');host.id='pv';host.style.cssText=`position:absolute;left:-99999px;top:0;width:${CW}px;display:block;padding:0;margin:0;background:#fff;overflow:visible;z-index:-1;color:#000`;
+ host.dir=document.documentElement.dir;host.appendChild(node.cloneNode(true));document.body.appendChild(host);
+ try{
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const base=host.getBoundingClientRect().top,total=Math.ceil(host.scrollHeight);
+  const rel=el=>el.getBoundingClientRect().top-base,bot=el=>el.getBoundingClientRect().bottom-base;
+  const tops=[...host.querySelectorAll('.q,tr,h1,h2,h3,p,.ps,.ins,.m')].map(rel).filter(t=>t>0);
+  const hb=[...host.querySelectorAll('h1,h2,h3')].map(bot);
+  const forced=[...host.querySelectorAll('[style*="page-break-after"]')].map(bot).filter(b=>b>10&&b<total-10);
+  const pages=[];let start=0;
+  while(start<total-2){let end=start+CH;const f=forced.filter(b=>b>start+5&&b<=end).sort((a,b)=>a-b)[0];
+   if(f!==undefined)end=f;else if(end<total){const c=tops.filter(t=>t>start+80&&t<=end&&!hb.some(h=>Math.abs(h-t)<4));end=c.length?Math.max(...c):end}else end=total;
+   pages.push([start,end]);start=end}
+  const jp=[];
+  for(const [s,e] of pages){const hh=Math.max(10,Math.ceil(e-s));
+   const wrap=document.createElement('div');wrap.setAttribute('style',`width:${CW}px;height:${hh}px;overflow:hidden;background:#fff`);
+   const st=document.createElement('style');st.textContent=css;wrap.appendChild(st);
+   const inner=host.cloneNode(true);inner.setAttribute('style',`position:relative;left:0;top:${-s}px;width:${CW}px;display:block;padding:0;margin:0;background:#fff;overflow:visible;color:#000`);wrap.appendChild(inner);
+   const xml=new XMLSerializer().serializeToString(wrap);
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${CW}" height="${hh}"><foreignObject x="0" y="0" width="${CW}" height="${hh}">${xml}</foreignObject></svg>`;
+   const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error('svg'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+   const cv=document.createElement('canvas');cv.width=PW*SC;cv.height=PH*SC;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,MX*SC,MY*SC,CW*SC,hh*SC);
+   if(jp.length===0){const t=document.createElement('canvas');t.width=40;t.height=56;const tc=t.getContext('2d');tc.drawImage(cv,0,0,40,56);const d=tc.getImageData(0,0,40,56).data;let dark=0;for(let i=0;i<d.length;i+=4)if(d[i]<235)dark++;if(dark<8)throw new Error('blank')}
+   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.86));if(!blob)throw new Error('jpeg');
+   jp.push({data:new Uint8Array(await blob.arrayBuffer()),w:cv.width,h:cv.height})}
+  if(!jp.length)throw new Error('empty');
+  return new File([pdfFromJpegs(jp)],fn,{type:'application/pdf'})
+ }finally{host.remove()}}
+function pvNode(){const pv=document.getElementById('pv'),n=document.createElement('div');[...pv.children].filter(c=>!c.classList.contains('bar')).forEach(c=>n.appendChild(c.cloneNode(true)));return n}
+function docBar(back){return `<div class="bar" style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn" data-dw>💾 Word</button><button class="btn" data-dp>💾 PDF</button><button class="btn g" onclick="closePv()">${back||'← رجوع'}</button></div>`}
+async function pdfFromPv(fn){const f=await renderPdf(pvNode(),fn);return f}
+async function doPdf(getNode,fn,btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='⏳ …'}
+ try{const f=await renderPdf(getNode(),fn);if(btn){btn.disabled=false;btn.textContent=old}await deliverFile(f)}
+ catch(err){console.error(err);if(btn){btn.disabled=false;btn.textContent=old}alert('تعذر إنشاء ملف PDF مباشرة على هذا الجهاز. سيفتح خيار الطباعة: اختر «حفظ في الملفات» أو «Save as PDF».');if(document.getElementById('pv').style.display==='block')window.print()}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset)return;if(!PV&&b.dataset.dw!=null)return;
+ if(b.dataset.dw!=null&&PV){try{const f=await PV.w();if(f)await deliverFile(f)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}}
+ else if(b.dataset.dp!=null&&PV)doPdf(()=>pvNode(),PV.n+'.pdf',b);
+ else if(b.dataset.rw!=null){try{const f=await remWord(b.dataset.rw);await deliverFile(f)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}}
+ else{const d=b.dataset,k=d.xpd||d.rpd,pvE=document.getElementById('pv');let nm;
+  if(d.xpd){exPersist();showExam(d.xpd);nm='exam-'+d.xpd}else if(d.rpd){rmPersist();showRem(d.rpd);nm='remedial-'+d.rpd}else if(d.ppd!=null){persist();showPrint(cur);nm='lesson-plan'}else return;
+  pvE.style.display='none';try{await doPdf(()=>pvNode(),nm+'.pdf',b)}finally{pvE.innerHTML='';PV=null}}});
 
 /* ===== English mode: lesson-plan prompt asks for English values ===== */
 {const _ap=aiPrompt;aiPrompt=function(p){const ar=_ap(p);if(!(window.I18N&&I18N.lang==='en'))return ar;const mins=MIN[p.dur]||MIN[45];const i=ar.indexOf('بنية JSON المطلوبة');

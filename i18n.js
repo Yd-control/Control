@@ -99,6 +99,11 @@ ENP.push([/^خططك العلاجية المحفوظة \((\d+)\)$/,m=>'Your save
 Object.assign(EN,{'تنزيل Claude':'Download Claude','مساعد الذكاء الاصطناعي الذي نستخدمه في تحضير الدروس والاختبارات والخطط العلاجية.':'The AI assistant we use for lesson plans, exams and remedial plans.','تنزيل Claude لـ iPhone / iPad':'Download Claude for iPhone / iPad','تنزيل Claude لـ Android':'Download Claude for Android','تنزيل Claude لـ الكمبيوتر (Windows / Mac)':'Download Claude for computer (Windows / Mac)','الكمبيوتر (Windows / Mac)':'Computer (Windows / Mac)'});
 Object.assign(EN,{'تنزيل Claude — iPhone / iPad':'Download Claude — iPhone / iPad','تنزيل Claude — Android':'Download Claude — Android','تنزيل Claude — الكمبيوتر (Windows / Mac)':'Download Claude — Computer (Windows / Mac)'});
 Object.assign(EN,{'تنزيل Claude — Windows / Mac':'Download Claude — Windows / Mac'});
+Object.assign(EN,{'👁️ معاينة':'👁️ Preview','💾 Word':'💾 Word','💾 PDF':'💾 PDF','⏳ …':'⏳ …','✅ الملف جاهز':'✅ File ready','💾 حفظ / مشاركة':'💾 Save / Share','⬇️ تنزيل على الجهاز':'⬇️ Download to device','إغلاق':'Close','← رجوع للخطة':'← Back to plan',
+'اضغط «💾 Word» أو «💾 PDF» فيظهر خيار الحفظ في «الملفات» (أو سطح المكتب في الكمبيوتر) ومنه ترسله أو تطبعه من جهازك. «معاينة» لرؤية الملف قبل الحفظ.':'Tap “💾 Word” or “💾 PDF” to save the file to Files (or the Desktop on a computer), then send or print it from your device. “Preview” shows the file before saving.',
+'ملف Word يملأ قالب الوزارة نفسه. اضغط حفظ فيظهر خيار الحفظ في «الملفات» ومنه ترسله أو تطبعه من جهازك.':'The Word file fills the Ministry template itself. Tap Save to store it in Files, then send or print it from your device.',
+'📄 الخطة العلاجية':'📄 Remedial plan','△ ورقة المستوى الأول':'△ Worksheet – level 1','○ ورقة المستوى الثاني':'○ Worksheet – level 2','□ ورقة المستوى الثالث':'□ Worksheet – level 3','الأوراق الثلاث معاً':'All three worksheets','نموذج إجابة المعلم':'Teacher answer key',
+'تعذر إنشاء ملف PDF مباشرة على هذا الجهاز. سيفتح خيار الطباعة: اختر «حفظ في الملفات» أو «Save as PDF».':'Could not create the PDF directly on this device. The print dialog will open: choose “Save to Files” or “Save as PDF”.'});
 
 /* ===== محرك اللغة المشترك (عربي / English) — يُحمَّل في كل صفحات التطبيق ===== */
 (function(){
