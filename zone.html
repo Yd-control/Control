@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
 <link rel="icon" href="app-icon-192.png">
-<style>
+<style>.fe{float:left}[dir=ltr] .fe{float:right}
 :root{--bg:#0a0f1f;--c1:#141b33;--c2:#1c2547;--tx:#eef1fb;--mu:#9aa5c8;--ac:#5ee6d4;--pu:#9a7cff;--or:#f0a93b;--bd:#27315a}
 :root[data-t=light]{--bg:#f4f6fb;--c1:#fff;--c2:#eef1fb;--tx:#16203d;--mu:#5a6584;--ac:#0e9f8f;--pu:#6a4bd6;--or:#c47a10;--bd:#d5dbee}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -33,7 +33,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv table{width:100%;table-layout:fixed;word-break:break-word;border-collapse:collapse;margin:10px 0;font-size:13px}#pv td,#pv th{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:right}#pv th{background:#e8edf7}#pv table:not(.ph) th:first-child{width:22%}
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
-</style></head><body>
+[dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}</style></head><body>
 <header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -308,7 +308,7 @@ async function exportWord(p,direct){
   kids(t,'tr').forEach(tr=>{const c=kids(tr,'tc');c.reverse().forEach(x=>tr.appendChild(x))})
   if(i>0){const f=cellParas(kids(kids(t,'tr')[0],'tc')[0])[0];if(f)ordIns(gp(f),E('pageBreakBefore'),PORD)}});
  /* iOS يحاذي النص فعلياً (يمين=يمين) ويتجاهل اتجاه الفقرة: نلغي bidi ونحاذي يميناً، ونفرض اتجاه RTL داخل النص بعلامة تضمين RLE...PDF */
- [0,1,2].forEach(i=>{[...tbls[i].getElementsByTagNameNS(WN,'p')].forEach(p=>{const pp=gp(p);kids(pp,'bidi').forEach(x=>pp.removeChild(x));const j=kid(pp,'jc');const v=j&&j.getAttributeNS(WN,'val');if(v!=='center'){if(j)pp.removeChild(j);ordIns(pp,E('jc',{val:'right'}),PORD)}
+ [0,1,2].forEach(i=>{[...tbls[i].getElementsByTagNameNS(WN,'p')].forEach(p=>{const pp=gp(p);kids(pp,'bidi').forEach(x=>pp.removeChild(x));const j=kid(pp,'jc');const v=j&&j.getAttributeNS(WN,'val');if(v!=='center'){if(j)pp.removeChild(j);const txt=[...p.getElementsByTagNameNS(WN,'t')].map(t=>t.textContent).join('');ordIns(pp,E('jc',{val:(!/[\u0600-\u06FF]/.test(txt)&&/[A-Za-z]{2}/.test(txt))?'left':'right'}),PORD)}
   {const segs=[[]];[...p.getElementsByTagNameNS(WN,'*')].forEach(n=>{if(n.localName==='br')segs.push([]);else if(n.localName==='t')segs[segs.length-1].push(n)});const all=segs.flat().map(t=>t.textContent).join('');if(/[\u0600-\u06FF]/.test(all))segs.forEach(sg=>{if(!sg.length)return;sg.forEach(t=>t.setAttribute('xml:space','preserve'));sg[0].textContent='\u202B'+sg[0].textContent;const l=sg[sg.length-1];l.textContent=l.textContent+'\u202C'})}})});
  let xml=new XMLSerializer().serializeToString(XD);if(!xml.startsWith('<?xml'))xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+xml;
  const FONT='<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>';
@@ -351,7 +351,7 @@ function itemHtml(si,ii){const s=ex.sections[si],it=s.items[ii],b=`sections.${si
  if(t==='mcq')body+=['أ','ب','ج','د'].map((l,k)=>`<input data-e="${b}.o.${k}" value="${esc(it.o[k]||'')}" placeholder="الخيار ${l}">`).join('')+`<label class="l">الإجابة الصحيحة</label><select data-e="${b}.a">${['أ','ب','ج','د'].map((l,k)=>`<option value="${k}" ${String(it.a)===String(k)?'selected':''}>${l}</option>`).join('')}</select>`;
  else if(t==='tf')body+=`<label class="l">الإجابة</label><select data-e="${b}.a"><option ${it.a==='صح'?'selected':''}>صح</option><option ${it.a==='خطأ'?'selected':''}>خطأ</option></select><input data-e="${b}.fix" value="${esc(it.fix)}" placeholder="التصحيح إن كانت العبارة خاطئة (اختياري)">`;
  else body+=`<label class="l">${t==='write'?'نقاط التقييم / الإجابة النموذجية':'الإجابة النموذجية'}</label><textarea data-e="${b}.a">${esc(it.a)}</textarea>`;
- return `<div class="it"><b>${ii+1}.</b> <button class="btn r" data-xdelit="${si}.${ii}" style="flex:0;float:left;padding:4px 10px">🗑️</button>${body}
+ return `<div class="it"><b>${ii+1}.</b> <button class="btn r fe" data-xdelit="${si}.${ii}" style="flex:0;padding:4px 10px">🗑️</button>${body}
  <div class="row"><div><label class="l">الدرجة</label><input type="number" step="0.5" min="0" data-e="${b}.m" value="${esc(it.m)}"></div><div><label class="l">المستوى</label><select data-e="${b}.lv"><option value=""></option>${LV.map(l=>`<option ${it.lv===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
  <input data-e="${b}.obj" value="${esc(it.obj)}" placeholder="الدرس أو الهدف (لجدول المواصفات)"></div>`}
 function vTest(){
@@ -363,7 +363,7 @@ function vTest(){
  return `<button class="btn g" data-xback>← الاختبارات</button>
  <div class="card"><h2>① بيانات الاختبار</h2>
  ${eFld('school','المدرسة')}${eFld('subject','المادة')}
- <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div><label class="l">اليوم</label><input id="xday" value="${esc(dayName(ex.date,ex.lang))}" readonly></div></div>
+ <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div><label class="l">يوم الأسبوع</label><input id="xday" value="${esc(dayName(ex.date,ex.lang))}" readonly></div></div>
  <div class="row"><div>${eSel('grade','الصف',[['',''],...[1,2,3,4,5,6,7,8,9,10,11,12].map(String)])}</div><div>${eFld('section','الشعبة')}</div></div>
  ${eSel('track','المسار',[['',''],'عام','متقدم','نخبة'])}${eSel('lang','لغة الاختبار (العربية أو الإنجليزية)',[['ar','العربية'],['en','English — الإنجليزية']])}
  ${eFld('unit','عنوان الوحدة')}${eFld('title','عنوان الدرس')}
@@ -522,6 +522,30 @@ function exAiPaste(){const m=document.createElement('div');m.className='bx';m.in
   if(ex.sections.length>1&&ex.sections[0].items.length===1&&!plain(ex.sections[0].items[0].q)&&ex.sections[0].type==='mcq'){ex.sections.shift()}
   exPersist();m.remove();render();alert('تمت إضافة '+n+' سؤالاً. راجع الأسئلة والإجابات ثم اطبع.')}}
 
+/* ===== English mode: lesson-plan prompt asks for English values ===== */
+{const _ap=aiPrompt;aiPrompt=function(p){const ar=_ap(p);if(!(window.I18N&&I18N.lang==='en'))return ar;const mins=MIN[p.dur]||MIN[45];const i=ar.indexOf('بنية JSON المطلوبة');
+return `You are an expert curriculum designer and experienced teacher in UAE schools (Ministry of Education). Task: write a ready-to-teach daily lesson plan IN ENGLISH.
+
+Lesson details:
+- Subject: ${p.subject||'—'}
+- Grade: ${p.grade||'—'} | Track: ${p.track||'—'}
+- Unit: ${p.unit||'—'}
+- Section/topic: ${p.secTitle||'—'}
+- Lesson title: ${p.title||'—'}
+- Lesson length: ${p.dur} minutes (five phases in minutes: ${mins.join(' + ')})
+
+Strict rules:
+1. No textbook or teacher guide is available: do not invent page numbers or textbook-specific texts/activities. Use generic resources (e.g. student book, interactive simulation, short video) without page numbers.
+2. Rely on well-established concepts for this topic and grade; be accurate; include nothing you are unsure of.
+3. No student names or personal data. Use Western digits (0123456789).
+4. Keep every field short and practical (printable in a table); respect the character limits.
+5. Write ALL VALUES in English, EXCEPT the checkbox fields ("chk"): choose from the lists below EXACTLY as written (they are Arabic official values, copy them verbatim) and choose only what truly applies.
+6. Five phases in order: warm-up & prior knowledge, inquiry & building the idea, modelling & explanation, application & practice, closing assessment & wrap-up (the "phases" array must have exactly five items).
+7. Reply with ONE JSON object only inside a code block, no text before or after.
+
+The required JSON structure follows. Keys are in English as shown; the descriptions are in Arabic and give the field meaning and length limits; write the values in English:
+
+`+ar.slice(i).replace(/^[^\n]*\n/,'')}}
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
