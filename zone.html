@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=28"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -33,8 +33,8 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv table{width:100%;table-layout:fixed;word-break:break-word;border-collapse:collapse;margin:10px 0;font-size:13px}#pv td,#pv th{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:right}#pv th{background:#e8edf7}#pv table:not(.ph) th:first-child{width:22%}
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
-[dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small></div><button class="ib" id="thm">☀️</button></header>
+[dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v28</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -424,7 +424,7 @@ function specHtml(e){const en=e.lang==='en',t=TS[en?'en':'ar'];const LVX=LV.conc
  e.sections.forEach(s=>s.items.forEach(i=>{const o=plain(i.obj)||(en?'Unspecified':'غير محدد'),l=i.lv||'غير محدد';if(!objs.includes(o))objs.push(o);const k=o+'|'+l;cell[k]=cell[k]||{n:0,m:0};cell[k].n++;cell[k].m+=parseFloat(i.m)||0}));
  const cols=LVX.filter(l=>objs.some(o=>cell[o+'|'+l]));let gn=0,gm=0;const ct=cols.map(()=>({n:0,m:0}));
  const rows=objs.map(o=>{let rn=0,rm=0;const tds=cols.map((l,li)=>{const c=cell[o+'|'+l];if(c){rn+=c.n;rm+=c.m;ct[li].n+=c.n;ct[li].m+=c.m}return `<td>${c?c.n+' ('+fmtN(c.m)+')':'—'}</td>`}).join('');gn+=rn;gm+=rm;return `<tr><th>${esc(o)}</th>${tds}<td><b>${rn} (${fmtN(rm)})</b></td></tr>`}).join('');
- return exHead(e,t.spec)+`<p class="ins">${t.cellNote}</p><table><tr><th>${t.specObj}</th>${cols.map(l=>`<th>${en?LVE[l]:l}</th>`).join('')}<th>${t.sum}</th></tr>${rows}<tr><th>${t.sum}</th>${ct.map(c=>`<td><b>${c.n} (${fmtN(c.m)})</b></td>`).join('')}<td><b>${gn} (${fmtN(gm)})</b></td></tr></table>`+
+ return exHead(e,t.spec)+`<p class="ins">${t.cellNote}</p><table class="spec"><tr><th>${t.specObj}</th>${cols.map(l=>`<th>${en?LVE[l]:l}</th>`).join('')}<th>${t.sum}</th></tr>${rows}<tr><th>${t.sum}</th>${ct.map(c=>`<td><b>${c.n} (${fmtN(c.m)})</b></td>`).join('')}<td><b>${gn} (${fmtN(gm)})</b></td></tr></table>`+
  `<h3>${t.byType}</h3><table><tr><th>${t.type}</th><th>${t.cnt}</th><th>${t.marks}</th></tr>${e.sections.map(s=>`<tr><th>${esc(s.title)}</th><td>${s.items.length}</td><td>${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))}</td></tr>`).join('')}</table>`}
 function showExam(kind){const e=ex,body=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
  $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp" dir="${e.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
@@ -694,7 +694,7 @@ function html2docx(root,ar){
   const s=Object.assign({},st);
   if(tg==='B'||tg==='STRONG'||tg==='TH')s.b=1;if(tg==='I'||tg==='EM')s.i=1;if(tg==='SMALL')s.sz=Math.round((s.sz||22)*0.85);
   if(n.classList&&n.classList.contains('mk'))s.col='555555';
-  if(n.classList&&n.classList.contains('bx2')){out.push(Object.assign({t:'(          )'},s));return}
+  if(n.classList&&n.classList.contains('bx2')){out.push(Object.assign({t:'(\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0)'},s));return}
   for(const c of n.childNodes)runs(c,s,out)}
  function run(r){let rp=F;if(r.b)rp+='<w:b/><w:bCs/>';if(r.i)rp+='<w:i/><w:iCs/>';if(r.col)rp+=`<w:color w:val="${r.col}"/>`;const z=r.sz||22;rp+=`<w:sz w:val="${z}"/><w:szCs w:val="${z}"/>`;
   return `<w:r><w:rPr>${rp}</w:rPr><w:t xml:space="preserve">${X(r.t)}</w:t></w:r>`}
@@ -716,12 +716,13 @@ function html2docx(root,ar){
   for(const c of td.childNodes){if(c.nodeType===1&&/^(DIV|P|UL|OL)$/.test(c.tagName)){flush();if(c.classList.contains('ln'))out.push(para([],{border:1,after:60}));else out.push(para(inl(c,st),{after:20}))}else runs(c,st,buf)}
   flush();return out.length?out.join(''):para([],{after:0})}
  function table(t){const rows=[...t.querySelectorAll(':scope>tbody>tr,:scope>tr')];let nc=0;
-  const trs=rows.map(tr=>{let cells=[...tr.children].map(td=>({th:td.tagName==='TH',span:parseInt(td.getAttribute('colspan'))||1,td}));nc=Math.max(nc,cells.reduce((a,c)=>a+c.span,0));if(ar)cells.reverse();return cells});
+  const trs=rows.map(tr=>{let cells=[...tr.children].map(td=>({th:td.tagName==='TH',span:parseInt(td.getAttribute('colspan'))||1,td}));let ps=0;cells.forEach(c=>{c.pos=ps;ps+=c.span});nc=Math.max(nc,ps);if(ar)cells.reverse();return cells});
+  const spec=t.classList.contains('spec'),wt=i=>(spec&&i===0)?2.2:1;let tot=0;for(let i=0;i<nc;i++)tot+=wt(i);const cw=(p,sp)=>{let a=0;for(let i=p;i<p+sp;i++)a+=wt(i);return Math.floor(10500*a/tot)};
   const isHd=t.classList.contains('hd');const bd=isHd?'single':'single';
-  const grid=Array.from({length:nc},()=>`<w:gridCol w:w="${Math.floor(10500/nc)}"/>`).join('');
-  const xml=trs.map(cells=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.map(c=>{const sp=c.span>1?`<w:gridSpan w:val="${c.span}"/>`:'';const w=Math.floor(10500/nc)*c.span;
+  const gl=Array.from({length:nc},(_,i)=>cw(i,1));if(ar)gl.reverse();const grid=gl.map(w=>`<w:gridCol w:w="${w}"/>`).join('');
+  const xml=trs.map(cells=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.map(c=>{const sp=c.span>1?`<w:gridSpan w:val="${c.span}"/>`:'';const w=cw(c.pos,c.span);
    return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${sp}${c.th&&!isHd?'<w:shd w:val="clear" w:color="auto" w:fill="E8EDF7"/>':''}</w:tcPr>${cellParas(c.td,c.th?{b:1}:{})}</w:tc>`}).join('')}</w:tr>`).join('');
-  return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="${bd}" w:sz="4" w:space="0" w:color="444444"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${xml}</w:tbl>`+para([],{after:60})}
+  return `<w:tbl><w:tblPr><w:tblW w:w="10500" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="${bd}" w:sz="4" w:space="0" w:color="444444"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${xml}</w:tbl>`+para([],{after:60})}
  const out=[];
  function blk(n){
   for(const c of n.childNodes){
