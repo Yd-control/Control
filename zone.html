@@ -27,6 +27,7 @@ details{border:1px solid var(--bd);border-radius:14px;margin:10px 0;background:v
 nav{position:fixed;bottom:0;inset-inline:0;background:var(--c1);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
 nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:6px 2px;cursor:pointer}nav button b{display:block;font-size:20px}nav button.on{color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
+#pv .xp{font-size:14px;line-height:1.7}#pv .xp table{table-layout:auto;word-break:normal}#pv .xp th{white-space:nowrap}#pv .xp table:not(.hd) th:first-child{white-space:normal}#pv .hd td{text-align:right}#pv .q{margin:9px 0;break-inside:avoid}#pv .op{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:4px 18px}#pv .ok{font-weight:700;background:#e3f6e8}#pv .ln{border-bottom:1px dotted #555;height:26px}#pv .mk{color:#444;font-size:12px}#pv .an{margin:4px 18px;padding:4px 8px;background:#f1f5ff;border-right:3px solid #3b5bdb;font-size:13px}#pv .sec h3{margin:16px 0 4px;font-size:15px;border-bottom:1px solid #444}#pv .ins{margin:2px 0 6px;color:#333;font-size:13px}#pv .ctr{text-align:center;margin-top:18px}#pv .bx2{display:inline-block;min-width:60px;text-align:center}
 #pv{position:fixed;inset:0;background:#fff;color:#000;z-index:30;overflow:auto;padding:12px;display:none}
 #pv .bar{position:sticky;top:0;background:#fff;padding:6px 0;display:flex;gap:8px;z-index:2}
 #pv table{width:100%;table-layout:fixed;word-break:break-word;border-collapse:collapse;margin:10px 0;font-size:13px}#pv td,#pv th{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:right}#pv th{background:#e8edf7}#pv table:not(.ph) th:first-child{width:22%}
@@ -83,7 +84,7 @@ function vPlan(){
  <div class="card"><h2>✨ تحضير بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من بيانات الدرس الأساسية، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُملأ الخانات. لا يُرسل التطبيق شيئاً بنفسه.</p><div class="row"><button class="btn" data-ai>✨ تجهيز النص</button><button class="btn g" data-aipaste>📥 لصق رد الذكاء الاصطناعي</button></div></div>
  <div class="card"><div class="row"><button class="btn" data-word>📘 تصدير Word</button><button class="btn g" data-wdl>⬇️ تنزيل Word مباشرة</button><button class="btn g" data-pdf>📄 PDF / طباعة</button></div><button class="btn g" data-save style="width:100%">💾 حفظ الخطة</button><button class="btn g" data-back style="width:100%;margin-top:8px">← رجوع إلى الخطط</button><p class="mu">ملف Word يملأ قالب الوزارة نفسه. وفي ملف PDF اختر «حفظ في الملفات» من قائمة المشاركة.</p></div>`}
 function vSoon(t,d){return `<div class="card"><h2>${t}</h2><p class="mu">${d}</p><p class="mu">هذا القسم قيد البناء، وسيأتي في المرحلة التالية.</p></div>`}
-function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vSoon('📄 الاختبارات','إعداد الأسئلة وتصدير ورقة الاختبار Word وPDF.'):vSoon('🤝 الخطة العلاجية وأصحاب الهمم','الخطة العلاجية الفردية وتكييفات أصحاب الهمم.')}
+function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():vSoon('🤝 الخطة العلاجية وأصحاب الهمم','الخطة العلاجية الفردية وتكييفات أصحاب الهمم.')}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&cur){setv(k,e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.c&&cur){const k=t.dataset.c;cur.chk[k]=[...document.querySelectorAll(`input[data-c="${k}"]:checked`)].map(x=>x.value)}
  if(t.dataset&&t.dataset.k==='dur'&&cur){render()}});
@@ -187,7 +188,7 @@ function fmtDate(v){if(!v)return'____________';const m=String(v).match(/^(\d{4})
 function seq(p){const mins=MIN[p.dur]||MIN[45];let el=0;const out=[];PH.forEach((ph,i)=>{const x=p.ph[i],s=el,e=el+mins[i];el=e;out.push(`${s}–${e} د — ${ph[1]}: ${cp(x.t,70)}\nمتعلم: ${cp(x.l,50)}؛ استراتيجية: ${cp(x.s,35)}؛ سؤال: ${cp(x.q,55)}؛ دليل: ${cp(x.e,45)}`)});return{text:out.join('\n'),total:el,split:mins.join(' + ')}}
 /* ===== PDF / طباعة ===== */
 function closePv(){if(history.state&&history.state.z===2)history.back();else document.getElementById('pv').style.display='none'}
-window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}});
+window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}});
 function showPrint(p){const mins=MIN[p.dur]||MIN[45],sq=seq(p);
  const ck=k=>`<tr><th>${OPTN[k]}</th><td colspan="3">${OPT[k].map(o=>((p.chk[k]||[]).includes(o)?'☑ ':'☐ ')+esc(o)).join(' &nbsp; ')}</td></tr>`;
  const nl=s=>esc(s).replace(/\n/g,'<br>');
@@ -321,6 +322,157 @@ async function exportWord(p,direct){
  const file=new File([blob],fn,{type:blob.type});
  try{if(!direct&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),800)}
+/* ===== الاختبارات ===== */
+const QT={mcq:['اختيار من متعدد',1],tf:['صح وخطأ',1],fill:['أكمل الفراغ',1],short:['إجابة قصيرة',2],why:['علّل / فسّر / صنّف',2],essay:['مقالي / مسائل',4],write:['كتابة تعبير أو موضوع',5]};
+const LV=['معرفة','فهم','تطبيق','تحليل واستدلال'];
+const TERMS=['الأول','الثاني','الثالث'];
+const yr=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y};
+const exProf=()=>LS('ms_zone_exprof',{});
+const blankEx=()=>({id:uid(),ts:Date.now(),school:exProf().school||'',teacher:LS('ms_zone_prof',{}).teacher||'',subject:LS('ms_zone_prof',{}).subject||'',grade:'',section:'',term:'الأول',year:yr(),date:new Date().toISOString().slice(0,10),dur:45,title:'',scope:'',lang:'ar',sections:[]});
+let exams=LS('ms_zone_exams',[]),ex=null;
+const newItem=t=>({q:'',o:t==='mcq'?['','','','']:[],a:t==='mcq'?'0':t==='tf'?'صح':'',fix:'',m:String(QT[t][1]),lv:'',obj:''});
+const newSec=t=>({id:uid(),type:t,title:QT[t][0],instr:'',items:[newItem(t)]});
+const eget=k=>{let o=ex;for(const x of k.split('.'))o=o==null?'':o[x];return o==null?'':o};
+const eset=(k,v)=>{const p=k.split('.');let o=ex;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v};
+const eTotal=e=>e.sections.reduce((a,s)=>a+s.items.reduce((b,i)=>b+(parseFloat(i.m)||0),0),0);
+const eCount=e=>e.sections.reduce((a,s)=>a+s.items.length,0);
+const fmtN=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const eFld=(k,lab,rows,ph)=>`<label class="l">${lab}</label>${rows?`<textarea data-e="${k}" placeholder="${esc(ph||'')}">${esc(eget(k))}</textarea>`:`<input data-e="${k}" value="${esc(eget(k))}" placeholder="${esc(ph||'')}">`}`;
+const eSel=(k,lab,opts)=>`<label class="l">${lab}</label><select data-e="${k}">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;return`<option value="${esc(v)}" ${String(eget(k))===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select>`;
+function itemHtml(si,ii){const s=ex.sections[si],it=s.items[ii],b=`sections.${si}.items.${ii}`,t=s.type;
+ let body=`<textarea data-e="${b}.q" placeholder="${t==='fill'?'اكتب الجملة واجعل مكان الفراغ ____':t==='write'?'موضوع التعبير أو المطلوب':'نص السؤال'}">${esc(it.q)}</textarea>`;
+ if(t==='mcq')body+=['أ','ب','ج','د'].map((l,k)=>`<input data-e="${b}.o.${k}" value="${esc(it.o[k]||'')}" placeholder="الخيار ${l}">`).join('')+`<label class="l">الإجابة الصحيحة</label><select data-e="${b}.a">${['أ','ب','ج','د'].map((l,k)=>`<option value="${k}" ${String(it.a)===String(k)?'selected':''}>${l}</option>`).join('')}</select>`;
+ else if(t==='tf')body+=`<label class="l">الإجابة</label><select data-e="${b}.a"><option ${it.a==='صح'?'selected':''}>صح</option><option ${it.a==='خطأ'?'selected':''}>خطأ</option></select><input data-e="${b}.fix" value="${esc(it.fix)}" placeholder="التصحيح إن كانت العبارة خاطئة (اختياري)">`;
+ else body+=`<label class="l">${t==='write'?'نقاط التقييم / الإجابة النموذجية':'الإجابة النموذجية'}</label><textarea data-e="${b}.a">${esc(it.a)}</textarea>`;
+ return `<div class="it"><b>${ii+1}.</b> <button class="btn r" data-xdelit="${si}.${ii}" style="flex:0;float:left;padding:4px 10px">🗑️</button>${body}
+ <div class="row"><div><label class="l">الدرجة</label><input type="number" step="0.5" min="0" data-e="${b}.m" value="${esc(it.m)}"></div><div><label class="l">المستوى</label><select data-e="${b}.lv"><option value=""></option>${LV.map(l=>`<option ${it.lv===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ <input data-e="${b}.obj" value="${esc(it.obj)}" placeholder="الدرس أو الهدف (لجدول المواصفات)"></div>`}
+function vTest(){
+ if(!ex){const pr=exProf();
+  return `<div class="card"><h2>📄 الاختبارات</h2><p class="mu">أنشئ اختباراً بأنواع الأسئلة التي تريدها، ثم اطبع ورقة الاختبار ونموذج الإجابة وجدول المواصفات.</p><button class="btn" data-xnew>➕ اختبار جديد</button></div>
+  <div class="card"><h2>🏫 بيانات المدرسة</h2><p class="mu">تُحفظ على جهازك وتظهر في ترويسة كل اختبار.</p><label class="l">اسم المدرسة</label><input id="xsch" value="${esc(pr.school||'')}" placeholder="مثال: مدرسة ..."><button class="btn g" data-xsch style="width:100%;margin-top:6px">حفظ</button></div>`+
+  (exams.length?`<div class="card"><h2>اختباراتك المحفوظة (${exams.length})</h2>${exams.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.title||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} · ${eCount(p)} سؤال · ${fmtN(eTotal(p))} درجة</div><div class="row"><button class="btn g" data-xopen="${p.id}">فتح</button><button class="btn g" data-xdup="${p.id}">نسخ</button><button class="btn r" data-xdel="${p.id}" style="flex:0">🗑️</button></div></div>`).join('')}</div>`:'')}
+ return `<button class="btn g" data-xback>← الاختبارات</button>
+ <details open><summary>البيانات الأساسية</summary><div>${eFld('school','المدرسة')}${eFld('title','اسم الاختبار','','مثال: اختبار قصير — الوحدة الأولى')}${eFld('subject','المادة')}
+ <div class="row"><div>${eSel('grade','الصف',[['',''],...[1,2,3,4,5,6,7,8,9,10,11,12].map(String)])}</div><div>${eFld('section','الشعبة')}</div></div>
+ <div class="row"><div>${eSel('term','الفصل الدراسي',TERMS)}</div><div>${eFld('year','العام الدراسي')}</div></div>
+ <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div>${eFld('dur','مدة الاختبار (دقيقة)')}</div></div>
+ ${eFld('teacher','المعلم')}${eSel('lang','لغة الأسئلة',[['ar','العربية'],['en','الإنجليزية']])}${eFld('scope','الدروس أو المحتوى المشمول',1,'مثال: الدرس 1: الغدد الصماء، الدرس 2: التغذية الراجعة')}</div></details>
+ <div class="card"><h2>✨ توليد الأسئلة بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من عنوان الدرس وأنواع الأسئلة التي تحددها، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُضاف الأسئلة مع الإجابات.</p><div class="row"><button class="btn" data-xai>✨ تجهيز النص</button><button class="btn g" data-xpaste>📥 لصق الرد</button></div></div>
+ ${ex.sections.map((s,si)=>`<details open><summary>${si+1}. ${esc(s.title)} <span class="tag">${s.items.length} سؤال</span></summary><div>
+  <label class="l">عنوان الفقرة</label><input data-e="sections.${si}.title" value="${esc(s.title)}"><label class="l">التعليمات</label><input data-e="sections.${si}.instr" value="${esc(s.instr)}" placeholder="مثال: اختر الإجابة الصحيحة">
+  ${s.items.map((_,ii)=>itemHtml(si,ii)).join('')}
+  <div class="row"><button class="btn g" data-xadd="${si}">➕ سؤال</button><button class="btn r" data-xdelsec="${si}" style="flex:0">حذف الفقرة</button></div></div></details>`).join('')}
+ <div class="card"><h2>➕ إضافة فقرة</h2><div class="row">${Object.keys(QT).map(t=>`<button class="btn g" data-xsec="${t}">${QT[t][0]}</button>`).join('')}</div></div>
+ <div class="card"><h2>المجموع: ${fmtN(eTotal(ex))} درجة · ${eCount(ex)} سؤال</h2><div class="row"><button class="btn" data-xp="paper">🖨️ ورقة الاختبار</button><button class="btn g" data-xp="key">✅ نموذج الإجابة</button></div><div class="row"><button class="btn g" data-xp="spec">📊 جدول المواصفات</button><button class="btn g" data-xsave>💾 حفظ</button></div><button class="btn g" data-xback style="width:100%;margin-top:8px">← رجوع إلى الاختبارات</button><p class="mu">في طباعة PDF اختر «حفظ في الملفات» من قائمة المشاركة. تصدير Word يأتي في المرحلة التالية.</p></div>`}
+function exPersist(){if(!ex)return;const i=exams.findIndex(p=>p.id===ex.id);ex.ts=Date.now();if(i<0)exams.push(ex);else exams[i]=ex;SV('ms_zone_exams',exams);SV('ms_zone_prof',{teacher:ex.teacher,subject:ex.subject});if(ex.school)SV('ms_zone_exprof',{school:ex.school})}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.e;if(k&&ex)eset(k,e.target.value)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.e;if(k&&ex){eset(k,e.target.value);if(k==='lang'||/\.lv$|\.m$/.test(k)||k==='grade')exRerender(true)}});
+function exRerender(keepOpen){const y=scrollY,open=[...document.querySelectorAll('#m details')].map(d=>d.open);render();document.querySelectorAll('#m details').forEach((d,i)=>{if(open[i]!=null)d.open=open[i]});scrollTo(0,y)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='test')return;const d=b.dataset;
+ if(d.xnew!=null){ex=blankEx();ex.sections=[newSec('mcq')];history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.xopen){ex=JSON.parse(JSON.stringify(exams.find(p=>p.id===d.xopen)));history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.xdup){const p=JSON.parse(JSON.stringify(exams.find(p=>p.id===d.xdup)));p.id=uid();p.title+=' (نسخة)';exams.push(p);SV('ms_zone_exams',exams);render()}
+ else if(d.xdel){if(confirm('حذف الاختبار؟')){exams=exams.filter(p=>p.id!==d.xdel);SV('ms_zone_exams',exams);render()}}
+ else if(d.xback!=null){if(history.state&&history.state.z===1)history.back();else{exPersist();ex=null;render();scrollTo(0,0)}}
+ else if(d.xsch!=null){const v=($('#xsch').value||'').trim();SV('ms_zone_exprof',{school:v});alert('تم الحفظ')}
+ else if(d.xsave!=null){exPersist();alert('تم حفظ الاختبار')}
+ else if(d.xsec){ex.sections.push(newSec(d.xsec));exRerender()}
+ else if(d.xadd!=null){const s=ex.sections[+d.xadd];s.items.push(newItem(s.type));exRerender()}
+ else if(d.xdelit){const [si,ii]=d.xdelit.split('.').map(Number);if(confirm('حذف السؤال؟')){ex.sections[si].items.splice(ii,1);exRerender()}}
+ else if(d.xdelsec!=null){if(confirm('حذف الفقرة بكل أسئلتها؟')){ex.sections.splice(+d.xdelsec,1);exRerender()}}
+ else if(d.xp){exPersist();history.pushState({z:2},'');showExam(d.xp)}
+ else if(d.xai!=null)exAiDialog();
+ else if(d.xpaste!=null)exAiPaste();
+ else if(d.xaiapp){const tx=exPrompt(ex,exCounts());let ok=false;navigator.clipboard.writeText(tx).then(()=>{alert('تم نسخ النص. الصقه في التطبيق ثم أعد الرد هنا بزر «لصق الرد».');window.open(d.xaiapp,'_blank')},()=>{const ta=$('#xaitx');if(ta){ta.select();try{document.execCommand('copy');ok=true}catch(er){}}alert(ok?'تم نسخ النص. الصقه في التطبيق.':'انسخ النص من الخانة يدوياً.');window.open(d.xaiapp,'_blank')})}
+});
+/* ===== الطباعة ===== */
+const LET=['أ','ب','ج','د'];
+const qdir='dir="auto"';
+function exHead(e,label){const sch=esc(e.school)||'____________________';
+ return `<h1>${sch}</h1><h2>${esc(e.title)||'اختبار'} — ${esc(e.subject)}${label?' — '+label:''}</h2>
+ <table class="hd"><tr><td>الصف: ${esc(e.grade)||'—'} ${e.section?'/ '+esc(e.section):''}</td><td>الفصل الدراسي: ${esc(e.term)}</td><td>العام الدراسي: ${esc(e.year)}</td></tr><tr><td>التاريخ: ${fmtDate(e.date)}</td><td>الزمن: ${esc(e.dur)} دقيقة</td><td>الدرجة الكلية: ${fmtN(eTotal(e))}</td></tr>${e.teacher?`<tr><td colspan="3">المعلم: ${esc(e.teacher)}</td></tr>`:''}</table>`}
+function nlb(s){return esc(s).replace(/\n/g,'<br>')}
+function itemPrint(s,it,n,key){const m=`<span class="mk">(${esc(it.m)})</span>`;let h=`<div class="q"><b>${n}.</b> <span ${qdir}>${nlb(it.q)||'…'}</span> ${m}`;
+ if(s.type==='mcq'){h+=`<div class="op">${it.o.map((o,k)=>`<span ${qdir} class="${key&&String(it.a)===String(k)?'ok':''}">${LET[k]}) ${esc(o)}</span>`).join('')}</div>`}
+ else if(!key){if(s.type==='tf')h+=` <span class="bx2">(&nbsp;&nbsp;&nbsp;&nbsp;)</span>`;else if(s.type==='fill'||s.type==='short')h+=`<div class="ln"></div>`;else if(s.type==='why'||s.type==='essay')h+=`<div class="ln"></div><div class="ln"></div><div class="ln"></div>`;else if(s.type==='write')h+=`<div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>`}
+ if(key){const a=s.type==='mcq'?LET[+it.a]+') '+esc(it.o[+it.a]||''):s.type==='tf'?esc(it.a)+(it.fix?' — '+nlb(it.fix):''):nlb(it.a);h+=`<div class="an" ${qdir}>الإجابة: ${a||'—'}</div>`}
+ return h+'</div>'}
+function paperHtml(e,key){let n=0;return exHead(e,key?'نموذج الإجابة':'')+(key?'':`<table class="hd"><tr><td>اسم الطالب: ........................</td><td>الدرجة: ........ / ${fmtN(eTotal(e))}</td></tr></table>`)+
+ e.sections.map((s,si)=>`<div class="sec"><h3>${['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'][si]||si+1}: ${esc(s.title)} <small>(${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))} درجة)</small></h3>${s.instr?`<p class="ins">${esc(s.instr)}</p>`:''}${s.items.map(it=>itemPrint(s,it,++n,key)).join('')}</div>`).join('')+(key?'':'<p class="ctr">انتهت الأسئلة — مع تمنياتنا لكم بالتوفيق</p>')}
+function specHtml(e){const LVX=LV.concat(['غير محدد']);const objs=[],cell={};
+ e.sections.forEach(s=>s.items.forEach(i=>{const o=plain(i.obj)||'غير محدد',l=i.lv||'غير محدد';if(!objs.includes(o))objs.push(o);const k=o+'|'+l;cell[k]=cell[k]||{n:0,m:0};cell[k].n++;cell[k].m+=parseFloat(i.m)||0}));
+ const cols=LVX.filter(l=>objs.some(o=>cell[o+'|'+l]));let gn=0,gm=0;const ct=cols.map(()=>({n:0,m:0}));
+ const rows=objs.map(o=>{let rn=0,rm=0;const tds=cols.map((l,li)=>{const c=cell[o+'|'+l];if(c){rn+=c.n;rm+=c.m;ct[li].n+=c.n;ct[li].m+=c.m}return `<td>${c?c.n+' ('+fmtN(c.m)+')':'—'}</td>`}).join('');gn+=rn;gm+=rm;return `<tr><th>${esc(o)}</th>${tds}<td><b>${rn} (${fmtN(rm)})</b></td></tr>`}).join('');
+ return exHead(e,'جدول المواصفات')+`<p class="ins">كل خانة: عدد الأسئلة (مجموع الدرجات)</p><table><tr><th>الدرس / الهدف</th>${cols.map(l=>`<th>${l}</th>`).join('')}<th>المجموع</th></tr>${rows}<tr><th>المجموع</th>${ct.map(c=>`<td><b>${c.n} (${fmtN(c.m)})</b></td>`).join('')}<td><b>${gn} (${fmtN(gm)})</b></td></tr></table>`+
+ `<h3>توزيع الأسئلة حسب النوع</h3><table><tr><th>النوع</th><th>عدد الأسئلة</th><th>الدرجات</th></tr>${e.sections.map(s=>`<tr><th>${esc(s.title)}</th><td>${s.items.length}</td><td>${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))}</td></tr>`).join('')}</table>`}
+function showExam(kind){const e=ex,body=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
+ $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+/* ===== ذكاء اصطناعي للاختبارات ===== */
+function exCounts(){const c=LS('ms_zone_excnt',{mcq:5,tf:3,fill:2,short:2,why:2,essay:1,write:0,diff:'متوسط'});return c}
+function exPrompt(e,c){const en=e.lang==='en';const types={mcq:'اختيار من متعدد (4 خيارات، إجابة واحدة صحيحة)',tf:'صح وخطأ (مع تصحيح العبارة الخاطئة)',fill:'أكمل الفراغ (فراغ واحد ____ في الجملة)',short:'إجابة قصيرة',why:'علّل / فسّر / صنّف',essay:'مقالي أو مسائل',write:'كتابة تعبير أو موضوع (مع نقاط تقييم)'};
+ const want=Object.keys(types).filter(t=>+c[t]>0).map(t=>`- ${types[t]} (النوع "${t}"): ${c[t]} سؤال`).join('\n');
+ return `أنت معلم خبير ومُعدّ اختبارات في مدارس دولة الإمارات العربية المتحدة (وزارة التربية والتعليم). المطلوب: إعداد أسئلة اختبار جاهزة مع الإجابات النموذجية.
+
+بيانات الاختبار:
+- المادة: ${e.subject||'—'}
+- الصف: ${e.grade||'—'}
+- الدروس / المحتوى المشمول: ${plain(e.scope)||plain(e.title)||'—'}
+- لغة الأسئلة: ${en?'الإنجليزية (اكتب الأسئلة والخيارات والإجابات بالإنجليزية)':'العربية'}
+- مستوى الصعوبة العام: ${c.diff||'متوسط'}
+
+الأسئلة المطلوبة:
+${want||'- اختيار من متعدد (النوع "mcq"): 5 أسئلة'}
+
+قواعد صارمة:
+1. لا يتوفر كتاب الطالب: لا تختلق أرقام صفحات ولا تنسب الأسئلة إلى الكتاب. اعتمد على المفاهيم المستقرة المعروفة لهذا الموضوع في هذا الصف.
+2. تحرَّ الدقة العلمية واللغوية. لا تضع سؤالاً لا تعرف إجابته الصحيحة بيقين. في أسئلة الاختيار من متعدد يجب أن يكون خيار واحد فقط صحيحاً والبدائل معقولة غير واضحة الخطأ.
+3. نوّع المستويات المعرفية بين: معرفة، فهم، تطبيق، تحليل واستدلال. واكتب لكل سؤال حقل "lv" بأحد هذه الأسماء حرفياً، وحقل "obj" باسم الدرس أو الهدف الذي يقيسه.
+4. الدرجات "m": اختيار/صح وخطأ/أكمل = 1، إجابة قصيرة وعلّل = 2، مقالي = 4، تعبير = 5 (يمكن تعديلها بما يناسب).
+5. لا أسماء طلاب ولا بيانات شخصية. استخدم الأرقام الغربية (0123456789) فقط.
+6. أعد الرد كائن JSON واحداً فقط داخل كتلة كود دون أي شرح قبله أو بعده.
+
+بنية JSON (المفاتيح بالإنجليزية والقيم حسب لغة الأسئلة):
+{
+ "sections": [
+  {"type":"mcq","items":[{"q":"نص السؤال","o":["الخيار 1","الخيار 2","الخيار 3","الخيار 4"],"a":0,"lv":"فهم","obj":"اسم الدرس","m":1}]},
+  {"type":"tf","items":[{"q":"عبارة","a":"صح","fix":"التصحيح إن كانت خاطئة","lv":"معرفة","obj":"","m":1}]},
+  {"type":"fill","items":[{"q":"جملة فيها ____","a":"الكلمة","lv":"معرفة","obj":"","m":1}]},
+  {"type":"short","items":[{"q":"سؤال","a":"الإجابة","lv":"فهم","obj":"","m":2}]},
+  {"type":"why","items":[{"q":"علّل ... / فسّر ... / صنّف ...","a":"الإجابة","lv":"تحليل واستدلال","obj":"","m":2}]},
+  {"type":"essay","items":[{"q":"مسألة أو سؤال مقالي","a":"الحل أو نقاط الإجابة الصحيحة","lv":"تطبيق","obj":"","m":4}]},
+  {"type":"write","items":[{"q":"موضوع التعبير والمطلوب (عدد الكلمات)","a":"نقاط التقييم","lv":"تطبيق","obj":"","m":5}]}
+ ]
+}
+"a" في الاختيار من متعدد رقم الخيار الصحيح: 0 أو 1 أو 2 أو 3. أدرج فقط الأنواع المطلوبة أعلاه وبالأعداد المحددة.`}
+function exAiDialog(){const e=ex;if(!plain(e.subject)||!e.grade||!(plain(e.scope)||plain(e.title))){alert('اكتب المادة والصف واسم الاختبار أو الدروس المشمولة أولاً.');return}
+ const c=exCounts(),apps=[['Claude','https://claude.ai/new'],['Gemini','https://gemini.google.com/app'],['ChatGPT','https://chatgpt.com/']];
+ const m=document.createElement('div');m.className='bx';
+ m.innerHTML=`<div><h2>✨ أسئلة بالذكاء الاصطناعي</h2><p class="mu"><b>تنبيه الخصوصية:</b> النص يحتوي بيانات الاختبار العامة فقط. لا تضف أسماء طلاب.</p>
+ <p class="mu">حدّد عدد الأسئلة من كل نوع:</p><div class="row" style="flex-wrap:wrap">${Object.keys(QT).map(t=>`<div style="flex:1 1 45%"><label class="l">${QT[t][0]}</label><input type="number" min="0" max="20" data-xc="${t}" value="${c[t]||0}"></div>`).join('')}</div>
+ <label class="l">مستوى الصعوبة</label><select data-xc="diff">${['سهل','متوسط','صعب','متدرج'].map(x=>`<option ${c.diff===x?'selected':''}>${x}</option>`).join('')}</select>
+ <p class="mu">اختر التطبيق: يُنسخ النص تلقائياً ويُفتح التطبيق فتلصقه هناك.</p><div class="row">${apps.map(a=>`<button class="btn" data-xaiapp="${a[1]}">${a[0]}</button>`).join('')}</div>
+ <details><summary>عرض النص / نسخه يدوياً</summary><textarea id="xaitx" style="min-height:160px" readonly></textarea></details><button class="btn g" style="width:100%;margin-top:10px" data-xclose>إغلاق</button></div>`;
+ const sync=()=>{const c2=exCounts();m.querySelectorAll('[data-xc]').forEach(i=>{c2[i.dataset.xc]=i.dataset.xc==='diff'?i.value:Math.max(0,Math.min(20,parseInt(i.value)||0))});SV('ms_zone_excnt',c2);m.querySelector('#xaitx').value=exPrompt(ex,c2)};
+ m.addEventListener('input',sync);m.addEventListener('change',sync);sync();
+ m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.xclose!=null))m.remove()};document.body.appendChild(m)}
+function exApply(j,e){const secs=Array.isArray(j.sections)?j.sections:Array.isArray(j)?j:[];const out=[];
+ secs.forEach(s=>{const t=s&&s.type;if(!QT[t]||!Array.isArray(s.items))return;const items=[];
+  s.items.forEach(x=>{if(!x||typeof x!=='object')return;const q=TXT(x.q,600);if(!q)return;const it=newItem(t);it.q=q;
+   if(t==='mcq'){const o=Array.isArray(x.o)?x.o.map(v=>TXT(v,200)):[];if(o.length<2)return;while(o.length<4)o.push('');it.o=o.slice(0,4);let a=x.a;const LM={'أ':0,'ا':0,'ب':1,'ج':2,'د':3,A:0,B:1,C:2,D:3,a:0,b:1,c:2,d:3};if(typeof a==='string'&&a.trim() in LM)a=LM[a.trim()];a=parseInt(a);if(!(a>=0&&a<4))return;it.a=String(a)}
+   else if(t==='tf'){const a=String(x.a).trim();it.a=(a==='true'||a==='صح'||a==='صحيحة')?'صح':'خطأ';it.fix=TXT(x.fix,300)}
+   else it.a=TXT(x.a,900);
+   const m=parseFloat(x.m);if(m>=0&&m<=50)it.m=String(m);if(LV.includes(x.lv))it.lv=x.lv;it.obj=TXT(x.obj,80);items.push(it)});
+  if(items.length){e.sections.push({id:uid(),type:t,title:QT[t][0],instr:'',items});out.push(items.length)}});
+ return out.reduce((a,b)=>a+b,0)}
+function exAiPaste(){const m=document.createElement('div');m.className='bx';m.innerHTML=`<div><h2>📥 لصق رد الذكاء الاصطناعي</h2><p class="mu">الصق الرد كاملاً (كتلة JSON). ستُضاف الأسئلة كفقرات جديدة، ولا يُحذف ما كتبته. راجع الأسئلة والإجابات قبل الطباعة.</p><textarea id="xpt" style="min-height:200px" placeholder="الصق هنا"></textarea><button class="btn" id="xok">إضافة الأسئلة</button><button class="btn g" style="width:100%;margin-top:6px" data-xclose>إغلاق</button></div>`;
+ m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.xclose!=null))m.remove()};document.body.appendChild(m);
+ m.querySelector('#xok').onclick=()=>{const t=m.querySelector('#xpt').value;const a=t.search(/[\[{]/);const b1=t.lastIndexOf('}'),b2=t.lastIndexOf(']');const b=Math.max(b1,b2);if(a<0||b<a){alert('لم أجد بيانات JSON في النص. تأكد من لصق الرد كاملاً.');return}
+  let j;try{j=JSON.parse(t.slice(a,b+1))}catch(er){alert('الرد غير مكتمل أو فيه خطأ في الصيغة. اطلب من الذكاء الاصطناعي: «أعد الرد JSON صحيحاً فقط».');return}
+  const n=exApply(j,ex);if(!n){alert('لم أتعرف على أي سؤال صالح في الرد.');return}
+  if(ex.sections.length>1&&ex.sections[0].items.length===1&&!plain(ex.sections[0].items[0].q)&&ex.sections[0].type==='mcq'){ex.sections.shift()}
+  exPersist();m.remove();render();alert('تمت إضافة '+n+' سؤالاً. راجع الأسئلة والإجابات ثم اطبع.')}}
+
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
