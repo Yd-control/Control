@@ -328,7 +328,9 @@ const LV=['معرفة','فهم','تطبيق','تحليل واستدلال'];
 const TERMS=['الأول','الثاني','الثالث'];
 const yr=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y};
 const exProf=()=>LS('ms_zone_exprof',{});
-const blankEx=()=>({id:uid(),ts:Date.now(),school:exProf().school||'',teacher:LS('ms_zone_prof',{}).teacher||'',subject:LS('ms_zone_prof',{}).subject||'',grade:'',section:'',term:'الأول',year:yr(),date:new Date().toISOString().slice(0,10),dur:45,title:'',scope:'',lang:'ar',sections:[]});
+const DCNT={mcq:5,tf:3,fill:2,short:2,why:2,essay:1,write:0};
+const blankEx=()=>({id:uid(),ts:Date.now(),school:exProf().school||'',teacher:LS('ms_zone_prof',{}).teacher||'',subject:LS('ms_zone_prof',{}).subject||'',grade:'',section:'',track:'',unit:'',title:'',term:'الأول',year:yr(),date:new Date().toISOString().slice(0,10),dur:45,lang:'ar',diff:'متوسط',cnt:Object.assign({},DCNT),sections:[]});
+const dayName=d=>{try{return d?new Date(d+'T00:00:00').toLocaleDateString('ar-AE',{weekday:'long'}):''}catch(e){return''}};
 let exams=LS('ms_zone_exams',[]),ex=null;
 const newItem=t=>({q:'',o:t==='mcq'?['','','','']:[],a:t==='mcq'?'0':t==='tf'?'صح':'',fix:'',m:String(QT[t][1]),lv:'',obj:''});
 const newSec=t=>({id:uid(),type:t,title:QT[t][0],instr:'',items:[newItem(t)]});
@@ -352,22 +354,30 @@ function vTest(){
   return `<div class="card"><h2>📄 الاختبارات</h2><p class="mu">أنشئ اختباراً بأنواع الأسئلة التي تريدها، ثم اطبع ورقة الاختبار ونموذج الإجابة وجدول المواصفات.</p><button class="btn" data-xnew>➕ اختبار جديد</button></div>
   <div class="card"><h2>🏫 بيانات المدرسة</h2><p class="mu">تُحفظ على جهازك وتظهر في ترويسة كل اختبار.</p><label class="l">اسم المدرسة</label><input id="xsch" value="${esc(pr.school||'')}" placeholder="مثال: مدرسة ..."><button class="btn g" data-xsch style="width:100%;margin-top:6px">حفظ</button></div>`+
   (exams.length?`<div class="card"><h2>اختباراتك المحفوظة (${exams.length})</h2>${exams.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.title||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} · ${eCount(p)} سؤال · ${fmtN(eTotal(p))} درجة</div><div class="row"><button class="btn g" data-xopen="${p.id}">فتح</button><button class="btn g" data-xdup="${p.id}">نسخ</button><button class="btn r" data-xdel="${p.id}" style="flex:0">🗑️</button></div></div>`).join('')}</div>`:'')}
+ const nq=eCount(ex);
  return `<button class="btn g" data-xback>← الاختبارات</button>
- <details open><summary>البيانات الأساسية</summary><div>${eFld('school','المدرسة')}${eFld('title','اسم الاختبار','','مثال: اختبار قصير — الوحدة الأولى')}${eFld('subject','المادة')}
+ <div class="card"><h2>① بيانات الاختبار</h2>
+ ${eFld('school','المدرسة')}${eFld('subject','المادة')}
+ <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div><label class="l">اليوم</label><input id="xday" value="${esc(dayName(ex.date))}" readonly></div></div>
  <div class="row"><div>${eSel('grade','الصف',[['',''],...[1,2,3,4,5,6,7,8,9,10,11,12].map(String)])}</div><div>${eFld('section','الشعبة')}</div></div>
- <div class="row"><div>${eSel('term','الفصل الدراسي',TERMS)}</div><div>${eFld('year','العام الدراسي')}</div></div>
- <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div>${eFld('dur','مدة الاختبار (دقيقة)')}</div></div>
- ${eFld('teacher','المعلم')}${eSel('lang','لغة الأسئلة',[['ar','العربية'],['en','الإنجليزية']])}${eFld('scope','الدروس أو المحتوى المشمول',1,'مثال: الدرس 1: الغدد الصماء، الدرس 2: التغذية الراجعة')}</div></details>
- <div class="card"><h2>✨ توليد الأسئلة بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من عنوان الدرس وأنواع الأسئلة التي تحددها، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُضاف الأسئلة مع الإجابات.</p><div class="row"><button class="btn" data-xai>✨ تجهيز النص</button><button class="btn g" data-xpaste>📥 لصق الرد</button></div></div>
+ ${eSel('track','المسار',[['',''],'عام','متقدم','نخبة'])}
+ ${eFld('unit','عنوان الوحدة')}${eFld('title','عنوان الدرس')}
+ <details><summary>بيانات إضافية (اختياري)</summary><div>${eFld('teacher','المعلم')}<div class="row"><div>${eSel('term','الفصل الدراسي',TERMS)}</div><div>${eFld('year','العام الدراسي')}</div></div><div class="row"><div>${eFld('dur','مدة الاختبار (دقيقة)')}</div><div>${eSel('lang','لغة الأسئلة',[['ar','العربية'],['en','الإنجليزية']])}</div></div></div></details></div>
+ <div class="card"><h2>② أنواع الأسئلة</h2><p class="mu">اختر نوعاً أو أكثر وحدّد عدد الأسئلة من كل نوع.</p>
+ ${Object.keys(QT).map(t=>{const n=+ex.cnt[t]||0;return `<div class="row" style="align-items:center"><label style="flex:1;display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" data-xck="${t}" ${n>0?'checked':''} style="width:22px;height:22px;flex:none">${QT[t][0]}</label><input type="number" min="0" max="20" data-e="cnt.${t}" value="${n}" style="max-width:80px;flex:none" ${n>0?'':'disabled'}></div>`}).join('')}
+ ${eSel('diff','مستوى الصعوبة',['سهل','متوسط','صعب','متدرج'])}</div>
+ <div class="card"><h2>③ توليد الأسئلة</h2><p class="mu">اضغط «جهّز النص» ثم الصقه في Claude (الأفضل) أو Gemini أو ChatGPT، وأعد الرد هنا بزر «الصق الرد» فتظهر الأسئلة مع إجاباتها.</p><div class="row"><button class="btn" data-xai>✨ جهّز النص</button><button class="btn g" data-xpaste>📥 الصق الرد</button></div></div>
+ ${nq?`<div class="card"><h2>④ الأسئلة: ${nq} سؤال · ${fmtN(eTotal(ex))} درجة</h2><div class="row"><button class="btn" data-xp="paper">🖨️ ورقة الاختبار</button><button class="btn g" data-xp="key">✅ نموذج الإجابة</button></div><div class="row"><button class="btn g" data-xp="spec">📊 جدول المواصفات</button><button class="btn g" data-xsave>💾 حفظ</button></div><p class="mu">في طباعة PDF اختر «حفظ في الملفات» من قائمة المشاركة. تصدير Word يأتي لاحقاً.</p></div>`:''}
+ <details ${nq?'':'open'}><summary>✏️ مراجعة وتعديل الأسئلة يدوياً ${nq?'<span class="tag">'+nq+'</span>':''}</summary><div>${nq?'':'<p class="mu">لا توجد أسئلة بعد. يمكنك لصق رد الذكاء الاصطناعي أو إضافة أسئلة يدوياً من الأسفل.</p>'}
  ${ex.sections.map((s,si)=>`<details open><summary>${si+1}. ${esc(s.title)} <span class="tag">${s.items.length} سؤال</span></summary><div>
   <label class="l">عنوان الفقرة</label><input data-e="sections.${si}.title" value="${esc(s.title)}"><label class="l">التعليمات</label><input data-e="sections.${si}.instr" value="${esc(s.instr)}" placeholder="مثال: اختر الإجابة الصحيحة">
   ${s.items.map((_,ii)=>itemHtml(si,ii)).join('')}
   <div class="row"><button class="btn g" data-xadd="${si}">➕ سؤال</button><button class="btn r" data-xdelsec="${si}" style="flex:0">حذف الفقرة</button></div></div></details>`).join('')}
- <div class="card"><h2>➕ إضافة فقرة</h2><div class="row">${Object.keys(QT).map(t=>`<button class="btn g" data-xsec="${t}">${QT[t][0]}</button>`).join('')}</div></div>
- <div class="card"><h2>المجموع: ${fmtN(eTotal(ex))} درجة · ${eCount(ex)} سؤال</h2><div class="row"><button class="btn" data-xp="paper">🖨️ ورقة الاختبار</button><button class="btn g" data-xp="key">✅ نموذج الإجابة</button></div><div class="row"><button class="btn g" data-xp="spec">📊 جدول المواصفات</button><button class="btn g" data-xsave>💾 حفظ</button></div><button class="btn g" data-xback style="width:100%;margin-top:8px">← رجوع إلى الاختبارات</button><p class="mu">في طباعة PDF اختر «حفظ في الملفات» من قائمة المشاركة. تصدير Word يأتي في المرحلة التالية.</p></div>`}
+ <label class="l">إضافة فقرة يدوياً</label><div class="row" style="flex-wrap:wrap">${Object.keys(QT).map(t=>`<button class="btn g" data-xsec="${t}">${QT[t][0]}</button>`).join('')}</div></div></details>
+ <button class="btn g" data-xback style="width:100%;margin-top:10px">← رجوع إلى الاختبارات</button>`}
 function exPersist(){if(!ex)return;const i=exams.findIndex(p=>p.id===ex.id);ex.ts=Date.now();if(i<0)exams.push(ex);else exams[i]=ex;SV('ms_zone_exams',exams);SV('ms_zone_prof',{teacher:ex.teacher,subject:ex.subject});if(ex.school)SV('ms_zone_exprof',{school:ex.school})}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.e;if(k&&ex)eset(k,e.target.value)});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.e;if(k&&ex){eset(k,e.target.value);if(k==='lang'||/\.lv$|\.m$/.test(k)||k==='grade')exRerender(true)}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(d.xck&&ex){ex.cnt[d.xck]=t.checked?String(DCNT[d.xck]||2):'0';exRerender();return}const k=d.e;if(k&&ex){eset(k,t.value);if(k==='date'){const x=document.getElementById('xday');if(x)x.value=dayName(ex.date)}if(k==='lang'||/\.lv$|\.m$/.test(k))exRerender(true)}});
 function exRerender(keepOpen){const y=scrollY,open=[...document.querySelectorAll('#m details')].map(d=>d.open);render();document.querySelectorAll('#m details').forEach((d,i)=>{if(open[i]!=null)d.open=open[i]});scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='test')return;const d=b.dataset;
  if(d.xnew!=null){ex=blankEx();ex.sections=[newSec('mcq')];history.pushState({z:1},'');render();scrollTo(0,0)}
@@ -390,8 +400,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 const LET=['أ','ب','ج','د'];
 const qdir='dir="auto"';
 function exHead(e,label){const sch=esc(e.school)||'____________________';
- return `<h1>${sch}</h1><h2>${esc(e.title)||'اختبار'} — ${esc(e.subject)}${label?' — '+label:''}</h2>
- <table class="hd"><tr><td>الصف: ${esc(e.grade)||'—'} ${e.section?'/ '+esc(e.section):''}</td><td>الفصل الدراسي: ${esc(e.term)}</td><td>العام الدراسي: ${esc(e.year)}</td></tr><tr><td>التاريخ: ${fmtDate(e.date)}</td><td>الزمن: ${esc(e.dur)} دقيقة</td><td>الدرجة الكلية: ${fmtN(eTotal(e))}</td></tr>${e.teacher?`<tr><td colspan="3">المعلم: ${esc(e.teacher)}</td></tr>`:''}</table>`}
+ return `<h1>${sch}</h1><h2>${esc(e.subject)} — ${esc(e.title)||'اختبار'}${label?' — '+label:''}</h2>
+ <table class="hd"><tr><td>الصف: ${esc(e.grade)||'—'} ${e.section?'/ الشعبة '+esc(e.section):''}</td><td>المسار: ${esc(e.track)||'—'}</td><td>الفصل الدراسي: ${esc(e.term)} — ${esc(e.year)}</td></tr><tr><td>اليوم والتاريخ: ${esc(dayName(e.date))} ${fmtDate(e.date)}</td><td>الزمن: ${esc(e.dur)} دقيقة</td><td>الدرجة الكلية: ${fmtN(eTotal(e))}</td></tr>${e.unit?`<tr><td colspan="3">الوحدة: ${esc(e.unit)}</td></tr>`:''}${e.teacher?`<tr><td colspan="3">المعلم: ${esc(e.teacher)}</td></tr>`:''}</table>`}
 function nlb(s){return esc(s).replace(/\n/g,'<br>')}
 function itemPrint(s,it,n,key){const m=`<span class="mk">(${esc(it.m)})</span>`;let h=`<div class="q"><b>${n}.</b> <span ${qdir}>${nlb(it.q)||'…'}</span> ${m}`;
  if(s.type==='mcq'){h+=`<div class="op">${it.o.map((o,k)=>`<span ${qdir} class="${key&&String(it.a)===String(k)?'ok':''}">${LET[k]}) ${esc(o)}</span>`).join('')}</div>`}
@@ -409,15 +419,16 @@ function specHtml(e){const LVX=LV.concat(['غير محدد']);const objs=[],cell
 function showExam(kind){const e=ex,body=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
  $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
 /* ===== ذكاء اصطناعي للاختبارات ===== */
-function exCounts(){const c=LS('ms_zone_excnt',{mcq:5,tf:3,fill:2,short:2,why:2,essay:1,write:0,diff:'متوسط'});return c}
+function exCounts(){return Object.assign({},ex.cnt,{diff:ex.diff||'متوسط'})}
 function exPrompt(e,c){const en=e.lang==='en';const types={mcq:'اختيار من متعدد (4 خيارات، إجابة واحدة صحيحة)',tf:'صح وخطأ (مع تصحيح العبارة الخاطئة)',fill:'أكمل الفراغ (فراغ واحد ____ في الجملة)',short:'إجابة قصيرة',why:'علّل / فسّر / صنّف',essay:'مقالي أو مسائل',write:'كتابة تعبير أو موضوع (مع نقاط تقييم)'};
  const want=Object.keys(types).filter(t=>+c[t]>0).map(t=>`- ${types[t]} (النوع "${t}"): ${c[t]} سؤال`).join('\n');
  return `أنت معلم خبير ومُعدّ اختبارات في مدارس دولة الإمارات العربية المتحدة (وزارة التربية والتعليم). المطلوب: إعداد أسئلة اختبار جاهزة مع الإجابات النموذجية.
 
 بيانات الاختبار:
 - المادة: ${e.subject||'—'}
-- الصف: ${e.grade||'—'}
-- الدروس / المحتوى المشمول: ${plain(e.scope)||plain(e.title)||'—'}
+- الصف: ${e.grade||'—'} | المسار: ${e.track||'—'}
+- عنوان الوحدة: ${plain(e.unit)||'—'}
+- عنوان الدرس: ${plain(e.title)||'—'}
 - لغة الأسئلة: ${en?'الإنجليزية (اكتب الأسئلة والخيارات والإجابات بالإنجليزية)':'العربية'}
 - مستوى الصعوبة العام: ${c.diff||'متوسط'}
 
@@ -445,16 +456,15 @@ ${want||'- اختيار من متعدد (النوع "mcq"): 5 أسئلة'}
  ]
 }
 "a" في الاختيار من متعدد رقم الخيار الصحيح: 0 أو 1 أو 2 أو 3. أدرج فقط الأنواع المطلوبة أعلاه وبالأعداد المحددة.`}
-function exAiDialog(){const e=ex;if(!plain(e.subject)||!e.grade||!(plain(e.scope)||plain(e.title))){alert('اكتب المادة والصف واسم الاختبار أو الدروس المشمولة أولاً.');return}
- const c=exCounts(),apps=[['Claude','https://claude.ai/new'],['Gemini','https://gemini.google.com/app'],['ChatGPT','https://chatgpt.com/']];
+function exAiDialog(){const e=ex,c=exCounts();
+ if(!plain(e.subject)||!e.grade||!(plain(e.title)||plain(e.unit))){alert('اكتب المادة والصف وعنوان الدرس (أو الوحدة) أولاً.');return}
+ if(!Object.keys(QT).some(t=>+c[t]>0)){alert('اختر نوعاً واحداً على الأقل من أنواع الأسئلة.');return}
+ const apps=[['Claude','https://claude.ai/new'],['Gemini','https://gemini.google.com/app'],['ChatGPT','https://chatgpt.com/']];
  const m=document.createElement('div');m.className='bx';
- m.innerHTML=`<div><h2>✨ أسئلة بالذكاء الاصطناعي</h2><p class="mu"><b>تنبيه الخصوصية:</b> النص يحتوي بيانات الاختبار العامة فقط. لا تضف أسماء طلاب.</p>
- <p class="mu">حدّد عدد الأسئلة من كل نوع:</p><div class="row" style="flex-wrap:wrap">${Object.keys(QT).map(t=>`<div style="flex:1 1 45%"><label class="l">${QT[t][0]}</label><input type="number" min="0" max="20" data-xc="${t}" value="${c[t]||0}"></div>`).join('')}</div>
- <label class="l">مستوى الصعوبة</label><select data-xc="diff">${['سهل','متوسط','صعب','متدرج'].map(x=>`<option ${c.diff===x?'selected':''}>${x}</option>`).join('')}</select>
- <p class="mu">اختر التطبيق: يُنسخ النص تلقائياً ويُفتح التطبيق فتلصقه هناك.</p><div class="row">${apps.map(a=>`<button class="btn" data-xaiapp="${a[1]}">${a[0]}</button>`).join('')}</div>
+ m.innerHTML=`<div><h2>✨ جهّز النص</h2><p class="mu"><b>تنبيه الخصوصية:</b> النص يحتوي بيانات الاختبار العامة فقط (المادة والصف وعنوان الدرس وأنواع الأسئلة). لا تضف أسماء طلاب.</p>
+ <p class="mu">اختر التطبيق: يُنسخ النص تلقائياً ويُفتح التطبيق، فالصقه هناك ثم عد إلى هنا واضغط «الصق الرد».</p><div class="row">${apps.map(a=>`<button class="btn" data-xaiapp="${a[1]}">${a[0]}</button>`).join('')}</div>
  <details><summary>عرض النص / نسخه يدوياً</summary><textarea id="xaitx" style="min-height:160px" readonly></textarea></details><button class="btn g" style="width:100%;margin-top:10px" data-xclose>إغلاق</button></div>`;
- const sync=()=>{const c2=exCounts();m.querySelectorAll('[data-xc]').forEach(i=>{c2[i.dataset.xc]=i.dataset.xc==='diff'?i.value:Math.max(0,Math.min(20,parseInt(i.value)||0))});SV('ms_zone_excnt',c2);m.querySelector('#xaitx').value=exPrompt(ex,c2)};
- m.addEventListener('input',sync);m.addEventListener('change',sync);sync();
+ m.querySelector('#xaitx').value=exPrompt(e,c);
  m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.xclose!=null))m.remove()};document.body.appendChild(m)}
 function exApply(j,e){const secs=Array.isArray(j.sections)?j.sections:Array.isArray(j)?j:[];const out=[];
  secs.forEach(s=>{const t=s&&s.type;if(!QT[t]||!Array.isArray(s.items))return;const items=[];
