@@ -27,7 +27,7 @@ details{border:1px solid var(--bd);border-radius:14px;margin:10px 0;background:v
 nav{position:fixed;bottom:0;inset-inline:0;background:var(--c1);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
 nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:6px 2px;cursor:pointer}nav button b{display:block;font-size:20px}nav button.on{color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
-#pv .xp{font-size:14px;line-height:1.7}#pv .xp table{table-layout:auto;word-break:normal}#pv .xp th{white-space:nowrap}#pv .xp table:not(.hd) th:first-child{white-space:normal}#pv .hd td{text-align:right}#pv .q{margin:9px 0;break-inside:avoid}#pv .op{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:4px 18px}#pv .ok{font-weight:700;background:#e3f6e8}#pv .ln{border-bottom:1px dotted #555;height:26px}#pv .mk{color:#444;font-size:12px}#pv .an{margin:4px 18px;padding:4px 8px;background:#f1f5ff;border-right:3px solid #3b5bdb;font-size:13px}#pv .sec h3{margin:16px 0 4px;font-size:15px;border-bottom:1px solid #444}#pv .ins{margin:2px 0 6px;color:#333;font-size:13px}#pv .ctr{text-align:center;margin-top:18px}#pv .bx2{display:inline-block;min-width:60px;text-align:center}
+#pv .xp{font-size:14px;line-height:1.7}#pv .xp table{table-layout:auto;word-break:normal}#pv .xp th{white-space:nowrap}#pv .xp table:not(.hd) th:first-child{white-space:normal}#pv .hd td{text-align:right}#pv .q{margin:9px 0;break-inside:avoid}#pv .op{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:4px 18px}#pv .ok{font-weight:700;background:#e3f6e8}#pv .ln{border-bottom:1px dotted #555;height:26px}#pv .mk{color:#444;font-size:12px}#pv .an{margin:4px 18px;padding:4px 8px;background:#f1f5ff;border-right:3px solid #3b5bdb;font-size:13px}#pv .sec h3{margin:16px 0 4px;font-size:15px;border-bottom:1px solid #444}#pv .ins{margin:2px 0 6px;color:#333;font-size:13px}#pv .ctr{text-align:center;margin-top:18px}#pv .ps{border:1px solid #888;background:#fafafa;padding:8px 10px;margin:6px 0 10px;font-size:13.5px;line-height:1.8}#pv .xp[dir=ltr] .hd td,#pv .xp[dir=ltr] th,#pv .xp[dir=ltr] td{text-align:left}#pv .xp[dir=ltr] .an{border-right:0;border-left:3px solid #3b5bdb}#pv .bx2{display:inline-block;min-width:60px;text-align:center}
 #pv{position:fixed;inset:0;background:#fff;color:#000;z-index:30;overflow:auto;padding:12px;display:none}
 #pv .bar{position:sticky;top:0;background:#fff;padding:6px 0;display:flex;gap:8px;z-index:2}
 #pv table{width:100%;table-layout:fixed;word-break:break-word;border-collapse:collapse;margin:10px 0;font-size:13px}#pv td,#pv th{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:right}#pv th{background:#e8edf7}#pv table:not(.ph) th:first-child{width:22%}
@@ -323,17 +323,22 @@ async function exportWord(p,direct){
  try{if(!direct&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),800)}
 /* ===== الاختبارات ===== */
-const QT={mcq:['اختيار من متعدد',1],tf:['صح وخطأ',1],fill:['أكمل الفراغ',1],short:['إجابة قصيرة',2],why:['علّل / فسّر / صنّف',2],essay:['مقالي / مسائل',4],write:['كتابة تعبير أو موضوع',5]};
+const QT={mcq:['اختيار من متعدد',1],tf:['صح وخطأ',1],fill:['أكمل الفراغ',1],short:['إجابة قصيرة',2],why:['علّل / فسّر / صنّف',2],essay:['مقالي / مسائل',4],write:['كتابة تعبير أو موضوع',5],read:['فهم المقروء (نص + أسئلة)',2]};
+const QTE={mcq:'Multiple choice',tf:'True or false',fill:'Fill in the blanks',short:'Short answer',why:'Explain / Justify / Classify',essay:'Essay / Problems',write:'Writing task',read:'Reading comprehension'};
+const LVE={'معرفة':'Knowledge','فهم':'Understanding','تطبيق':'Application','تحليل واستدلال':'Analysis & reasoning','غير محدد':'Unspecified'};
+const TRE={'عام':'General','متقدم':'Advanced','نخبة':'Elite'},TME={'الأول':'First','الثاني':'Second','الثالث':'Third'};
+const qtn=(t,l)=>l==='en'?QTE[t]:QT[t][0];
 const LV=['معرفة','فهم','تطبيق','تحليل واستدلال'];
 const TERMS=['الأول','الثاني','الثالث'];
 const yr=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y};
 const exProf=()=>LS('ms_zone_exprof',{});
-const DCNT={mcq:5,tf:3,fill:2,short:2,why:2,essay:1,write:0};
+const DCNT={mcq:5,tf:3,fill:2,short:2,why:2,essay:1,write:0,read:0};
+const PRESETS={gen:{mcq:5,tf:3,fill:2,short:2,why:2,essay:1,write:0,read:0},lang:{mcq:6,tf:0,fill:4,short:0,why:0,essay:0,write:1,read:1}};
 const blankEx=()=>({id:uid(),ts:Date.now(),school:exProf().school||'',teacher:LS('ms_zone_prof',{}).teacher||'',subject:LS('ms_zone_prof',{}).subject||'',grade:'',section:'',track:'',unit:'',title:'',term:'الأول',year:yr(),date:new Date().toISOString().slice(0,10),dur:45,lang:'ar',diff:'متوسط',cnt:Object.assign({},DCNT),sections:[]});
-const dayName=d=>{try{return d?new Date(d+'T00:00:00').toLocaleDateString('ar-AE',{weekday:'long'}):''}catch(e){return''}};
+const dayName=(d,l)=>{try{return d?new Date(d+'T00:00:00').toLocaleDateString(l==='en'?'en-GB':'ar-AE',{weekday:'long'}):''}catch(e){return''}};
 let exams=LS('ms_zone_exams',[]),ex=null;
 const newItem=t=>({q:'',o:t==='mcq'?['','','','']:[],a:t==='mcq'?'0':t==='tf'?'صح':'',fix:'',m:String(QT[t][1]),lv:'',obj:''});
-const newSec=t=>({id:uid(),type:t,title:QT[t][0],instr:'',items:[newItem(t)]});
+const newSec=t=>({id:uid(),type:t,title:qtn(t,ex&&ex.lang),instr:'',passage:'',items:[newItem(t)]});
 const eget=k=>{let o=ex;for(const x of k.split('.'))o=o==null?'':o[x];return o==null?'':o};
 const eset=(k,v)=>{const p=k.split('.');let o=ex;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v};
 const eTotal=e=>e.sections.reduce((a,s)=>a+s.items.reduce((b,i)=>b+(parseFloat(i.m)||0),0),0);
@@ -358,28 +363,29 @@ function vTest(){
  return `<button class="btn g" data-xback>← الاختبارات</button>
  <div class="card"><h2>① بيانات الاختبار</h2>
  ${eFld('school','المدرسة')}${eFld('subject','المادة')}
- <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div><label class="l">اليوم</label><input id="xday" value="${esc(dayName(ex.date))}" readonly></div></div>
+ <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div><label class="l">اليوم</label><input id="xday" value="${esc(dayName(ex.date,ex.lang))}" readonly></div></div>
  <div class="row"><div>${eSel('grade','الصف',[['',''],...[1,2,3,4,5,6,7,8,9,10,11,12].map(String)])}</div><div>${eFld('section','الشعبة')}</div></div>
- ${eSel('track','المسار',[['',''],'عام','متقدم','نخبة'])}
+ ${eSel('track','المسار',[['',''],'عام','متقدم','نخبة'])}${eSel('lang','لغة الاختبار (العربية أو الإنجليزية)',[['ar','العربية'],['en','English — الإنجليزية']])}
  ${eFld('unit','عنوان الوحدة')}${eFld('title','عنوان الدرس')}
- <details><summary>بيانات إضافية (اختياري)</summary><div>${eFld('teacher','المعلم')}<div class="row"><div>${eSel('term','الفصل الدراسي',TERMS)}</div><div>${eFld('year','العام الدراسي')}</div></div><div class="row"><div>${eFld('dur','مدة الاختبار (دقيقة)')}</div><div>${eSel('lang','لغة الأسئلة',[['ar','العربية'],['en','الإنجليزية']])}</div></div></div></details></div>
- <div class="card"><h2>② أنواع الأسئلة</h2><p class="mu">اختر نوعاً أو أكثر وحدّد عدد الأسئلة من كل نوع.</p>
+ <details><summary>بيانات إضافية (اختياري)</summary><div>${eFld('teacher','المعلم')}<div class="row"><div>${eSel('term','الفصل الدراسي',TERMS)}</div><div>${eFld('year','العام الدراسي')}</div></div>${eFld('dur','مدة الاختبار (دقيقة)')}</div></details></div>
+ <div class="card"><h2>② أنواع الأسئلة</h2><p class="mu">اختر نوعاً أو أكثر وحدّد عدد الأسئلة من كل نوع، أو ابدأ بإعداد جاهز:</p><div class="row"><button class="btn g" data-xpre="gen">مواد علمية وعامة</button><button class="btn g" data-xpre="lang">لغة (عربية / إنجليزية)</button></div>
  ${Object.keys(QT).map(t=>{const n=+ex.cnt[t]||0;return `<div class="row" style="align-items:center"><label style="flex:1;display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" data-xck="${t}" ${n>0?'checked':''} style="width:22px;height:22px;flex:none">${QT[t][0]}</label><input type="number" min="0" max="20" data-e="cnt.${t}" value="${n}" style="max-width:80px;flex:none" ${n>0?'':'disabled'}></div>`}).join('')}
  ${eSel('diff','مستوى الصعوبة',['سهل','متوسط','صعب','متدرج'])}</div>
  <div class="card"><h2>③ توليد الأسئلة</h2><p class="mu">اضغط «جهّز النص» ثم الصقه في Claude (الأفضل) أو Gemini أو ChatGPT، وأعد الرد هنا بزر «الصق الرد» فتظهر الأسئلة مع إجاباتها.</p><div class="row"><button class="btn" data-xai>✨ جهّز النص</button><button class="btn g" data-xpaste>📥 الصق الرد</button></div></div>
  ${nq?`<div class="card"><h2>④ الأسئلة: ${nq} سؤال · ${fmtN(eTotal(ex))} درجة</h2><div class="row"><button class="btn" data-xp="paper">🖨️ ورقة الاختبار</button><button class="btn g" data-xp="key">✅ نموذج الإجابة</button></div><div class="row"><button class="btn g" data-xp="spec">📊 جدول المواصفات</button><button class="btn g" data-xsave>💾 حفظ</button></div><p class="mu">في طباعة PDF اختر «حفظ في الملفات» من قائمة المشاركة. تصدير Word يأتي لاحقاً.</p></div>`:''}
  <details ${nq?'':'open'}><summary>✏️ مراجعة وتعديل الأسئلة يدوياً ${nq?'<span class="tag">'+nq+'</span>':''}</summary><div>${nq?'':'<p class="mu">لا توجد أسئلة بعد. يمكنك لصق رد الذكاء الاصطناعي أو إضافة أسئلة يدوياً من الأسفل.</p>'}
  ${ex.sections.map((s,si)=>`<details open><summary>${si+1}. ${esc(s.title)} <span class="tag">${s.items.length} سؤال</span></summary><div>
-  <label class="l">عنوان الفقرة</label><input data-e="sections.${si}.title" value="${esc(s.title)}"><label class="l">التعليمات</label><input data-e="sections.${si}.instr" value="${esc(s.instr)}" placeholder="مثال: اختر الإجابة الصحيحة">
+  <label class="l">عنوان الفقرة</label><input data-e="sections.${si}.title" value="${esc(s.title)}">${s.type==='read'?`<label class="l">النص المقروء (Passage)</label><textarea data-e="sections.${si}.passage" style="min-height:140px">${esc(s.passage||'')}</textarea>`:''}<label class="l">التعليمات</label><input data-e="sections.${si}.instr" value="${esc(s.instr)}" placeholder="مثال: اختر الإجابة الصحيحة">
   ${s.items.map((_,ii)=>itemHtml(si,ii)).join('')}
   <div class="row"><button class="btn g" data-xadd="${si}">➕ سؤال</button><button class="btn r" data-xdelsec="${si}" style="flex:0">حذف الفقرة</button></div></div></details>`).join('')}
  <label class="l">إضافة فقرة يدوياً</label><div class="row" style="flex-wrap:wrap">${Object.keys(QT).map(t=>`<button class="btn g" data-xsec="${t}">${QT[t][0]}</button>`).join('')}</div></div></details>
  <button class="btn g" data-xback style="width:100%;margin-top:10px">← رجوع إلى الاختبارات</button>`}
 function exPersist(){if(!ex)return;const i=exams.findIndex(p=>p.id===ex.id);ex.ts=Date.now();if(i<0)exams.push(ex);else exams[i]=ex;SV('ms_zone_exams',exams);SV('ms_zone_prof',{teacher:ex.teacher,subject:ex.subject});if(ex.school)SV('ms_zone_exprof',{school:ex.school})}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.e;if(k&&ex)eset(k,e.target.value)});
-document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(d.xck&&ex){ex.cnt[d.xck]=t.checked?String(DCNT[d.xck]||2):'0';exRerender();return}const k=d.e;if(k&&ex){eset(k,t.value);if(k==='date'){const x=document.getElementById('xday');if(x)x.value=dayName(ex.date)}if(k==='lang'||/\.lv$|\.m$/.test(k))exRerender(true)}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(d.xck&&ex){ex.cnt[d.xck]=t.checked?String(DCNT[d.xck]||2):'0';exRerender();return}const k=d.e;if(k&&ex){eset(k,t.value);if(k==='date'){const x=document.getElementById('xday');if(x)x.value=dayName(ex.date,ex.lang)}if(k==='lang'||/\.lv$|\.m$/.test(k))exRerender(true)}});
 function exRerender(keepOpen){const y=scrollY,open=[...document.querySelectorAll('#m details')].map(d=>d.open);render();document.querySelectorAll('#m details').forEach((d,i)=>{if(open[i]!=null)d.open=open[i]});scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='test')return;const d=b.dataset;
+ if(d.xpre){ex.cnt=Object.assign({},PRESETS[d.xpre]);exRerender();return}
  if(d.xnew!=null){ex=blankEx();ex.sections=[newSec('mcq')];history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.xopen){ex=JSON.parse(JSON.stringify(exams.find(p=>p.id===d.xopen)));history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.xdup){const p=JSON.parse(JSON.stringify(exams.find(p=>p.id===d.xdup)));p.id=uid();p.title+=' (نسخة)';exams.push(p);SV('ms_zone_exams',exams);render()}
@@ -397,31 +403,73 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.xaiapp){const tx=exPrompt(ex,exCounts());let ok=false;navigator.clipboard.writeText(tx).then(()=>{alert('تم نسخ النص. الصقه في التطبيق ثم أعد الرد هنا بزر «لصق الرد».');window.open(d.xaiapp,'_blank')},()=>{const ta=$('#xaitx');if(ta){ta.select();try{document.execCommand('copy');ok=true}catch(er){}}alert(ok?'تم نسخ النص. الصقه في التطبيق.':'انسخ النص من الخانة يدوياً.');window.open(d.xaiapp,'_blank')})}
 });
 /* ===== الطباعة ===== */
-const LET=['أ','ب','ج','د'];
+const LETA=['أ','ب','ج','د'],LETE=['A','B','C','D'];
 const qdir='dir="auto"';
-function exHead(e,label){const sch=esc(e.school)||'____________________';
- return `<h1>${sch}</h1><h2>${esc(e.subject)} — ${esc(e.title)||'اختبار'}${label?' — '+label:''}</h2>
- <table class="hd"><tr><td>الصف: ${esc(e.grade)||'—'} ${e.section?'/ الشعبة '+esc(e.section):''}</td><td>المسار: ${esc(e.track)||'—'}</td><td>الفصل الدراسي: ${esc(e.term)} — ${esc(e.year)}</td></tr><tr><td>اليوم والتاريخ: ${esc(dayName(e.date))} ${fmtDate(e.date)}</td><td>الزمن: ${esc(e.dur)} دقيقة</td><td>الدرجة الكلية: ${fmtN(eTotal(e))}</td></tr>${e.unit?`<tr><td colspan="3">الوحدة: ${esc(e.unit)}</td></tr>`:''}${e.teacher?`<tr><td colspan="3">المعلم: ${esc(e.teacher)}</td></tr>`:''}</table>`}
+const TS={ar:{grade:'الصف',sec:'الشعبة',track:'المسار',term:'الفصل الدراسي',day:'اليوم والتاريخ',time:'الزمن',min:'دقيقة',tot:'الدرجة الكلية',unit:'الوحدة',teacher:'المعلم',stu:'اسم الطالب',mark:'الدرجة',pt:'درجة',ans:'الإجابة',fix:'التصحيح',end:'انتهت الأسئلة — مع تمنياتنا لكم بالتوفيق',nameKey:'نموذج الإجابة',spec:'جدول المواصفات',specObj:'الدرس / الهدف',sum:'المجموع',cellNote:'كل خانة: عدد الأسئلة (مجموع الدرجات)',byType:'توزيع الأسئلة حسب النوع',type:'النوع',cnt:'عدد الأسئلة',marks:'الدرجات',T:'صح',F:'خطأ',test:'اختبار',passage:'النص'},
+ en:{grade:'Grade',sec:'Section',track:'Track',term:'Term',day:'Day & Date',time:'Time',min:'min',tot:'Total mark',unit:'Unit',teacher:'Teacher',stu:'Student name',mark:'Mark',pt:'marks',ans:'Answer',fix:'Correction',end:'End of questions — Good luck',nameKey:'Answer key',spec:'Test specification table',specObj:'Lesson / Objective',sum:'Total',cellNote:'Each cell: number of questions (total marks)',byType:'Questions by type',type:'Type',cnt:'Questions',marks:'Marks',T:'True',F:'False',test:'Test',passage:'Passage'}};
+const ORD_AR=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+function exHead(e,label){const en=e.lang==='en',t=TS[e.lang==='en'?'en':'ar'],sch=esc(e.school)||'____________________';
+ const tr=en?(TRE[e.track]||e.track):e.track,tm=en?(TME[e.term]||e.term):e.term;
+ return `<h1>${sch}</h1><h2>${esc(e.subject)} — ${esc(e.title)||t.test}${label?' — '+label:''}</h2>
+ <table class="hd"><tr><td>${t.grade}: ${esc(e.grade)||'—'} ${e.section?'/ '+t.sec+' '+esc(e.section):''}</td><td>${t.track}: ${esc(tr)||'—'}</td><td>${t.term}: ${esc(tm)} — ${esc(e.year)}</td></tr><tr><td>${t.day}: ${esc(dayName(e.date,e.lang))} ${fmtDate(e.date)}</td><td>${t.time}: ${esc(e.dur)} ${t.min}</td><td>${t.tot}: ${fmtN(eTotal(e))}</td></tr>${e.unit?`<tr><td colspan="3">${t.unit}: ${esc(e.unit)}</td></tr>`:''}${e.teacher?`<tr><td colspan="3">${t.teacher}: ${esc(e.teacher)}</td></tr>`:''}</table>`}
 function nlb(s){return esc(s).replace(/\n/g,'<br>')}
-function itemPrint(s,it,n,key){const m=`<span class="mk">(${esc(it.m)})</span>`;let h=`<div class="q"><b>${n}.</b> <span ${qdir}>${nlb(it.q)||'…'}</span> ${m}`;
+function itemPrint(s,it,n,key,e){const t=TS[e.lang==='en'?'en':'ar'],LET=e.lang==='en'?LETE:LETA,m=`<span class="mk">(${esc(it.m)})</span>`;let h=`<div class="q"><b>${n}.</b> <span ${qdir}>${nlb(it.q)||'…'}</span> ${m}`;
  if(s.type==='mcq'){h+=`<div class="op">${it.o.map((o,k)=>`<span ${qdir} class="${key&&String(it.a)===String(k)?'ok':''}">${LET[k]}) ${esc(o)}</span>`).join('')}</div>`}
- else if(!key){if(s.type==='tf')h+=` <span class="bx2">(&nbsp;&nbsp;&nbsp;&nbsp;)</span>`;else if(s.type==='fill'||s.type==='short')h+=`<div class="ln"></div>`;else if(s.type==='why'||s.type==='essay')h+=`<div class="ln"></div><div class="ln"></div><div class="ln"></div>`;else if(s.type==='write')h+=`<div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>`}
- if(key){const a=s.type==='mcq'?LET[+it.a]+') '+esc(it.o[+it.a]||''):s.type==='tf'?esc(it.a)+(it.fix?' — '+nlb(it.fix):''):nlb(it.a);h+=`<div class="an" ${qdir}>الإجابة: ${a||'—'}</div>`}
+ else if(!key){const L=k=>'<div class="ln"></div>'.repeat(k);if(s.type==='tf')h+=` <span class="bx2">(&nbsp;&nbsp;&nbsp;&nbsp;)</span>`;else if(s.type==='fill'||s.type==='short')h+=L(1);else if(s.type==='why'||s.type==='essay'||s.type==='read')h+=L(s.type==='read'?2:3);else if(s.type==='write')h+=L(6)}
+ if(key){const a=s.type==='mcq'?LET[+it.a]+') '+esc(it.o[+it.a]||''):s.type==='tf'?esc(it.a==='صح'?t.T:t.F)+(it.fix?' — '+t.fix+': '+nlb(it.fix):''):nlb(it.a);h+=`<div class="an" ${qdir}>${t.ans}: ${a||'—'}</div>`}
  return h+'</div>'}
-function paperHtml(e,key){let n=0;return exHead(e,key?'نموذج الإجابة':'')+(key?'':`<table class="hd"><tr><td>اسم الطالب: ........................</td><td>الدرجة: ........ / ${fmtN(eTotal(e))}</td></tr></table>`)+
- e.sections.map((s,si)=>`<div class="sec"><h3>${['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'][si]||si+1}: ${esc(s.title)} <small>(${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))} درجة)</small></h3>${s.instr?`<p class="ins">${esc(s.instr)}</p>`:''}${s.items.map(it=>itemPrint(s,it,++n,key)).join('')}</div>`).join('')+(key?'':'<p class="ctr">انتهت الأسئلة — مع تمنياتنا لكم بالتوفيق</p>')}
-function specHtml(e){const LVX=LV.concat(['غير محدد']);const objs=[],cell={};
- e.sections.forEach(s=>s.items.forEach(i=>{const o=plain(i.obj)||'غير محدد',l=i.lv||'غير محدد';if(!objs.includes(o))objs.push(o);const k=o+'|'+l;cell[k]=cell[k]||{n:0,m:0};cell[k].n++;cell[k].m+=parseFloat(i.m)||0}));
+function paperHtml(e,key){const en=e.lang==='en',t=TS[en?'en':'ar'];let n=0;return exHead(e,key?t.nameKey:'')+(key?'':`<table class="hd"><tr><td>${t.stu}: ........................</td><td>${t.mark}: ........ / ${fmtN(eTotal(e))}</td></tr></table>`)+
+ e.sections.map((s,si)=>`<div class="sec"><h3>${en?'Section '+(si+1):ORD_AR[si]||si+1}: ${esc(s.title)} <small>(${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))} ${t.pt})</small></h3>${s.instr?`<p class="ins">${esc(s.instr)}</p>`:''}${s.type==='read'&&s.passage?`<div class="ps" ${qdir}>${nlb(s.passage)}</div>`:''}${s.items.map(it=>itemPrint(s,it,++n,key,e)).join('')}</div>`).join('')+(key?'':`<p class="ctr">${t.end}</p>`)}
+function specHtml(e){const en=e.lang==='en',t=TS[en?'en':'ar'];const LVX=LV.concat(['غير محدد']);const objs=[],cell={};
+ e.sections.forEach(s=>s.items.forEach(i=>{const o=plain(i.obj)||(en?'Unspecified':'غير محدد'),l=i.lv||'غير محدد';if(!objs.includes(o))objs.push(o);const k=o+'|'+l;cell[k]=cell[k]||{n:0,m:0};cell[k].n++;cell[k].m+=parseFloat(i.m)||0}));
  const cols=LVX.filter(l=>objs.some(o=>cell[o+'|'+l]));let gn=0,gm=0;const ct=cols.map(()=>({n:0,m:0}));
  const rows=objs.map(o=>{let rn=0,rm=0;const tds=cols.map((l,li)=>{const c=cell[o+'|'+l];if(c){rn+=c.n;rm+=c.m;ct[li].n+=c.n;ct[li].m+=c.m}return `<td>${c?c.n+' ('+fmtN(c.m)+')':'—'}</td>`}).join('');gn+=rn;gm+=rm;return `<tr><th>${esc(o)}</th>${tds}<td><b>${rn} (${fmtN(rm)})</b></td></tr>`}).join('');
- return exHead(e,'جدول المواصفات')+`<p class="ins">كل خانة: عدد الأسئلة (مجموع الدرجات)</p><table><tr><th>الدرس / الهدف</th>${cols.map(l=>`<th>${l}</th>`).join('')}<th>المجموع</th></tr>${rows}<tr><th>المجموع</th>${ct.map(c=>`<td><b>${c.n} (${fmtN(c.m)})</b></td>`).join('')}<td><b>${gn} (${fmtN(gm)})</b></td></tr></table>`+
- `<h3>توزيع الأسئلة حسب النوع</h3><table><tr><th>النوع</th><th>عدد الأسئلة</th><th>الدرجات</th></tr>${e.sections.map(s=>`<tr><th>${esc(s.title)}</th><td>${s.items.length}</td><td>${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))}</td></tr>`).join('')}</table>`}
+ return exHead(e,t.spec)+`<p class="ins">${t.cellNote}</p><table><tr><th>${t.specObj}</th>${cols.map(l=>`<th>${en?LVE[l]:l}</th>`).join('')}<th>${t.sum}</th></tr>${rows}<tr><th>${t.sum}</th>${ct.map(c=>`<td><b>${c.n} (${fmtN(c.m)})</b></td>`).join('')}<td><b>${gn} (${fmtN(gm)})</b></td></tr></table>`+
+ `<h3>${t.byType}</h3><table><tr><th>${t.type}</th><th>${t.cnt}</th><th>${t.marks}</th></tr>${e.sections.map(s=>`<tr><th>${esc(s.title)}</th><td>${s.items.length}</td><td>${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))}</td></tr>`).join('')}</table>`}
 function showExam(kind){const e=ex,body=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
- $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+ $('#pv').innerHTML=`<div class="bar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn g" onclick="closePv()">← رجوع</button></div><div class="xp" dir="${e.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
 /* ===== ذكاء اصطناعي للاختبارات ===== */
 function exCounts(){return Object.assign({},ex.cnt,{diff:ex.diff||'متوسط'})}
-function exPrompt(e,c){const en=e.lang==='en';const types={mcq:'اختيار من متعدد (4 خيارات، إجابة واحدة صحيحة)',tf:'صح وخطأ (مع تصحيح العبارة الخاطئة)',fill:'أكمل الفراغ (فراغ واحد ____ في الجملة)',short:'إجابة قصيرة',why:'علّل / فسّر / صنّف',essay:'مقالي أو مسائل',write:'كتابة تعبير أو موضوع (مع نقاط تقييم)'};
- const want=Object.keys(types).filter(t=>+c[t]>0).map(t=>`- ${types[t]} (النوع "${t}"): ${c[t]} سؤال`).join('\n');
+function exPrompt(e,c){const en=e.lang==='en';const isEn=/english|إنجليز|انجليز/i.test(e.subject||''),isAr=/عربي|العربية/.test(e.subject||'')&&!en;
+ const tArr={mcq:['اختيار من متعدد (4 خيارات، إجابة واحدة صحيحة)','Multiple choice (4 options, exactly one correct)'],tf:['صح وخطأ (مع تصحيح العبارة الخاطئة)','True/False (with a correction for false statements)'],fill:['أكمل الفراغ (فراغ واحد ____ في الجملة)','Fill in the blank (one blank ____ per sentence)'],short:['إجابة قصيرة','Short answer'],why:['علّل / فسّر / صنّف','Explain / Justify / Classify'],essay:['مقالي أو مسائل','Extended response / problems'],write:['كتابة تعبير أو موضوع (مع نقاط تقييم)','Writing task (with a scoring rubric)'],read:['فهم المقروء: نص قرائي أصلي تكتبه أنت (120 إلى 180 كلمة) يتبعه عدد الأسئلة المحدد، والعدد هو عدد أسئلة النص','Reading comprehension: write ONE original passage (120-180 words) followed by the given number of questions about it']};
+ const want=Object.keys(tArr).filter(t=>+c[t]>0).map(t=>`- ${tArr[t][en?1:0]} (type "${t}"): ${c[t]} ${en?'question(s)':'سؤال'}`).join('\n');
+ const schema=`{
+ "sections": [
+  {"type":"mcq","items":[{"q":"${en?'question text':'نص السؤال'}","o":["A","B","C","D"],"a":0,"lv":"فهم","obj":"${en?'lesson name':'اسم الدرس'}","m":1}]},
+  {"type":"tf","items":[{"q":"statement","a":"${en?'True':'صح'}","fix":"${en?'correction if false':'التصحيح إن كانت خاطئة'}","lv":"معرفة","obj":"","m":1}]},
+  {"type":"fill","items":[{"q":"sentence with ____","a":"word","lv":"معرفة","obj":"","m":1}]},
+  {"type":"short","items":[{"q":"question","a":"answer","lv":"فهم","obj":"","m":2}]},
+  {"type":"why","items":[{"q":"${en?'Explain why ... / Justify ... / Classify ...':'علّل ... / فسّر ... / صنّف ...'}","a":"answer","lv":"تحليل واستدلال","obj":"","m":2}]},
+  {"type":"essay","items":[{"q":"question or problem","a":"solution / key points","lv":"تطبيق","obj":"","m":4}]},
+  {"type":"write","items":[{"q":"${en?'writing prompt incl. word count':'موضوع التعبير وعدد الكلمات'}","a":"${en?'rubric points':'نقاط التقييم'}","lv":"تطبيق","obj":"","m":5}]},
+  {"type":"read","passage":"${en?'the original passage':'النص القرائي الأصلي'}","items":[{"q":"question about the passage","a":"answer","lv":"فهم","obj":"","m":2}]}
+ ]
+}`;
+ if(en)return `You are an expert teacher and exam writer in United Arab Emirates schools (Ministry of Education), including the Advanced and Elite tracks. Task: write a ready-to-use exam with model answers.
+
+Exam details:
+- Subject: ${e.subject||'—'}
+- Grade: ${e.grade||'—'} | Track: ${TRE[e.track]||e.track||'—'}
+- Unit title: ${plain(e.unit)||'—'}
+- Lesson title: ${plain(e.title)||'—'}
+- Language of the questions: English (questions, options and answers must all be in English)
+- Overall difficulty: ${({'سهل':'easy','متوسط':'medium','صعب':'hard','متدرج':'graded (easy to hard)'})[c.diff]||'medium'}
+
+Questions required:
+${want||'- Multiple choice (type "mcq"): 5 questions'}
+
+Strict rules:
+1. The textbook is not available: do not invent page numbers, and do not attribute questions to the textbook. Rely on well-established content for this topic and grade.
+2. Be accurate. Never include a question whose correct answer you are not certain of. In multiple choice there must be exactly one correct option and plausible distractors.
+${isEn?`3. This is an English-language exam: test grammar, vocabulary in context, reading, and writing appropriate to the grade level. Write ORIGINAL passages only; never copy published texts. Writing tasks need a clear prompt, word count and a rubric (content, organization, language, mechanics).`:`3. Vary the cognitive levels: knowledge, understanding, application, analysis & reasoning.`}
+4. For every question add "lv" using exactly one of these Arabic words: "معرفة" (knowledge), "فهم" (understanding), "تطبيق" (application), "تحليل واستدلال" (analysis & reasoning), and "obj" with the lesson or objective measured (in English).
+5. Marks "m": MCQ/true-false/fill = 1, short answer/explain = 2, extended response = 4, writing = 5 (adjust if appropriate).
+6. No student names or personal data. Use Western digits (0123456789) only.
+7. Reply with ONE JSON object only, inside a code block, with no text before or after.
+
+JSON structure (keys exactly as shown; include only the types requested, with the requested counts):
+${schema}
+For multiple choice "a" is the index of the correct option: 0, 1, 2 or 3. For "tf", "a" is "True" or "False".`;
  return `أنت معلم خبير ومُعدّ اختبارات في مدارس دولة الإمارات العربية المتحدة (وزارة التربية والتعليم). المطلوب: إعداد أسئلة اختبار جاهزة مع الإجابات النموذجية.
 
 بيانات الاختبار:
@@ -429,7 +477,7 @@ function exPrompt(e,c){const en=e.lang==='en';const types={mcq:'اختيار م�
 - الصف: ${e.grade||'—'} | المسار: ${e.track||'—'}
 - عنوان الوحدة: ${plain(e.unit)||'—'}
 - عنوان الدرس: ${plain(e.title)||'—'}
-- لغة الأسئلة: ${en?'الإنجليزية (اكتب الأسئلة والخيارات والإجابات بالإنجليزية)':'العربية'}
+- لغة الأسئلة: العربية
 - مستوى الصعوبة العام: ${c.diff||'متوسط'}
 
 الأسئلة المطلوبة:
@@ -438,24 +486,15 @@ ${want||'- اختيار من متعدد (النوع "mcq"): 5 أسئلة'}
 قواعد صارمة:
 1. لا يتوفر كتاب الطالب: لا تختلق أرقام صفحات ولا تنسب الأسئلة إلى الكتاب. اعتمد على المفاهيم المستقرة المعروفة لهذا الموضوع في هذا الصف.
 2. تحرَّ الدقة العلمية واللغوية. لا تضع سؤالاً لا تعرف إجابته الصحيحة بيقين. في أسئلة الاختيار من متعدد يجب أن يكون خيار واحد فقط صحيحاً والبدائل معقولة غير واضحة الخطأ.
-3. نوّع المستويات المعرفية بين: معرفة، فهم، تطبيق، تحليل واستدلال. واكتب لكل سؤال حقل "lv" بأحد هذه الأسماء حرفياً، وحقل "obj" باسم الدرس أو الهدف الذي يقيسه.
-4. الدرجات "m": اختيار/صح وخطأ/أكمل = 1، إجابة قصيرة وعلّل = 2، مقالي = 4، تعبير = 5 (يمكن تعديلها بما يناسب).
-5. لا أسماء طلاب ولا بيانات شخصية. استخدم الأرقام الغربية (0123456789) فقط.
-6. أعد الرد كائن JSON واحداً فقط داخل كتلة كود دون أي شرح قبله أو بعده.
+${isAr?'3. هذا اختبار لغة عربية: وزّع الأسئلة على النحو والصرف والبلاغة والإملاء وفهم المقروء والتعبير بما يناسب الصف. اكتب النصوص القرائية من تأليفك ولا تنسخ نصوصاً منشورة، وشكّل الكلمات التي يلتبس نطقها، وضع للتعبير معايير تقييم واضحة.':'3. نوّع المستويات المعرفية بين: معرفة، فهم، تطبيق، تحليل واستدلال.'}
+4. اكتب لكل سؤال حقل "lv" بأحد هذه الأسماء حرفياً: "معرفة" أو "فهم" أو "تطبيق" أو "تحليل واستدلال"، وحقل "obj" باسم الدرس أو الهدف الذي يقيسه.
+5. الدرجات "m": اختيار/صح وخطأ/أكمل = 1، إجابة قصيرة وعلّل = 2، مقالي = 4، تعبير = 5 (يمكن تعديلها بما يناسب).
+6. لا أسماء طلاب ولا بيانات شخصية. استخدم الأرقام الغربية (0123456789) فقط.
+7. أعد الرد كائن JSON واحداً فقط داخل كتلة كود دون أي شرح قبله أو بعده.
 
-بنية JSON (المفاتيح بالإنجليزية والقيم حسب لغة الأسئلة):
-{
- "sections": [
-  {"type":"mcq","items":[{"q":"نص السؤال","o":["الخيار 1","الخيار 2","الخيار 3","الخيار 4"],"a":0,"lv":"فهم","obj":"اسم الدرس","m":1}]},
-  {"type":"tf","items":[{"q":"عبارة","a":"صح","fix":"التصحيح إن كانت خاطئة","lv":"معرفة","obj":"","m":1}]},
-  {"type":"fill","items":[{"q":"جملة فيها ____","a":"الكلمة","lv":"معرفة","obj":"","m":1}]},
-  {"type":"short","items":[{"q":"سؤال","a":"الإجابة","lv":"فهم","obj":"","m":2}]},
-  {"type":"why","items":[{"q":"علّل ... / فسّر ... / صنّف ...","a":"الإجابة","lv":"تحليل واستدلال","obj":"","m":2}]},
-  {"type":"essay","items":[{"q":"مسألة أو سؤال مقالي","a":"الحل أو نقاط الإجابة الصحيحة","lv":"تطبيق","obj":"","m":4}]},
-  {"type":"write","items":[{"q":"موضوع التعبير والمطلوب (عدد الكلمات)","a":"نقاط التقييم","lv":"تطبيق","obj":"","m":5}]}
- ]
-}
-"a" في الاختيار من متعدد رقم الخيار الصحيح: 0 أو 1 أو 2 أو 3. أدرج فقط الأنواع المطلوبة أعلاه وبالأعداد المحددة.`}
+بنية JSON (المفاتيح بالإنجليزية كما هي، أدرج فقط الأنواع المطلوبة وبالأعداد المحددة):
+${schema}
+"a" في الاختيار من متعدد رقم الخيار الصحيح: 0 أو 1 أو 2 أو 3. وفي "tf" القيمة "صح" أو "خطأ".`}
 function exAiDialog(){const e=ex,c=exCounts();
  if(!plain(e.subject)||!e.grade||!(plain(e.title)||plain(e.unit))){alert('اكتب المادة والصف وعنوان الدرس (أو الوحدة) أولاً.');return}
  if(!Object.keys(QT).some(t=>+c[t]>0)){alert('اختر نوعاً واحداً على الأقل من أنواع الأسئلة.');return}
@@ -470,10 +509,10 @@ function exApply(j,e){const secs=Array.isArray(j.sections)?j.sections:Array.isAr
  secs.forEach(s=>{const t=s&&s.type;if(!QT[t]||!Array.isArray(s.items))return;const items=[];
   s.items.forEach(x=>{if(!x||typeof x!=='object')return;const q=TXT(x.q,600);if(!q)return;const it=newItem(t);it.q=q;
    if(t==='mcq'){const o=Array.isArray(x.o)?x.o.map(v=>TXT(v,200)):[];if(o.length<2)return;while(o.length<4)o.push('');it.o=o.slice(0,4);let a=x.a;const LM={'أ':0,'ا':0,'ب':1,'ج':2,'د':3,A:0,B:1,C:2,D:3,a:0,b:1,c:2,d:3};if(typeof a==='string'&&a.trim() in LM)a=LM[a.trim()];a=parseInt(a);if(!(a>=0&&a<4))return;it.a=String(a)}
-   else if(t==='tf'){const a=String(x.a).trim();it.a=(a==='true'||a==='صح'||a==='صحيحة')?'صح':'خطأ';it.fix=TXT(x.fix,300)}
+   else if(t==='tf'){const a=String(x.a).trim();it.a=/^(true|t|صح|صحيحة|yes)$/i.test(a)?'صح':'خطأ';it.fix=TXT(x.fix,300)}
    else it.a=TXT(x.a,900);
    const m=parseFloat(x.m);if(m>=0&&m<=50)it.m=String(m);if(LV.includes(x.lv))it.lv=x.lv;it.obj=TXT(x.obj,80);items.push(it)});
-  if(items.length){e.sections.push({id:uid(),type:t,title:QT[t][0],instr:'',items});out.push(items.length)}});
+  if(items.length){e.sections.push({id:uid(),type:t,title:qtn(t,e.lang),instr:'',passage:t==='read'?TXT(s.passage,2500):'',items});out.push(items.length)}});
  return out.reduce((a,b)=>a+b,0)}
 function exAiPaste(){const m=document.createElement('div');m.className='bx';m.innerHTML=`<div><h2>📥 لصق رد الذكاء الاصطناعي</h2><p class="mu">الصق الرد كاملاً (كتلة JSON). ستُضاف الأسئلة كفقرات جديدة، ولا يُحذف ما كتبته. راجع الأسئلة والإجابات قبل الطباعة.</p><textarea id="xpt" style="min-height:200px" placeholder="الصق هنا"></textarea><button class="btn" id="xok">إضافة الأسئلة</button><button class="btn g" style="width:100%;margin-top:6px" data-xclose>إغلاق</button></div>`;
  m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.xclose!=null))m.remove()};document.body.appendChild(m);
