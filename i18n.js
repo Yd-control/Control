@@ -96,6 +96,9 @@ Object.assign(EN,{
 'حذف الخطة العلاجية؟':'Delete this remedial plan?','تم حفظ الخطة العلاجية':'Remedial plan saved','خطة علاجية':'Remedial plan','تنزيل':'Download','Word: يفتح قائمة المشاركة (اختر «حفظ في الملفات»)، و«تنزيل» يحفظ الملف مباشرة. PDF: من شاشة المعاينة اختر طباعة ثم «حفظ في الملفات».':'Word: opens the share menu (choose “Save to Files”); “Download” saves the file directly. PDF: from the preview screen choose Print, then “Save to Files”.','تعذر إنشاء ملف Word':'Could not create the Word file','حصص أسبوعياً':'Sessions per week'
 });
 ENP.push([/^خططك العلاجية المحفوظة \((\d+)\)$/,m=>'Your saved remedial plans ('+m[1]+')'],[/^تمت تعبئة (\d+) حقلاً\. راجع الخطة وأوراق العمل ثم اطبع\.$/,m=>m[1]+' fields filled. Review the plan and worksheets, then print.']);
+Object.assign(EN,{'تنزيل Claude':'Download Claude','مساعد الذكاء الاصطناعي الذي نستخدمه في تحضير الدروس والاختبارات والخطط العلاجية.':'The AI assistant we use for lesson plans, exams and remedial plans.','تنزيل Claude لـ iPhone / iPad':'Download Claude for iPhone / iPad','تنزيل Claude لـ Android':'Download Claude for Android','تنزيل Claude لـ الكمبيوتر (Windows / Mac)':'Download Claude for computer (Windows / Mac)','الكمبيوتر (Windows / Mac)':'Computer (Windows / Mac)'});
+Object.assign(EN,{'تنزيل Claude — iPhone / iPad':'Download Claude — iPhone / iPad','تنزيل Claude — Android':'Download Claude — Android','تنزيل Claude — الكمبيوتر (Windows / Mac)':'Download Claude — Computer (Windows / Mac)'});
+Object.assign(EN,{'تنزيل Claude — Windows / Mac':'Download Claude — Windows / Mac'});
 
 /* ===== محرك اللغة المشترك (عربي / English) — يُحمَّل في كل صفحات التطبيق ===== */
 (function(){
