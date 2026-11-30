@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=35"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=36"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -35,7 +35,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v35</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v36</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -722,7 +722,7 @@ function html2docx(root,ar){
   for(const c of td.childNodes){if(c.nodeType===1&&/^(DIV|P|UL|OL)$/.test(c.tagName)){flush();if(c.classList.contains('ln'))out.push(para([],{border:1,after:60}));else out.push(para(inl(c,st),{after:20}))}else runs(c,st,buf)}
   flush();return out.length?out.join(''):para([],{after:0})}
  function mhead(t){const td=t.querySelector('td'),rs=[];for(const c of td.childNodes)runs(c,{},rs);return `<w:p><w:pPr><w:spacing w:before="0" w:after="60"/><w:jc w:val="center"/></w:pPr>${IMGX.replace(/494000/g,'430000').replace(/638000/g,'556000')}</w:p>`+para(rs,{after:160,jc:JC})}
- const SPC=w=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr><w:t xml:space="preserve">${'\u00A0'.repeat(Math.max(0,Math.floor((w-260)/5.6)))}</w:t></w:r></w:p>`;
+ const SPC=w=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr><w:t xml:space="preserve">${'\u00A0'.repeat(Math.max(0,Math.floor((w-260)/4)))}</w:t></w:r></w:p>`;
  function table(t){if(t.classList.contains('mh'))return mhead(t);const rows=[...t.querySelectorAll(':scope>tbody>tr,:scope>tr')];let nc=0;
   const trs=rows.map(tr=>{let cells=[...tr.children].map(td=>({th:td.tagName==='TH',span:parseInt(td.getAttribute('colspan'))||1,td}));let ps=0;cells.forEach(c=>{c.pos=ps;ps+=c.span});nc=Math.max(nc,ps);if(ar)cells.reverse();return cells});
   const spec=t.classList.contains('spec'),wt=i=>(spec&&i===0)?2.2:1;let tot=0;for(let i=0;i<nc;i++)tot+=wt(i);const cw=(p,sp)=>{let a=0;for(let i=p;i<p+sp;i++)a+=wt(i);return Math.floor(10200*a/tot)};
@@ -807,20 +807,23 @@ async function renderPdf(node,fn){
  host.dir=document.documentElement.dir;host.appendChild(node.cloneNode(true));document.body.appendChild(host);
  try{
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  const base=host.getBoundingClientRect().top,total=Math.ceil(host.scrollHeight);
-  const rel=el=>el.getBoundingClientRect().top-base,bot=el=>el.getBoundingClientRect().bottom-base;
-  const tops=[...host.querySelectorAll('.q,tr,h1,h2,h3,p,.ps,.ins,.m')].map(rel).filter(t=>t>0);
-  const hb=[...host.querySelectorAll('h1,h2,h3')].map(bot);
-  const forced=[...host.querySelectorAll('[style*="page-break-after"]')].map(bot).filter(b=>b>10&&b<total-10);
-  const pages=[];let start=0;
-  while(start<total-2){let end=start+CH;const f=forced.filter(b=>b>start+5&&b<=end).sort((a,b)=>a-b)[0];
-   if(f!==undefined)end=f;else if(end<total){const c=tops.filter(t=>t>start+80&&t<=end&&!hb.some(h=>Math.abs(h-t)<4));end=c.length?Math.max(...c):end}else end=total;
-   pages.push([start,end]);start=end}
+  const base=host.getBoundingClientRect().top,R=el=>{const r=el.getBoundingClientRect();return{t:r.top-base,b:r.bottom-base}};
+  const SEL='.q,tr,h1,h2,h3,.ins,.ps,p',all=[...host.querySelectorAll(SEL)],blocks=all.filter(el=>!all.some(o=>o!==el&&o.contains(el)));
+  blocks.forEach((el,i)=>el.setAttribute('data-bi',i));
+  const els=[...host.querySelectorAll('*')],ET=els.map(el=>R(el).t);els.forEach((el,i)=>el.setAttribute('data-ei',i));
+  const G=blocks.map(el=>{const r=R(el),g=el.closest('[style*="page-break-after"]');return{t:r.t,b:r.b,g:g?[...host.querySelectorAll('[style*="page-break-after"]')].indexOf(g):-1,h:/^H[1-3]$/.test(el.tagName)}});
+  const LIM=CH-30,pages=[];let cur=[];
+  G.forEach((g,i)=>{if(cur.length&&(G[cur[0]].g!==g.g&&g.g!==-1||g.g===-1&&G[cur[cur.length-1]].g!==-1||g.b-G[cur[0]].t>LIM)){pages.push(cur);cur=[]}cur.push(i)});
+  if(cur.length)pages.push(cur);
+  for(let k=0;k<pages.length-1;k++){const p=pages[k];while(p.length>1&&G[p[p.length-1]].h)pages[k+1].unshift(p.pop())}
   const jp=[];
-  for(const [s,e] of pages){const hh=Math.max(10,Math.ceil(e-s));
+  for(const pg of pages){const hh=CH,set=new Set(pg),pt=G[pg[0]].t,pb=G[pg[pg.length-1]].b;
+   const inner=host.cloneNode(true);inner.removeAttribute('id');inner.setAttribute('style',`position:relative;left:0;top:0;width:${CW}px;display:block;padding:0;margin:0;background:#fff;overflow:visible;color:#000`);
+   inner.querySelectorAll('[data-bi]').forEach(el=>{if(!set.has(+el.getAttribute('data-bi')))el.style.display='none'});
+   inner.querySelectorAll('*').forEach(el=>{if(el.closest('[data-bi]')||el.children.length)return;const t=ET[+el.getAttribute('data-ei')];if(t<pt-2||t>pb+2)el.style.display='none'});
+   inner.querySelectorAll('table').forEach(tb=>{if(tb.closest('[data-bi]'))return;const rs=[...tb.querySelectorAll('tr')];if(rs.length&&rs.every(r=>r.style.display==='none'))tb.style.display='none'});
    const wrap=document.createElement('div');wrap.setAttribute('style',`width:${CW}px;height:${hh}px;overflow:hidden;background:#fff`);
-   const st=document.createElement('style');st.textContent=css;wrap.appendChild(st);
-   const inner=host.cloneNode(true);inner.setAttribute('style',`position:relative;left:0;top:${-s}px;width:${CW}px;display:block;padding:0;margin:0;background:#fff;overflow:visible;color:#000`);wrap.appendChild(inner);
+   const st=document.createElement('style');st.textContent=css;wrap.appendChild(st);inner.id='pv';wrap.appendChild(inner);
    const xml=new XMLSerializer().serializeToString(wrap);
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${CW}" height="${hh}"><foreignObject x="0" y="0" width="${CW}" height="${hh}">${xml}</foreignObject></svg>`;
    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error('svg'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
