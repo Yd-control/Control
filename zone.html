@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=54"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=55"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
 <link rel="icon" href="app-icon-192.png">
-<style>.fe{float:left}[dir=ltr] .fe{float:right}
+<style>.dfT{width:100%;border-collapse:collapse;font-size:14px}.dfT td,.dfT th{border:1px solid var(--bd);padding:3px 5px;text-align:start}.dfT input{margin:0;padding:6px}.fe{float:left}[dir=ltr] .fe{float:right}
 :root{--bg:#0a0f1f;--c1:#141b33;--c2:#1c2547;--tx:#eef1fb;--mu:#9aa5c8;--ac:#5ee6d4;--pu:#9a7cff;--or:#f0a93b;--bd:#27315a}
 :root[data-t=light]{--bg:#f4f6fb;--c1:#fff;--c2:#eef1fb;--tx:#16203d;--mu:#5a6584;--ac:#0e9f8f;--pu:#6a4bd6;--or:#c47a10;--bd:#d5dbee}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -36,7 +36,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v54</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v55</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -62,7 +62,7 @@ const blank=()=>({id:uid(),ts:Date.now(),teacher:LS('ms_zone_prof',{}).teacher||
 outcomes:'',prior:'',objectives:'',misc:'',vocab:'',chk:{},uae:'',resources:'',materials:'',questions:'',
 ph:PH.map(()=>({t:'',l:'',s:'',q:'',e:''})),as:{d:'',f:'',p:'',w:'',q:'',s:''},lang:'',diff:'',hw:'',support:'',seat:'',refl:'',next:''});
 let plans=LS('ms_zone_plans',[]),cur=null,tab='plan';
-const TABS=[['plan','التحضير','📝'],['test','الاختبارات','📄'],['rem','العلاجية والهمم','🤝']];
+const TABS=[['plan','التحضير','📝'],['test','الاختبارات','📄'],['rem','العلاجية والهمم','🤝'],['dif','التمايز','📊']];
 function nav(){$('#nv').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><b>${t[2]}</b>${t[1]}</button>`).join('')}
 $('#nv').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;render();scrollTo(0,0)};
 /* ===== الواجهة ===== */
@@ -86,7 +86,7 @@ function vPlan(){
  <div class="card"><h2>✨ تحضير بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من بيانات الدرس الأساسية، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُملأ الخانات. لا يُرسل التطبيق شيئاً بنفسه.</p><div class="row"><button class="btn" data-ai>✨ تجهيز النص</button><button class="btn g" data-aipaste>📥 لصق رد الذكاء الاصطناعي</button></div></div>
  <div class="card"><div class="row"><button class="btn g" data-pdf>👁️ معاينة</button><button class="btn" data-word>💾 Word</button><button class="btn" data-ppd>💾 PDF</button></div><button class="btn g" data-save style="width:100%">💾 حفظ الخطة</button><button class="btn g" data-back style="width:100%;margin-top:8px">← رجوع إلى الخطط</button><p class="mu">ملف Word يملأ قالب الوزارة نفسه. اضغط حفظ فيظهر خيار الحفظ في «الملفات» ومنه ترسله أو تطبعه من جهازك.</p></div>`}
 function vSoon(t,d){return `<div class="card"><h2>${t}</h2><p class="mu">${d}</p><p class="mu">هذا القسم قيد البناء، وسيأتي في المرحلة التالية.</p></div>`}
-function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():sn&&!sn.tmp?vSen():vRem()}
+function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():tab==='dif'?vDif():sn&&!sn.tmp?vSen():vRem()}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&cur){setv(k,e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.c&&cur){const k=t.dataset.c;cur.chk[k]=[...document.querySelectorAll(`input[data-c="${k}"]:checked`)].map(x=>x.value)}
  if(t.dataset&&t.dataset.k==='dur'&&cur){render()}});
@@ -190,7 +190,7 @@ function fmtDate(v){if(!v)return'____________';const m=String(v).match(/^(\d{4})
 function seq(p){const mins=MIN[p.dur]||MIN[45];let el=0;const out=[];PH.forEach((ph,i)=>{const x=p.ph[i],s=el,e=el+mins[i];el=e;out.push(`${s}–${e} د — ${ph[1]}: ${cp(x.t,70)}\nمتعلم: ${cp(x.l,50)}؛ استراتيجية: ${cp(x.s,35)}؛ سؤال: ${cp(x.q,55)}؛ دليل: ${cp(x.e,45)}`)});return{text:out.join('\n'),total:el,split:mins.join(' + ')}}
 /* ===== PDF / طباعة ===== */
 function closePv(){PV=null;const pv=document.getElementById('pv');pv.style.display='none';pv.innerHTML='';if(history.state&&history.state.z===2)history.replaceState({z:1},'');try{if(!document.getElementById('m').children.length)render()}catch(e){}}
-window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,0)}else if(typeof sn!=='undefined'&&sn){snPersist();sn=null;render();scrollTo(0,0)}});
+window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,0)}else if(typeof sn!=='undefined'&&sn){snPersist();sn=null;render();scrollTo(0,0)}else if(typeof df!=='undefined'&&df){dfPersist();df=null;render();scrollTo(0,0)}});
 function showPrint(p){PV={n:'lesson-plan',w:()=>exportWord(p,'ret')};const mins=MIN[p.dur]||MIN[45],sq=seq(p);
  const ck=k=>`<tr><th>${OPTN[k]}</th><td colspan="3">${OPT[k].map(o=>((p.chk[k]||[]).includes(o)?'☑ ':'☐ ')+esc(o)).join(' &nbsp; ')}</td></tr>`;
  const nl=s=>esc(s).replace(/\n/g,'<br>');
@@ -978,6 +978,254 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.sinc&&sn&&sn.ex){const e2=sn.ex;sn.inc={};e2.sections.forEach((s,si)=>s.items.forEach((it,ii)=>{const k=si+'.'+ii;if(d.sinc==='half'){if(ii%2===1)sn.inc[k]=false}else if(d.sinc==='easy'){if(it.lv&&it.lv!=='معرفة'&&it.lv!=='فهم')sn.inc[k]=false}}));rmR()}
  else if(d.sai){const [nm,url]=d.sai.split('|'),tx=senPrompt(sn);navigator.clipboard.writeText(tx).then(()=>{alert('تم نسخ النص. الصقه في '+nm+' ثم أعد الرد هنا بزر «لصق الرد».');window.open(url,'_blank')}).catch(()=>{prompt('انسخ هذا النص:',tx)})}
  else if(d.spaste!=null)senPaste()});
+
+/* ===== التمايز وقياس الأثر (محلي بالكامل) ===== */
+let difs=LS('ms_zone_dif',[]),df=null,dfT=0;
+const DBN=['A','B','C'];
+const emptyDW=()=>({title:'',instr:'',items:[]});
+const blankDf=()=>({id:uid(),ts:Date.now(),school:LS('ms_zone_exprof',{}).school||'',teacher:LS('ms_zone_prof',{}).teacher||'',subject:LS('ms_zone_prof',{}).subject||'',grade:'',section:'',track:'',lesson:'',focus:'',lang:(window.I18N&&I18N.lang==='en')?'en':'ar',date:new Date().toISOString().slice(0,10),aT:80,bT:70,tol:5,n:'6',weeks:'3',
+ base:{max:'100',txt:'',rows:[]},fup:{max:'100',txt:'',rows:[]},fin:{max:'100',txt:'',rows:[]},ws:{A:emptyDW(),B:emptyDW(),C:emptyDW()},plan:{diag:'',goals:'',strat:'',acts:'',assess:'',crit:''},notes:''});
+const dget=k=>{let o=df;for(const x of k.split('.'))o=o==null?'':o[x];return o==null?'':o};
+const dset=(k,v)=>{const p=k.split('.');let o=df;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v};
+const dFld=(k,lab,rows,ph)=>`<label class="l">${lab}</label>${rows?`<textarea data-df="${k}" placeholder="${esc(ph||'')}" style="min-height:${rows}px">${esc(dget(k))}</textarea>`:`<input data-df="${k}" value="${esc(dget(k))}" placeholder="${esc(ph||'')}">`}`;
+const dSel=(k,lab,opts)=>`<label class="l">${lab}</label><select data-df="${k}">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;return`<option value="${esc(v)}" ${String(dget(k))===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select>`;
+function dfPersist(){if(!df)return;const i=difs.findIndex(p=>p.id===df.id);df.ts=Date.now();if(i<0)difs.push(df);else difs[i]=df;SV('ms_zone_dif',difs);SV('ms_zone_prof',{teacher:df.teacher,subject:df.subject});if(df.school)SV('ms_zone_exprof',{school:df.school})}
+function dfLater(){clearTimeout(dfT);dfT=setTimeout(()=>{try{dfPersist()}catch(e){}},500)}
+function dfRerender(){const y=scrollY,open=[...document.querySelectorAll('#m details')].map(d=>d.open);render();document.querySelectorAll('#m details').forEach((d,i)=>{if(open[i]!=null)d.open=open[i]});scrollTo(0,y)}
+/* ---- قراءة الدرجات ---- */
+const dn=s=>String(s==null?'':s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/٫/g,'.');
+function dfParse(txt){const out=[];String(txt||'').split(/\r?\n/).forEach(line=>{
+ line=dn(line).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s*\/\s*\d+(\.\d+)?\s*$/,'').replace(/%\s*$/,'').trim();if(!line)return;
+ let tk=line.split(/[\t;|,،]+/).map(x=>x.trim()).filter(x=>x!=='');
+ if(tk.length===1){const m=line.match(/^(.*?)[\s:\-–]*(\d+(?:\.\d+)?)\s*$/);if(!m)return;tk=[m[1].trim(),m[2]]}
+ const isN=t=>/^\d+(\.\d+)?$/.test(t);let si=-1;for(let i=tk.length-1;i>=0;i--)if(isN(tk[i])){si=i;break}
+ if(si<0)return;const sc=parseFloat(tk[si]);
+ const nm=tk.filter((t,i)=>i!==si&&!isN(t)).join(' ').replace(/^\d+[\.\)\-\s]+/,'').replace(/\s+/g,' ').trim();
+ if(nm.length<2)return;out.push({n:nm,s:String(sc)})});return out}
+async function dfInflate(u8){const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+async function dfXlsx(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('zip');const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const ents={};
+ for(let k=0;k<cnt;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const nm=new TextDecoder().decode(u.subarray(p+46,p+46+nl));ents[nm]={meth,cs,lo};p+=46+nl+el+cl}
+ const rd=async nm=>{const t=ents[nm];if(!t)return null;const ln=dv.getUint16(t.lo+26,true),le=dv.getUint16(t.lo+28,true),s=t.lo+30+ln+le,raw=u.subarray(s,s+t.cs);return new TextDecoder().decode(t.meth===0?raw:await dfInflate(raw))};
+ const dp=new DOMParser(),ss=[];const sx=await rd('xl/sharedStrings.xml');
+ if(sx){dp.parseFromString(sx,'application/xml').querySelectorAll('si').forEach(si=>{ss.push([...si.querySelectorAll('t')].map(t=>t.textContent).join(''))})}
+ const sheets=Object.keys(ents).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
+ if(!sheets.length)throw new Error('sheet');const doc=dp.parseFromString(await rd(sheets[0]),'application/xml'),lines=[];
+ doc.querySelectorAll('row').forEach(r=>{const cells=[];r.querySelectorAll('c').forEach(c=>{const ref=c.getAttribute('r')||'',m=ref.match(/^([A-Z]+)/);let ci=0;if(m)for(const ch of m[1])ci=ci*26+ch.charCodeAt(0)-64;ci=Math.max(0,ci-1);
+  const t=c.getAttribute('t'),v=c.querySelector('v');let val='';if(t==='s'&&v)val=ss[+v.textContent]||'';else if(t==='inlineStr')val=[...c.querySelectorAll('t')].map(x=>x.textContent).join('');else if(v)val=v.textContent;cells[ci]=String(val).replace(/[\t\r\n]+/g,' ')});
+  const a=[];for(let i=0;i<cells.length;i++)a.push(cells[i]||'');if(a.some(x=>x))lines.push(a.join('\t'))});
+ return lines.join('\n')}
+async function dfReadFile(st,file){let txt='';
+ if(/\.xlsx$/i.test(file.name)){txt=await dfXlsx(await file.arrayBuffer())}
+ else if(/\.xls$/i.test(file.name)){throw new Error('xls')}
+ else txt=await file.text();
+ df[st].txt=txt;const rows=dfParse(txt);if(!rows.length)throw new Error('none');df[st].rows=rows;dfPersist()}
+/* ---- الحسابات ---- */
+const canon=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
+const dPct=(s,mx)=>{const a=parseFloat(dn(s)),m=parseFloat(dn(mx));return(isFinite(a)&&isFinite(m)&&m>0&&a>=0&&a<=m)?a/m*100:null};
+const dBand=p=>p==null?'':p>=(+df.aT||80)?'A':p>=(+df.bT||70)?'B':'C';
+const f1=x=>x==null?'—':(Math.round(x*10)/10).toString();
+function dfMatch(rows){const base=df.base.rows,res=base.map(()=>null),bc=base.map(r=>canon(r.n)),used=new Set();
+ rows.forEach((r,j)=>{const c=canon(r.n);let i=bc.findIndex((x,k)=>x===c&&!res[k]);
+  if(i<0){const t=c.split(' '),cand=[];bc.forEach((x,k)=>{if(res[k])return;const u=x.split(' ');if(t.length>1&&u.length>1&&t[0]===u[0]&&t[t.length-1]===u[u.length-1])cand.push(k)});if(cand.length===1)i=cand[0]}
+  if(i>=0){res[i]=r;used.add(j)}});return{res,un:rows.filter((r,j)=>!used.has(j))}}
+const dMove=(p0,p1)=>{if(p0==null||p1==null)return'';const d=p1-p0,t=+df.tol||5;return d>=t?'progress':d<=-t?'decline':'stable'};
+function dfCalc(){const b=df.base,B=b.rows.map(r=>{const p=dPct(r.s,b.max);return{n:r.n,p,b:dBand(p)}});
+ const cnt={A:0,B:0,C:0};B.forEach(x=>{if(x.b)cnt[x.b]++});
+ const F=dfMatch(df.fup.rows),fup=B.map((x,i)=>{const r=F.res[i],p=r?dPct(r.s,df.fup.max):null;return Object.assign({},x,{p2:p,b2:dBand(p),mv:dMove(x.p,p)})});
+ const hasF=df.fup.rows.length>0;const tg=hasF?fup.map((x,i)=>Object.assign({i},x)).filter(x=>x.b==='C'&&x.p2!=null&&x.mv!=='progress'):[];
+ const T=dfMatch0(df.fin.rows,tg),fin=tg.map((x,k)=>{const r=T.res[k],p3=r?dPct(r.s,df.fin.max):null;return Object.assign({},x,{p3,b3:dBand(p3),mv3:dMove(x.p2,p3)})});
+ return{B,cnt,fup,F,hasF,tg,fin,T}}
+function dfMatch0(rows,tg){const res=tg.map(()=>null),bc=tg.map(x=>canon(x.n)),used=new Set();
+ rows.forEach((r,j)=>{const c=canon(r.n);let i=bc.findIndex((x,k)=>x===c&&!res[k]);
+  if(i<0){const t=c.split(' '),cand=[];bc.forEach((x,k)=>{if(res[k])return;const u=x.split(' ');if(t.length>1&&u.length>1&&t[0]===u[0]&&t[t.length-1]===u[u.length-1])cand.push(k)});if(cand.length===1)i=cand[0]}
+  if(i>=0){res[i]=r;used.add(j)}});return{res,un:rows.filter((r,j)=>!used.has(j))}}
+function dfIssues(st){const S=df[st],out=[],seen={};S.rows.forEach((r,i)=>{const c=canon(r.n);if(!c)out.push('اسم فارغ في السطر '+(i+1));else if(seen[c])out.push('اسم مكرر: '+r.n);seen[c]=1;if(dPct(r.s,S.max)==null)out.push('درجة غير صالحة: '+(r.n||('سطر '+(i+1))))});
+ if(!(parseFloat(dn(S.max))>0))out.push('الدرجة القصوى غير صحيحة');return out}
+const dmvL={progress:'تقدم',decline:'تراجع',stable:'ثبات'};
+/* ---- نصوص الإخراج ---- */
+const DT={ar:{list:'قوائم مجموعات التمايز',ws:'ورقة عمل',grade:'الصف',sec:'الشعبة',track:'المسار',lesson:'الدرس',nm:'الاسم',pc:'النسبة',g:{A:'المجموعة A — إثراء',B:'المجموعة B — تدريب على المسار',C:'المجموعة C — دعم تأسيسي'},sn:'اسم الطالب',cl:'الصف والشعبة',dt:'التاريخ',key:'نموذج إجابة المعلم',ans:'الإجابة',hint:'تلميح',plan:'الخطة العلاجية',diag:'التشخيص',goals:'الأهداف العلاجية',strat:'الاستراتيجيات',acts:'الأنشطة حسب الأسبوع',assess:'قياس التقدم',crit:'معيار النجاح',stu:'مجموعة الدعم المستهدفة',pre:'القياس القبلي',post:'القياس البعدي',nt:'ملاحظات',rep:'تقرير التمايز وقياس الأثر',s1:'أولاً: التصنيف الأول',s2:'ثانياً: اختبار المتابعة',s3:'ثالثاً: الخطة العلاجية',s4:'رابعاً: قياس الأثر',s5:'التفسير',s6:'ملاحظات المعلم',cnt:'عدد الطلاب',bef:'قبل',aft:'بعد',st:'الحالة',mv:dmvL,sg1:'المعلم',sg2:'رئيس القسم / المنسق',sig:'التوقيع',fup:'اختبار المتابعة',imp:'اختبار الأثر',nofin:'لم يُسجَّل اختبار قياس الأثر بعد.',notg:'لا يوجد طلاب في المجموعة C بقوا دون تحسن.',wk:'أسابيع'},
+ en:{list:'Differentiation Groups',ws:'Worksheet',grade:'Grade',sec:'Section',track:'Track',lesson:'Lesson',nm:'Name',pc:'Percent',g:{A:'Group A — Extension',B:'Group B — Core practice',C:'Group C — Foundational support'},sn:'Student name',cl:'Class',dt:'Date',key:'Teacher answer key',ans:'Answer',hint:'Hint',plan:'Intervention Plan',diag:'Diagnosis',goals:'Goals',strat:'Strategies',acts:'Weekly activities',assess:'Progress monitoring',crit:'Success criteria',stu:'Target support group',pre:'Pre-check',post:'Post-check',nt:'Notes',rep:'Differentiation & Impact Report',s1:'1. Baseline classification',s2:'2. Follow-up assessment',s3:'3. Intervention plan',s4:'4. Impact measurement',s5:'Interpretation',s6:'Teacher notes',cnt:'Students',bef:'Before',aft:'After',st:'Change',mv:{progress:'Progress',decline:'Decline',stable:'Stable'},sg1:'Teacher',sg2:'Head of department / Coordinator',sig:'Signature',fup:'Follow-up',imp:'Impact test',nofin:'The impact assessment has not been recorded yet.',notg:'No group C learners remained without improvement.',wk:'weeks'}};
+const dMark={A:'□',B:'○',C:'△'};
+const dRows=s=>String(s||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+function dHead(t,title){const d=df;return mHead(esc(d.school)||'____________________',d.lang==='en')+`<h2>${title}</h2><table class="hd"><tr><td>${esc(d.subject)||'—'}</td><td>${t.grade}: ${esc(d.grade)||'—'} ${d.section?'/ '+t.sec+' '+esc(d.section):''}</td><td>${t.track}: ${esc(d.track)||'—'}</td></tr>${d.lesson?`<tr><td colspan="3">${t.lesson}: ${esc(d.lesson)}</td></tr>`:''}</table>`}
+function dListHtml(){const t=DT[df.lang==='en'?'en':'ar'],C=dfCalc();
+ return dHead(t,t.list)+DBN.map(b=>{const L=C.B.filter(x=>x.b===b);return `<div class="sec"><h3>${t.g[b]} (${L.length})</h3><table><tr><th style="width:8%">#</th><th>${t.nm}</th><th style="width:20%">${t.pc}</th></tr>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${f1(x.p)}%</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</table></div>`}).join('')}
+function dWsHtml(b,key){const t=DT[df.lang==='en'?'en':'ar'],w=df.ws[b],en=df.lang==='en';
+ return `<div class="wsp" style="page-break-after:always">${dHead(t,esc(w.title)||t.ws)}
+ ${key?`<div class="ins"><b>${t.key} — ${t.g[b]}</b></div>`:`<table class="hd"><tr><td>${t.sn}: ______________________</td><td>${t.cl}: ________</td><td>${t.dt}: ________ <span style="float:${en?'right':'left'}">${dMark[b]}</span></td></tr></table>`}
+ ${w.instr?`<div class="ins">${nlb(w.instr)}</div>`:''}
+ ${w.items.map((it,i)=>`<div class="q"><b>${i+1}.</b> ${nlb(it.q)||'…'}${!key&&it.hint?`<div class="ins"><i>${t.hint}: ${nlb(it.hint)}</i></div>`:''}${key?`<div class="an"><b>${t.ans}:</b> ${nlb(it.a)||'—'}${it.hint?`<br><i>${t.hint}: ${nlb(it.hint)}</i>`:''}</div>`:`<div class="ln"></div><div class="ln"></div>`}</div>`).join('')||'<p class="mu">—</p>'}</div>`}
+function dPlanHtml(){const t=DT[df.lang==='en'?'en':'ar'],P=df.plan,C=dfCalc();
+ const ul=(s,o)=>{const l=dRows(s);return l.length?`<${o?'ol':'ul'} style="margin:4px 20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</${o?'ol':'ul'}>`:'<div class="ln"></div>'};
+ const row=(lab,body)=>`<tr><th>${lab}</th><td>${body}</td></tr>`;
+ const tg=C.tg.length?C.tg:[{n:''},{n:''},{n:''},{n:''},{n:''}];
+ return dHead(t,t.plan)+`<table>${row(t.diag,P.diag?nlb(P.diag):'<div class="ln"></div>')}${row(t.goals,ul(P.goals,1))}${row(t.strat,ul(P.strat))}${row(t.acts,ul(P.acts,1))}${row(t.assess,P.assess?nlb(P.assess):'<div class="ln"></div>')}${row(t.crit,P.crit?nlb(P.crit):'<div class="ln"></div>')}</table>
+ <div class="sec"><h3>${t.stu}</h3><table><tr><th style="width:6%">#</th><th>${t.nm}</th><th style="width:16%">${t.pre}</th><th style="width:16%">${t.post}</th><th style="width:24%">${t.nt}</th></tr>${tg.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${x.p2!=null?f1(x.p2)+'%':''}</td><td></td><td></td></tr>`).join('')}</table></div>
+ <table class="hd" style="margin-top:24px"><tr><td>${t.sg1}: ____________________<br>${t.sig}: ____________</td><td>${t.sg2}: ____________________<br>${t.sig}: ____________</td></tr></table>`}
+function dInterp(C){const en=df.lang==='en',n=C.fin.length,got=C.fin.filter(x=>x.p3!=null);if(!got.length)return'';
+ const imp=got.filter(x=>x.mv3==='progress').length,ab=got.filter(x=>x.b3==='A'||x.b3==='B').length,avg=got.reduce((a,x)=>a+x.p3,0)/got.length,r=imp/got.length;
+ if(en)return `Of ${got.length} learner(s) in the support group, ${imp} improved (${Math.round(r*100)}%) and ${ab} reached level B or A. The average on the impact test was ${f1(avg)}%. `+(r>=.6?'The results indicate a clear positive impact of the intervention plan; continue and extend the successful strategies.':r>=.3?'The results indicate a partial impact; extend the plan and adjust strategies for learners who have not yet improved.':'The impact was limited; review the diagnosis of causes, change the strategies and consider individual support.');
+ return `من ${got.length} طالباً في مجموعة الدعم تحسّن ${imp} (${Math.round(r*100)}%)، ووصل ${ab} منهم إلى المستوى B أو A، وبلغ متوسط اختبار الأثر ${f1(avg)}%. `+(r>=.6?'تشير النتائج إلى أثر إيجابي واضح للخطة العلاجية، ويُوصى بمواصلة الاستراتيجيات الناجحة وتوسيعها.':r>=.3?'تشير النتائج إلى أثر جزئي، ويُوصى بتمديد الخطة وتعديل الاستراتيجيات للطلبة الذين لم يتحسنوا بعد.':'كان الأثر محدوداً، ويُوصى بمراجعة تشخيص الأسباب وتغيير الاستراتيجيات والنظر في دعم فردي.')}
+function dReportHtml(){const t=DT[df.lang==='en'?'en':'ar'],C=dfCalc(),en=df.lang==='en';
+ let h=dHead(t,t.rep);
+ h+=`<div class="sec"><h3>${t.s1}</h3><table><tr>${DBN.map(b=>`<th>${t.g[b]}</th>`).join('')}</tr><tr>${DBN.map(b=>`<td>${C.cnt[b]}</td>`).join('')}</tr></table></div>`;
+ if(C.hasF){h+=`<div class="sec"><h3>${t.s2}</h3><table><tr><th>${t.nm}</th><th>${t.bef}</th><th>${t.aft}</th><th>${t.st}</th></tr>${C.fup.filter(x=>x.p2!=null).map(x=>`<tr><td>${esc(x.n)}</td><td>${f1(x.p)}% · ${x.b}</td><td>${f1(x.p2)}% · ${x.b2}</td><td>${t.mv[x.mv]||''}</td></tr>`).join('')}</table></div>`}
+ const P=df.plan;if(P.goals||P.strat||P.diag){h+=`<div class="sec"><h3>${t.s3}</h3><table>${P.diag?`<tr><th>${t.diag}</th><td>${nlb(P.diag)}</td></tr>`:''}${P.goals?`<tr><th>${t.goals}</th><td>${esc(dRows(P.goals).join(' • '))}</td></tr>`:''}${P.strat?`<tr><th>${t.strat}</th><td>${esc(dRows(P.strat).join(' • '))}</td></tr>`:''}</table></div>`}
+ h+=`<div class="sec"><h3>${t.s4}</h3>`;
+ if(!C.tg.length)h+=`<p>${t.notg}</p>`;
+ else if(!C.fin.some(x=>x.p3!=null))h+=`<p>${t.nofin}</p>`;
+ else{h+=`<table><tr><th>${t.nm}</th><th>${t.fup}</th><th>${t.imp}</th><th>${t.st}</th></tr>${C.fin.filter(x=>x.p3!=null).map(x=>`<tr><td>${esc(x.n)}</td><td>${f1(x.p2)}% · ${x.b2}</td><td>${f1(x.p3)}% · ${x.b3}</td><td>${t.mv[x.mv3]||''}</td></tr>`).join('')}</table><div class="sec"><h3>${t.s5}</h3><p>${esc(dInterp(C))}</p></div>`}
+ h+='</div>';if(df.notes)h+=`<div class="sec"><h3>${t.s6}</h3><p>${nlb(df.notes)}</p></div>`;
+ return h+`<table class="hd" style="margin-top:24px"><tr><td>${t.sg1}: ____________________<br>${t.sig}: ____________</td><td>${t.sg2}: ____________________<br>${t.sig}: ____________</td></tr></table>`}
+function dBody(k){if(k==='list')return dListHtml();if(k==='plan')return dPlanHtml();if(k==='report')return dReportHtml();if(k==='ws_all')return DBN.map(b=>dWsHtml(b,false)).join('');if(k==='ws_key')return DBN.map(b=>dWsHtml(b,true)).join('');return dWsHtml(k.slice(3),false)}
+async function dfWord(k){dfPersist();return docxFile(dBody(k),df.lang!=='en','differentiation-'+k+'-'+(df.date||'')+'.docx')}
+function showDf(k){dfPersist();PV={n:'differentiation-'+k,w:()=>dfWord(k)};$('#pv').innerHTML=`${docBar()}<div class="xp" dir="${df.lang==='en'?'ltr':'rtl'}">${dBody(k)}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+/* ---- الذكاء الاصطناعي (Claude) ---- */
+function dfPrompt(d){const en=d.lang==='en',n=parseInt(d.n)||6,wk=parseInt(d.weeks)||3;
+ const ws=()=>`{"title":"${en?'worksheet title':'عنوان ورقة العمل'}","instr":"${en?'short student instructions (up to 120 chars)':'تعليمات قصيرة للطالب (حتى 120 حرفاً)'}","items":[{"q":"${en?'question text':'نص السؤال'}","a":"${en?'correct / model answer':'الإجابة الصحيحة أو النموذجية'}","hint":"${en?'short hint, may be empty':'تلميح قصير أو فارغ'}"}]}`;
+ const sch=`{
+ "worksheets":{"A":${ws()},"B":${ws()},"C":${ws()}},
+ "plan":{
+  "diagnosis":"${en?'likely causes / misconceptions of group C (up to 250 chars)':'الأسباب أو المفاهيم الخاطئة المحتملة لدى المجموعة C (حتى 250 حرفاً)'}",
+  "goals":["${en?'2 to 3 measurable goals, each up to 120 chars':'2 إلى 3 أهداف علاجية قابلة للقياس، كل هدف حتى 120 حرفاً'}"],
+  "strategies":["${en?'3 to 4 strategies, each up to 100 chars':'3 إلى 4 استراتيجيات، كل واحدة حتى 100 حرف'}"],
+  "activities":[{"week":1,"title":"${en?'activity title (up to 50 chars)':'عنوان النشاط (حتى 50 حرفاً)'}","desc":"${en?'what teacher and students do (up to 150 chars)':'ما يفعله المعلم والطلبة (حتى 150 حرفاً)'}"}],
+  "assessment":"${en?'how progress is checked (up to 200 chars)':'كيف يُقاس التقدم (حتى 200 حرف)'}",
+  "criteria":"${en?'success criteria (up to 150 chars)':'معيار النجاح (حتى 150 حرفاً)'}"
+ }
+}`;
+ if(en)return `You are an expert teacher and differentiation specialist in UAE schools (Ministry of Education). Task: write three differentiated worksheets (A, B, C) and a short intervention plan for group C, IN ENGLISH.
+
+Details:
+- Subject: ${d.subject||'—'}
+- Grade: ${d.grade||'—'} | Track: ${d.track||'—'}
+- Lesson / unit: ${d.lesson||'—'}
+- General outcome / skill: ${d.focus||'—'}
+- Intervention length: ${wk} weeks
+
+Strict rules:
+1. No textbook is available: do not invent page numbers or book-specific content. Rely on well-established concepts for this grade; be accurate; include nothing you are unsure of.
+2. No student names, scores or personal data. Use Western digits (0123456789).
+3. Worksheets: "A" = extension (higher-order: analysis, application, reasoning); "B" = core practice at grade level; "C" = foundational support (simpler wording, a hint or worked step in every item). Each worksheet has exactly ${n} items on the SAME skill, each with a correct answer.
+4. The plan is for group C learners who did not improve after the follow-up test. Provide exactly ${wk} activities (one per week, weeks numbered 1 to ${wk}).
+5. Keep text short and printable. Reply with ONE JSON object only inside a code block, no text before or after.
+
+Required JSON structure:
+${sch}`;
+ return `أنت معلم خبير ومختص في التمايز والتعليم العلاجي في مدارس دولة الإمارات العربية المتحدة (وزارة التربية والتعليم). المطلوب: إعداد ثلاث أوراق عمل متمايزة (A وB وC) وخطة علاجية قصيرة للمجموعة C باللغة العربية.
+
+البيانات:
+- المادة: ${d.subject||'—'}
+- الصف: ${d.grade||'—'} | المسار: ${d.track||'—'}
+- الدرس أو الوحدة: ${d.lesson||'—'}
+- الناتج أو المهارة العامة: ${d.focus||'—'}
+- مدة الخطة العلاجية: ${wk} أسابيع
+
+قواعد صارمة:
+1. لا يتوفر كتاب الطالب: لا تختلق أرقام صفحات ولا محتوى منسوباً للكتاب. اعتمد على المفاهيم المستقرة لهذا الصف، وتحرَّ الدقة، ولا تضع معلومة لست متأكداً منها.
+2. لا تذكر أسماء طلاب ولا درجات ولا بيانات شخصية. استخدم الأرقام الغربية (0123456789) فقط.
+3. أوراق العمل: "A" = إثراء (أسئلة عليا: تحليل وتطبيق واستدلال)، "B" = تدريب بمستوى الصف، "C" = دعم تأسيسي (صياغة أسهل وتلميح أو خطوة محلولة في كل سؤال). في كل ورقة ${n} أسئلة بالضبط على المهارة نفسها، ولكل سؤال إجابة صحيحة.
+4. الخطة العلاجية لطلاب المجموعة C الذين لم يتحسنوا بعد اختبار المتابعة. أعطِ ${wk} أنشطة بالضبط (نشاط لكل أسبوع، والأسابيع مرقمة من 1 إلى ${wk}).
+5. اجعل النصوص موجزة قابلة للطباعة. أعد الرد كائن JSON واحداً فقط داخل كتلة كود دون أي شرح قبله أو بعده.
+
+بنية JSON المطلوبة (المفاتيح بالإنجليزية كما هي والقيم بالعربية):
+${sch}`}
+function dfApply(j,d){if(!j||typeof j!=='object')return 0;let n=0,en=d.lang==='en';const W=j.worksheets||{};
+ DBN.forEach(b=>{const s=W[b]||W[b.toLowerCase()];if(!s||!Array.isArray(s.items))return;const items=[];s.items.forEach(x=>{if(!x||typeof x!=='object')return;const q=TXT(x.q,600);if(q)items.push({q,a:TXT(x.a,500),hint:TXT(x.hint,200)})});if(items.length){d.ws[b]={title:TXT(s.title,120),instr:TXT(s.instr,300),items};n+=items.length}});
+ const p=j.plan||j,set=(k,v)=>{if(v){d.plan[k]=v;n++}};
+ set('diag',TXT(p.diagnosis||p.diag,600));set('goals',TXT(p.goals,900));set('strat',TXT(p.strategies||p.strat,900));
+ if(Array.isArray(p.activities))set('acts',p.activities.map((a,i)=>{if(typeof a==='string')return TXT(a,260);const w=parseInt(a.week)||i+1,tt=TXT(a.title,80),ds=TXT(a.desc,260);return(en?'Week ':'الأسبوع ')+w+' — '+tt+(ds?': '+ds:'')}).filter(Boolean).join('\n'));
+ set('assess',TXT(p.assessment||p.assess,500));set('crit',TXT(p.criteria||p.crit,400));return n}
+function dfAiDialog(){const d=df;if(!plain(d.subject)||!d.grade||!plain(d.lesson)){alert('اكتب المادة والصف والدرس أولاً.');return}
+ const m=document.createElement('div');m.className='bx';
+ m.innerHTML=`<div><h2>✨ جهّز النص لـ Claude</h2><p class="mu"><b>الخصوصية:</b> النص يحتوي المادة والصف والدرس فقط. لا أسماء ولا درجات.</p>
+ <p class="mu">يُنسخ النص تلقائياً ويُفتح Claude؛ الصقه هناك، ثم عد إلى هنا واضغط «الصق الرد». رد واحد يملأ أوراق A/B/C والخطة العلاجية معاً.</p><button class="btn" style="width:100%" data-dfapp="https://claude.ai/new">فتح Claude ونسخ النص</button>
+ <details><summary>عرض النص / نسخه يدوياً</summary><textarea id="dfptx" style="min-height:160px" readonly></textarea></details><button class="btn g" style="width:100%;margin-top:10px" data-dfclose>إغلاق</button></div>`;
+ m.querySelector('#dfptx').value=dfPrompt(d);m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.dfclose!=null))m.remove()};document.body.appendChild(m)}
+function dfAiPaste(){const m=document.createElement('div');m.className='bx';m.innerHTML=`<div><h2>📥 لصق رد Claude</h2><p class="mu">الصق الرد كاملاً (كتلة JSON). سيملأ أوراق A/B/C والخطة العلاجية، وما كتبته في هذه الحقول سيُستبدل.</p><textarea id="dfpt" style="min-height:200px" placeholder="الصق هنا"></textarea><button class="btn" id="dfok">تعبئة</button><button class="btn g" style="width:100%;margin-top:6px" data-dfclose>إغلاق</button></div>`;
+ m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.dfclose!=null))m.remove()};document.body.appendChild(m);
+ m.querySelector('#dfok').onclick=()=>{const t=m.querySelector('#dfpt').value,a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a){alert('لم أجد بيانات JSON في النص. تأكد من لصق الرد كاملاً.');return}
+  let j;try{j=JSON.parse(t.slice(a,b+1))}catch(er){alert('الرد غير مكتمل أو فيه خطأ في الصيغة. اطلب من Claude: «أعد الرد JSON صحيحاً فقط».');return}
+  const n=dfApply(j,df);if(!n){alert('لم أتعرف على أي حقل في الرد.');return}dfPersist();m.remove();dfRerender();toast('✓ تمت تعبئة '+n+' حقلاً. راجع الأوراق والخطة.')}}
+/* ---- الواجهة ---- */
+function dfChip(b,n){const c={A:'var(--ac)',B:'var(--pu)',C:'var(--or)'}[b];return `<div style="flex:1;min-width:90px;border:1px solid ${c};border-radius:14px;padding:8px;text-align:center"><b style="font-size:22px;color:${c}">${n}</b><div class="mu">${b} · ${{A:'إثراء',B:'تدريب',C:'دعم'}[b]}</div></div>`}
+function dfView(st){const C=dfCalc();
+ if(st==='base'){const is=dfIssues('base');return(df.base.rows.length?`<div class="row">${DBN.map(b=>dfChip(b,C.cnt[b])).join('')}</div>`:'')+(is.length?`<p class="mu" style="color:#ff9aa8">⚠️ ${esc(is.slice(0,6).join(' • '))}${is.length>6?' …':''}</p>`:'')+`<p class="mu">A: ${df.aT}% فأكثر · B: من ${df.bT}% · C: أقل من ${df.bT}%</p>`}
+ if(st==='fup'){if(!df.fup.rows.length)return'';const is=dfIssues('fup'),pr=C.fup.filter(x=>x.mv==='progress').length,dc=C.fup.filter(x=>x.mv==='decline').length,sb=C.fup.filter(x=>x.mv==='stable').length;
+  return `<p class="mu">تقدم ${pr} · تراجع ${dc} · ثبات ${sb}</p>`+(C.F.un.length?`<p class="mu" style="color:#ff9aa8">⚠️ أسماء لم تُطابق قائمة الاختبار الأول (تجاهلتها): ${esc(C.F.un.map(r=>r.n).slice(0,6).join('، '))}</p>`:'')+(is.length?`<p class="mu" style="color:#ff9aa8">⚠️ ${esc(is.slice(0,5).join(' • '))}</p>`:'')+
+  `<div style="overflow:auto"><table class="dfT"><tr><th>الطالب</th><th>قبل</th><th>بعد</th><th>الحالة</th></tr>${C.fup.filter(x=>x.p2!=null).map(x=>`<tr><td>${esc(x.n)}</td><td>${f1(x.p)}% ${x.b}</td><td>${f1(x.p2)}% ${x.b2}</td><td>${dmvL[x.mv]}</td></tr>`).join('')}</table></div>`}
+ if(st==='tg'){if(!C.hasF)return'<p class="mu">يظهر هنا طلاب C الذين لم يتحسنوا بعد حفظ اختبار المتابعة.</p>';return C.tg.length?`<p><b>مجموعة الدعم: ${C.tg.length} طالباً</b></p><div class="chk" style="pointer-events:none">${C.tg.map(x=>`<label><span>${esc(x.n)} · ${f1(x.p2)}%</span></label>`).join('')}</div>`:'<p class="mu">✓ لا يوجد طلاب في المجموعة C بقوا دون تحسن، فلا حاجة لخطة علاجية.</p>'}
+ if(st==='fin'){if(!C.tg.length)return'';const is=dfIssues('fin'),g=C.fin.filter(x=>x.p3!=null);
+  if(!g.length)return df.fin.rows.length?(`<p class="mu" style="color:#ff9aa8">⚠️ لم يُطابق أي اسم قائمة مجموعة الدعم. ${C.T.un.length?'الأسماء: '+esc(C.T.un.map(r=>r.n).slice(0,6).join('، ')):''}</p>`):'';
+  const imp=g.filter(x=>x.mv3==='progress').length,ab=g.filter(x=>x.b3==='A'||x.b3==='B').length,avg=g.reduce((a,x)=>a+x.p3,0)/g.length;
+  return `<div class="row">${[['تحسّنوا',imp+'/'+g.length],['وصلوا A/B',ab],['المتوسط',f1(avg)+'%']].map(a=>`<div style="flex:1;min-width:90px;border:1px solid var(--bd);border-radius:14px;padding:8px;text-align:center"><b style="font-size:20px">${a[1]}</b><div class="mu">${a[0]}</div></div>`).join('')}</div>`+(C.T.un.length?`<p class="mu" style="color:#ff9aa8">⚠️ أسماء ليست في مجموعة الدعم (تجاهلتها): ${esc(C.T.un.map(r=>r.n).slice(0,6).join('، '))}</p>`:'')+(is.length?`<p class="mu" style="color:#ff9aa8">⚠️ ${esc(is.slice(0,5).join(' • '))}</p>`:'')+
+  `<div style="overflow:auto"><table class="dfT"><tr><th>الطالب</th><th>المتابعة</th><th>الأثر</th><th>الحالة</th></tr>${g.map(x=>`<tr><td>${esc(x.n)}</td><td>${f1(x.p2)}% ${x.b2}</td><td>${f1(x.p3)}% ${x.b3}</td><td>${dmvL[x.mv3]}</td></tr>`).join('')}</table></div><p>${esc(dInterp(C))}</p>`}
+ return''}
+function dfRefresh(){['base','fup','tg','fin'].forEach(s=>{const e=document.getElementById('dfv-'+s);if(e)e.innerHTML=dfView(s)})}
+function dfRowTr(st,i){const S=df[st],r=S.rows[i],p=dPct(r.s,S.max),b=dBand(p);return `<tr data-dftr="${st}|${i}"><td><input data-dfr="${st}|${i}|n" value="${esc(r.n)}"></td><td style="width:78px"><input data-dfr="${st}|${i}|s" inputmode="decimal" value="${esc(r.s)}"></td><td class="mu pc" style="width:62px">${p==null?'—':f1(p)+'%'}</td><td style="width:34px"><b class="bd">${st==='base'?b:''}</b></td><td style="width:40px"><button class="btn r" data-dfdel="${st}|${i}" style="padding:2px 10px;margin:0">×</button></td></tr>`}
+function dfStage(st,title,help,nextNote){const S=df[st];
+ return `<label class="l">الدرجة القصوى للاختبار</label><input data-df="${st}.max" inputmode="decimal" value="${esc(S.max)}">
+ <label class="l">${help}</label><textarea data-df="${st}.txt" style="min-height:110px" placeholder="مثال:\nأحمد محمد 85\nسالم علي 62">${esc(S.txt)}</textarea>
+ <div class="row"><button class="btn" data-dfparse="${st}">📋 قراءة القائمة</button><label class="btn g" style="text-align:center;cursor:pointer;margin:4px 0">📂 ملف Excel / CSV<input type="file" accept=".xlsx,.csv,.tsv,.txt" data-dffile="${st}" style="display:none"></label></div>
+ <p class="mu">انسخ عمودي الاسم والدرجة من Excel والصقهما مباشرة، أو اختر ملف .xlsx أو .csv. تُقرأ الملفات على جهازك فقط. راجع الأسماء والدرجات قبل المتابعة.</p>
+ ${S.rows.length?`<div style="overflow:auto"><table class="dfT"><tr><th>الاسم</th><th>الدرجة</th><th>%</th><th></th><th></th></tr><tbody id="dft-${st}">${S.rows.map((r,i)=>dfRowTr(st,i)).join('')}</tbody></table></div><div class="row"><button class="btn g" data-dfadd="${st}">➕ إضافة طالب</button><button class="btn r" data-dfclr="${st}">🗑️ مسح القائمة</button></div>`:''}
+ <div id="dfv-${st}">${dfView(st)}</div>`}
+function dfWsEd(b){const w=df.ws[b];return `<details><summary>${dMark[b]} ورقة ${b} — ${{A:'إثراء',B:'تدريب',C:'دعم'}[b]} <span class="tag">${w.items.length}</span></summary><div>${dFld('ws.'+b+'.title','عنوان الورقة')}${dFld('ws.'+b+'.instr','التعليمات')}
+ ${w.items.map((it,i)=>`<div class="it"><b>${i+1}.</b> <button class="btn r fe" data-dfdelit="${b}.${i}" style="flex:0;padding:4px 10px">🗑️</button>${dFld('ws.'+b+'.items.'+i+'.q','نص السؤال',70)}${dFld('ws.'+b+'.items.'+i+'.a','الإجابة')}${dFld('ws.'+b+'.items.'+i+'.hint','تلميح (اختياري)')}</div>`).join('')}
+ <button class="btn g" data-dfaddit="${b}" style="width:100%">➕ إضافة سؤال</button></div></details>`}
+function vDif(){
+ if(!df){return `<div class="card"><h2>📊 التمايز وقياس الأثر</h2><p class="mu">ارفع درجات اختبار، فيصنّف التطبيق طلابك إلى A/B/C، ثم أوراق عمل متمايزة، ومقارنة اختبار المتابعة، وخطة علاجية لمن لم يتحسن، وقياس الأثر، وتقرير نهائي. كل شيء على جهازك ولا يُرسل أي اسم أو درجة إلى أي تطبيق.</p><button class="btn" data-dfnew>➕ دورة تمايز جديدة</button></div>`+
+  (difs.length?`<div class="card"><h2>دوراتك المحفوظة (${difs.length})</h2>${difs.slice().sort((a,b)=>b.ts-a.ts).map(p=>{const o=df;df=p;const C=dfCalc();df=o;return `<div class="it"><b>${esc(p.lesson||p.subject||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} ${p.section?'· شعبة '+esc(p.section):''} · ${C.B.length} طالباً${C.B.length?` · A ${C.cnt.A} / B ${C.cnt.B} / C ${C.cnt.C}`:''}${C.hasF?' · متابعة ✓':''}${C.fin.some(x=>x.p3!=null)?' · أثر ✓':''}</div><div class="row"><button class="btn g" data-dfopen="${p.id}">فتح</button><button class="btn g" data-dfdup="${p.id}">نسخ</button><button class="btn r" data-dfdel2="${p.id}">حذف</button></div></div>`}).join('')}</div>`:'')}
+ const C=dfCalc();
+ return `<button class="btn g" data-dfback>← دورات التمايز</button>
+ <details open><summary>① بيانات الدورة</summary><div>${dFld('school','المدرسة')}${dFld('subject','المادة')}
+ <div class="row"><div>${dSel('grade','الصف',[['',''],...[1,2,3,4,5,6,7,8,9,10,11,12].map(String)])}</div><div>${dFld('section','الشعبة')}</div></div>
+ ${dSel('track','المسار',[['',''],'عام','متقدم','نخبة'])}${dSel('lang','لغة الأوراق والتقرير',[['ar','العربية'],['en','English — الإنجليزية']])}
+ ${dFld('lesson','عنوان الدرس أو الوحدة')}${dFld('focus','الناتج أو المهارة العامة (اختياري، دون أسماء)',60)}
+ <details><summary>إعدادات متقدمة</summary><div><div class="row"><div>${dFld('aT','حد A (%)')}</div><div>${dFld('bT','حد B (%)')}</div></div>${dFld('tol','التحسن يُحتسب عند ارتفاع (نقاط مئوية)')}<div class="row"><div>${dFld('n','أسئلة كل ورقة')}</div><div>${dFld('weeks','أسابيع الخطة')}</div></div>${dFld('teacher','المعلم')}</div></details></div></details>
+ <details open><summary>② الاختبار الأول والتصنيف <span class="tag">${C.B.length}</span></summary><div>${dfStage('base','','الصق قائمة الدرجات: اسم ودرجة في كل سطر')}
+ ${C.B.length?`<div class="it"><b>📋 قوائم المجموعات A/B/C</b><div class="row"><button class="btn g" data-dfp="list">👁️ معاينة</button><button class="btn" data-dfw="list">💾 Word</button><button class="btn" data-dfpd="list">💾 PDF</button></div></div>`:''}</div></details>
+ <details><summary>③ أوراق العمل المتمايزة وخطة C</summary><div><p class="mu">رد واحد من Claude يملأ أوراق A/B/C والخطة العلاجية معاً.</p><div class="row"><button class="btn" data-dfai>✨ جهّز النص لـ Claude</button><button class="btn g" data-dfpaste>📥 الصق الرد</button></div>
+ ${DBN.map(dfWsEd).join('')}
+ <div class="it"><b>أوراق الطلبة</b><div class="row">${DBN.map(b=>`<button class="btn g" data-dfp="ws_${b}">${dMark[b]} ${b}</button>`).join('')}<button class="btn g" data-dfp="ws_all">الكل</button></div></div>
+ <div class="it"><b>🔑 نموذج إجابة المعلم (الأوراق الثلاث)</b><div class="row"><button class="btn g" data-dfp="ws_key">👁️ معاينة</button><button class="btn" data-dfw="ws_key">💾 Word</button><button class="btn" data-dfpd="ws_key">💾 PDF</button></div></div>
+ <div class="it"><b>الأوراق كاملة</b><div class="row"><button class="btn" data-dfw="ws_all">💾 Word</button><button class="btn" data-dfpd="ws_all">💾 PDF</button></div></div></div></details>
+ <details><summary>④ اختبار المتابعة</summary><div>${C.B.length?dfStage('fup','','الصق درجات اختبار المتابعة للطلاب أنفسهم: اسم ودرجة'):'<p class="mu">أدخل درجات الاختبار الأول أولاً.</p>'}</div></details>
+ <details><summary>⑤ الخطة العلاجية لمجموعة C <span class="tag">${C.tg.length}</span></summary><div><div id="dfv-tg">${dfView('tg')}</div>
+ ${dFld('plan.diag','التشخيص: الأسباب أو المفاهيم الخاطئة',80)}${dFld('plan.goals','الأهداف (سطر لكل هدف)',90)}${dFld('plan.strat','الاستراتيجيات (سطر لكل استراتيجية)',90)}${dFld('plan.acts','الأنشطة حسب الأسبوع (سطر لكل أسبوع)',90)}${dFld('plan.assess','قياس التقدم',60)}${dFld('plan.crit','معيار النجاح',60)}
+ <div class="it"><b>📄 الخطة العلاجية مع قائمة الدعم</b><div class="row"><button class="btn g" data-dfp="plan">👁️ معاينة</button><button class="btn" data-dfw="plan">💾 Word</button><button class="btn" data-dfpd="plan">💾 PDF</button></div></div>
+ ${dFld('notes','ملاحظات المعلم عن التنفيذ (تظهر في التقرير)',70)}</div></details>
+ <details><summary>⑥ قياس الأثر والتقرير</summary><div>${C.tg.length?dfStage('fin','','الصق درجات اختبار الأثر لمجموعة الدعم: اسم ودرجة'):'<p class="mu">يُفتح بعد حفظ اختبار المتابعة ووجود طلاب C لم يتحسنوا.</p>'}
+ <div class="it"><b>📑 التقرير النهائي</b><div class="row"><button class="btn g" data-dfp="report">👁️ معاينة</button><button class="btn" data-dfw="report">💾 Word</button><button class="btn" data-dfpd="report">💾 PDF</button></div></div></div></details>
+ <button class="btn" data-dfsave style="width:100%">💾 حفظ</button><button class="btn g" data-dfback style="width:100%">← رجوع</button>`}
+/* ---- الأحداث ---- */
+document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;if(!ds||!df)return;
+ if(ds.df){dset(ds.df,t.value);dfLater();if(/\.max$/.test(ds.df)){const st=ds.df.split('.')[0];document.querySelectorAll(`[data-dftr^="${st}|"]`).forEach(tr=>dfCell(tr))}dfRefresh()}
+ else if(ds.dfr){const[st,i,f]=ds.dfr.split('|');df[st].rows[+i][f]=t.value;dfCell(t.closest('tr'));dfRefresh();dfLater()}});
+function dfCell(tr){const[st,i]=tr.dataset.dftr.split('|'),S=df[st],r=S.rows[+i];if(!r)return;const p=dPct(r.s,S.max);tr.querySelector('.pc').textContent=p==null?'—':f1(p)+'%';tr.querySelector('.bd').textContent=st==='base'?dBand(p):''}
+document.addEventListener('change',async e=>{const t=e.target,ds=t.dataset;if(!ds||!df||ds.dffile==null)return;const st=ds.dffile,f=t.files&&t.files[0];if(!f)return;
+ try{await dfReadFile(st,f);dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.')}catch(er){alert(er.message==='xls'?'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx أو .csv، أو انسخ العمودين والصقهما.':er.message==='none'?'لم أجد أسماء ودرجات في الملف. جرّب لصق العمودين مباشرة.':'تعذرت قراءة الملف. جرّب .csv أو الصق العمودين مباشرة.')}t.value=''});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset)return;const d=b.dataset;
+ if(d.dfnew!=null){df=blankDf();history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.dfopen){df=JSON.parse(JSON.stringify(difs.find(p=>p.id===d.dfopen)));history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.dfdup){const p=JSON.parse(JSON.stringify(difs.find(p=>p.id===d.dfdup)));p.id=uid();p.lesson+=' (نسخة)';difs.push(p);SV('ms_zone_dif',difs);render()}
+ else if(d.dfdel2){if(confirm('حذف دورة التمايز؟')){difs=difs.filter(p=>p.id!==d.dfdel2);SV('ms_zone_dif',difs);render()}}
+ else if(d.dfback!=null){if(history.state&&history.state.z===1)history.back();else{dfPersist();df=null;render();scrollTo(0,0)}}
+ else if(d.dfsave!=null){dfPersist();toast('✓ تم الحفظ')}
+ else if(d.dfparse){const st=d.dfparse,rows=dfParse(df[st].txt);if(!rows.length){alert('لم أجد أسماء ودرجات. اكتب في كل سطر اسماً ثم درجة، أو الصق عمودين من Excel.');return}df[st].rows=rows;dfPersist();dfRerender();toast('✓ قُرئت '+rows.length+' سجلاً. راجع القائمة.')}
+ else if(d.dfadd){df[d.dfadd].rows.push({n:'',s:''});dfRerender()}
+ else if(d.dfclr){if(confirm('مسح القائمة؟')){df[d.dfclr].rows=[];df[d.dfclr].txt='';dfPersist();dfRerender()}}
+ else if(d.dfdel){const[st,i]=d.dfdel.split('|');df[st].rows.splice(+i,1);dfPersist();dfRerender()}
+ else if(d.dfp){showDf(d.dfp);history.pushState({z:2},'')}
+ else if(d.dfw){try{const f=await dfWord(d.dfw);if(f)await deliverFile(f)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}}
+ else if(d.dfpd){const pvE=document.getElementById('pv');showDf(d.dfpd);pvE.style.display='none';try{await doPdf(()=>pvNode(),'differentiation-'+d.dfpd+'-'+(df.date||'')+'.pdf',b)}finally{pvE.innerHTML='';PV=null}}
+ else if(d.dfai!=null)dfAiDialog();
+ else if(d.dfpaste!=null)dfAiPaste();
+ else if(d.dfaddit){df.ws[d.dfaddit].items.push({q:'',a:'',hint:''});dfRerender()}
+ else if(d.dfdelit){const[bb,i]=d.dfdelit.split('.');if(confirm('حذف السؤال؟')){df.ws[bb].items.splice(+i,1);dfRerender()}}
+ else if(d.dfapp){const tx=dfPrompt(df);navigator.clipboard.writeText(tx).then(()=>{toast('✓ نُسخ النص. الصقه في Claude.');window.open(d.dfapp,'_blank')},()=>{const ta=$('#dfptx');if(ta){ta.select();try{document.execCommand('copy')}catch(x){}}window.open(d.dfapp,'_blank')})}});
 
 /* ===== English mode: lesson-plan prompt asks for English values ===== */
 {const _ap=aiPrompt;aiPrompt=function(p){const ar=_ap(p);if(!(window.I18N&&I18N.lang==='en'))return ar;const mins=MIN[p.dur]||MIN[45];const i=ar.indexOf('بنية JSON المطلوبة');
