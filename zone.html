@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=58"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=60"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -30,13 +30,13 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv .mh{width:100%;border:0;margin:0 0 6px;table-layout:fixed}#pv .mh td{border:0!important;width:33.3%;vertical-align:middle;font-size:13px;line-height:1.5;padding:0;text-align:start}#pv .xp[dir=rtl] .mh td:first-child{text-align:right}#pv .mh td.c{text-align:center!important}#pv .mh img{height:64px;width:auto}
 #pv .xp.sen{font-family:Arial,Helvetica,sans-serif;font-size:var(--fs,18px);line-height:var(--lh,1.9)}#pv .sen .q{margin:calc(var(--fs,18px)*.8) 0}#pv .sen .op.one{display:block}#pv .sen .op.one span{display:block;margin:5px 0}#pv .sen .ln{height:calc(var(--fs,18px)*1.9)}#pv .sen .mk{font-size:.8em}#pv .sen .an{font-size:.85em}#pv .sen .sec h3{font-size:1.1em}#pv .sen .hd td{font-size:.75em}#pv .sen .ins{font-size:.8em}#pv .sen .ps{font-size:.95em}
 #pv .xp{font-size:14px;line-height:1.7}#pv .xp table{table-layout:auto;word-break:normal}#pv .xp th{white-space:nowrap}#pv .xp table:not(.hd) th:first-child{white-space:normal}#pv .hd td{text-align:right}#pv .q{margin:9px 0;break-inside:avoid}#pv .op{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:4px 18px}#pv .ok{font-weight:700;background:#e3f6e8}#pv .ln{border-bottom:1px dotted #555;height:26px}#pv .mk{color:#444;font-size:12px}#pv .an{margin:4px 18px;padding:4px 8px;background:#f1f5ff;border-right:3px solid #3b5bdb;font-size:13px}#pv .sec h3{margin:16px 0 4px;font-size:15px;border-bottom:1px solid #444}#pv .ins{margin:2px 0 6px;color:#333;font-size:13px}#pv .ctr{text-align:center;margin-top:18px}#pv .ps{border:1px solid #888;background:#fafafa;padding:8px 10px;margin:6px 0 10px;font-size:13.5px;line-height:1.8}#pv .xp[dir=ltr] .hd td,#pv .xp[dir=ltr] th,#pv .xp[dir=ltr] td{text-align:left}#pv .xp[dir=ltr] .an{border-right:0;border-left:3px solid #3b5bdb}#pv .bx2{display:inline-block;min-width:60px;text-align:center}
-#pv{position:fixed;inset:0;background:#fff;color:#000;z-index:30;overflow:auto;padding:12px;display:none}
+#pv table.dl td,#pv table.dl th{padding:2px 7px;font-size:12px;line-height:1.35}#pv .sec{margin-bottom:4px}#pv{position:fixed;inset:0;background:#fff;color:#000;z-index:30;overflow:auto;padding:12px;display:none}
 #pv .bar{position:sticky;top:0;background:#fff;padding:6px 0;display:flex;gap:8px;z-index:2}
 #pv table{width:100%;table-layout:fixed;word-break:break-word;border-collapse:collapse;margin:10px 0;font-size:13px}#pv td,#pv th{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:right}#pv th{background:#e8edf7}#pv table:not(.ph) th:first-child{width:22%}
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v58</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v60</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -190,7 +190,7 @@ function fmtDate(v){if(!v)return'____________';const m=String(v).match(/^(\d{4})
 function seq(p){const mins=MIN[p.dur]||MIN[45];let el=0;const out=[];PH.forEach((ph,i)=>{const x=p.ph[i],s=el,e=el+mins[i];el=e;out.push(`${s}–${e} د — ${ph[1]}: ${cp(x.t,70)}\nمتعلم: ${cp(x.l,50)}؛ استراتيجية: ${cp(x.s,35)}؛ سؤال: ${cp(x.q,55)}؛ دليل: ${cp(x.e,45)}`)});return{text:out.join('\n'),total:el,split:mins.join(' + ')}}
 /* ===== PDF / طباعة ===== */
 function closePv(){PV=null;const pv=document.getElementById('pv');pv.style.display='none';pv.innerHTML='';if(history.state&&history.state.z===2)history.replaceState({z:1},'');try{if(!document.getElementById('m').children.length)render()}catch(e){}}
-window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,0)}else if(typeof sn!=='undefined'&&sn){snPersist();sn=null;render();scrollTo(0,0)}else if(typeof df!=='undefined'&&df){dfPersist();df=null;render();scrollTo(0,0)}});
+window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,SYS.pop()||0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,SYS.pop()||0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,SYS.pop()||0)}else if(typeof sn!=='undefined'&&sn){snPersist();sn=null;render();scrollTo(0,SYS.pop()||0)}else if(typeof df!=='undefined'&&df){dfPersist();df=null;render();scrollTo(0,SYS.pop()||0)}});
 function showPrint(p){PV={n:'lesson-plan',w:()=>exportWord(p,'ret')};const mins=MIN[p.dur]||MIN[45],sq=seq(p);
  const ck=k=>`<tr><th>${OPTN[k]}</th><td colspan="3">${OPT[k].map(o=>((p.chk[k]||[]).includes(o)?'☑ ':'☐ ')+esc(o)).join(' &nbsp; ')}</td></tr>`;
  const nl=s=>esc(s).replace(/\n/g,'<br>');
@@ -207,7 +207,7 @@ function showPrint(p){PV={n:'lesson-plan',w:()=>exportWord(p,'ret')};const mins=
  <tr><th>دعم اللغة</th><td>${nl(p.lang)}</td></tr><tr><th>التدريس المتمايز</th><td>${nl(p.diff)}</td></tr><tr><th>الواجب المنزلي</th><td>${nl(p.hw)}</td></tr>
  <tr><th>الطلبة المستهدفون والدعم</th><td>${nl(p.support)}</td></tr><tr><th>ترتيب الجلوس</th><td>${OPT.seatingArrangement.map(o=>(p.seat===o?'☑ ':'☐ ')+esc(o)).join(' &nbsp; ')}</td></tr>
  <tr><th>التأمل الذاتي والخطوة التالية</th><td>${nl(p.refl)}<br>الخطوة التالية: ${nl(p.next)}</td></tr></table>`;
- $('#pv').style.display='block';scrollTo(0,0)}
+ $('#pv').style.display='block';$('#pv').scrollTop=0}
 /* ===== ZIP ===== */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
@@ -435,7 +435,7 @@ function specHtml(e){const en=e.lang==='en',t=TS[en?'en':'ar'];const LVX=LV.conc
  return exHead(e,t.spec)+`<p class="ins">${t.cellNote}</p><table class="spec"><tr><th>${t.specObj}</th>${cols.map(l=>`<th>${en?LVE[l]:l}</th>`).join('')}<th>${t.sum}</th></tr>${rows}<tr><th>${t.sum}</th>${ct.map(c=>`<td><b>${c.n} (${fmtN(c.m)})</b></td>`).join('')}<td><b>${gn} (${fmtN(gm)})</b></td></tr></table>`+
  `<h3>${t.byType}</h3><table><tr><th>${t.type}</th><th>${t.cnt}</th><th>${t.marks}</th></tr>${e.sections.map(s=>`<tr><th>${esc(s.title)}</th><td>${s.items.length}</td><td>${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))}</td></tr>`).join('')}</table>`}
 function showExam(kind){PV={n:'exam-'+kind,w:()=>exWord(kind,'ret')};const e=ex,body=kind==='paper'?paperHtml(e,false):kind==='key'?paperHtml(e,true):specHtml(e);
- $('#pv').innerHTML=`${docBar()}<div class="xp" dir="${e.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+ $('#pv').innerHTML=`${docBar()}<div class="xp" dir="${e.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';$('#pv').scrollTop=0}
 /* ===== ذكاء اصطناعي للاختبارات ===== */
 function exCounts(){return Object.assign({},ex.cnt,{diff:ex.diff||'متوسط'})}
 function exPrompt(e,c){const en=e.lang==='en';return exPrompt0(e,c)+(en?`
@@ -601,7 +601,7 @@ function showRem(kind){PV={n:'remedial-'+kind,w:()=>remWord(kind)};const r=rm;le
  else if(kind==='ws_key')body=WLV.map(l=>rWsHtml(r,l,true)).join('');
  else if(kind==='ws_all')body=WLV.map(l=>rWsHtml(r,l,false)).join('');
  else body=rWsHtml(r,WLV.find(l=>'ws_'+l[0]===kind),false);
- $('#pv').innerHTML=`${docBar()}<div class="xp" dir="${r.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+ $('#pv').innerHTML=`${docBar()}<div class="xp" dir="${r.lang==='en'?'ltr':'rtl'}">${body}</div>`;$('#pv').style.display='block';$('#pv').scrollTop=0}
 /* الذكاء الاصطناعي */
 function rmPrompt(r){const en=r.lang==='en',n=parseInt(r.n)||6,wk=parseInt(r.weeks)||3;
  const ws=k=>`{"title":"${en?'worksheet title':'عنوان ورقة العمل'}","instr":"${en?'short student instructions (up to 120 chars)':'تعليمات قصيرة للطالب (حتى 120 حرفاً)'}","items":[{"q":"${en?'question text':'نص السؤال'}","a":"${en?'correct answer / model answer':'الإجابة الصحيحة'}","hint":"${en?'short hint (support level only, else empty)':'تلميح قصير (للمستوى الداعم فقط وإلا اتركه فارغاً)'}"}]}`;
@@ -785,6 +785,7 @@ async function remWord(kind){rmPersist();return docxFile(remBody(kind),rm.lang!=
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset||(b.dataset.xw==null&&b.dataset.xwd==null))return;const k=b.dataset.xw||b.dataset.xwd;try{await exWord(k,b.dataset.xwd!=null)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}});
 
 /* ===== إخراج المستندات: معاينة + حفظ Word + حفظ PDF + طباعة ===== */
+var SYS=[],LY=0;addEventListener('scroll',()=>{if(document.getElementById('pv').style.display!=='block')LY=scrollY},{passive:true});const _ps=history.pushState.bind(history);history.pushState=function(st,t,u){if(st&&st.z===1)SYS.push(LY);return _ps(st,t,u)};
 let PV=null;
 const isTouch=()=>/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function askSave(file){return new Promise(res=>{const m=document.createElement('div');m.className='bx';
@@ -889,7 +890,7 @@ function senHtml(r,key){const e=senBuild(r),en=e.lang==='en',t=Object.assign({},
 function senCss(r){const f=parseFloat(r.fs)||18,l=parseFloat(r.lh)||1.9,P='#pv .xp.sen ';const R=(sel,css)=>P+sel+'{'+css.replace(/;/g,'!important;')+'}';
  return '<style>'+R('','font-size:'+f+'px;line-height:'+l)+R('.q','margin:'+Math.round(f*.8)+'px 0;font-size:'+f+'px')+R('.q *','line-height:'+l)+R('.op.one','display:block;column-count:1;columns:auto')+R('.op.one span','display:block;width:auto;max-width:100%;float:none;margin:5px 0')+R('.ln','height:'+Math.round(f*1.9)+'px')+R('.mk','font-size:'+(f*.8)+'px')+R('.an','font-size:'+(f*.85)+'px')+R('.sec h3','font-size:'+(f*1.1)+'px')+R('.hd td','font-size:'+(f*.75)+'px')+R('.ins','font-size:'+(f*.8)+'px')+R('.ps','font-size:'+(f*.95)+'px')+'</style>'}
 function senWrap(r,kind){const en=r.ex&&r.ex.lang==='en';return `<div class="xp sen" dir="${en?'ltr':'rtl'}" style="--fs:${parseFloat(r.fs)||18}px;--lh:${parseFloat(r.lh)||1.9}">${senCss(r)}${senHtml(r,kind==='key')}</div>`}
-function showSen(kind){PV={n:'adapted-'+kind,w:()=>senWord(kind)};$('#pv').innerHTML=docBar()+senWrap(sn,kind);$('#pv').style.display='block';scrollTo(0,0)}
+function showSen(kind){PV={n:'adapted-'+kind,w:()=>senWord(kind)};$('#pv').innerHTML=docBar()+senWrap(sn,kind);$('#pv').style.display='block';$('#pv').scrollTop=0}
 async function senWord(kind){snPersist();DXS=Math.min(1.8,(parseFloat(sn.fs)||18)/14);try{return await docxFile(senHtml(sn,kind==='key'),sn.ex.lang!=='en','adapted-'+kind+'-'+(sn.ex.date||'')+'.docx')}finally{DXS=1}}
 const sget=k=>sn[k]==null?'':sn[k];
 const sSel=(k,lab,opts)=>`<label class="l">${lab}</label><select data-s="${k}">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;return`<option value="${esc(v)}" ${String(sget(k))===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select>`;
@@ -1081,7 +1082,7 @@ const dMark={A:'□',B:'○',C:'△'};
 const dRows=s=>String(s||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
 function dHead(t,title){const d=df;return mHead(esc(d.school)||'____________________',d.lang==='en')+`<h2>${title}</h2><table class="hd"><tr><td>${esc(d.subject)||'—'}</td><td>${t.grade}: ${esc(d.grade)||'—'} ${d.section?'/ '+t.sec+' '+esc(d.section):''}</td><td>${t.track}: ${esc(d.track)||'—'}</td></tr>${d.lesson?`<tr><td colspan="3">${t.lesson}: ${esc(d.lesson)}</td></tr>`:''}</table>`}
 function dListHtml(){const t=DT[df.lang==='en'?'en':'ar'],C=dfCalc();
- return dHead(t,t.list)+DBN.map(b=>{const L=C.B.filter(x=>x.b===b);return `<div class="sec"><h3>${t.g[b]} (${L.length})</h3><table><tr><th style="width:8%">#</th><th>${t.nm}</th><th style="width:20%">${t.pc}</th></tr>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${f1(x.p)}%</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</table></div>`}).join('')}
+ return dHead(t,t.list)+DBN.map(b=>{const L=C.B.filter(x=>x.b===b);return `<div class="sec"><h3>${t.g[b]} (${L.length})</h3><table class="dl"><tr><th style="width:8%">#</th><th>${t.nm}</th><th style="width:20%">${t.pc}</th></tr>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${f1(x.p)}%</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</table></div>`}).join('')}
 function dWsHtml(b,key){const t=DT[df.lang==='en'?'en':'ar'],w=df.ws[b],en=df.lang==='en';
  return `<div class="wsp" style="page-break-after:always">${dHead(t,esc(w.title)||t.ws)}
  ${key?`<div class="ins"><b>${t.key} — ${t.g[b]}</b></div>`:`<table class="hd"><tr><td>${t.sn}: ______________________</td><td>${t.cl}: ________</td><td>${t.dt}: ________ <span style="float:${en?'right':'left'}">${dMark[b]}</span></td></tr></table>`}
@@ -1111,7 +1112,7 @@ function dReportHtml(){const t=DT[df.lang==='en'?'en':'ar'],C=dfCalc(),en=df.lan
  return h+`<table class="hd" style="margin-top:24px"><tr><td>${t.sg1}: ____________________<br>${t.sig}: ____________</td><td>${t.sg2}: ____________________<br>${t.sig}: ____________</td></tr></table>`}
 function dBody(k){if(k==='list')return dListHtml();if(k==='plan')return dPlanHtml();if(k==='report')return dReportHtml();if(k==='ws_all')return DBN.map(b=>dWsHtml(b,false)).join('');if(k==='ws_key')return DBN.map(b=>dWsHtml(b,true)).join('');return dWsHtml(k.slice(3),false)}
 async function dfWord(k){dfPersist();return docxFile(dBody(k),df.lang!=='en','differentiation-'+k+'-'+(df.date||'')+'.docx')}
-function showDf(k){dfPersist();PV={n:'differentiation-'+k,w:()=>dfWord(k)};$('#pv').innerHTML=`${docBar()}<div class="xp" dir="${df.lang==='en'?'ltr':'rtl'}">${dBody(k)}</div>`;$('#pv').style.display='block';scrollTo(0,0)}
+function showDf(k){dfPersist();PV={n:'differentiation-'+k,w:()=>dfWord(k)};$('#pv').innerHTML=`${docBar()}<div class="xp" dir="${df.lang==='en'?'ltr':'rtl'}">${dBody(k)}</div>`;$('#pv').style.display='block';$('#pv').scrollTop=0}
 /* ---- الذكاء الاصطناعي (Claude) ---- */
 function dfPrompt(d){const en=d.lang==='en',n=parseInt(d.n)||6,wk=parseInt(d.weeks)||3;
  const ws=()=>`{"title":"${en?'worksheet title':'عنوان ورقة العمل'}","instr":"${en?'short student instructions (up to 120 chars)':'تعليمات قصيرة للطالب (حتى 120 حرفاً)'}","items":[{"q":"${en?'question text':'نص السؤال'}","a":"${en?'correct / model answer':'الإجابة الصحيحة أو النموذجية'}","hint":"${en?'short hint, may be empty':'تلميح قصير أو فارغ'}"}]}`;
