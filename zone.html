@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=39"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=41"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -36,7 +36,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v39</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v41</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -888,16 +888,21 @@ function senPrompt(r){const e=r.ex,en=e.lang==='en';const secs=e.sections.map((s
  const lang=en?'English':'العربية';
  return en?`You are a special-education teacher adapting a school exam for students with additional needs.\nSimplify ONLY the wording of the questions below: shorter sentences, simpler common words, clear single-step instructions. Do NOT change the concept tested, the correct answers, the options order, the marks or the number of questions. Keep chemical formulas, numbers and symbols exactly as they are. Language of the output: ${lang}.\nReturn ONLY one valid JSON block with exactly this structure (same types, same order):\n{"sections":[{"type":"mcq|tf|fill|short|why|essay|read|write","passage":"(only for read)","items":[{"q":"...","o":["..","..","..",".."],"a":"(mcq: index 0-3; tf: صح or خطأ; others: model answer)","fix":"(tf only)","m":1,"lv":"..","obj":".."}]}]}\nDo not add names of students.\n\nEXAM:\n${JSON.stringify({sections:secs})}`
  :`أنت معلم متخصص في تكييف الاختبارات لأصحاب الهمم.\nبسّط صياغة الأسئلة الآتية فقط: جمل أقصر، كلمات أبسط وشائعة، تعليمات واضحة بخطوة واحدة. لا تغيّر المفهوم المقيس ولا الإجابات الصحيحة ولا ترتيب الخيارات ولا الدرجات ولا عدد الأسئلة. أبقِ الصيغ الكيميائية والأرقام والرموز كما هي. لغة الناتج: ${lang}.\nأعد كتلة JSON واحدة صحيحة فقط بهذه البنية (الأنواع والترتيب نفسهما):\n{"sections":[{"type":"mcq|tf|fill|short|why|essay|read|write","passage":"(لنوع read فقط)","items":[{"q":"...","o":["..","..","..",".."],"a":"(mcq: رقم 0-3؛ tf: صح أو خطأ؛ غيرها: الإجابة النموذجية)","fix":"(tf فقط)","m":1,"lv":"..","obj":".."}]}]}\nلا تضف أسماء طلبة.\n\nالاختبار:\n${JSON.stringify({sections:secs})}`}
-function senPaste(){const m=document.createElement('div');m.className='bx';m.innerHTML=`<div><h2>📥 لصق رد الذكاء الاصطناعي</h2><p class="mu">الصق الرد كاملاً (كتلة JSON). ستُستبدل أسئلة هذه النسخة المكيَّفة بالصياغة المبسّطة، والاختبار الأصلي لا يتغير.</p><textarea id="spt" style="min-height:200px" placeholder="الصق هنا"></textarea><button class="btn" id="sok">تطبيق التبسيط</button><button class="btn g" style="width:100%;margin-top:6px" data-sclose>إغلاق</button></div>`;
+function senRepair(t){for(let end=t.length;end>0;){const k=t.lastIndexOf('}',end-1);if(k<0)return null;const c=t.slice(0,k+1);let st=[],ins=0,es=0;for(const ch of c){if(ins){if(es)es=0;else if(ch==='\\')es=1;else if(ch==='"')ins=0;continue}if(ch==='"')ins=1;else if(ch==='{'||ch==='[')st.push(ch);else if(ch==='}'||ch===']')st.pop()}
+ if(!ins){try{return JSON.parse(c+st.reverse().map(x=>x==='{'?'}':']').join(''))}catch(e){}}end=k}return null}
+function senPaste(){const m=document.createElement('div');m.className='bx';m.innerHTML=`<div><h2>📥 لصق رد الذكاء الاصطناعي</h2><p class="mu">الصق الرد كاملاً (كتلة JSON). ستُستبدل أسئلة هذه النسخة المكيَّفة بالصياغة المبسّطة، والاختبار الأصلي لا يتغير.</p><textarea id="spt" style="min-height:200px" placeholder="الصق هنا"></textarea><button class="btn g" id="scb" style="width:100%;margin-bottom:6px">📋 لصق من الحافظة مباشرة</button><button class="btn" id="sok">تطبيق التبسيط</button><button class="btn g" style="width:100%;margin-top:6px" data-sclose>إغلاق</button></div>`;
  m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.sclose!=null))m.remove()};document.body.appendChild(m);
+ m.querySelector('#scb').onclick=async()=>{try{m.querySelector('#spt').value=await navigator.clipboard.readText()}catch(e){alert('تعذّر القراءة من الحافظة، الصق يدوياً في المربع.')}};
  m.querySelector('#sok').onclick=()=>{const t=m.querySelector('#spt').value,a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(a<0||b<a){alert('لم أجد بيانات JSON في النص. تأكد من لصق الرد كاملاً.');return}
-  let j;try{j=JSON.parse(t.slice(a,b+1))}catch(er){alert('الرد غير مكتمل أو فيه خطأ في الصيغة. اطلب من الذكاء الاصطناعي: «أعد الرد JSON صحيحاً فقط».');return}
+  let j,salv=0;try{j=JSON.parse(t.slice(a,b+1))}catch(er){j=senRepair(t.slice(a));salv=1}
+  if(!j){alert('الرد غير مكتمل أو فيه خطأ في الصيغة. اطلب من الذكاء الاصطناعي: «أعد الرد JSON صحيحاً فقط».');return}
   const tmp={lang:sn.ex.lang,sections:[]},n=exApply(j,tmp);if(!n){alert('لم أتعرف على أسئلة في الرد.');return}
+  if(salv){sn.ex.sections.forEach((os,si)=>{const ns=tmp.sections[si];if(!ns)tmp.sections.push(os);else if(ns.items.length<os.items.length)ns.items=ns.items.concat(os.items.slice(ns.items.length))});alert('تنبيه: الرد وصل ناقصاً (انقطع عند النسخ). طُبّق التبسيط على الأسئلة التي وصلت كاملة، وبقيت الباقية بصياغتها الأصلية. يمكنك إعادة المحاولة بنسخ الرد كاملاً.')}
   sn.ex.sections=tmp.sections;sn.inc={};snPersist();m.remove();render();alert('تم تطبيق التبسيط على '+n+' سؤالاً. راجع النسخة بالمعاينة.')}}
 function vSen(){const exs=exams.slice().sort((a,b)=>b.ts-a.ts),e=sn.ex;
  let h=`<button class="btn g" data-sback>← رجوع</button><div class="card"><h2>① الاختبار المصدر</h2>`+(exs.length?`<label class="l">اختر اختباراً محفوظاً</label><select data-s="exId"><option value="">— اختر —</option>${exs.map(p=>`<option value="${p.id}" ${sn.exId===p.id?'selected':''}>${esc(p.title||p.unit||p.subject||'اختبار')} — ${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''}</option>`).join('')}</select>`:'<p class="mu">لا توجد اختبارات محفوظة. أنشئ اختباراً من تبويب «الاختبارات» أولاً.</p>')+`<p class="mu">يُنسخ الاختبار إلى هذه النسخة، فتعديلاتك هنا لا تغيّر الاختبار الأصلي. لا تُكتب أسماء الطلبة ولا نوع الحالة على الورقة.</p></div>`;
  if(!e)return h;
- h+=`<div class="card"><h2>② نمط الدعم</h2>${sSel('preset','اختر نمطاً جاهزاً (يضبط الخيارات تلقائياً ثم تعدّل ما تشاء)',Object.keys(SPRE).map(k=>[k,SPRE[k][0]]))}</div>
+ h+=`<div class="card"><h2>② نمط الدعم</h2><p class="mu">اختر نمطاً واحداً أو أكثر (تُدمج إعداداتها تلقائياً)، ثم عدّل ما تشاء في الأسفل.</p>${Object.keys(SPRE).filter(k=>k!=='custom').map(k=>`<label class="l" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-spre="${k}" ${(sn.presets||[]).includes(k)?'checked':''} style="width:auto"> ${SPRE[k][0]}</label>`).join('')}</div>
  <div class="card"><h2>③ شكل الورقة</h2>
  <div class="row"><div>${sSel('fs','حجم الخط',[['16','16'],['18','18'],['20','20'],['24','24 (كبير)'],['28','28 (كبير جداً)']])}</div><div>${sSel('lh','تباعد الأسطر',[['1.6','عادي'],['1.9','واسع'],['2.2','أوسع']])}</div></div>
  <div class="row"><div>${sSel('one','خيارات الأسئلة',[['1','كل خيار في سطر'],['0','عمودان']])}</div><div>${sSel('opt3','عدد الخيارات',[['0','كما هي (4)'],['1','3 خيارات (حذف خيار خاطئ)']])}</div></div>
@@ -914,8 +919,13 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(!sn)r
  if(d.sacc){sn.acc=[...document.querySelectorAll('input[data-sacc]:checked')].map(x=>x.dataset.sacc);return}
  if(d.sq){sn.inc[d.sq]=t.checked;return}
  if(d.s==='exId'){const p=exams.find(x=>x.id===t.value);if(p){sn.exId=p.id;sn.ex=JSON.parse(JSON.stringify(p));sn.inc={}}else{sn.exId='';sn.ex=null}rmR();return}
+ if(d.spre){sn.presets=[...document.querySelectorAll('input[data-spre]:checked')].map(x=>x.dataset.spre);senMerge();rmR();return}
  if(d.s==='preset'){sn.preset=t.value;const p=SPRE[t.value][1];Object.keys(p).forEach(k=>{sn[k]=p[k]});rmR();return}
  if(d.s){sn[d.s]=t.value}});
+function senMerge(){const P=(sn.presets||[]).map(k=>SPRE[k][1]);if(!P.length){sn.preset='custom';return}
+ const mx=k=>String(Math.max(...P.map(p=>parseFloat(p[k])||0))),any=k=>P.some(p=>p[k]==='1')?'1':'0',pe=P.map(p=>parseInt(p.per)||0).filter(x=>x);
+ sn.preset=sn.presets.length===1?sn.presets[0]:'custom';sn.fs=mx('fs');sn.lh=mx('lh');sn.one=any('one');sn.opt3=any('opt3');sn.lines=mx('lines');sn.extra=mx('extra');sn.per=pe.length?String(Math.min(...pe)):'0';
+ sn.acc=[...new Set(P.flatMap(p=>p.acc||[]))]}
 function rmR(){const y=scrollY;render();scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='rem')return;const d=b.dataset;
  if(d.snew!=null){sn=blankSen();history.pushState({z:1},'');render();scrollTo(0,0)}
