@@ -1,55 +1,73 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دليل البدء – كنترول</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دليل مدرستي · Madrasati Guide</title>
 <style>
-:root{--b:#a01f34;--bg:#f7f4f1;--c:#fff;--t:#222;--m:#666}
-@media(prefers-color-scheme:dark){:root{--bg:#161214;--c:#221c1f;--t:#eee;--m:#aaa}}
-body{margin:0;background:var(--bg);color:var(--t);font:16px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-header{background:var(--b);color:#fff;padding:28px 16px;text-align:center}
-header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.9}
-main{max-width:720px;margin:0 auto;padding:16px}
-.s{background:var(--c);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}
-.s h2{margin:0 0 8px;font-size:18px;color:var(--b)}
-.n{display:inline-block;background:var(--b);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-left:8px;font-size:15px}
-ul,ol{margin:6px 0;padding-inline-start:22px}.m{color:var(--m);font-size:14px}
-.btn{display:block;background:var(--b);color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin:16px 0}
+:root{--b:#a01f34;--bg:#f7f4f1;--c:#fff;--t:#222;--m:#666;--l:#e6dfda;--soft:#fbeef0}
+@media(prefers-color-scheme:dark){:root{--bg:#161214;--c:#221c1f;--t:#eee;--m:#aaa;--l:#3a3034;--soft:#2c1d21}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.85 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--b);color:#fff;padding:22px 16px 18px;text-align:center;position:relative}
+header h1{margin:0 0 4px;font-size:25px}header p{margin:0;opacity:.92;font-size:15px}
+#lg{position:absolute;top:12px;inset-inline-start:12px;background:#ffffff26;color:#fff;border:1px solid #ffffff66;border-radius:10px;padding:7px 14px;font:700 15px system-ui;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.chips a{background:var(--c);border:1px solid var(--l);color:var(--t);text-decoration:none;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.intro{background:var(--soft);border-radius:14px;padding:14px 16px;margin:10px 0}
+details.s{background:var(--c);border-radius:14px;margin:10px 0;box-shadow:0 1px 4px #0002;overflow:hidden}
+details.s>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:17px;color:var(--b);display:flex;gap:10px;align-items:center}
+details.s>summary::-webkit-details-marker{display:none}
+details.s>summary::after{content:"＋";margin-inline-start:auto;font-weight:400;color:var(--m)}
+details.s[open]>summary::after{content:"－"}
+.bd{padding:0 16px 14px}
+.bd h3{margin:14px 0 4px;font-size:15.5px}
+.bd p{margin:6px 0}
+.bd ul,.bd ol{margin:6px 0;padding-inline-start:22px}.bd li{margin:3px 0}
+.tip{background:var(--soft);border-inline-start:4px solid var(--b);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+.m{color:var(--m);font-size:14px}
+.btn{display:block;background:var(--b);color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin:18px 0}
+kbd{background:var(--l);border-radius:6px;padding:1px 7px;font:inherit;font-size:14px}
 </style></head><body>
-<header><h1>كنترول</h1><p>تطبيق إدارة الاختبارات لأي مدرسة – يعمل على جهازك بدون حسابات</p></header>
-<main>
-<div class="s"><h2>ما هو كنترول؟</h2>
-<p>تطبيق لتنظيم الاختبارات: القاعات وكشوف الطلبة، الغياب والمراقبة، تقارير اليوم والتقرير الشامل، اللجان ونموذج الجاهزية. بياناتك تُحفظ <b>على جهازك فقط</b>، فلا يُطلب منك تسجيل دخول ولا يراها أحد غيرك.</p></div>
-
-<div class="s"><h2><span class="n">1</span>أضفه إلى الشاشة الرئيسية</h2>
-<ol><li><b>آيفون:</b> افتح الرابط في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li>
-<li><b>أندرويد:</b> افتحه في Chrome، اضغط ⋮ ثم «تثبيت التطبيق».</li></ol>
-<p class="m">بعدها يفتح كتطبيق مستقل ويعمل بدون إنترنت.</p></div>
-
-<div class="s"><h2><span class="n">2</span>إعداد مدرستك</h2>
-<p>عند أول فتح تظهر شاشة الإعداد. أدخل:</p>
-<ul><li>اسم المدرسة والحلقة والنوع والعام والفصل.</li><li>اسم المدير ورئيس الكنترول (اختياري، يظهران في التقارير).</li><li>الصفوف والمسارات، وفترات الاختبار، وقاعات المدرسة.</li><li>الشعار (صورة من جهازك، اختياري).</li></ul>
-<p class="m">كل شيء قابل للتعديل لاحقاً من ⚙️ ← إعداد المدرسة.</p></div>
-
-<div class="s"><h2><span class="n">3</span>استيراد الطلاب والجدول</h2>
-<ul><li>من شاشة الإعداد اختر «استيراد الطلاب»، ويمكنك تنزيل <b>ملف نموذجي</b> وتعبئته.</li>
-<li>يقبل ملفات CSV وExcel (Excel يحتاج اتصالاً بالإنترنت لمرة الاستيراد فقط).</li>
-<li>الأعمدة: الرقم، الاسم، الصف، المسار، الشعبة/القاعة.</li>
-<li>استورد جدول الاختبارات بنفس الطريقة (التاريخ، الصف، المسار، المادة).</li></ul></div>
-
-<div class="s"><h2><span class="n">4</span>الاستخدام اليومي</h2>
-<ul><li>سجّل الغياب لكل قاعة وأرفق صورة ورقة الغياب.</li><li>أنشئ تقرير اليوم والتقرير الشامل كملف PDF وشاركه عبر واتساب أو البريد.</li>
-<li>من «اللجان» و«نموذج الجاهزية» أضف القوالب الجاهزة ثم عدّلها بأسماء مدرستك.</li>
-<li>ارفع مخطط القاعات كصورة، واستبدله أو احذفه متى تغيّر.</li></ul></div>
-
-<div class="s"><h2><span class="n">5</span>النسخ الاحتياطي (مهم)</h2>
-<p>بياناتك على جهازك فقط، فإذا حُذف التطبيق أو فُقد الجهاز تضيع. لذلك:</p>
-<ul><li>من ⚙️ اختر «حفظ نسخة كاملة» بعد كل يوم اختبار أو أسبوعياً على الأقل، واحفظ الملف في «الملفات» أو أرسله لنفسك.</li>
-<li>للاستعادة: ⚙️ ← «استعادة نسخة» واختر الملف.</li>
-<li>للانتقال إلى جهاز آخر: احفظ نسخة كاملة، ثم استعدها في الجهاز الجديد.</li></ul></div>
-
-<div class="s"><h2><span class="n">6</span>الفصل الدراسي الجديد</h2>
-<ol><li>⚙️ ← «حفظ نسخة أرشيف الفصل (كاملة)» واحتفظ بالملف.</li>
-<li>غيّر بيانات المدرسة (الفصل والفترات والقاعات) واستورد الطلاب بخيار «استبدال القائمة».</li>
-<li>⚙️ ← «بدء فصل جديد» لمسح بيانات الفصل السابق.</li></ol></div>
-
-<div class="s"><h2>ملاحظات</h2>
-<ul><li>الأرقام تظهر بالإنجليزية (0-9).</li><li>لا تشارك التطبيق نفسه بين المدارس: كل مدرسة تفتح الرابط وتنشئ نسختها، والمشاركة تتم بالتقارير والملفات.</li><li>لا تحذف التطبيق من الشاشة قبل حفظ نسخة احتياطية.</li></ul></div>
-<a class="btn" href="./">فتح التطبيق</a>
-</main></body></html>
+<header><button id="lg" type="button">EN</button><h1 id="h1"></h1><p id="hp"></p></header>
+<main><div class="chips" id="chips"></div><div class="intro" id="intro"></div><div id="secs"></div><a class="btn" id="open" href="home.html"></a><p class="m" id="ver" style="text-align:center"></p></main>
+<script>
+const D={
+ar:{h1:'دليل مدرستي',hp:'خطوات قصيرة لكل ما تحتاجه',open:'فتح مدرستي',
+intro:'<b>مدرستي</b> تطبيق على جهازك: لا حسابات ولا خوادم ولا سحابة. كل ما تدخله يبقى على هذا الجهاز، وما تحتاج مشاركته تحفظه كملف Word أو PDF وترسله بنفسك. لكل زر وصف يظهر بالضغط على عنوان القسم أدناه.',
+S:[
+['start','🚀','البدء السريع',`<h3>إضافته إلى الشاشة الرئيسية</h3><ul><li><b>آيفون:</b> افتح الرابط في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> افتحه في Chrome ← ⋮ ← «تثبيت التطبيق».</li></ul><p class="m">بعدها يفتح كتطبيق مستقل ويعمل دون إنترنت (الذكاء الاصطناعي وحده يحتاج Claude في تطبيقه).</p><h3>تبديل اللغة</h3><p>زر <kbd>EN</kbd> / <kbd>ع</kbd> في أعلى كل صفحة يبدّل الواجهة كلها بين العربية والإنجليزية، وتبقى اللغة المختارة في كل أجزاء التطبيق.</p><h3>نسخة احتياطية</h3><p>من الصفحة الرئيسية: <kbd>💾 حفظ نسخة احتياطية</kbd> يحفظ بياناتك في ملف، و<kbd>📂 استرجاع نسخة</kbd> يعيدها (مفيد عند تغيير الجهاز).</p><div class="tip">لأن البيانات على جهازك فقط، احفظ نسخة احتياطية من حين لآخر، ولا تحذف التطبيق قبل ذلك.</div>`],
+['home','🏠','الصفحة الرئيسية',`<ul><li>الساعة والتاريخ الهجري والميلادي، وعدّاد للموعد القادم في الأجندة.</li><li>بطاقات للجداول وللمختبر اليوم.</li><li>أزرار فتح <b>كنترول</b> و<b>عالم مدرستي</b> و<b>my zone</b>.</li><li>القائمة السفلية: الرئيسية، الأجندة، الجداول، عالمي، مختبري.</li></ul>`],
+['zone','🎓','my zone: مساحة المعلم',`<p>أربعة تبويبات: <b>التحضير، الاختبارات، العلاجية والهمم، التمايز</b>. القاعدة واحدة في كلها: تملأ بياناتك ← (اختيارياً) تطلب المحتوى من Claude ← تعاين ← تحفظ Word أو PDF.</p><h3>خطوة الذكاء الاصطناعي (Claude)</h3><ol><li>اضغط زر نسخ الطلب، فيُنسخ نص جاهز مبني على بياناتك.</li><li>افتح Claude والصق الطلب، ثم انسخ الرد كاملاً.</li><li>ارجع إلى التطبيق والصق الرد، فتُملأ الحقول تلقائياً.</li></ol><p class="m">أسماء الطلبة ودرجاتهم لا تدخل في هذا الطلب أبداً.</p><h3>حفظ الملفات</h3><ul><li><kbd>👁️ معاينة</kbd> لترى الورقة قبل الحفظ، و<kbd>💾 Word</kbd> أو <kbd>💾 PDF</kbd> لحفظ الملف مباشرة.</li><li>تظهر شاشة «الملف جاهز»: اختر «حفظ / مشاركة» لتضعه في «الملفات» أو ترسله بواتساب أو تيليجرام.</li><li>الرجوع من المعاينة يعيدك إلى مكانك دون فقدان ما كتبت.</li></ul>`],
+['plan','📝','التحضير: خطة الدرس',`<ul><li>اضغط <kbd>➕ خطة جديدة</kbd>، وأدخل المادة والصف والمسار والشعبة والتاريخ وعنوان الدرس.</li><li>اختر الخيارات من القوائم الجاهزة (استراتيجيات، تقويم، ...) أو اطلب المحتوى من Claude.</li><li>صدّر الخطة بقالب وزارة التربية (Word) أو PDF.</li><li>خططك تُحفظ في القائمة: افتح أو انسخ (لتغيّر التاريخ فقط) أو احذف.</li></ul><div class="tip">زر «نسخ» يوفر عليك إعادة كتابة خطة تكررها كل أسبوع.</div>`],
+['test','📄','الاختبارات',`<ul><li>أدخل بيانات الاختبار، ثم أضف <b>أقساماً</b> بأنواع الأسئلة (اختيار من متعدد، صح وخطأ، مقالي، ...)، أو اطلب الأسئلة من Claude.</li><li>تحصل على: <b>ورقة الاختبار</b> و<b>نموذج الإجابة</b> و<b>جدول المواصفات</b>.</li><li>اسم المدرسة يُحفظ مرة واحدة ويظهر في ترويسة كل اختبار.</li><li>الاختبار يمكن أن يكون بالعربية أو الإنجليزية.</li></ul>`],
+['rem','🤝','العلاجية وأوراق العمل المتمايزة',`<ul><li>اضغط <kbd>➕ خطة علاجية جديدة</kbd> واكتب المهارة الضعيفة.</li><li>يُنتج التطبيق خطة علاجية وثلاث أوراق عمل: <b>داعم / متوسط / متقدم</b> مع نموذج الإجابة.</li><li>لغة الخطة وأوراق العمل تُختار من الحقل المخصص (عربي أو إنجليزي).</li></ul>`],
+['sen','♿','الهمم: تكييف الاختبار',`<p>تحوّل اختباراً محفوظاً إلى نسخة مناسبة لأصحاب الهمم.</p><ol><li>افتح اختباراً من تبويب «الاختبارات» واضغط في آخر الصفحة <kbd>♿ تكييف هذا الاختبار لأصحاب الهمم</kbd> (أو ابدأ من قسم الهمم في العلاجية).</li><li>اختر نوع الدعم (يمكن أكثر من نوع): يُضبط الخط والتباعد والصياغة تلقائياً.</li><li>احفظ <b>ورقة الطالب المكيَّفة</b> و<b>نموذج الإجابة</b> بصيغة Word أو PDF.</li></ol><div class="tip">لا يُكتب اسم الطالب ولا نوع حالته على الورقة، والاختبار الأصلي لا يتغير.</div><h3>إحالة طالب لمختص الهمم</h3><p>في «التمايز» قسم الخطة العلاجية: اضغط <kbd>🤝 نموذج إحالة لمختص الهمم</kbd>. يجمع النموذج الطلاب الذين لم يتحسنوا (مع درجاتهم) ومجالات الصعوبة وما طُبّق من دعم، ثم تحفظه Word أو PDF وترسله لمختص الهمم مباشرة، دون روابط.</p>`],
+['dif','📊','التمايز وقياس الأثر',`<p>دورة كاملة: درجات ← تصنيف ← أوراق عمل ← متابعة ← أثر ← تقرير.</p><ol><li><b>الدرجات:</b> الصق جدولاً من Excel أو اختر ملف Excel/CSV. إن كان فيه أوراق أو أعمدة كثيرة تظهر نافذة لاختيار الشعبة والعمود، ويُضبط سقف الدرجة تلقائياً.</li><li><b>التصنيف:</b> A (إثراء) وB (تدريب على المسار) وC (دعم تأسيسي) حسب حدودك (الافتراضي 80 و70).</li><li><b>أوراق العمل:</b> اطلبها من Claude لكل مجموعة، أو اكتبها.</li><li><b>المتابعة والأثر:</b> أدخل درجات اختبار المتابعة ثم الاختبار النهائي، فيظهر من تحسّن ومن تراجع ومن يحتاج دعماً.</li><li><b>المخرجات:</b> قوائم المجموعات، أوراق العمل، نماذج الإجابة، الخطة العلاجية، التقرير النهائي، بصيغة Word أو PDF.</li></ol><div class="tip">في كل مرحلة استورد من الورقة نفسها حتى تتطابق الأسماء. الأسماء والدرجات تبقى على جهازك.</div>`],
+['lab','🧪','مختبري',`<ul><li>من تبويب «مختبري» في الصفحة الرئيسية: استورد نسخة من تطبيق مختبري المستقل مرة، ويُحدَّث بعدها بالاستيراد نفسه.</li><li>تظهر حصص مختبر اليوم في الصفحة الرئيسية تلقائياً.</li></ul>`],
+['ag','📅','الأجندة والجداول',`<ul><li><b>الأجندة:</b> أضف موعداً (عنوان، من، إلى، نوع) أو الصق قائمة. الموعد القادم يظهر بعدّاد في الرئيسية.</li><li><b>الجداول:</b> اختر الجدول، أضف الصفوف، واضغط <kbd>📤 مشاركة الجدول</kbd> لإرساله.</li></ul>`],
+['ctl','🧮','كنترول',`<p>تطبيق إدارة الاختبارات (القاعات، الكشوف، الغياب، التقارير). يعمل <b>بالعربية فقط</b> ويحفظ بياناته على جهازك.</p>`],
+['faq','❓','أسئلة سريعة',`<h3>اختفت بياناتي</h3><p>البيانات في متصفح هذا الجهاز. إن حُذف التطبيق أو بيانات Safari ضاعت، فاستعد من آخر نسخة احتياطية.</p><h3>الملف لا يُحفظ</h3><p>اضغط «حفظ / مشاركة» في شاشة «الملف جاهز» ثم اختر «حفظ في الملفات».</p><h3>الصفحة قديمة بعد تحديث</h3><p>أغلق التطبيق تماماً وافتحه مجدداً، ورقم النسخة يظهر أعلى الصفحة وأسفل الرئيسية.</p><h3>كيف أنقل عملي لزميل؟</h3><p>احفظ الملف (Word أو PDF) وأرسله. التطبيق لا يرسل شيئاً بنفسه.</p>`]
+]},
+en:{h1:'Madrasati Guide',hp:'Short steps for everything you need',open:'Open Madrasati',
+intro:'<b>Madrasati</b> runs on your own device: no accounts, no servers, no cloud. Everything you enter stays on this device, and whatever you need to share you save as a Word or PDF file and send yourself. Tap a section title below to see the steps.',
+S:[
+['start','🚀','Quick start',`<h3>Add it to your Home Screen</h3><ul><li><b>iPhone:</b> open the link in Safari → Share → “Add to Home Screen”.</li><li><b>Android:</b> open in Chrome → ⋮ → “Install app”.</li></ul><p class="m">It then opens as its own app and works offline (only the AI step needs Claude in its own app).</p><h3>Switching language</h3><p>The <kbd>EN</kbd> / <kbd>ع</kbd> button at the top of every page switches the whole interface between Arabic and English, in every part of the app.</p><h3>Backup</h3><p>On the Home page: <kbd>💾 Save backup</kbd> saves your data to a file and <kbd>📂 Restore</kbd> brings it back (useful when changing devices).</p><div class="tip">Because data lives only on your device, save a backup from time to time and do not delete the app before doing so.</div>`],
+['home','🏠','Home page',`<ul><li>Clock, Hijri and Gregorian dates, and a countdown to the next agenda event.</li><li>Cards for schedules and today's lab sessions.</li><li>Buttons to open <b>Control</b>, <b>Madrasati World</b> and <b>my zone</b>.</li><li>Bottom bar: Home, Agenda, Schedules, World, My Lab.</li></ul>`],
+['zone','🎓','my zone: the teacher space',`<p>Four tabs: <b>Planning, Exams, Remedial &amp; SEN, Differentiation</b>. The pattern is the same everywhere: fill in your details → (optionally) get content from Claude → preview → save as Word or PDF.</p><h3>The AI step (Claude)</h3><ol><li>Tap the copy-prompt button: a ready text built from your details is copied.</li><li>Open Claude, paste it, then copy the full reply.</li><li>Return to the app and paste the reply: the fields fill in automatically.</li></ol><p class="m">Student names and scores are never included in this prompt.</p><h3>Saving files</h3><ul><li><kbd>👁️ Preview</kbd> to see the sheet first, <kbd>💾 Word</kbd> or <kbd>💾 PDF</kbd> to save the file directly.</li><li>A “File ready” screen appears: choose “Save / Share” to put it in Files or send it via WhatsApp or Telegram.</li><li>Going back from a preview returns you to where you were, nothing you typed is lost.</li></ul>`],
+['plan','📝','Planning: lesson plan',`<ul><li>Tap <kbd>➕ New plan</kbd> and enter subject, grade, track, section, date and lesson title.</li><li>Pick options from the ready lists (strategies, assessment, …) or ask Claude for the content.</li><li>Export the plan in the Ministry of Education template (Word) or as PDF.</li><li>Saved plans appear in the list: open, copy (just change the date) or delete.</li></ul><div class="tip">“Copy” saves you rewriting a plan you repeat every week.</div>`],
+['test','📄','Exams',`<ul><li>Enter the exam details, then add <b>sections</b> by question type (multiple choice, true/false, essay, …), or ask Claude for the questions.</li><li>You get the <b>exam paper</b>, the <b>answer key</b> and the <b>test specification table</b>.</li><li>The school name is saved once and appears in every exam header.</li><li>An exam can be in Arabic or English.</li></ul>`],
+['rem','🤝','Remedial plans &amp; differentiated worksheets',`<ul><li>Tap <kbd>➕ New remedial plan</kbd> and write the weak skill.</li><li>The app produces a remedial plan and three worksheets: <b>Support / Core / Extension</b>, with an answer key.</li><li>The plan and worksheet language is chosen in its own field (Arabic or English).</li></ul>`],
+['sen','♿','SEN: adapting an exam',`<p>Turns a saved exam into a version suited to students with special educational needs.</p><ol><li>Open an exam from the Exams tab and tap <kbd>♿ Adapt this exam for SEN</kbd> at the bottom (or start from the SEN section in Remedial).</li><li>Choose the type of support (more than one is allowed): font size, spacing and wording are set automatically.</li><li>Save the <b>adapted student paper</b> and the <b>answer key</b> as Word or PDF.</li></ol><div class="tip">The student's name and type of need are never written on the paper, and the original exam is not changed.</div><h3>Referring a student to the SEN specialist</h3><p>In “Differentiation”, the intervention-plan section: tap <kbd>🤝 Referral form for the SEN specialist</kbd>. It gathers the students who did not improve (with scores), the observed areas of difficulty and the support applied; save it as Word or PDF and send it straight to the SEN specialist, no links.</p>`],
+['dif','📊','Differentiation &amp; impact',`<p>A full cycle: scores → grouping → worksheets → follow-up → impact → report.</p><ol><li><b>Scores:</b> paste a table from Excel or pick an Excel/CSV file. If it has several sheets or columns, a window lets you choose the class and column, and the max score is set automatically.</li><li><b>Grouping:</b> A (enrichment), B (on-track practice), C (foundational support) using your thresholds (default 80 and 70).</li><li><b>Worksheets:</b> ask Claude for each group, or write your own.</li><li><b>Follow-up &amp; impact:</b> enter the follow-up test, then the final test; you see who improved, who declined and who still needs support.</li><li><b>Outputs:</b> group lists, worksheets, answer keys, the remedial plan and the final report, as Word or PDF.</li></ol><div class="tip">At each stage import from the same sheet so names match. Names and scores stay on your device.</div>`],
+['lab','🧪','My Lab',`<ul><li>From the “My Lab” tab on the Home page: import a copy from the standalone lab app once, and refresh it the same way later.</li><li>Today's lab sessions then appear on the Home page automatically.</li></ul>`],
+['ag','📅','Agenda &amp; schedules',`<ul><li><b>Agenda:</b> add an event (title, from, to, type) or paste a list. The next event shows with a countdown on Home.</li><li><b>Schedules:</b> pick a schedule, add rows, and tap <kbd>📤 Share schedule</kbd> to send it.</li></ul>`],
+['ctl','🧮','Control',`<p>The exam-management app (rooms, lists, absences, reports). It is <b>Arabic only</b> and keeps its data on your device.</p>`],
+['faq','❓','Quick answers',`<h3>My data disappeared</h3><p>Data lives in this device's browser. If the app or Safari data was deleted it is gone, so restore from your latest backup.</p><h3>The file will not save</h3><p>Tap “Save / Share” on the “File ready” screen, then choose “Save to Files”.</p><h3>The page looks old after an update</h3><p>Fully close the app and open it again. The version number shows at the top of the page and at the bottom of Home.</p><h3>How do I give my work to a colleague?</h3><p>Save the file (Word or PDF) and send it. The app never sends anything by itself.</p>`]
+]}};
+let L='ar';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')localStorage.setItem('ms_lang',q);L=localStorage.getItem('ms_lang')==='en'?'en':'ar'}catch(e){}
+function draw(){const d=D[L];document.documentElement.lang=L;document.documentElement.dir=L==='en'?'ltr':'rtl';
+ document.getElementById('h1').textContent=d.h1;document.getElementById('hp').textContent=d.hp;document.getElementById('open').textContent=d.open;document.getElementById('intro').innerHTML=d.intro;
+ document.getElementById('lg').textContent=L==='en'?'ع':'EN';document.title=d.h1;
+ document.getElementById('chips').innerHTML=d.S.map(s=>`<a href="#${s[0]}">${s[1]} ${s[2].replace(/&amp;/g,'&').split(':')[0]}</a>`).join('');
+ document.getElementById('secs').innerHTML=d.S.map((s,i)=>`<details class="s" id="${s[0]}" ${i===0?'open':''}><summary><span>${s[1]}</span><span>${s[2]}</span></summary><div class="bd">${s[3]}</div></details>`).join('')}
+document.getElementById('lg').onclick=()=>{L=L==='en'?'ar':'en';try{localStorage.setItem('ms_lang',L)}catch(e){}draw()};
+document.getElementById('chips').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const s=document.getElementById(a.getAttribute('href').slice(1));if(s){s.open=true;s.scrollIntoView({behavior:'smooth',block:'start'})}};
+draw();
+</script></body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=61"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=63"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -36,7 +36,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v61</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v63</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -736,7 +736,7 @@ function html2docx(root,ar){
   const spec=t.classList.contains('spec'),wt=i=>(spec&&i===0)?2.2:1;let tot=0;for(let i=0;i<nc;i++)tot+=wt(i);const cw=(p,sp)=>{let a=0;for(let i=p;i<p+sp;i++)a+=wt(i);return Math.floor(10200*a/tot)};
   const isMh=t.classList.contains('mh'),isHd=t.classList.contains('hd')||isMh;const bd=isMh?'nil':'single';
   const gl=Array.from({length:nc},(_,i)=>cw(i,1));if(ar)gl.reverse();const grid=gl.map(w=>`<w:gridCol w:w="${w}"/>`).join('');
-  const xml=trs.map((cells,ri)=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.map(c=>{const sp=c.span>1?`<w:gridSpan w:val="${c.span}"/>`:'';const w=cw(c.pos,c.span);
+  const xml=trs.map((cells,ri)=>`<w:tr><w:trPr><w:cantSplit/>${!isHd&&cells.every(c=>c.th)?'<w:tblHeader/>':''}</w:trPr>${cells.map(c=>{const sp=c.span>1?`<w:gridSpan w:val="${c.span}"/>`:'';const w=cw(c.pos,c.span);
    return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${sp}${c.th&&!isHd?'<w:shd w:val="clear" w:color="auto" w:fill="E8EDF7"/>':''}</w:tcPr>${cellParas(c.td,c.th?{b:1}:{})}${ri===0?SPC(w):''}</w:tc>`}).join('')}</w:tr>`).join('');
   return `<w:tbl><w:tblPr><w:tblW w:w="10200" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="${bd}" w:sz="4" w:space="0" w:color="444444"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${xml}</w:tbl>`+para([],{after:60})}
  const out=[];
@@ -1033,10 +1033,11 @@ function dfAnalyze(grid){const W=Math.max(0,...grid.map(r=>r.length));let nc=-1,
   cols.push({c,label:lab||('عمود '+(c+1)),max:mx})}
  return{nc,di,cols}}
 function dfPickRows(grid,an,c){return an.di.map(i=>({n:String(grid[i][an.nc]).replace(/\s+/g,' ').trim(),s:dIsN(grid[i][c])?String(parseFloat(dn(grid[i][c]))):''}))}
+function dfImpMsg(st){const r=df[st].rows,b=r.filter(x=>x.s==='').length;return '✓ قُرئت '+r.length+' سجلاً'+(b?' — '+b+' بلا درجة (غائب؟) تُستثنى من التصنيف':'')+'. راجع القائمة.'}
 function dfApplyPick(st,sheet,an,c){const col=an.cols.find(x=>x.c===c);df[st].rows=dfPickRows(sheet.grid,an,c);df[st].txt='';if(col&&col.max)df[st].max=col.max;if(st==='base'&&!df.section&&sheet.name&&sheet.name.length<12)df.section=sheet.name;dfPersist()}
 function dfPicker(st,sheets){const L=sheets.map(sh=>({sh,an:dfAnalyze(sh.grid)})).filter(x=>x.an&&x.an.cols.length);
  if(!L.length)return false;
- if(L.length===1&&L[0].an.cols.length===1){dfApplyPick(st,L[0].sh,L[0].an,L[0].an.cols[0].c);dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.');return true}
+ if(L.length===1&&L[0].an.cols.length===1){dfApplyPick(st,L[0].sh,L[0].an,L[0].an.cols[0].c);dfRerender();toast(dfImpMsg(st));return true}
  const m=document.createElement('div');m.className='bx';let si=0,ci=-1;
  const draw=()=>{const {sh,an}=L[si];if(ci<0||!an.cols.some(x=>x.c===ci))ci=an.cols[an.cols.length-1].c;
   m.innerHTML=`<div><h2>📂 اختر القائمة والعمود</h2>${L.length>1?`<label class="l">الشعبة (الورقة)</label><select id="dpsh">${L.map((x,i)=>`<option value="${i}" ${i===si?'selected':''}>${esc(x.sh.name)} — ${x.an.di.length} طالباً</option>`).join('')}</select>`:`<p class="mu">${an.di.length} طالباً</p>`}
@@ -1044,7 +1045,7 @@ function dfPicker(st,sheets){const L=sheets.map(sh=>({sh,an:dfAnalyze(sh.grid)})
   <button class="btn" id="dpok" style="width:100%">استيراد</button><button class="btn g" style="width:100%;margin-top:6px" data-dfclose>إلغاء</button></div>`;
   const sel=m.querySelector('#dpsh');if(sel)sel.onchange=()=>{si=+sel.value;ci=-1;draw()};
   m.querySelectorAll('input[name=dpc]').forEach(r=>r.onchange=()=>{ci=+r.value});
-  m.querySelector('#dpok').onclick=()=>{dfApplyPick(st,L[si].sh,L[si].an,ci);m.remove();dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.')}};
+  m.querySelector('#dpok').onclick=()=>{dfApplyPick(st,L[si].sh,L[si].an,ci);m.remove();dfRerender();toast(dfImpMsg(st))}};
  m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.dfclose!=null))m.remove()};draw();document.body.appendChild(m);return true}
 function dfGridFromText(t){const lines=String(t||'').split(/\r?\n/).filter(x=>x.trim());const d=lines.some(l=>l.includes('\t'))?'\t':(lines.some(l=>l.includes(';'))?';':',');return lines.map(l=>l.split(d).map(x=>x.trim()))}
 async function dfReadFile(st,file){const buf=await file.arrayBuffer(),sig=new Uint8Array(buf.slice(0,2));
@@ -1076,13 +1077,22 @@ function dfIssues(st){const S=df[st],out=[],seen={};S.rows.forEach((r,i)=>{const
  if(!(parseFloat(dn(S.max))>0))out.push('الدرجة القصوى غير صحيحة');return out}
 const dmvL={progress:'تقدم',decline:'تراجع',stable:'ثبات'};
 /* ---- نصوص الإخراج ---- */
-const DT={ar:{list:'قوائم مجموعات التمايز',ws:'ورقة عمل',grade:'الصف',sec:'الشعبة',track:'المسار',lesson:'الدرس',nm:'الاسم',pc:'النسبة',g:{A:'المجموعة A — إثراء',B:'المجموعة B — تدريب على المسار',C:'المجموعة C — دعم تأسيسي'},sn:'اسم الطالب',cl:'الصف والشعبة',dt:'التاريخ',key:'نموذج إجابة المعلم',ans:'الإجابة',hint:'تلميح',plan:'الخطة العلاجية',diag:'التشخيص',goals:'الأهداف العلاجية',strat:'الاستراتيجيات',acts:'الأنشطة حسب الأسبوع',assess:'قياس التقدم',crit:'معيار النجاح',stu:'مجموعة الدعم المستهدفة',pre:'القياس القبلي',post:'القياس البعدي',nt:'ملاحظات',rep:'تقرير التمايز وقياس الأثر',s1:'أولاً: التصنيف الأول',s2:'ثانياً: اختبار المتابعة',s3:'ثالثاً: الخطة العلاجية',s4:'رابعاً: قياس الأثر',s5:'التفسير',s6:'ملاحظات المعلم',cnt:'عدد الطلاب',bef:'قبل',aft:'بعد',st:'الحالة',mv:dmvL,sg1:'المعلم',sg2:'رئيس القسم / المنسق',sig:'التوقيع',fup:'اختبار المتابعة',imp:'اختبار الأثر',nofin:'لم يُسجَّل اختبار قياس الأثر بعد.',notg:'لا يوجد طلاب في المجموعة C بقوا دون تحسن.',wk:'أسابيع'},
- en:{list:'Differentiation Groups',ws:'Worksheet',grade:'Grade',sec:'Section',track:'Track',lesson:'Lesson',nm:'Name',pc:'Percent',g:{A:'Group A — Extension',B:'Group B — Core practice',C:'Group C — Foundational support'},sn:'Student name',cl:'Class',dt:'Date',key:'Teacher answer key',ans:'Answer',hint:'Hint',plan:'Intervention Plan',diag:'Diagnosis',goals:'Goals',strat:'Strategies',acts:'Weekly activities',assess:'Progress monitoring',crit:'Success criteria',stu:'Target support group',pre:'Pre-check',post:'Post-check',nt:'Notes',rep:'Differentiation & Impact Report',s1:'1. Baseline classification',s2:'2. Follow-up assessment',s3:'3. Intervention plan',s4:'4. Impact measurement',s5:'Interpretation',s6:'Teacher notes',cnt:'Students',bef:'Before',aft:'After',st:'Change',mv:{progress:'Progress',decline:'Decline',stable:'Stable'},sg1:'Teacher',sg2:'Head of department / Coordinator',sig:'Signature',fup:'Follow-up',imp:'Impact test',nofin:'The impact assessment has not been recorded yet.',notg:'No group C learners remained without improvement.',wk:'weeks'}};
+const DT={ar:{list:'قوائم مجموعات التمايز',ws:'ورقة عمل',grade:'الصف',sec:'الشعبة',track:'المسار',lesson:'الدرس',nm:'الاسم',pc:'النسبة',g:{A:'المجموعة A — إثراء',B:'المجموعة B — تدريب على المسار',C:'المجموعة C — دعم تأسيسي'},sn:'اسم الطالب',cl:'الصف والشعبة',dt:'التاريخ',key:'نموذج إجابة المعلم',ans:'الإجابة',hint:'تلميح',plan:'الخطة العلاجية',diag:'التشخيص',goals:'الأهداف العلاجية',strat:'الاستراتيجيات',acts:'الأنشطة حسب الأسبوع',assess:'قياس التقدم',crit:'معيار النجاح',stu:'مجموعة الدعم المستهدفة',pre:'القياس القبلي',post:'القياس البعدي',nt:'ملاحظات',rep:'تقرير التمايز وقياس الأثر',s1:'أولاً: التصنيف الأول',s2:'ثانياً: اختبار المتابعة',s3:'ثالثاً: الخطة العلاجية',s4:'رابعاً: قياس الأثر',s5:'التفسير',s6:'ملاحظات المعلم',cnt:'عدد الطلاب',bef:'قبل',aft:'بعد',st:'الحالة',mv:dmvL,sg1:'المعلم',sg2:'رئيس القسم / المنسق',sig:'التوقيع',fup:'اختبار المتابعة',imp:'اختبار الأثر',sen:'نموذج إحالة طالب لمختص الهمم',senIntroF:'الطلاب الآتية بياناتهم تلقّوا دعماً صفياً (انظر الخطة العلاجية) ولم يحققوا التقدم المتوقع، وأرجو تقييم حاجتهم إلى دعم متخصص.',senIntro:'الطلاب الآتية بياناتهم حصلوا على أدنى مستوى في الاختبار، وأرجو تقييم حاجتهم إلى دعم متخصص.',senAr:'مجالات الصعوبة الملاحظة',senA:['القراءة','الكتابة','الحساب','الفهم والاستيعاب','الانتباه والتركيز','الذاكرة','التواصل','السلوك'],senDone:'ما طُبّق من دعم صفي',senNote:'ملاحظات المعلم',sg3:'مختص الهمم',cf:'بيانات سرية للاستخدام المهني فقط.',nofin:'لم يُسجَّل اختبار قياس الأثر بعد.',notg:'لا يوجد طلاب في المجموعة C بقوا دون تحسن.',wk:'أسابيع'},
+ en:{list:'Differentiation Groups',ws:'Worksheet',grade:'Grade',sec:'Section',track:'Track',lesson:'Lesson',nm:'Name',pc:'Percent',g:{A:'Group A — Extension',B:'Group B — Core practice',C:'Group C — Foundational support'},sn:'Student name',cl:'Class',dt:'Date',key:'Teacher answer key',ans:'Answer',hint:'Hint',plan:'Intervention Plan',diag:'Diagnosis',goals:'Goals',strat:'Strategies',acts:'Weekly activities',assess:'Progress monitoring',crit:'Success criteria',stu:'Target support group',pre:'Pre-check',post:'Post-check',nt:'Notes',rep:'Differentiation & Impact Report',s1:'1. Baseline classification',s2:'2. Follow-up assessment',s3:'3. Intervention plan',s4:'4. Impact measurement',s5:'Interpretation',s6:'Teacher notes',cnt:'Students',bef:'Before',aft:'After',st:'Change',mv:{progress:'Progress',decline:'Decline',stable:'Stable'},sg1:'Teacher',sg2:'Head of department / Coordinator',sig:'Signature',fup:'Follow-up',imp:'Impact test',sen:'Referral to the SEN specialist',senIntroF:'The students below received classroom support (see the intervention plan) and did not make the expected progress. Please assess whether they need specialist support.',senIntro:'The students below scored in the lowest band on the test. Please assess whether they need specialist support.',senAr:'Observed areas of difficulty',senA:['Reading','Writing','Maths','Comprehension','Attention & focus','Memory','Communication','Behaviour'],senDone:'Classroom support applied',senNote:'Teacher notes',sg3:'SEN specialist',cf:'Confidential: for professional use only.',nofin:'The impact assessment has not been recorded yet.',notg:'No group C learners remained without improvement.',wk:'weeks'}};
 const dMark={A:'□',B:'○',C:'△'};
 const dRows=s=>String(s||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
 function dHead(t,title){const d=df;return mHead(esc(d.school)||'____________________',d.lang==='en')+`<h2>${title}</h2><table class="hd"><tr><td>${esc(d.subject)||'—'}</td><td>${t.grade}: ${esc(d.grade)||'—'} ${d.section?'/ '+t.sec+' '+esc(d.section):''}</td><td>${t.track}: ${esc(d.track)||'—'}</td></tr>${d.lesson?`<tr><td colspan="3">${t.lesson}: ${esc(d.lesson)}</td></tr>`:''}</table>`}
 function dListHtml(){const t=DT[df.lang==='en'?'en':'ar'],C=dfCalc();
  return dHead(t,t.list)+DBN.map(b=>{const L=C.B.filter(x=>x.b===b);return `<div class="sec"><h3>${t.g[b]} (${L.length})</h3><table class="dl"><tr><th style="width:8%">#</th><th>${t.nm}</th><th style="width:20%">${t.pc}</th></tr>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${f1(x.p)}%</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</table></div>`}).join('')}
+function dSenHtml(){const t=DT[df.lang==='en'?'en':'ar'],C=dfCalc(),en=df.lang==='en',fin=i=>{const f=C.fin.find(x=>x.i===i);return f&&f.p3!=null?f1(f.p3)+'%':'—'};
+ const L=C.hasF?C.tg:C.B.map((x,i)=>Object.assign({i},x)).filter(x=>x.b==='C'),P=df.plan,sg=dRows(P.strat),hasFin=C.fin.some(x=>x.p3!=null);
+ let h=dHead(t,t.sen)+`<p>${C.hasF?t.senIntroF:t.senIntro}</p>`;
+ h+=`<div class="sec"><table class="dl"><tr><th style="width:6%">#</th><th>${t.nm}</th><th style="width:13%">${t.bef}</th>${C.hasF?`<th style="width:13%">${t.fup}</th>`:''}${hasFin?`<th style="width:13%">${t.imp}</th>`:''}</tr>${L.map((x,k)=>`<tr><td>${k+1}</td><td>${esc(x.n)}</td><td>${f1(x.p)}%</td>${C.hasF?`<td>${x.p2!=null?f1(x.p2)+'%':'—'}</td>`:''}${hasFin?`<td>${fin(x.i)}</td>`:''}</tr>`).join('')||'<tr><td colspan="5">—</td></tr>'}</table></div>`;
+ h+=`<div class="sec"><h3>${t.senAr}</h3><p>${t.senA.map(x=>'□ '+x).join(' &nbsp; ')}</p></div>`;
+ h+=`<div class="sec"><h3>${t.senDone}</h3>${sg.length?`<p>${esc(sg.join(' • '))}</p>`:'<div class="ln"></div><div class="ln"></div>'}</div>`;
+ h+=`<div class="sec"><h3>${t.senNote}</h3>${df.notes?`<p>${nlb(df.notes)}</p>`:'<div class="ln"></div><div class="ln"></div>'}</div>`;
+ h+=`<table class="hd"><tr><td>${t.sg1}: ${esc(df.teacher)||'__________________'}<br>${t.sig}: __________</td><td>${t.sg3}: __________________<br>${t.sig}: __________</td><td>${t.dt}: ${esc(df.date)||'__________'}</td></tr></table><p class="m">${t.cf}</p>`;
+ return h}
 function dWsHtml(b,key){const t=DT[df.lang==='en'?'en':'ar'],w=df.ws[b],en=df.lang==='en';
  return `<div class="wsp" style="page-break-after:always">${dHead(t,esc(w.title)||t.ws)}
  ${key?`<div class="ins"><b>${t.key} — ${t.g[b]}</b></div>`:`<table class="hd"><tr><td>${t.sn}: ______________________</td><td>${t.cl}: ________</td><td>${t.dt}: ________ <span style="float:${en?'right':'left'}">${dMark[b]}</span></td></tr></table>`}
@@ -1110,7 +1120,7 @@ function dReportHtml(){const t=DT[df.lang==='en'?'en':'ar'],C=dfCalc(),en=df.lan
  else{h+=`<table><tr><th>${t.nm}</th><th>${t.fup}</th><th>${t.imp}</th><th>${t.st}</th></tr>${C.fin.filter(x=>x.p3!=null).map(x=>`<tr><td>${esc(x.n)}</td><td>${f1(x.p2)}% · ${x.b2}</td><td>${f1(x.p3)}% · ${x.b3}</td><td>${t.mv[x.mv3]||''}</td></tr>`).join('')}</table><div class="sec"><h3>${t.s5}</h3><p>${esc(dInterp(C))}</p></div>`}
  h+='</div>';if(df.notes)h+=`<div class="sec"><h3>${t.s6}</h3><p>${nlb(df.notes)}</p></div>`;
  return h+`<table class="hd" style="margin-top:24px"><tr><td>${t.sg1}: ____________________<br>${t.sig}: ____________</td><td>${t.sg2}: ____________________<br>${t.sig}: ____________</td></tr></table>`}
-function dBody(k){if(k==='list')return dListHtml();if(k==='plan')return dPlanHtml();if(k==='report')return dReportHtml();if(k==='ws_all')return DBN.map(b=>dWsHtml(b,false)).join('');if(k==='ws_key')return DBN.map(b=>dWsHtml(b,true)).join('');return dWsHtml(k.slice(3),false)}
+function dBody(k){if(k==='list')return dListHtml();if(k==='plan')return dPlanHtml();if(k==='sen')return dSenHtml();if(k==='report')return dReportHtml();if(k==='ws_all')return DBN.map(b=>dWsHtml(b,false)).join('');if(k==='ws_key')return DBN.map(b=>dWsHtml(b,true)).join('');return dWsHtml(k.slice(3),false)}
 async function dfWord(k){dfPersist();return docxFile(dBody(k),df.lang!=='en','differentiation-'+k+'-'+(df.date||'')+'.docx')}
 function showDf(k){dfPersist();PV={n:'differentiation-'+k,w:()=>dfWord(k)};$('#pv').innerHTML=`${docBar()}<div class="xp" dir="${df.lang==='en'?'ltr':'rtl'}">${dBody(k)}</div>`;$('#pv').style.display='block';$('#pv').scrollTop=0}
 /* ---- الذكاء الاصطناعي (Claude) ---- */
@@ -1227,7 +1237,8 @@ function vDif(){
  <details><summary>⑤ الخطة العلاجية لمجموعة C <span class="tag">${C.tg.length}</span></summary><div><div id="dfv-tg">${dfView('tg')}</div>
  ${dFld('plan.diag','التشخيص: الأسباب أو المفاهيم الخاطئة',80)}${dFld('plan.goals','الأهداف (سطر لكل هدف)',90)}${dFld('plan.strat','الاستراتيجيات (سطر لكل استراتيجية)',90)}${dFld('plan.acts','الأنشطة حسب الأسبوع (سطر لكل أسبوع)',90)}${dFld('plan.assess','قياس التقدم',60)}${dFld('plan.crit','معيار النجاح',60)}
  <div class="it"><b>📄 الخطة العلاجية مع قائمة الدعم</b><div class="row"><button class="btn g" data-dfp="plan">👁️ معاينة</button><button class="btn" data-dfw="plan">💾 Word</button><button class="btn" data-dfpd="plan">💾 PDF</button></div></div>
- ${dFld('notes','ملاحظات المعلم عن التنفيذ (تظهر في التقرير)',70)}</div></details>
+ ${dFld('notes','ملاحظات المعلم عن التنفيذ (تظهر في التقرير)',70)}
+ ${(C.hasF?C.tg.length:C.cnt.C)?`<div class="it"><b>🤝 نموذج إحالة لمختص الهمم</b><div class="mu">احفظ الملف ثم أرسله لمختص الهمم مباشرة.</div><div class="row"><button class="btn g" data-dfp="sen">👁️ معاينة</button><button class="btn" data-dfw="sen">💾 Word</button><button class="btn" data-dfpd="sen">💾 PDF</button></div></div>`:''}</div></details>
  <details><summary>⑥ قياس الأثر والتقرير</summary><div>${C.tg.length?dfStage('fin','','الصق درجات اختبار الأثر لمجموعة الدعم: اسم ودرجة'):'<p class="mu">يُفتح بعد حفظ اختبار المتابعة ووجود طلاب C لم يتحسنوا.</p>'}
  <div class="it"><b>📑 التقرير النهائي</b><div class="row"><button class="btn g" data-dfp="report">👁️ معاينة</button><button class="btn" data-dfw="report">💾 Word</button><button class="btn" data-dfpd="report">💾 PDF</button></div></div></div></details>
  <button class="btn" data-dfsave style="width:100%">💾 حفظ</button><button class="btn g" data-dfback style="width:100%">← رجوع</button>`}
@@ -1240,7 +1251,7 @@ function dfAuto(t){if(!df||!t||!t.dataset||!t.dataset.df||!/\.txt$/.test(t.datas
 document.addEventListener('paste',e=>{const t=e.target;setTimeout(()=>dfAuto(t),80)});
 document.addEventListener('focusout',e=>dfAuto(e.target));
 document.addEventListener('change',async e=>{const t=e.target,ds=t.dataset;if(!ds||!df||ds.dffile==null)return;const st=ds.dffile,f=t.files&&t.files[0];if(!f)return;
- try{const r=await dfReadFile(st,f);if(r==='rows'){dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.')}}catch(er){alert(er.message==='xls'?'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx أو .csv، أو انسخ العمودين والصقهما.':er.message==='none'?'لم أجد أسماء ودرجات في الملف. جرّب لصق العمودين مباشرة.':'تعذرت قراءة الملف. جرّب .csv أو الصق العمودين مباشرة.')}t.value=''});
+ try{const r=await dfReadFile(st,f);if(r==='rows'){dfRerender();toast(dfImpMsg(st))}}catch(er){alert(er.message==='xls'?'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx أو .csv، أو انسخ العمودين والصقهما.':er.message==='none'?'لم أجد أسماء ودرجات في الملف. جرّب لصق العمودين مباشرة.':'تعذرت قراءة الملف. جرّب .csv أو الصق العمودين مباشرة.')}t.value=''});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset)return;const d=b.dataset;
  if(d.dfnew!=null){df=blankDf();history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.dfopen){df=JSON.parse(JSON.stringify(difs.find(p=>p.id===d.dfopen)));history.pushState({z:1},'');render();scrollTo(0,0)}
