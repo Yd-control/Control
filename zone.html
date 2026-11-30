@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=57"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=58"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -36,7 +36,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v57</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v58</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -1010,18 +1010,47 @@ async function dfXlsx(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let 
  const rd=async nm=>{const t=ents[nm];if(!t)return null;const ln=dv.getUint16(t.lo+26,true),le=dv.getUint16(t.lo+28,true),s=t.lo+30+ln+le,raw=u.subarray(s,s+t.cs);return new TextDecoder().decode(t.meth===0?raw:await dfInflate(raw))};
  const dp=new DOMParser(),ss=[];const sx=await rd('xl/sharedStrings.xml');
  if(sx){dp.parseFromString(sx,'application/xml').querySelectorAll('si').forEach(si=>{ss.push([...si.querySelectorAll('t')].map(t=>t.textContent).join(''))})}
- const sheets=Object.keys(ents).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
- if(!sheets.length)throw new Error('sheet');const doc=dp.parseFromString(await rd(sheets[0]),'application/xml'),lines=[];
- doc.querySelectorAll('row').forEach(r=>{const cells=[];r.querySelectorAll('c').forEach(c=>{const ref=c.getAttribute('r')||'',m=ref.match(/^([A-Z]+)/);let ci=0;if(m)for(const ch of m[1])ci=ci*26+ch.charCodeAt(0)-64;ci=Math.max(0,ci-1);
-  const t=c.getAttribute('t'),v=c.querySelector('v');let val='';if(t==='s'&&v)val=ss[+v.textContent]||'';else if(t==='inlineStr')val=[...c.querySelectorAll('t')].map(x=>x.textContent).join('');else if(v)val=v.textContent;cells[ci]=String(val).replace(/[\t\r\n]+/g,' ')});
-  const a=[];for(let i=0;i<cells.length;i++)a.push(cells[i]||'');if(a.some(x=>x))lines.push(a.join('\t'))});
- return lines.join('\n')}
-async function dfReadFile(st,file){let txt='';
- const buf=await file.arrayBuffer(),sig=new Uint8Array(buf.slice(0,2));
- if(/\.xlsx$/i.test(file.name)||(sig[0]===0x50&&sig[1]===0x4b)){txt=await dfXlsx(buf)}
- else if(/\.xls$/i.test(file.name)){throw new Error('xls')}
- else txt=new TextDecoder('utf-8').decode(buf);
- df[st].txt=txt;const rows=dfParse(txt);if(!rows.length)throw new Error('none');df[st].rows=rows;dfPersist()}
+ let list=[];try{const wb=await rd('xl/workbook.xml'),rl=await rd('xl/_rels/workbook.xml.rels');if(wb&&rl){const rel={};dp.parseFromString(rl,'application/xml').querySelectorAll('Relationship').forEach(r=>{rel[r.getAttribute('Id')]=r.getAttribute('Target')});
+  dp.parseFromString(wb,'application/xml').querySelectorAll('sheet').forEach(sh=>{if(sh.getAttribute('state')==='hidden')return;let t=rel[sh.getAttribute('r:id')]||'';if(!t)return;t=t.replace(/^\/?(xl\/)?/,'');list.push({name:sh.getAttribute('name')||'',path:'xl/'+t})})}}catch(er){list=[]}
+ if(!list.length)list=Object.keys(ents).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0])).map((n,i)=>({name:'ورقة '+(i+1),path:n}));
+ if(!list.length)throw new Error('sheet');const out=[];
+ for(const sh of list){const x=await rd(sh.path);if(!x)continue;const doc=dp.parseFromString(x,'application/xml'),grid=[];
+  doc.querySelectorAll('row').forEach(r=>{const cells=[];r.querySelectorAll('c').forEach(c=>{const ref=c.getAttribute('r')||'',m=ref.match(/^([A-Z]+)/);let ci=0;if(m)for(const ch of m[1])ci=ci*26+ch.charCodeAt(0)-64;ci=Math.max(0,ci-1);
+   const t=c.getAttribute('t'),v=c.querySelector('v');let val='';if(t==='s'&&v)val=ss[+v.textContent]||'';else if(t==='inlineStr')val=[...c.querySelectorAll('t')].map(z=>z.textContent).join('');else if(v)val=v.textContent;cells[ci]=String(val).replace(/[\t\r\n]+/g,' ').trim()});
+   const a=[];for(let i=0;i<cells.length;i++)a.push(cells[i]||'');if(a.some(z=>z))grid.push(a)});
+  if(grid.length)out.push({name:sh.name,grid})}
+ return out}
+const dIsN=v=>/^\d+(\.\d+)?$/.test(dn(String(v==null?'':v)).trim());
+const dIsT=v=>{const t=String(v==null?'':v).trim();return/[؀-ۿA-Za-z]{2,}/.test(t)&&!/\d/.test(t)};
+function dfAnalyze(grid){const W=Math.max(0,...grid.map(r=>r.length));let nc=-1,best=0;
+ for(let c=0;c<W;c++){let k=0;grid.forEach(r=>{if(dIsT(r[c]))k++});if(k>best){best=k;nc=c}}
+ if(nc<0||best<2)return null;const di=[];grid.forEach((r,i)=>{if(dIsT(r[nc])&&r.some((v,c)=>c!==nc&&dIsN(v)))di.push(i)});if(!di.length)return null;
+ const first=di[0],cols=[];
+ for(let c=0;c<W;c++){if(c===nc)continue;let k=0,seq=0;di.forEach((i,o)=>{const v=grid[i][c];if(dIsN(v)){k++;if(parseFloat(dn(v))===o+1)seq++}});
+  if(k<Math.max(2,di.length*0.35)||seq>=di.length*0.8)continue;
+  let lab='',mx='';for(let i=first-1;i>=0;i--){const v=grid[i][c];if(!lab&&v&&!dIsN(v)&&/[؀-ۿA-Za-z]/.test(v))lab=v;if(!mx&&dIsN(v))mx=dn(v)}
+  cols.push({c,label:lab||('عمود '+(c+1)),max:mx})}
+ return{nc,di,cols}}
+function dfPickRows(grid,an,c){return an.di.map(i=>({n:String(grid[i][an.nc]).replace(/\s+/g,' ').trim(),s:dIsN(grid[i][c])?String(parseFloat(dn(grid[i][c]))):''}))}
+function dfApplyPick(st,sheet,an,c){const col=an.cols.find(x=>x.c===c);df[st].rows=dfPickRows(sheet.grid,an,c);df[st].txt='';if(col&&col.max)df[st].max=col.max;if(st==='base'&&!df.section&&sheet.name&&sheet.name.length<12)df.section=sheet.name;dfPersist()}
+function dfPicker(st,sheets){const L=sheets.map(sh=>({sh,an:dfAnalyze(sh.grid)})).filter(x=>x.an&&x.an.cols.length);
+ if(!L.length)return false;
+ if(L.length===1&&L[0].an.cols.length===1){dfApplyPick(st,L[0].sh,L[0].an,L[0].an.cols[0].c);dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.');return true}
+ const m=document.createElement('div');m.className='bx';let si=0,ci=-1;
+ const draw=()=>{const {sh,an}=L[si];if(ci<0||!an.cols.some(x=>x.c===ci))ci=an.cols[an.cols.length-1].c;
+  m.innerHTML=`<div><h2>📂 اختر القائمة والعمود</h2>${L.length>1?`<label class="l">الشعبة (الورقة)</label><select id="dpsh">${L.map((x,i)=>`<option value="${i}" ${i===si?'selected':''}>${esc(x.sh.name)} — ${x.an.di.length} طالباً</option>`).join('')}</select>`:`<p class="mu">${an.di.length} طالباً</p>`}
+  <label class="l">أي عمود هو الدرجة؟</label><div>${an.cols.map(x=>`<label style="display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--bd);border-radius:12px;margin:5px 0"><input type="radio" name="dpc" value="${x.c}" ${x.c===ci?'checked':''} style="width:auto;margin:0"><span>${esc(x.label)}${x.max?' <span class="tag">من '+esc(x.max)+'</span>':''}</span></label>`).join('')}</div>
+  <button class="btn" id="dpok" style="width:100%">استيراد</button><button class="btn g" style="width:100%;margin-top:6px" data-dfclose>إلغاء</button></div>`;
+  const sel=m.querySelector('#dpsh');if(sel)sel.onchange=()=>{si=+sel.value;ci=-1;draw()};
+  m.querySelectorAll('input[name=dpc]').forEach(r=>r.onchange=()=>{ci=+r.value});
+  m.querySelector('#dpok').onclick=()=>{dfApplyPick(st,L[si].sh,L[si].an,ci);m.remove();dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.')}};
+ m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.dfclose!=null))m.remove()};draw();document.body.appendChild(m);return true}
+function dfGridFromText(t){const lines=String(t||'').split(/\r?\n/).filter(x=>x.trim());const d=lines.some(l=>l.includes('\t'))?'\t':(lines.some(l=>l.includes(';'))?';':',');return lines.map(l=>l.split(d).map(x=>x.trim()))}
+async function dfReadFile(st,file){const buf=await file.arrayBuffer(),sig=new Uint8Array(buf.slice(0,2));
+ if(/\.xls$/i.test(file.name)&&!(sig[0]===0x50&&sig[1]===0x4b))throw new Error('xls');
+ if(/\.xlsx$/i.test(file.name)||(sig[0]===0x50&&sig[1]===0x4b)){const sheets=await dfXlsx(buf);if(dfPicker(st,sheets))return 'picker';throw new Error('none')}
+ const txt=new TextDecoder('utf-8').decode(buf);if(dfPicker(st,[{name:'',grid:dfGridFromText(txt)}]))return 'picker';
+ df[st].txt=txt;const rows=dfParse(txt);if(!rows.length)throw new Error('none');df[st].rows=rows;dfPersist();return 'rows'}
 /* ---- الحسابات ---- */
 const canon=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 const dPct=(s,mx)=>{const a=parseFloat(dn(s)),m=parseFloat(dn(mx));return(isFinite(a)&&isFinite(m)&&m>0&&a>=0&&a<=m)?a/m*100:null};
@@ -1206,11 +1235,11 @@ document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;if(!ds||!df)
  if(ds.df){dset(ds.df,t.value);dfLater();if(/\.max$/.test(ds.df)){const st=ds.df.split('.')[0];document.querySelectorAll(`[data-dftr^="${st}|"]`).forEach(tr=>dfCell(tr))}dfRefresh()}
  else if(ds.dfr){const[st,i,f]=ds.dfr.split('|');df[st].rows[+i][f]=t.value;dfCell(t.closest('tr'));dfRefresh();dfLater()}});
 function dfCell(tr){const[st,i]=tr.dataset.dftr.split('|'),S=df[st],r=S.rows[+i];if(!r)return;const p=dPct(r.s,S.max);tr.querySelector('.pc').textContent=p==null?'—':f1(p)+'%';tr.querySelector('.bd').textContent=st==='base'?dBand(p):''}
-function dfAuto(t){if(!df||!t||!t.dataset||!t.dataset.df||!/\.txt$/.test(t.dataset.df))return;const st=t.dataset.df.split('.')[0],v=t.value;df[st].txt=v;const rows=dfParse(v);if(!rows.length)return;if(JSON.stringify(rows)===JSON.stringify(df[st].rows))return;df[st].rows=rows;dfPersist();dfRerender();toast('✓ قُرئت '+rows.length+' سجلاً. راجع القائمة.')}
+function dfAuto(t){if(!df||!t||!t.dataset||!t.dataset.df||!/\.txt$/.test(t.dataset.df))return;const st=t.dataset.df.split('.')[0],v=t.value;df[st].txt=v;if(v.includes('\t')){const an=dfAnalyze(dfGridFromText(v));if(an&&an.cols.length>1){if(JSON.stringify(df[st].txt)!==JSON.stringify(df[st]._last)){df[st]._last=v;dfPicker(st,[{name:'',grid:dfGridFromText(v)}])}return}}const rows=dfParse(v);if(!rows.length)return;if(JSON.stringify(rows)===JSON.stringify(df[st].rows))return;df[st].rows=rows;dfPersist();dfRerender();toast('✓ قُرئت '+rows.length+' سجلاً. راجع القائمة.')}
 document.addEventListener('paste',e=>{const t=e.target;setTimeout(()=>dfAuto(t),80)});
 document.addEventListener('focusout',e=>dfAuto(e.target));
 document.addEventListener('change',async e=>{const t=e.target,ds=t.dataset;if(!ds||!df||ds.dffile==null)return;const st=ds.dffile,f=t.files&&t.files[0];if(!f)return;
- try{await dfReadFile(st,f);dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.')}catch(er){alert(er.message==='xls'?'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx أو .csv، أو انسخ العمودين والصقهما.':er.message==='none'?'لم أجد أسماء ودرجات في الملف. جرّب لصق العمودين مباشرة.':'تعذرت قراءة الملف. جرّب .csv أو الصق العمودين مباشرة.')}t.value=''});
+ try{const r=await dfReadFile(st,f);if(r==='rows'){dfRerender();toast('✓ قُرئت '+df[st].rows.length+' سجلاً. راجع القائمة.')}}catch(er){alert(er.message==='xls'?'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx أو .csv، أو انسخ العمودين والصقهما.':er.message==='none'?'لم أجد أسماء ودرجات في الملف. جرّب لصق العمودين مباشرة.':'تعذرت قراءة الملف. جرّب .csv أو الصق العمودين مباشرة.')}t.value=''});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset)return;const d=b.dataset;
  if(d.dfnew!=null){df=blankDf();history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.dfopen){df=JSON.parse(JSON.stringify(difs.find(p=>p.id===d.dfopen)));history.pushState({z:1},'');render();scrollTo(0,0)}
@@ -1218,7 +1247,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.dfdel2){if(confirm('حذف دورة التمايز؟')){difs=difs.filter(p=>p.id!==d.dfdel2);SV('ms_zone_dif',difs);render()}}
  else if(d.dfback!=null){if(history.state&&history.state.z===1)history.back();else{dfPersist();df=null;render();scrollTo(0,0)}}
  else if(d.dfsave!=null){dfPersist();toast('✓ تم الحفظ')}
- else if(d.dfparse){const st=d.dfparse,rows=dfParse(df[st].txt);if(!rows.length){alert('لم أجد أسماء ودرجات. اكتب في كل سطر اسماً ثم درجة، أو الصق عمودين من Excel.');return}df[st].rows=rows;dfPersist();dfRerender();toast('✓ قُرئت '+rows.length+' سجلاً. راجع القائمة.')}
+ else if(d.dfparse){const st=d.dfparse;if(df[st].txt.includes('\t')){const an=dfAnalyze(dfGridFromText(df[st].txt));if(an&&an.cols.length>1&&dfPicker(st,[{name:'',grid:dfGridFromText(df[st].txt)}]))return}const rows=dfParse(df[st].txt);if(!rows.length){alert('لم أجد أسماء ودرجات. اكتب في كل سطر اسماً ثم درجة، أو الصق عمودين من Excel.');return}df[st].rows=rows;dfPersist();dfRerender();toast('✓ قُرئت '+rows.length+' سجلاً. راجع القائمة.')}
  else if(d.dfadd){df[d.dfadd].rows.push({n:'',s:''});dfRerender()}
  else if(d.dfclr){if(confirm('مسح القائمة؟')){df[d.dfclr].rows=[];df[d.dfclr].txt='';dfPersist();dfRerender()}}
  else if(d.dfdel){const[st,i]=d.dfdel.split('|');df[st].rows.splice(+i,1);dfPersist();dfRerender()}
