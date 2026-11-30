@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=37"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=38"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <title>my zone</title>
@@ -28,6 +28,7 @@ nav{position:fixed;bottom:0;inset-inline:0;background:var(--c1);border-top:1px s
 nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:6px 2px;cursor:pointer}nav button b{display:block;font-size:20px}nav button.on{color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 #pv .mh{width:100%;border:0;margin:0 0 6px;table-layout:fixed}#pv .mh td{border:0!important;width:33.3%;vertical-align:middle;font-size:13px;line-height:1.5;padding:0;text-align:start}#pv .xp[dir=rtl] .mh td:first-child{text-align:right}#pv .mh td.c{text-align:center!important}#pv .mh img{height:64px;width:auto}
+#pv .xp.sen{font-family:Arial,Helvetica,sans-serif;font-size:var(--fs,18px);line-height:var(--lh,1.9)}#pv .sen .q{margin:calc(var(--fs,18px)*.8) 0}#pv .sen .op.one{display:block}#pv .sen .op.one span{display:block;margin:5px 0}#pv .sen .ln{height:calc(var(--fs,18px)*1.9)}#pv .sen .mk{font-size:.8em}#pv .sen .an{font-size:.85em}#pv .sen .sec h3{font-size:1.1em}#pv .sen .hd td{font-size:.75em}#pv .sen .ins{font-size:.8em}#pv .sen .ps{font-size:.95em}
 #pv .xp{font-size:14px;line-height:1.7}#pv .xp table{table-layout:auto;word-break:normal}#pv .xp th{white-space:nowrap}#pv .xp table:not(.hd) th:first-child{white-space:normal}#pv .hd td{text-align:right}#pv .q{margin:9px 0;break-inside:avoid}#pv .op{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:4px 18px}#pv .ok{font-weight:700;background:#e3f6e8}#pv .ln{border-bottom:1px dotted #555;height:26px}#pv .mk{color:#444;font-size:12px}#pv .an{margin:4px 18px;padding:4px 8px;background:#f1f5ff;border-right:3px solid #3b5bdb;font-size:13px}#pv .sec h3{margin:16px 0 4px;font-size:15px;border-bottom:1px solid #444}#pv .ins{margin:2px 0 6px;color:#333;font-size:13px}#pv .ctr{text-align:center;margin-top:18px}#pv .ps{border:1px solid #888;background:#fafafa;padding:8px 10px;margin:6px 0 10px;font-size:13.5px;line-height:1.8}#pv .xp[dir=ltr] .hd td,#pv .xp[dir=ltr] th,#pv .xp[dir=ltr] td{text-align:left}#pv .xp[dir=ltr] .an{border-right:0;border-left:3px solid #3b5bdb}#pv .bx2{display:inline-block;min-width:60px;text-align:center}
 #pv{position:fixed;inset:0;background:#fff;color:#000;z-index:30;overflow:auto;padding:12px;display:none}
 #pv .bar{position:sticky;top:0;background:#fff;padding:6px 0;display:flex;gap:8px;z-index:2}
@@ -35,7 +36,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style></head><body>
-<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v37</small></div><button class="ib" id="thm">☀️</button></header>
+<header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v38</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -85,7 +86,7 @@ function vPlan(){
  <div class="card"><h2>✨ تحضير بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من بيانات الدرس الأساسية، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُملأ الخانات. لا يُرسل التطبيق شيئاً بنفسه.</p><div class="row"><button class="btn" data-ai>✨ تجهيز النص</button><button class="btn g" data-aipaste>📥 لصق رد الذكاء الاصطناعي</button></div></div>
  <div class="card"><div class="row"><button class="btn g" data-pdf>👁️ معاينة</button><button class="btn" data-word>💾 Word</button><button class="btn" data-ppd>💾 PDF</button></div><button class="btn g" data-save style="width:100%">💾 حفظ الخطة</button><button class="btn g" data-back style="width:100%;margin-top:8px">← رجوع إلى الخطط</button><p class="mu">ملف Word يملأ قالب الوزارة نفسه. اضغط حفظ فيظهر خيار الحفظ في «الملفات» ومنه ترسله أو تطبعه من جهازك.</p></div>`}
 function vSoon(t,d){return `<div class="card"><h2>${t}</h2><p class="mu">${d}</p><p class="mu">هذا القسم قيد البناء، وسيأتي في المرحلة التالية.</p></div>`}
-function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():vRem()}
+function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():sn?vSen():vRem()}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&cur){setv(k,e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.c&&cur){const k=t.dataset.c;cur.chk[k]=[...document.querySelectorAll(`input[data-c="${k}"]:checked`)].map(x=>x.value)}
  if(t.dataset&&t.dataset.k==='dur'&&cur){render()}});
@@ -189,7 +190,7 @@ function fmtDate(v){if(!v)return'____________';const m=String(v).match(/^(\d{4})
 function seq(p){const mins=MIN[p.dur]||MIN[45];let el=0;const out=[];PH.forEach((ph,i)=>{const x=p.ph[i],s=el,e=el+mins[i];el=e;out.push(`${s}–${e} د — ${ph[1]}: ${cp(x.t,70)}\nمتعلم: ${cp(x.l,50)}؛ استراتيجية: ${cp(x.s,35)}؛ سؤال: ${cp(x.q,55)}؛ دليل: ${cp(x.e,45)}`)});return{text:out.join('\n'),total:el,split:mins.join(' + ')}}
 /* ===== PDF / طباعة ===== */
 function closePv(){PV=null;const pv=document.getElementById('pv');pv.style.display='none';pv.innerHTML='';if(history.state&&history.state.z===2)history.replaceState({z:1},'');try{if(!document.getElementById('m').children.length)render()}catch(e){}}
-window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,0)}});
+window.addEventListener('popstate',()=>{const pv=document.getElementById('pv');if(pv.style.display==='block'){pv.style.display='none';return}if(cur){persist();cur=null;render();scrollTo(0,0)}else if(typeof ex!=='undefined'&&ex){exPersist();ex=null;render();scrollTo(0,0)}else if(typeof rm!=='undefined'&&rm){rmPersist();rm=null;render();scrollTo(0,0)}else if(typeof sn!=='undefined'&&sn){snPersist();sn=null;render();scrollTo(0,0)}});
 function showPrint(p){PV={n:'lesson-plan',w:()=>exportWord(p,'ret')};const mins=MIN[p.dur]||MIN[45],sq=seq(p);
  const ck=k=>`<tr><th>${OPTN[k]}</th><td colspan="3">${OPT[k].map(o=>((p.chk[k]||[]).includes(o)?'☑ ':'☐ ')+esc(o)).join(' &nbsp; ')}</td></tr>`;
  const nl=s=>esc(s).replace(/\n/g,'<br>');
@@ -419,8 +420,8 @@ function exHead(e,label){const en=e.lang==='en',t=TS[e.lang==='en'?'en':'ar'],sc
 function chem(h){return h.replace(/(^|[^A-Za-z0-9\u0600-\u06FF_])(\d*)((?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+)(?![A-Za-z])/g,(m,p,co,f)=>{const g=f.replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');if(!co&&g===f)return m;return p+(co?'<b>'+co+'</b>':'')+g})}
 function nlb(s){return chem(esc(s).replace(/\n/g,'<br>'))}
 function itemPrint(s,it,n,key,e){const t=TS[e.lang==='en'?'en':'ar'],LET=e.lang==='en'?LETE:LETA,m=`<span class="mk">(${esc(it.m)})</span>`;let h=`<div class="q"><b>${n}.</b> <span ${qdir}>${nlb(it.q)||'…'}</span> ${m}`;
- if(s.type==='mcq'){h+=`<div class="op">${it.o.map((o,k)=>`<span dir="${e.lang==='en'?'ltr':'rtl'}" class="${key&&String(it.a)===String(k)?'ok':''}">${LET[k]} - ${chem(esc(o))}</span>`).join('')}</div>`}
- else if(!key){const L=k=>'<div class="ln"></div>'.repeat(k);if(s.type==='tf')h+=` <span class="bx2">(&nbsp;&nbsp;&nbsp;&nbsp;)</span>`;else if(s.type==='fill'||s.type==='short')h+=L(1);else if(s.type==='why'||s.type==='essay'||s.type==='read')h+=L(s.type==='read'?2:3);else if(s.type==='write')h+=L(6)}
+ if(s.type==='mcq'){h+=`<div class="${e.sen&&e.sen.one?'op one':'op'}">${it.o.map((o,k)=>`<span dir="${e.lang==='en'?'ltr':'rtl'}" class="${key&&String(it.a)===String(k)?'ok':''}">${LET[k]} - ${chem(esc(o))}</span>`).join('')}</div>`}
+ else if(!key){const L=k=>'<div class="ln"></div>'.repeat(Math.ceil(k*(e.sen&&e.sen.lines||1)));if(s.type==='tf')h+=` <span class="bx2">(&nbsp;&nbsp;&nbsp;&nbsp;)</span>`;else if(s.type==='fill'||s.type==='short')h+=L(1);else if(s.type==='why'||s.type==='essay'||s.type==='read')h+=L(s.type==='read'?2:3);else if(s.type==='write')h+=L(6)}
  if(key){const a=s.type==='mcq'?LET[+it.a]+' - '+chem(esc(it.o[+it.a]||'')):s.type==='tf'?esc(it.a==='صح'?t.T:t.F)+(it.fix?' — '+t.fix+': '+nlb(it.fix):''):nlb(it.a);h+=`<div class="an" ${qdir}>${t.ans}: ${a||'—'}</div>`}
  return h+'</div>'}
 function paperHtml(e,key){const en=e.lang==='en',t=TS[en?'en':'ar'];let n=0;return exHead(e,key?t.nameKey:'')+(key?'':`<table class="hd"><tr><td>${t.stu}: ........................</td><td>${t.mark}: ........ / ${fmtN(eTotal(e))}</td></tr></table>`)+
@@ -547,7 +548,7 @@ function wsHtml(l){const w=rm.ws[l[0]];
  <button class="btn g" data-radd="${l[0]}" style="width:100%">➕ إضافة سؤال</button></div></details>`}
 function vRem(){
  if(!rm){
-  return `<div class="card"><h2>🤝 الخطة العلاجية وأوراق العمل المتمايزة</h2><p class="mu">أنشئ خطة علاجية لمهارة ضعيفة، مع ثلاث أوراق عمل (داعم / متوسط / متقدم) للطباعة. أسماء الطلبة تبقى على جهازك ولا تدخل في نص الذكاء الاصطناعي.</p><button class="btn" data-rnew>➕ خطة علاجية جديدة</button></div>`+
+  return vSenHome()+`<div class="card"><h2>🤝 الخطة العلاجية وأوراق العمل المتمايزة</h2><p class="mu">أنشئ خطة علاجية لمهارة ضعيفة، مع ثلاث أوراق عمل (داعم / متوسط / متقدم) للطباعة. أسماء الطلبة تبقى على جهازك ولا تدخل في نص الذكاء الاصطناعي.</p><button class="btn" data-rnew>➕ خطة علاجية جديدة</button></div>`+
   (rems.length?`<div class="card"><h2>خططك العلاجية المحفوظة (${rems.length})</h2>${rems.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.skill||p.lesson||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} · ${wsCount(p)} سؤال</div><div class="row"><button class="btn g" data-ropen="${p.id}">فتح</button><button class="btn g" data-rdup="${p.id}">نسخ</button><button class="btn r" data-rdel="${p.id}">حذف</button></div></div>`).join('')}</div>`:'')}
  return `<button class="btn g" data-rback>← رجوع إلى الخطط العلاجية</button>
  <div class="card"><h2>① بيانات الخطة</h2>
@@ -702,7 +703,7 @@ function html2docx(root,ar){
   if(n.classList&&n.classList.contains('bx2')){out.push(Object.assign({t:'(\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0)'},s));return}
   for(const c of n.childNodes)runs(c,s,out)}
  const IMGX='<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="494000" cy="638000"/><wp:docPr id="1" name="emblem"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="emblem.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdEmb"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="494000" cy="638000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
- function run(r){let rp=F;if(r.b)rp+='<w:b/><w:bCs/>';if(r.i)rp+='<w:i/><w:iCs/>';if(r.col)rp+=`<w:color w:val="${r.col}"/>`;if(r.sub)rp+='<w:vertAlign w:val="subscript"/>';const z=r.sz||22;rp+=`<w:sz w:val="${z}"/><w:szCs w:val="${z}"/>`;
+ function run(r){let rp=F;if(r.b)rp+='<w:b/><w:bCs/>';if(r.i)rp+='<w:i/><w:iCs/>';if(r.col)rp+=`<w:color w:val="${r.col}"/>`;if(r.sub)rp+='<w:vertAlign w:val="subscript"/>';const z=Math.round((r.sz||22)*DXS);rp+=`<w:sz w:val="${z}"/><w:szCs w:val="${z}"/>`;
   return `<w:r><w:rPr>${rp}</w:rPr><w:t xml:space="preserve">${X(r.t)}</w:t></w:r>`}
  function para(rs,o){o=o||{};
   // trim spaces at ends, wrap Arabic line segments with RLE...PDF
@@ -741,7 +742,7 @@ function html2docx(root,ar){
    else if(tg==='TABLE')out.push(table(c));
    else if(tg==='P'){out.push(para(inl(c,cl.contains('ins')?{i:1}:{}),{jc:cl.contains('ctr')?'center':JC}))}
    else if(tg==='DIV'){
-    if(cl.contains('wsp')&&out.length)out.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');if(cl.contains('sec')||cl.contains('xp')||cl.contains('wsp'))blk(c);
+    if((cl.contains('wsp')||cl.contains('wspl'))&&out.length)out.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');if(cl.contains('sec')||cl.contains('xp')||cl.contains('wsp')||cl.contains('wspl'))blk(c);
     else if(cl.contains('q')){const o=[];for(const k of c.childNodes){if(k.nodeType===1&&/^(DIV)$/.test(k.tagName))continue;runs(k,{},o)}out.push(para(o,{after:40,keep:1}));
      for(const k of c.children){if(k.tagName!=='DIV')continue;
       if(k.classList.contains('op'))[...k.children].forEach(sp=>out.push(para(inl(sp,sp.classList.contains('ok')?{b:1}:{}),{ind:360,after:10})));
@@ -847,10 +848,85 @@ async function doPdf(getNode,fn,btn){const old=btn&&btn.textContent;if(btn){btn.
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset)return;if(!PV&&b.dataset.dw!=null)return;
  if(b.dataset.dw!=null&&PV){try{const f=await PV.w();if(f)await deliverFile(f)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}}
  else if(b.dataset.dp!=null&&PV)doPdf(()=>pvNode(),PV.n+'.pdf',b);
+ else if(b.dataset.sw!=null&&typeof sn!=='undefined'&&sn){try{const f=await senWord(b.dataset.sw);await deliverFile(f)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}}
  else if(b.dataset.rw!=null){try{const f=await remWord(b.dataset.rw);await deliverFile(f)}catch(er){console.error(er);alert('تعذر إنشاء ملف Word: '+(er&&er.message||er))}}
  else{const d=b.dataset,k=d.xpd||d.rpd,pvE=document.getElementById('pv');let nm;
-  if(d.xpd){exPersist();showExam(d.xpd);nm='exam-'+d.xpd}else if(d.rpd){rmPersist();showRem(d.rpd);nm='remedial-'+d.rpd}else if(d.ppd!=null){persist();showPrint(cur);nm='lesson-plan'}else return;
+  if(d.xpd){exPersist();showExam(d.xpd);nm='exam-'+d.xpd}else if(d.rpd){rmPersist();showRem(d.rpd);nm='remedial-'+d.rpd}else if(d.ppd!=null){persist();showPrint(cur);nm='lesson-plan'}else if(d.spd&&sn){snPersist();showSen(d.spd);nm='adapted-'+d.spd}else return;
   pvE.style.display='none';try{await doPdf(()=>pvNode(),nm+'.pdf',b)}finally{pvE.innerHTML='';PV=null}}});
+
+/* ===== تكييفات أصحاب الهمم: ورقة اختبار مكيَّفة من اختبار محفوظ ===== */
+let sens=LS('ms_zone_sen',[]),sn=null,DXS=1;
+const SACC=[['read','تُقرأ الأسئلة بصوت عالٍ للطالب','Questions read aloud to the student'],['scribe','كاتب يدوّن إجابات الطالب','A scribe records the student’s answers'],['calc','آلة حاسبة مسموحة','Calculator allowed'],['sep','مكان هادئ منفصل','Quiet separate room'],['breaks','فترات راحة قصيرة عند الحاجة','Short breaks when needed'],['large','ورقة بخط مكبّر','Enlarged print'],['tools','أدوات مساعدة (مسطرة قراءة / مكبّر)','Support tools (reading ruler / magnifier)']];
+const SPRE={custom:['مخصص — أضبط الخيارات بنفسي',{}],read:['دعم القراءة والكتابة',{fs:'18',lh:'2.1',one:'1',opt3:'0',lines:'1.5',extra:'25',per:'0',acc:['read','scribe']}],vis:['دعم بصري (خط كبير)',{fs:'24',lh:'2',one:'1',opt3:'0',lines:'2',extra:'50',per:'4',acc:['read','large','tools']}],focus:['دعم التركيز والانتباه',{fs:'18',lh:'1.9',one:'1',opt3:'1',lines:'1',extra:'25',per:'5',acc:['breaks','sep']}],simple:['تبسيط المحتوى',{fs:'18',lh:'1.9',one:'1',opt3:'1',lines:'1.5',extra:'50',per:'5',acc:['read']}],clear:['بنية واضحة ومتوقعة',{fs:'18',lh:'1.9',one:'1',opt3:'0',lines:'1',extra:'25',per:'4',acc:['sep','breaks']}]};
+const TSX={ar:{adapt:'نسخة مكيَّفة',accT:'التيسيرات المقدَّمة',extraT:'وقت إضافي'},en:{adapt:'Adapted version',accT:'Accommodations provided',extraT:'Extra time'}};
+const blankSen=()=>({id:uid(),ts:Date.now(),title:'',exId:'',ex:null,preset:'custom',fs:'18',lh:'1.9',one:'1',opt3:'0',lines:'1',extra:'0',per:'0',label:'1',showAcc:'1',acc:[],inc:{}});
+function snPersist(){if(!sn||!sn.ex)return;const i=sens.findIndex(p=>p.id===sn.id);sn.ts=Date.now();if(i<0)sens.push(sn);else sens[i]=sn;SV('ms_zone_sen',sens)}
+function senBuild(r){const e=JSON.parse(JSON.stringify(r.ex)),secs=[];
+ e.sections.forEach((s,si)=>{const items=[];s.items.forEach((it,ii)=>{if(r.inc[si+'.'+ii]===false)return;
+  if(s.type==='mcq'&&r.opt3==='1'&&it.o.filter(x=>String(x).trim()).length>=4){const a=+it.a,w=[0,1,2,3].filter(k=>k!==a),d=w[w.length-1];it.o=it.o.filter((_,k)=>k!==d);it.a=String(d<a?a-1:a)}
+  items.push(it)});if(items.length)secs.push(Object.assign({},s,{items}))});
+ e.sections=secs;const x=parseFloat(r.extra)||0,b=parseFloat(e.dur)||0;if(x&&b)e.dur=String(Math.ceil(b*(1+x/100)));
+ e.sen={lines:parseFloat(r.lines)||1,one:r.one==='1'};return e}
+function senHtml(r,key){const e=senBuild(r),en=e.lang==='en',t=Object.assign({},TS[en?'en':'ar'],TSX[en?'en':'ar']);
+ const al=SACC.filter(a=>r.acc.includes(a[0])).map(a=>a[en?2:1]);const x=parseFloat(r.extra)||0;if(x)al.unshift(t.extraT+' '+x+'%');
+ const head=exHead(e,key?t.nameKey:(r.label==='1'?t.adapt:''))+(key?'':`<table class="hd"><tr><td>${t.stu}: ........................</td><td>${t.mark}: ........ / ${fmtN(eTotal(e))}</td></tr></table>`)+(!key&&r.showAcc==='1'&&al.length?`<p class="ins"><b>${t.accT}:</b> ${al.map(esc).join(' • ')}</p>`:'');
+ let n=0;const U=[];
+ e.sections.forEach((s,si)=>{U.push({h:1,html:`<div class="sec"><h3>${en?'Section '+(si+1):ORD_AR[si]||si+1}: ${esc(s.title)} <small>(${fmtN(s.items.reduce((a,i)=>a+(parseFloat(i.m)||0),0))} ${t.pt})</small></h3>${s.instr?`<p class="ins">${esc(s.instr)}</p>`:''}${s.type==='read'&&s.passage?`<div class="ps" ${qdir}>${nlb(s.passage)}</div>`:''}</div>`});
+  s.items.forEach(it=>U.push({html:itemPrint(s,it,++n,key,e)}))});
+ const per=parseInt(r.per)||0,end=key?'':`<p class="ctr">${t.end}</p>`;
+ if(!per)return head+U.map(u=>u.html).join('')+end;
+ const chunks=[[]];let qc=0;
+ U.forEach((u,i)=>{const c=chunks[chunks.length-1];if(!u.h&&qc>=per){let carry=[];while(c.length&&c[c.length-1].h)carry.unshift(c.pop());chunks.push(carry);qc=0}
+  chunks[chunks.length-1].push(u);if(!u.h)qc++});
+ return chunks.map((c,i)=>{const body=(i===0?head:'')+c.map(u=>u.html).join('')+(i===chunks.length-1?end:'');return i<chunks.length-1?`<div class="wsp" style="page-break-after:always">${body}</div>`:`<div class="wspl">${body}</div>`}).join('')}
+function senWrap(r,kind){const en=r.ex&&r.ex.lang==='en';return `<div class="xp sen" dir="${en?'ltr':'rtl'}" style="--fs:${parseFloat(r.fs)||18}px;--lh:${parseFloat(r.lh)||1.9}">${senHtml(r,kind==='key')}</div>`}
+function showSen(kind){PV={n:'adapted-'+kind,w:()=>senWord(kind)};$('#pv').innerHTML=docBar()+senWrap(sn,kind);$('#pv').style.display='block';scrollTo(0,0)}
+async function senWord(kind){snPersist();DXS=Math.min(1.8,(parseFloat(sn.fs)||18)/14);try{return await docxFile(senHtml(sn,kind==='key'),sn.ex.lang!=='en','adapted-'+kind+'-'+(sn.ex.date||'')+'.docx')}finally{DXS=1}}
+const sget=k=>sn[k]==null?'':sn[k];
+const sSel=(k,lab,opts)=>`<label class="l">${lab}</label><select data-s="${k}">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;return`<option value="${esc(v)}" ${String(sget(k))===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select>`;
+function senPrompt(r){const e=r.ex,en=e.lang==='en';const secs=e.sections.map((s,si)=>({type:s.type,title:s.title,passage:s.type==='read'?s.passage:undefined,items:s.items.map((it,ii)=>r.inc[si+'.'+ii]===false?null:{q:it.q,o:s.type==='mcq'?it.o:undefined,a:s.type==='mcq'?+it.a:it.a,fix:s.type==='tf'?it.fix:undefined,m:+it.m||1,lv:it.lv||undefined,obj:it.obj||undefined}).filter(Boolean)})).filter(s=>s.items.length);
+ const lang=en?'English':'العربية';
+ return en?`You are a special-education teacher adapting a school exam for students with additional needs.\nSimplify ONLY the wording of the questions below: shorter sentences, simpler common words, clear single-step instructions. Do NOT change the concept tested, the correct answers, the options order, the marks or the number of questions. Keep chemical formulas, numbers and symbols exactly as they are. Language of the output: ${lang}.\nReturn ONLY one valid JSON block with exactly this structure (same types, same order):\n{"sections":[{"type":"mcq|tf|fill|short|why|essay|read|write","passage":"(only for read)","items":[{"q":"...","o":["..","..","..",".."],"a":"(mcq: index 0-3; tf: صح or خطأ; others: model answer)","fix":"(tf only)","m":1,"lv":"..","obj":".."}]}]}\nDo not add names of students.\n\nEXAM:\n${JSON.stringify({sections:secs})}`
+ :`أنت معلم متخصص في تكييف الاختبارات لأصحاب الهمم.\nبسّط صياغة الأسئلة الآتية فقط: جمل أقصر، كلمات أبسط وشائعة، تعليمات واضحة بخطوة واحدة. لا تغيّر المفهوم المقيس ولا الإجابات الصحيحة ولا ترتيب الخيارات ولا الدرجات ولا عدد الأسئلة. أبقِ الصيغ الكيميائية والأرقام والرموز كما هي. لغة الناتج: ${lang}.\nأعد كتلة JSON واحدة صحيحة فقط بهذه البنية (الأنواع والترتيب نفسهما):\n{"sections":[{"type":"mcq|tf|fill|short|why|essay|read|write","passage":"(لنوع read فقط)","items":[{"q":"...","o":["..","..","..",".."],"a":"(mcq: رقم 0-3؛ tf: صح أو خطأ؛ غيرها: الإجابة النموذجية)","fix":"(tf فقط)","m":1,"lv":"..","obj":".."}]}]}\nلا تضف أسماء طلبة.\n\nالاختبار:\n${JSON.stringify({sections:secs})}`}
+function senPaste(){const m=document.createElement('div');m.className='bx';m.innerHTML=`<div><h2>📥 لصق رد الذكاء الاصطناعي</h2><p class="mu">الصق الرد كاملاً (كتلة JSON). ستُستبدل أسئلة هذه النسخة المكيَّفة بالصياغة المبسّطة، والاختبار الأصلي لا يتغير.</p><textarea id="spt" style="min-height:200px" placeholder="الصق هنا"></textarea><button class="btn" id="sok">تطبيق التبسيط</button><button class="btn g" style="width:100%;margin-top:6px" data-sclose>إغلاق</button></div>`;
+ m.onclick=ev=>{if(ev.target===m||(ev.target.dataset&&ev.target.dataset.sclose!=null))m.remove()};document.body.appendChild(m);
+ m.querySelector('#sok').onclick=()=>{const t=m.querySelector('#spt').value,a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(a<0||b<a){alert('لم أجد بيانات JSON في النص. تأكد من لصق الرد كاملاً.');return}
+  let j;try{j=JSON.parse(t.slice(a,b+1))}catch(er){alert('الرد غير مكتمل أو فيه خطأ في الصيغة. اطلب من الذكاء الاصطناعي: «أعد الرد JSON صحيحاً فقط».');return}
+  const tmp={lang:sn.ex.lang,sections:[]},n=exApply(j,tmp);if(!n){alert('لم أتعرف على أسئلة في الرد.');return}
+  sn.ex.sections=tmp.sections;sn.inc={};snPersist();m.remove();render();alert('تم تطبيق التبسيط على '+n+' سؤالاً. راجع النسخة بالمعاينة.')}}
+function vSen(){const exs=exams.slice().sort((a,b)=>b.ts-a.ts),e=sn.ex;
+ let h=`<button class="btn g" data-sback>← رجوع</button><div class="card"><h2>① الاختبار المصدر</h2>`+(exs.length?`<label class="l">اختر اختباراً محفوظاً</label><select data-s="exId"><option value="">— اختر —</option>${exs.map(p=>`<option value="${p.id}" ${sn.exId===p.id?'selected':''}>${esc(p.title||p.unit||p.subject||'اختبار')} — ${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''}</option>`).join('')}</select>`:'<p class="mu">لا توجد اختبارات محفوظة. أنشئ اختباراً من تبويب «الاختبارات» أولاً.</p>')+`<p class="mu">يُنسخ الاختبار إلى هذه النسخة، فتعديلاتك هنا لا تغيّر الاختبار الأصلي. لا تُكتب أسماء الطلبة ولا نوع الحالة على الورقة.</p></div>`;
+ if(!e)return h;
+ h+=`<div class="card"><h2>② نمط الدعم</h2>${sSel('preset','اختر نمطاً جاهزاً (يضبط الخيارات تلقائياً ثم تعدّل ما تشاء)',Object.keys(SPRE).map(k=>[k,SPRE[k][0]]))}</div>
+ <div class="card"><h2>③ شكل الورقة</h2>
+ <div class="row"><div>${sSel('fs','حجم الخط',[['16','16'],['18','18'],['20','20'],['24','24 (كبير)'],['28','28 (كبير جداً)']])}</div><div>${sSel('lh','تباعد الأسطر',[['1.6','عادي'],['1.9','واسع'],['2.2','أوسع']])}</div></div>
+ <div class="row"><div>${sSel('one','خيارات الأسئلة',[['1','كل خيار في سطر'],['0','عمودان']])}</div><div>${sSel('opt3','عدد الخيارات',[['0','كما هي (4)'],['1','3 خيارات (حذف خيار خاطئ)']])}</div></div>
+ <div class="row"><div>${sSel('lines','مساحة الإجابة',[['1','عادية'],['1.5','×1.5'],['2','×2']])}</div><div>${sSel('extra','وقت إضافي',[['0','بلا'],['25','+25%'],['50','+50%'],['100','+100%']])}</div></div>
+ <div class="row"><div>${sSel('per','فاصل صفحة كل',[['0','تلقائي'],['3','3 أسئلة'],['4','4 أسئلة'],['5','5 أسئلة'],['6','6 أسئلة'],['8','8 أسئلة']])}</div><div>${sSel('label','عبارة «نسخة مكيَّفة»',[['1','تظهر في العنوان'],['0','لا تظهر']])}</div></div></div>
+ <div class="card"><h2>④ التيسيرات المقدَّمة</h2>${SACC.map(a=>`<label class="l" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-sacc="${a[0]}" ${sn.acc.includes(a[0])?'checked':''} style="width:auto"> ${a[1]}</label>`).join('')}${sSel('showAcc','طباعة قائمة التيسيرات على الورقة',[['1','نعم'],['0','لا (للمعلم فقط)']])}</div>
+ <div class="card"><h2>⑤ الأسئلة المشمولة</h2><div class="row"><button class="btn g" data-sinc="all">الكل</button><button class="btn g" data-sinc="half">نصف الأسئلة</button><button class="btn g" data-sinc="easy">معرفة وفهم فقط</button></div>
+ ${e.sections.map((s,si)=>`<h3 style="margin:10px 0 4px">${esc(s.title)}</h3>${s.items.map((it,ii)=>`<label class="l" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-sq="${si}.${ii}" ${sn.inc[si+'.'+ii]===false?'':'checked'} style="width:auto;margin-top:4px"> <span>${esc(plain(it.q).slice(0,80))||'…'}</span></label>`).join('')}`).join('')}</div>
+ <div class="card"><h2>⑥ تبسيط الصياغة بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يُنسخ نص الأسئلة المحددة فقط (بلا أسماء). ألصقه في تطبيقك المفضّل ثم أعد الرد هنا.</p><div class="row"><button class="btn" data-sai="Claude|https://claude.ai/new">Claude</button><button class="btn" data-sai="Gemini|https://gemini.google.com/app">Gemini</button><button class="btn" data-sai="ChatGPT|https://chatgpt.com/">ChatGPT</button></div><button class="btn g" style="width:100%;margin-top:6px" data-spaste>📥 لصق الرد</button></div>
+ <div class="card"><h2>⑦ الإخراج</h2>${[['paper','📄 ورقة الطالب المكيَّفة'],['key','✅ نموذج الإجابة']].map(([k,l])=>`<div class="it"><b>${l}</b><div class="row"><button class="btn g" data-sp="${k}">👁️ معاينة</button><button class="btn" data-sw="${k}">💾 Word</button><button class="btn" data-spd="${k}">💾 PDF</button></div></div>`).join('')}<button class="btn g" style="width:100%;margin-top:8px" data-ssave>💾 حفظ هذا التكييف في التطبيق</button></div>`;
+ return h}
+function vSenHome(){return `<div class="card"><h2>♿ تكييفات أصحاب الهمم</h2><p class="mu">حوّل اختباراً محفوظاً إلى نسخة مكيَّفة: خط أكبر، أسئلة أقل، خيارات أقل، وقت إضافي، مع نفس الترويسة والمعاينة وحفظ Word وPDF.</p><button class="btn" data-snew>➕ تكييف جديد</button></div>`+(sens.length?`<div class="card"><h2>تكييفاتك المحفوظة (${sens.length})</h2>${sens.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.ex&&(p.ex.title||p.ex.unit||p.ex.subject)||'تكييف')}</b><div class="mu">${esc(SPRE[p.preset]?SPRE[p.preset][0]:'')} · ${p.ex?p.ex.sections.reduce((a,s)=>a+s.items.length,0):0} سؤال</div><div class="row"><button class="btn g" data-sopen="${p.id}">فتح</button><button class="btn r" data-sdel="${p.id}">حذف</button></div></div>`).join('')}</div>`:'')}
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(!sn)return;
+ if(d.sacc){sn.acc=[...document.querySelectorAll('input[data-sacc]:checked')].map(x=>x.dataset.sacc);return}
+ if(d.sq){sn.inc[d.sq]=t.checked;return}
+ if(d.s==='exId'){const p=exams.find(x=>x.id===t.value);if(p){sn.exId=p.id;sn.ex=JSON.parse(JSON.stringify(p));sn.inc={}}else{sn.exId='';sn.ex=null}rmR();return}
+ if(d.s==='preset'){sn.preset=t.value;const p=SPRE[t.value][1];Object.keys(p).forEach(k=>{sn[k]=p[k]});rmR();return}
+ if(d.s){sn[d.s]=t.value}});
+function rmR(){const y=scrollY;render();scrollTo(0,y)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='rem')return;const d=b.dataset;
+ if(d.snew!=null){sn=blankSen();history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.sopen){sn=JSON.parse(JSON.stringify(sens.find(p=>p.id===d.sopen)));history.pushState({z:1},'');render();scrollTo(0,0)}
+ else if(d.sdel){if(confirm('حذف هذا التكييف؟')){sens=sens.filter(p=>p.id!==d.sdel);SV('ms_zone_sen',sens);render()}}
+ else if(d.sback!=null){if(history.state&&history.state.z===1)history.back();else{snPersist();sn=null;render();scrollTo(0,0)}}
+ else if(d.ssave!=null){snPersist();alert('تم حفظ التكييف')}
+ else if(d.sp){snPersist();history.pushState({z:2},'');showSen(d.sp)}
+ else if(d.sinc&&sn&&sn.ex){const e2=sn.ex;sn.inc={};e2.sections.forEach((s,si)=>s.items.forEach((it,ii)=>{const k=si+'.'+ii;if(d.sinc==='half'){if(ii%2===1)sn.inc[k]=false}else if(d.sinc==='easy'){if(it.lv&&it.lv!=='معرفة'&&it.lv!=='فهم')sn.inc[k]=false}}));rmR()}
+ else if(d.sai){const [nm,url]=d.sai.split('|'),tx=senPrompt(sn);navigator.clipboard.writeText(tx).then(()=>{alert('تم نسخ النص. الصقه في '+nm+' ثم أعد الرد هنا بزر «لصق الرد».');window.open(url,'_blank')}).catch(()=>{prompt('انسخ هذا النص:',tx)})}
+ else if(d.spaste!=null)senPaste()});
 
 /* ===== English mode: lesson-plan prompt asks for English values ===== */
 {const _ap=aiPrompt;aiPrompt=function(p){const ar=_ap(p);if(!(window.I18N&&I18N.lang==='en'))return ar;const mins=MIN[p.dur]||MIN[45];const i=ar.indexOf('بنية JSON المطلوبة');
