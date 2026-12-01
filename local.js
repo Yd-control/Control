@@ -89,7 +89,7 @@ async function panel(){
  const stu=halls.reduce((a,h)=>a+(h.st||[]).length,0)+man.length;let docs=0;try{docs=(await idbAll()).length}catch(x){}
  let use='';try{const s=await navigator.storage.estimate();use=((s.usage||0)/1048576).toFixed(1)+' MB'}catch(x){}
  e.innerHTML=`<div class="bx"><div class="hd" style="display:flex;justify-content:space-between;align-items:center"><b>⚙️ الإعدادات</b><button class="pbtn g" data-u="x" style="width:auto;padding:8px 14px;margin:0">إغلاق</button></div>
- <h3>📊 بيانات هذا الجهاز</h3><div class="st">${esc(sc?'مدرسة '+sc.name:'مدرسة الخليل بن أحمد (الإعداد الافتراضي)')}<br>الطلاب: ${stu} · الوثائق والصور: ${docs}${use?' · المساحة: '+use:''}<br>آخر نسخة احتياطية: ${ago(LS('ctl_lastbk',0))}</div>
+ <h3>📊 بيانات هذا الجهاز</h3><div class="st">${esc(sc?'مدرسة '+sc.name:'لم يتم إعداد المدرسة بعد')}<br>الطلاب: ${stu} · الوثائق والصور: ${docs}${use?' · المساحة: '+use:''}<br>آخر نسخة احتياطية: ${ago(LS('ctl_lastbk',0))}</div>
  <h3>🏫 المدرسة</h3><button class="pbtn" data-u="su">إعداد المدرسة والصفوف والمواعيد واستيراد الطلاب</button>
  <h3>💾 النسخ الاحتياطي</h3><button class="pbtn" data-u="bf">حفظ نسخة كاملة (مع الصور)</button><button class="pbtn g" data-u="bl">حفظ نسخة خفيفة (بدون صور)</button><button class="pbtn g" data-u="rs">استرجاع نسخة من ملف</button>
  <div class="msg" id="um"></div>
