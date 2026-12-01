@@ -17,11 +17,20 @@ function xl_inf(src){var p=0,bit=0,cnt=0,o=new Uint8Array(src.length*5+1024),ol=
   else throw new Error('inflate type')}while(!last);
  return o.subarray(0,ol)}
 async function xl_i(u8){try{if(typeof DecompressionStream==='undefined')throw 0;const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}catch(e){return xl_inf(u8)}}
+function docx_grid(xml){var doc=new DOMParser().parseFromString(xml,'application/xml'),tbs=doc.getElementsByTagName('w:tbl'),grid=[],room='';
+ function tx(c){var ps=c.getElementsByTagName('w:p'),o=[];for(var i=0;i<ps.length;i++){var ts=ps[i].getElementsByTagName('w:t'),s='';for(var j=0;j<ts.length;j++)s+=ts[j].textContent;if(s.trim())o.push(s.trim())}return o.join(' ')}
+ for(var t=0;t<tbs.length;t++){var trs=tbs[t].getElementsByTagName('w:tr'),rows=[];
+  for(var r=0;r<trs.length;r++){var tcs=trs[r].getElementsByTagName('w:tc'),row=[];for(var c=0;c<tcs.length;c++)row.push(tx(tcs[c]));rows.push(row)}
+  if(!rows.length)continue;
+  if(rows.length===1){var mm=rows[0].join(' ').match(/القاعة\s*[(（]?\s*([^\s)）]+)/);if(mm){room=mm[1];continue}}
+  rows.forEach(function(row,i){if(!row.some(function(z){return z}))return;if(room)row=row.concat([i===0?'القاعة':room]);grid.push(row)})}
+ if(!grid.length)throw new Error('sheet');return [{name:'docx',grid:grid}]}
 async function xl_x(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
  if(e<0)throw new Error('zip');const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const ents={};
  for(let k=0;k<cnt;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
   const nm=new TextDecoder().decode(u.subarray(p+46,p+46+nl));ents[nm]={meth,cs,lo};p+=46+nl+el+cl}
  const rd=async nm=>{const t=ents[nm];if(!t)return null;const ln=dv.getUint16(t.lo+26,true),le=dv.getUint16(t.lo+28,true),s=t.lo+30+ln+le,raw=u.subarray(s,s+t.cs);return new TextDecoder().decode(t.meth===0?raw:await xl_i(raw))};
+ if(ents['word/document.xml'])return docx_grid(await rd('word/document.xml'));
  const dp=new DOMParser(),ss=[];const sx=await rd('xl/sharedStrings.xml');
  if(sx){dp.parseFromString(sx,'application/xml').querySelectorAll('si').forEach(si=>{ss.push([...si.querySelectorAll('t')].map(t=>t.textContent).join(''))})}
  let list=[];try{const wb=await rd('xl/workbook.xml'),rl=await rd('xl/_rels/workbook.xml.rels');if(wb&&rl){const rel={};dp.parseFromString(rl,'application/xml').querySelectorAll('Relationship').forEach(r=>{rel[r.getAttribute('Id')]=r.getAttribute('Target')});
