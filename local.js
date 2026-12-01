@@ -96,7 +96,7 @@ async function panel(){
  <p class="st">بياناتك محفوظة على هذا الجهاز فقط. احفظ النسخة في «الملفات» أو أرسلها لنفسك، وكرّر ذلك بين وقت وآخر.</p>
  <h3>🆕 فصل دراسي جديد</h3><p class="st">للانتقال إلى الفصل الثاني: احفظ أرشيف الفصل الحالي، ثم صفِّر الغياب والتصحيح والجدول والوثائق مع إبقاء المدرسة والقاعات والطلاب لتعدّلها.</p>
  <button class="pbtn g" data-u="nt1">1) حفظ نسخة أرشيف الفصل (كاملة)</button><button class="pbtn" data-u="nt2">2) بدء فصل جديد</button><div class="msg" id="um2"></div>
- <h3>📖 دليل البدء</h3><a class="pbtn g" href="guide.html" target="_blank" style="display:block;text-align:center;text-decoration:none">دليل استخدام كنترول خطوة بخطوة</a>
+ <h3>📖 دليل البدء</h3><button class="pbtn g" data-u="gd">دليل استخدام كنترول خطوة بخطوة</button>
  <h3>🧹 تنظيف</h3><button class="pbtn g" data-u="dd">إزالة تكرار الطلاب (إن ظهر العدد مضاعفًا)</button><div class="msg" id="um3"></div>
  <h3>🗑️ حذف</h3><button class="pbtn r" data-u="wp">مسح كل بيانات هذا الجهاز</button></div>`}
 document.addEventListener('click',async ev=>{
@@ -105,6 +105,7 @@ document.addEventListener('click',async ev=>{
  const t=ev.target.closest&&ev.target.closest('#adm [data-u]');if(!t)return;const a=t.dataset.u,m=()=>$('#um');
  if(a==='x')adm().style.display='none';
  else if(a==='dd'){const n=dedupe();$('#um3').textContent=n?('تمت إزالة '+n+' تكرار، جارٍ التحديث…'):'لا توجد تكرارات.';if(n)setTimeout(()=>(window.__rl?window.__rl():location.reload()),900)}
+ else if(a==='gd'){let g=$('#gdv');if(g)g.remove();g=document.createElement('div');g.id='gdv';g.style.cssText='position:fixed;inset:0;z-index:9500;background:#fff;display:flex;flex-direction:column';g.innerHTML='<div style="padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:#a01f34;color:#fff;display:flex;justify-content:space-between;align-items:center;font:700 16px system-ui"><span>📖 دليل البدء</span><button id="gdx" style="border:0;border-radius:10px;padding:8px 16px;font:700 15px system-ui;background:#fff;color:#a01f34">إغلاق</button></div><iframe src="guide.html" style="flex:1;border:0;width:100%"></iframe>';document.body.appendChild(g);$('#gdx').onclick=()=>g.remove()}
  else if(a==='su'){adm().style.display='none';window.openSetup&&window.openSetup()}
  else if(a==='bf'||a==='bl'){m().style.color='#059669';m().textContent='جارٍ التجهيز…';try{const ok=await saveBackup(a==='bf');m().textContent=ok?'تم تجهيز النسخة. احفظها في «الملفات» أو أرسلها لنفسك':'';if(ok)setTimeout(panel,1500)}catch(er){m().style.color='#dc2626';m().textContent='تعذر الحفظ: '+(er&&er.message||er)}}
  else if(a==='rs')doRestore(m());

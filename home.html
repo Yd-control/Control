@@ -35,7 +35,7 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=66"><script src="sfx.js?v=66"></script><script src="i18n.js?v=66"></script></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=67"><script src="msfile.js?v=67"></script><script src="sfx.js?v=67"></script><script src="i18n.js?v=67"></script></head><body>
 <header><img class="mslogo" src="logo-ms.png" alt="مدرستي"><div class="t"><b id="hn" style="display:none">مدرستي</b><small id="hs"></small></div><button class="ib" id="thm">🌙</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -61,7 +61,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=66;
+const BUILD=67;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -115,7 +115,7 @@ function todayRows(t){return(LAB.weeklyRows||[]).filter(r=>r.date===t).map(r=>({
 function vAg(){const n=ymd(new Date());const l=agenda.slice().sort((a,b)=>a.f<b.f?-1:1);
  return `<div class="card"><h2>📅 الأجندة المدرسية</h2><p class="mu">أضف المواعيد أو الصق قائمة. الصيغة: عنوان، من (YYYY-MM-DD)، إلى (اختياري)، النوع.</p>
  <div class="row"><input id="at" placeholder="العنوان"><input id="af" type="date"><input id="ae" type="date"><select id="ak"><option>موعد أكاديمي</option><option>إجازة</option><option>اختبارات</option><option>فعالية</option></select></div>
- <button class="btn" data-ag-add>➕ إضافة</button> <button class="btn g" data-ag-imp>📥 لصق قائمة</button></div>
+ <button class="btn" data-ag-add>➕ إضافة</button> <button class="btn g" data-ag-imp>📥 لصق قائمة</button> <button class="btn s" data-ag-file>📎 رفع ملف (Excel / CSV / PDF)</button></div>
  <div class="card">${l.length?l.map(a=>`<div class="it"><div class="row"><div style="flex:3"><b>${esc(a.t)}</b><span class="tag">${esc(a.k)}</span><div class="mu ${(a.e||a.f)<n?'':'ok'}">${fmtD(a.f)}${a.e?' — '+fmtD(a.e):''}</div></div><button class="btn r" style="flex:0" data-ag-del="${a.id}">🗑️</button></div></div>`).join(''):'<div class="mu">لا توجد مواعيد.</div>'}</div>
  ${legacy?'<p class="mu warn">هذه المواعيد مبدئية من اللقطات، راجعها وعدّلها.</p>':''}`}
 /* ===== الجداول ===== */
@@ -124,7 +124,7 @@ function vSc(){const s=SCH.find(x=>x[0]===schK),l=(sch[schK]||[]);
  return `<div class="seg">${SCH.map(x=>`<button data-sk="${x[0]}" class="${x[0]===schK?'on':''}">${x[2]} ${x[1].replace('جدول ','')}</button>`).join('')}</div>
  <div class="card"><h2>${s[2]} ${s[1]}</h2>
  <div class="row"><input id="sd" placeholder="اليوم أو التاريخ"><input id="sp" placeholder="الحصة / الوقت"><input id="sw" placeholder="الاسم"><input id="sn" placeholder="ملاحظة"></div>
- <button class="btn" data-sc-add>➕ إضافة</button> <button class="btn g" data-sc-share>📤 مشاركة الجدول</button></div>
+ <button class="btn" data-sc-add>➕ إضافة</button> <button class="btn g" data-sc-share>📤 مشاركة الجدول</button> <button class="btn s" data-sc-file>📎 رفع ملف لتعبئة الجدول</button></div>
  <div class="card">${l.length?l.map((x,i)=>`<div class="it"><div class="row"><div style="flex:4"><b>${esc(x.w)}</b> <span class="tag">${esc(x.d)}</span><span class="tag">${esc(x.p)}</span>${x.n?'<div class="mu">'+esc(x.n)+'</div>':''}</div><button class="btn r" style="flex:0" data-sc-del="${i}">🗑️</button></div></div>`).join(''):'<div class="mu">الجدول فارغ.</div>'}</div>`}
 /* ===== عالم مدرستي ===== */
 function vWd(){
@@ -234,7 +234,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.open)location.href=d.open==='index.html'?d.open:d.open+'?v='+BUILD;
  else if(d.sk!=null){schK=d.sk;render()}
  else if(d.agAdd!=null){const a={id:uid(),t:$('#at').value.trim(),f:$('#af').value,e:$('#ae').value,k:$('#ak').value};if(!a.t||!a.f){alert('اكتب العنوان والتاريخ');return}agenda.push(a);SV('ms_agenda',agenda);render()}
- else if(d.agDel){agenda=agenda.filter(a=>a.id!==d.agDel);SV('ms_agenda',agenda);render()}
+ else if(d.agFile!=null){MSFile.pick(g=>{let n=0;g.forEach(r=>{const f=MSFile.iso(r[1]);if(r[0]&&f){const e=MSFile.iso(r[2]);agenda.push({id:uid(),t:String(r[0]).trim(),f,e:e>=f?e:'',k:r[3]||'موعد أكاديمي'});n++}});SV('ms_agenda',agenda);render();alert(n?('✓ أُضيف '+n+' موعد'):'لم أجد أعمدة: العنوان، من (تاريخ)، إلى، النوع')})} else if(d.scFile!=null){MSFile.pick(g=>{let n=0;const l=sch[schK]||(sch[schK]=[]);g.forEach(r=>{if(r.length>=3&&String(r[2]||'').trim()&&!/^(اليوم|التاريخ|day|date)/i.test(String(r[0]).trim())){l.push({d:String(r[0]||'').trim(),p:String(r[1]||'').trim(),w:String(r[2]).trim(),n:String(r[3]||'').trim()});n++}});SV('ms_sched',sch);render();alert(n?('✓ أُضيف '+n+' سطر'):'الأعمدة المطلوبة: اليوم/التاريخ، الحصة، الاسم، ملاحظة')})} else if(d.agDel){agenda=agenda.filter(a=>a.id!==d.agDel);SV('ms_agenda',agenda);render()}
  else if(d.agImp!=null){const b=modal('<h2>لصق قائمة المواعيد</h2><p class="mu">سطر لكل موعد: العنوان، من، إلى، النوع<br>مثال: اختبارات نهاية الفصل، 2026-11-25، 2026-11-27، اختبارات</p><textarea id="agt" style="min-height:160px"></textarea><button class="btn" id="agok">إضافة</button>');
   b.querySelector('#agok').onclick=()=>{let n=0;b.querySelector('#agt').value.split(/\n/).forEach(l=>{const p=W(l).split(/[,،\t]/).map(s=>s.trim());if(p[0]&&/^\d{4}-\d{2}-\d{2}$/.test(p[1]||'')){agenda.push({id:uid(),t:p[0],f:p[1],e:/^\d{4}-\d{2}-\d{2}$/.test(p[2]||'')?p[2]:'',k:p[3]||'موعد أكاديمي'});n++}});SV('ms_agenda',agenda);b.remove();render();alert('أُضيف '+n+' موعداً')}}
  else if(d.scAdd!=null){const x={d:$('#sd').value.trim(),p:$('#sp').value.trim(),w:$('#sw').value.trim(),n:$('#sn').value.trim()};if(!x.w){alert('اكتب الاسم');return}(sch[schK]=sch[schK]||[]).push(x);SV('ms_sched',sch);render()}

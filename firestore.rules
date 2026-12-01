@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // كل مدرسة مستقلة: يصل إليها منسقها ومشرفوها فقط، ولا يوجد حساب رئيسي يطّلع على بيانات المدارس
+    function signed() { return request.auth != null; }
+    function me() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function hasProfile() { return signed() && exists(/databases/$(db)/documents/users/$(request.auth.uid)); }
+    function inSchool(s) { return hasProfile() && me().sid == s; }
+    function isAdmin(s) { return inSchool(s) && me().role == 'admin'; }
+
+    // ملف المستخدم: يقرأ المستخدم ملفه، والمنسق يدير مستخدمي مدرسته
+    match /users/{u} {
+      allow read: if signed() && (request.auth.uid == u || isAdmin(resource.data.sid));
+      // منسق يربط نفسه بمدرسة أنشأها هو للتو (مرة واحدة)
+      allow create: if signed() && request.auth.uid == u && request.resource.data.role == 'admin'
+        && request.resource.data.sid is string
+        && get(/databases/$(db)/documents/schools/$(request.resource.data.sid)).data.owner == request.auth.uid;
+      // منسق المدرسة يضيف مشرفيها ومنسقيها ويديرهم
+      allow create, update: if signed() && isAdmin(request.resource.data.sid)
+          && request.resource.data.role in ['admin', 'sup']
+          && (resource == null || resource.data.sid == request.resource.data.sid);
+      allow delete: if signed() && isAdmin(resource.data.sid);
+    }
+
+    match /schools/{s} {
+      allow read: if inSchool(s) || (signed() && resource.data.owner == request.auth.uid);
+      // أي شخص مسجّل ولا يملك مدرسة يستطيع إنشاء مدرسته
+      allow create: if signed() && !hasProfile() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.name is string;
+      allow update: if isAdmin(s);
+      allow delete: if false;
+
+      // سجل العمليات: الأعضاء يضيفون فقط، والمنسق يقرأ، ولا أحد يعدّل أو يحذف
+      match /audit/{id} {
+        allow create: if inSchool(s) && request.resource.data.u == request.auth.uid;
+        allow read: if isAdmin(s);
+        allow update, delete: if false;
+      }
+
+      // المنسق: كل شيء
+      match /{c}/{d} {
+        allow read: if inSchool(s) && c != 'audit';
+        allow write: if isAdmin(s) && c != 'audit';
+      }
+
+      // المشرف: الغياب والتحقق والوثائق والقاعات وقوائم المتابعة
+      match /{c}/{d} {
+        allow write: if inSchool(s) && (
+          c in ['abs', 'checks', 'admab', 'docs', 'rooms'] ||
+          (c == 'cfg' && d in ['f03', 'dck', 'rcv', 'obs'])
+        );
+      }
+    }
+  }
+}

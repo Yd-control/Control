@@ -66,8 +66,8 @@ async function newSchool(){
  const nm=prompt('اسم المدرسة (بدون كلمة مدرسة)','');if(!nm)return;
  const nn=prompt('اسمك (المنسق)','المنسق');if(!nn)return;
  const sid='s'+Date.now().toString(36),u=auth.currentUser;
- try{await fs.doc('schools/'+sid).set({name:nm,at:Date.now(),fresh:true});await fs.doc('users/'+u.uid).set({sid,role:'admin',name:nn,em:u.email,at:Date.now()});boot(u)}
- catch(e){alert(errT(e)+'\n(إنشاء مدرسة جديدة مسموح لحساب المنسق الرئيسي فقط)')}}
+ try{await fs.doc('schools/'+sid).set({name:nm,at:Date.now(),fresh:true,owner:u.uid});await fs.doc('users/'+u.uid).set({sid,role:'admin',name:nn,em:u.email,at:Date.now()});boot(u)}
+ catch(e){alert(errT(e)+'')}}
 document.addEventListener('click',async e=>{const t=e.target;if(!t||!t.id)return;
  if(t.id==='fc'){const em=$('#fe').value.trim(),pw=$('#fp').value;if(!em||pw.length<8){$('#fm').textContent='اكتب بريدك وكلمة مرور من 8 أحرف على الأقل ثم اضغط مرة أخرى';return}try{await auth.createUserWithEmailAndPassword(em,pw)}catch(er){$('#fm').textContent=errT(er)}}else if(t.id==='fb')signIn();else if(t.id==='fr')resetPw();else if(t.id==='fo')logout();else if(t.id==='fn')newSchool();
  else if(t.id==='fs'){S.sid&&await fs.doc(P('meta/init')).set({ts:Date.now()});finish()}
