@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تشخيص رفع الملفات</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:16px;background:#f6f4ee;color:#1f2937;line-height:1.7}h1{font-size:20px;margin:0 0 10px}.c{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 4px #0002}.b{display:block;text-align:center;background:#0ea5e9;color:#fff;border-radius:12px;padding:14px;font-weight:700;font-size:17px}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}pre{white-space:pre-wrap;word-break:break-word;font-size:13px;margin:0;direction:ltr;text-align:left}.ok{color:#15803d}.no{color:#b91c1c}a{color:#0369a1}</style></head><body>
+<h1>🔧 تشخيص رفع الملفات</h1>
+<div class="c"><b>1) البيئة</b><pre id="env"></pre></div>
+<div class="c"><b>2) اختر أي ملف</b> (Excel أو CSV أو PDF)<br><br><label class="b">📂 اختيار ملف<input type="file" id="f"></label></div>
+<div class="c"><b>3) النتيجة</b><pre id="out">لم يُختر ملف بعد.</pre></div>
+<p><a href="index.html">→ الكونترول</a> · <a href="home.html">→ مدرستي</a></p>
+<script src="msfile.js"></script>
+<script>
+var E=document.getElementById('env'),O=document.getElementById('out');
+function L(t,c){var d=document.createElement('div');d.textContent=t;if(c)d.className=c;return d}
+try{var env=[];env.push('المتصفح: '+navigator.userAgent.replace(/\).*/,')'));
+env.push('DecompressionStream: '+(typeof DecompressionStream!=='undefined'?'نعم':'لا (سيُستخدم القارئ البديل)'));
+env.push('MSFile: '+(window.MSFile?'محمّل':'غير محمّل ✗'));
+env.push('ServiceWorker: '+('serviceWorker' in navigator?'نعم':'لا'));
+env.push('وضع التطبيق (شاشة رئيسية): '+((navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'نعم':'لا'));
+try{localStorage.setItem('_t','1');env.push('التخزين المحلي: يعمل');localStorage.removeItem('_t')}catch(e){env.push('التخزين المحلي: ✗ '+e.message)}
+E.textContent=env.join('\n')}catch(e){E.textContent='خطأ: '+e.message}
+window.addEventListener('error',function(e){O.textContent+='\n✗ خطأ: '+e.message});
+document.getElementById('f').addEventListener('change',async function(e){
+ var f=e.target.files&&e.target.files[0];O.textContent='';
+ if(!f){O.textContent='✗ لم يصل أي ملف (الحدث وصل لكن القائمة فارغة)';return}
+ var lines=['✓ وصل الملف إلى الصفحة','الاسم: '+f.name,'النوع: '+(f.type||'غير معروف'),'الحجم: '+f.size+' بايت'];
+ try{var b=new Uint8Array(await f.slice(0,4).arrayBuffer());lines.push('البداية: '+Array.from(b).map(function(x){return x.toString(16)}).join(' ')+(b[0]==0x50&&b[1]==0x4b?' (ملف مضغوط: xlsx/docx)':b[0]==0x25?' (PDF)':''));lines.push('✓ قراءة بايتات الملف تعمل')}catch(er){lines.push('✗ تعذرت قراءة بايتات الملف: '+er.message)}
+ O.textContent=lines.join('\n');
+ try{var t0=Date.now(),g=await MSFile.read(f,true);lines.push('✓ تم تحليل الملف: '+g.length+' سطرًا في '+(Date.now()-t0)+' م.ث');
+  g.slice(0,4).forEach(function(r,i){lines.push('سطر '+(i+1)+': '+r.slice(0,6).join(' | ').slice(0,120))})}
+ catch(er){lines.push('✗ فشل تحليل الملف: '+(er&&er.message||er))}
+ O.textContent=lines.join('\n')});
+</script></body></html>
