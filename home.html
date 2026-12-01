@@ -35,7 +35,7 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=65"><script src="sfx.js?v=65"></script><script src="i18n.js?v=65"></script></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=66"><script src="sfx.js?v=66"></script><script src="i18n.js?v=66"></script></head><body>
 <header><img class="mslogo" src="logo-ms.png" alt="مدرستي"><div class="t"><b id="hn" style="display:none">مدرستي</b><small id="hs"></small></div><button class="ib" id="thm">🌙</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -61,7 +61,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=65;
+const BUILD=66;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -343,18 +343,13 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  if(L==='en')document.getElementById('sVs').style.fontSize='19px';
  sp.querySelectorAll('.lng button').forEach(function(b){if(b.dataset.l===L)b.classList.add('on');b.onclick=function(){if(b.dataset.l===L)return;try{localStorage.setItem('ms_lang',b.dataset.l)}catch(e){}location.reload()}});
  var w=document.getElementById('sWl'),N=30;for(var i=0;i<N;i++){var s=document.createElement('i');s.style.setProperty('--k',i);s.style.setProperty('--lg','url(logo-ms.png)');s.style.backgroundSize=(N*100)+'% 100%';s.style.backgroundPosition=(i/(N-1)*100)+'% 0';w.appendChild(s)}
- /* الموسيقى الافتتاحية (اختيارية): music/intro.mp3 إن وُجد، وتدوم حتى الضغط على زر الدخول */
- var au=null,snd=document.getElementById('sSnd');
+ var snd=document.getElementById('sSnd');
  function sndTxt(){snd.textContent=(window.MSFX&&MSFX.on)?T.son:T.soff}sndTxt();
- snd.onclick=function(){MSFX&&MSFX.set(!MSFX.on);sndTxt();if(au){if(MSFX.on)au.play().catch(function(){});else au.pause()}};
- try{au=new Audio('music/intro.mp3');au.loop=true;au.preload='auto';au.onerror=function(){au=null}}catch(e){}
- var started=false;function kick(){if(started||!au)return;started=true;if(window.MSFX&&MSFX.on)au.play().catch(function(){started=false})}
- ['pointerdown','touchend','keydown'].forEach(function(ev){sp.addEventListener(ev,kick,{passive:true})});
+ snd.onclick=function(){var v=!(window.MSFX&&MSFX.on);MSFX&&MSFX.set(v);window.MSMusic&&MSMusic.setOn(v);sndTxt()};
  sp.hidden=false;document.body.style.overflow='hidden';
  document.getElementById('sGo').onclick=function(){
   try{sessionStorage.setItem('ms_splash','1')}catch(e){}
   if(window.MSFX)MSFX.ok();
-  if(au){var v=au.volume,t=setInterval(function(){v=Math.max(0,v-.08);try{au.volume=v}catch(e){}if(v<=0){clearInterval(t);au.pause()}},60)}
   sp.classList.add('out');document.body.style.overflow='';setTimeout(function(){sp.remove()},650)};
 })();
 </script>

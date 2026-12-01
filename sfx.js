@@ -19,3 +19,41 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',btn);else btn();
  setTimeout(btn,600);
 })();
+/* موسيقى الخلفية: تبدأ من الافتتاحية وتستمر عبر الصفحات حتى الخروج؛ كتم وتبديل المقطع */
+(function(){
+ var TR=[{id:'uae',ar:'🇦🇪 موسيقى إماراتية',en:'🇦🇪 Emirati music',src:'music/uae.mp3'},{id:'sax',ar:'🎷 ساكسفون',en:'🎷 Saxophone',src:'music/sax.mp3'}];
+ var K={on:'ms_mon',tr:'ms_mtrack',pos:'ms_mpos'},VOL=.5,au=null,wantPlay=false,fadeT=null;
+ function g(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+ function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ var on=g(K.on,'1')!=='0',tid=g(K.tr,'uae');if(!TR.some(function(t){return t.id===tid}))tid='uae';
+ var L=g('ms_lang','ar')==='en'?'en':'ar';
+ function tr(){return TR.filter(function(t){return t.id===tid})[0]}
+ function make(){if(au)return au;au=new Audio(tr().src);au.loop=true;au.preload='auto';au.volume=0;au.setAttribute('playsinline','');au.onerror=function(){var b=document.getElementById('musb');if(b)b.style.display='none';au=null};
+  try{var p=JSON.parse(g(K.pos,'null'));if(p&&p.t===tid&&Date.now()-p.ts<20000){au.addEventListener('loadedmetadata',function(){try{au.currentTime=Math.min(p.p,Math.max(0,au.duration-1))}catch(e){}},{once:true})}}catch(e){}
+  return au}
+ function fade(to,ms,done){clearInterval(fadeT);if(!au)return;var step=(to-au.volume)/(ms/50);fadeT=setInterval(function(){if(!au){clearInterval(fadeT);return}var v=au.volume+step;if((step>0&&v>=to)||(step<=0&&v<=to)){v=to;clearInterval(fadeT);if(done)done()}try{au.volume=Math.max(0,Math.min(1,v))}catch(e){}},50)}
+ function play(){wantPlay=true;if(!on)return;make();if(!au)return;var p=au.play();if(p&&p.then)p.then(function(){fade(VOL,1600)}).catch(function(){})}
+ function pause(){if(!au)return;fade(0,350,function(){try{au.pause()}catch(e){}})}
+ function savePos(){if(au&&!au.paused)s(K.pos,JSON.stringify({t:tid,p:au.currentTime,ts:Date.now()}))}
+ function setOn(v){on=!!v;s(K.on,on?'1':'0');if(on){play()}else{wantPlay=false;pause()}ui()}
+ function setTrack(id){if(id===tid&&au){return}tid=id;s(K.tr,id);var was=au&&!au.paused;if(au){try{au.pause()}catch(e){}au=null}s(K.pos,'null');if(on){wantPlay=true;make();if(au){var p=au.play();if(p&&p.then)p.then(function(){fade(VOL,1200)}).catch(function(){})}}ui()}
+ window.MSMusic={play:play,pause:pause,setOn:setOn,setTrack:setTrack,get on(){return on},get track(){return tid},get audio(){return au},tracks:TR};
+ /* إيقاف عند الخروج أو إخفاء التطبيق واستئناف عند العودة */
+ document.addEventListener('visibilitychange',function(){if(document.hidden){savePos();if(au)try{au.pause()}catch(e){}}else if(on&&wantPlay){play()}});
+ addEventListener('pagehide',function(){savePos();if(au)try{au.pause()}catch(e){}});
+ setInterval(savePos,1500);
+ /* بدء/استئناف: عند أول لمسة (متطلب المتصفحات) ثم تلقائياً بعد الانتقال بين الصفحات */
+ var armed=false;function arm(){if(armed)return;armed=true;var h=function(){if(on)play();['pointerdown','touchend','keydown'].forEach(function(ev){document.removeEventListener(ev,h,true)})};['pointerdown','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,h,true)})}
+ function boot(){var p=null;try{p=JSON.parse(g(K.pos,'null'))}catch(e){}var inSplash=!!document.getElementById('msSplash');if(on&&(inSplash||(p&&Date.now()-p.ts<20000))){wantPlay=true;arm();make();if(au){var q=au.play();if(q&&q.then)q.then(function(){fade(VOL,1600)}).catch(function(){})}}}
+ /* واجهة: زر 🎵 وقائمة */
+ function ui(){var b=document.getElementById('musb');if(b)b.textContent=on?'🎵':'🔇';var m=document.getElementById('musm');if(m)fill(m)}
+ function fill(m){var h='';TR.forEach(function(t){h+='<button type="button" data-t="'+t.id+'" class="'+(t.id===tid?'on':'')+'">'+(t.id===tid?'✓ ':'')+t[L]+'</button>'});h+='<button type="button" data-o="1">'+(on?(L==='en'?'🔇 Mute music':'🔇 كتم الموسيقى'):(L==='en'?'🎵 Turn music on':'🎵 تشغيل الموسيقى'))+'</button>';m.innerHTML=h}
+ function btn(){if(document.getElementById('musb'))return;var h=document.querySelector('header');if(!h)return;var anchor=document.getElementById('sfxb')||document.getElementById('snd');var host=anchor?anchor.parentNode:h;var b=document.createElement('button');b.id='musb';b.type='button';b.className=(anchor&&anchor.className)||'ib';b.setAttribute('data-noi','1');b.title='الموسيقى / Music';b.textContent=on?'🎵':'🔇';
+  var m=document.createElement('div');m.id='musm';m.setAttribute('data-noi','1');m.hidden=true;document.body.appendChild(m);
+  b.onclick=function(e){e.stopPropagation();fill(m);var r=b.getBoundingClientRect();m.style.top=(r.bottom+8)+'px';m.style[L==='en'?'left':'right']=Math.max(8,L==='en'?r.left:innerWidth-r.right)+'px';m.hidden=!m.hidden;if(on&&!au)play()};
+  m.onclick=function(e){var t=e.target.closest('button');if(!t)return;if(t.dataset.t){setTrack(t.dataset.t);if(!on)setOn(true)}else if(t.dataset.o){setOn(!on)}fill(m)};
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))m.hidden=true});
+  host.insertBefore(b,anchor||null)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){btn();boot()});else{btn();boot()}
+ setTimeout(btn,700);
+})();
