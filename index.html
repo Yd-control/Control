@@ -139,7 +139,7 @@ body{background:radial-gradient(1100px 560px at 85% -8%,rgba(99,102,241,.28),tra
 @media (max-width:480px){.rb{grid-template-columns:1fr}}
 #tst{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10001;background:#111827;color:#fff;padding:11px 16px;border-radius:14px;display:none;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:92vw}#tst button{font:inherit;font-weight:800;background:#14b8a6;color:#fff;border:0;border-radius:10px;padding:6px 12px;cursor:pointer}
 .stl{display:flex;flex-direction:column;gap:6px}.strow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--bd)}.strow.ab{background:rgba(239,68,68,.12);border-color:#ef4444}.strow .no{flex:0 0 26px;text-align:center;opacity:.55;font-size:13px}.strow .nm{flex:1;min-width:0;line-height:1.5}.strow .nm small{display:block;opacity:.7;font-size:12px}.abb{padding:9px 14px;font-size:15px;min-width:76px}.strow .x{border:0;background:transparent;color:var(--tx);opacity:.4;font-size:16px;cursor:pointer;padding:6px}
-.fvh{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap"><link rel="stylesheet" href="theme.css?v=79"><script src="msfile.js?v=79"></script><script src="sfx.js?v=79"></script>
+.fvh{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap"><link rel="stylesheet" href="theme.css?v=80"><script src="msfile.js?v=80"></script><script src="sfx.js?v=80"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style>header{flex-wrap:wrap}.tools{gap:6px;flex-wrap:wrap;justify-content:flex-end}.ic{width:38px;height:38px;font-size:17px}html,body{overflow-x:hidden}</style></head>
 <body>
 <div class="wrap">
@@ -985,7 +985,7 @@ function showImport(msg){
  <p class="note">يتعرّف التطبيق على الأعمدة تلقائيًا (التاريخ، الصف، المسار، المادة، النوع) ويعرض معاينة قبل الاستيراد. اترك المسار فارغًا ليشمل كل المسارات.</p>
  <div class="row"><button class="btn s" data-a="sc_t2">⬇️ تنزيل القالب</button><label class="btn" style="cursor:pointer">📂 رفع جدول الاختبارات<input type="file" id="sc_f2" class="fvh"></label></div></div>
  <div id="sc_r" class="card" style="white-space:pre-line">${esc(msg||'اختر ملفًا لبدء الاستيراد.')}</div>
- <p class="note">الاستيراد يضيف ولا يحذف، ويتخطى الأسماء المكررة في نفس الصف والقاعة.</p><p class="note"><a href="diag.html" style="color:#0369a1">🔧 لا يعمل الرفع؟ افتح صفحة التشخيص</a></p>`)}
+ <p class="note">الاستيراد يضيف ولا يحذف، ويتخطى الأسماء المكررة في نفس الصف والقاعة.</p><p class="note"><a href="diag.html" style="color:#0369a1">🔧 لا يعمل الرفع؟ افتح صفحة التشخيص</a> · إصدار <span id="vv"></span></p>`)}
 async function dlCsv(name,rows){const d=await claude.use('downloads');await d.save({filename:name,data:'﻿'+rows.map(r=>r.map(x=>/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x).join(',')).join('\r\n')})}
 function expRoster(){const rows=[['الاسم','الصف','المسار','الشعبة','القاعة','رقم الطالب']];
  halls.forEach(h=>(h.st||[]).forEach(x=>rows.push([x.name,x.g,x.t,x.c||'',h.n,x.id||''])));
@@ -1087,6 +1087,7 @@ async function impGo(){const S=window.__IMP,R=$('#sc_r');if(!S)return;impStatus(
   R.style.whiteSpace='pre-line';R.style.color='#16a34a';R.textContent='تمت إضافة '+add+' اختبارًا'+(b.bad.length?'\nتم تخطي '+b.bad.length+':\n'+b.bad.slice(0,8).join('\n'):'')+(re?'\nأُضيفت صفوف/مسارات جديدة للإعدادات — جارٍ إعادة التحميل…':'');
   if(re)setTimeout(()=>window.__rl(),1800)}
  window.__IMP=null}catch(e){R.style.color='#dc2626';R.textContent='تعذر الاستيراد: '+(e&&e.message||e)}}
+{const o=showImport;showImport=function(m){o(m);const v=$('#vv'),q=document.querySelector('script[src*="sfx.js"]');if(v)v.textContent=q?((q.src.match(/v=(\d+)/)||[0,'?'])[1]):'?'}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a=imp_go]');if(t)impGo()});
 if(SC&&localStorage.getItem('ctl_next_imp')){try{localStorage.removeItem('ctl_next_imp')}catch(e){}setTimeout(()=>showImport('✅ تم حفظ إعدادات مدرستك. الآن اختر ملف الطلاب ثم جدول الاختبارات.'),1300)}
 document.addEventListener('change',e=>{const t=e.target,S=window.__IMP;if(!S)return;
