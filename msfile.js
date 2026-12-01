@@ -27,7 +27,7 @@ function cellText(p){var ar=p.some(function(i){return AR.test(i.s)});if(!ar){var
  var d=p.slice().reverse(),t=[],pv=null;d.forEach(function(i){var g=pv?pv.x-(i.x+i.w):0;t.push({s:i.s,sp:pv&&g>i.h*.25,dg:/^[\d.,:\/-]+$/.test(i.s.trim())});pv=i});
  var o='',k=0;while(k<t.length){if(t[k].dg){var j=k;while(j<t.length&&t[j].dg)j++;var run=t.slice(k,j).reverse();run.forEach(function(r,q){o+=((q===0&&t[k].sp)?' ':'')+r.s});k=j}else{o+=(t[k].sp?' ':'')+t[k].s;k++}}
  return o.normalize('NFKC').replace(/\s+/g,' ').trim()}
-async function pdfGrid(f){var base=(document.currentScript&&document.currentScript.src)||'';var lib=await import(new URL('lib/pdf.min.mjs',location.href).href);lib.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.mjs',location.href).href;
+async function pdfGrid(f){var base=(document.currentScript&&document.currentScript.src)||'';var pre='lib/',lib;try{lib=await import(new URL(pre+'pdf.min.mjs',location.href).href)}catch(e){pre='';lib=await import(new URL('pdf.min.mjs',location.href).href)}lib.GlobalWorkerOptions.workerSrc=new URL(pre+'pdf.worker.min.mjs',location.href).href;
  var doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,grid=[];
  for(var pn=1;pn<=doc.numPages;pn++){var pg=await doc.getPage(pn),tc=await pg.getTextContent(),its=tc.items.filter(function(i){return i.str&&i.str.trim()}).map(function(i){return{s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||10}});
   its.sort(function(a,b){return b.y-a.y||a.x-b.x});var rows=[];its.forEach(function(it){var r=rows[rows.length-1];if(r&&Math.abs(r.y-it.y)<Math.max(3,it.h*.4))r.it.push(it);else rows.push({y:it.y,it:[it]})});
