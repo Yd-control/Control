@@ -28,7 +28,12 @@
  var on=g(K.on,'1')!=='0',tid=g(K.tr,'uae');if(!TR.some(function(t){return t.id===tid}))tid='uae';
  var L=g('ms_lang','ar')==='en'?'en':'ar';
  function tr(){return TR.filter(function(t){return t.id===tid})[0]}
- function make(){if(au)return au;au=new Audio(tr().src);au.loop=true;au.preload='auto';au.volume=0;vv=0;au.setAttribute('playsinline','');au.onerror=function(){var t=tr();dbg='e1:'+(au&&au.error?au.error.code:'?')+' '+(au?au.src.split('/').slice(-2).join('/'):'');if(!t._try){t._try=1;var o=au;au=null;try{o.pause()}catch(e){}au=new Audio(t.src.replace(/^music\//,'')+'?r='+Date.now());au.loop=true;au.volume=1;au.setAttribute('playsinline','');au.onerror=function(){dbg+=' | e2:'+(au&&au.error?au.error.code:'?');err=true;au=null;ui()};if(on&&wantPlay){var q=au.play();if(q&&q.catch)q.catch(function(){})}return}err=true;au=null;ui()};
+ var base=g('ms_mbase','music/');
+ function fsrc(b){return b+tr().src.replace(/^music\//,'')}
+ function make(tried){if(au)return au;tried=tried||[];var b=base,a=new Audio(fsrc(b));au=a;a.loop=true;a.preload='auto';a.volume=0;vv=0;a.setAttribute('playsinline','');
+  a.onerror=function(){if(au!==a)return;dbg+=(dbg?' | ':'')+'e'+(a.error?a.error.code:'?')+' '+a.src.split('/').slice(-2).join('/');tried.push(b);var nb=['music/',''].filter(function(x){return tried.indexOf(x)<0})[0];
+   if(nb!==undefined){base=nb;s('ms_mbase',nb);au=null;try{a.pause()}catch(e){}make(tried);if(au&&on&&wantPlay){try{au.volume=1}catch(e){}var q=au.play();if(q&&q.catch)q.catch(function(){})}return}
+   err=true;au=null;ui()};
   try{var p=JSON.parse(g(K.pos,'null'));if(p&&p.t===tid&&Date.now()-p.ts<20000){au.addEventListener('loadedmetadata',function(){try{au.currentTime=Math.min(p.p,Math.max(0,au.duration-1))}catch(e){}},{once:true})}}catch(e){}
   return au}
  function fade(to,ms,done){clearInterval(fadeT);if(!au)return;var step=(to-vv)/(ms/50);fadeT=setInterval(function(){if(!au){clearInterval(fadeT);return}var v=vv+step;vv=v;if((step>0&&v>=to)||(step<=0&&v<=to)){v=to;clearInterval(fadeT);if(done)done()}try{au.volume=Math.max(0,Math.min(1,v))}catch(e){}},50)}
