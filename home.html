@@ -35,7 +35,7 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=103"><script src="msfile.js?v=103"></script><script src="sfx.js?v=103"></script><script src="i18n.js?v=103"></script></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=104"><script src="msfile.js?v=104"></script><script src="sfx.js?v=104"></script><script src="i18n.js?v=104"></script></head><body>
 <header><img class="mslogo" src="logo-ms.png" alt="مدرستي"><div class="t"><b id="hn" style="display:none">مدرستي</b><small id="hs"></small></div><button class="ib" id="thm">🌙</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -61,7 +61,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=103;
+const BUILD=104;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -118,7 +118,7 @@ function vTT(){const tt=STT(),cfg=ttCfg(),cl=LS('ms_ttcl',0);
  if(!tt.length)return `<div class="card">${head}<div class="mu">أضف جدول المدرسة: كل صف ومادته ومعلمه، فتختار الصف فيظهر المعلم، وتختار المعلم فيظهر صفّه أو أنه متفرغ.</div><div class="row"><button class="btn" data-ttv>📋 فتح جدول الحصص</button><button class="btn g" data-ttf>📎 رفع ملف الجدول</button></div></div>`;
  const me=LS('ms_ttme',''),now=new Date(),td=now.getDay(),cur=now.getHours()*60+now.getMinutes();
  let body='';
- if(!me||!sttU('t').includes(me))body=`<div class="mu">اختر اسمك لتظهر حصصك اليوم:</div><select data-ttme style="width:100%"><option value="">— اختر المعلم —</option>${sttU('t').map(t=>`<option>${esc(t)}</option>`).join('')}</select>`;
+ if(!me||!sttU('t').includes(me))body=`<div class="mu">${tt.length} حصة · ${sttU('c').length} صفاً · ${sttU('t').length} معلماً. افتح «حسب المعلم» ثم «هذا أنا» لتظهر حصصك هنا.</div>`;
  else{let d=td,note='';if(!tt.some(r=>r.d===d&&r.t===me)){let k=1;while(k<8&&!tt.some(r=>r.d===(td+k)%7&&r.t===me))k++;d=(td+k)%7;note=`لا حصص لك اليوم — حصص ${TTD[d]} القادم`}
   const rows=tt.filter(r=>r.d===d&&r.t===me).sort((a,b)=>a.p-b.p);
   body=`<div class="mu">${esc(me)} · ${note||TTD[d]} <a href="#" data-ttme0>تغيير</a></div><div class="ttl">${rows.map(r=>{const t=ttTm2(r.p,d)||['','',0,0],on=!note&&cur>=t[2]&&cur<t[3];return `<div class="ttr${on?' on':''}"><b>${r.p}</b><span class="ttt">${t[0]}–${t[1]}</span><span class="tts">${esc(r.c)} · ${esc(r.s)}</span>${on?'<em>الآن</em>':''}</div>`}).join('')||'<div class="mu">—</div>'}</div>`}
@@ -183,7 +183,7 @@ function ttView(mode){const cfg=ttCfg();mode=mode||'c';let sel={c:LS('ms_ttsc','
   b.innerHTML=`<div class="ttw"><div class="row" style="justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--c1);z-index:3;padding:4px 0"><button class="btn g" data-ttb style="width:auto">→ رجوع</button><b>🗓️ جدول الحصص</b><button class="btn g" data-ttb style="width:auto">✕ إغلاق</button></div>
   <div class="row" style="gap:5px;flex-wrap:wrap">${tabs.map(x=>`<button class="btn ${mode===x[0]?'':'g'}" data-ttm="${x[0]}" style="width:auto;padding:7px 11px">${x[1]}</button>`).join('')}</div>
   ${mode==='m'?ttTimes():mode==='d'?`<div class="card"><div class="mu">${tt.length} حصة · ${sttU('c').length} صف · ${sttU('t').length} معلم</div><div class="row"><button class="btn" data-ttimp>📎 رفع ملف الجدول</button></div><div class="mu">يقبل جدول المعلمين الأسبوعي (معلم × أيام × حصص وفي الخانة اسم الصف) كما تصدره الوزارة، أو ملفاً بأعمدة: اليوم، الحصة، الصف، المادة، المعلم. لتعديل أي حصة اضغط عليها في الجداول.</div><button class="btn g" data-ttwipe>🗑️ مسح كل الجدول</button></div>`
-  :(tt.length||mode==='a'?'':'')+(!tt.length?'<div class="mu">لا توجد بيانات. افتح «⚙️ البيانات» وارفع الجدول.</div>':`${mode==='a'?'':`<select data-ttsel style="width:100%;font-size:16px">${L.map(x=>`<option${x===sel[mode]?' selected':''}>${esc(x)}</option>`).join('')}</select>${mode==='t'?`<div class="row"><button class="btn g" data-ttsetme style="width:auto">⭐ هذا أنا (يظهر في الرئيسية)</button></div>`:''}`}<div class="mu">اضغط أي خانة لتعديلها</div>${grid()}`)}
+  :(tt.length||mode==='a'?'':'')+(!tt.length?'<div class="mu">لا توجد بيانات. افتح «⚙️ البيانات» وارفع الجدول.</div>':`${mode==='a'?'':`<select data-ttsel style="width:100%;font-size:16px">${L.map(x=>`<option${x===sel[mode]?' selected':''}>${esc(x)}</option>`).join('')}</select>${mode==='t'?`<div class="row"><button class="btn g" data-ttsetme style="width:auto">${(()=>{const T=sttU('t');if(!T.includes(sel.t))sel.t=T[0]||'';return LS('ms_ttme','')&&LS('ms_ttme','')===sel.t})()?'🚫 إخفاء من الشاشة الرئيسية':'⭐ هذا أنا (يظهر على الشاشة الرئيسية)'}</button></div>`:''}`}<div class="mu">اضغط أي خانة لتعديلها</div>${grid()}`)}
   <button class="btn g" data-ttb style="width:100%;margin-top:10px">→ رجوع إلى الرئيسية</button></div>`};
  b.addEventListener('click',e=>{const t=e.target.closest('button'),ce=e.target.closest('[data-ce]');if(e.target===b){close();return}
   if(ce){const [d,p,v]=ce.dataset.ce.split('|');const key=mode==='a'?'t':mode;editCell(+d,+p,key,v);return}
@@ -191,7 +191,7 @@ function ttView(mode){const cfg=ttCfg();mode=mode||'c';let sel={c:LS('ms_ttsc','
   if(t.dataset.ttb!=null)close();else if(t.dataset.ttm){mode=t.dataset.ttm;draw()}
   else if(t.dataset.ttdy!=null){dsel=+t.dataset.ttdy;SV('ms_ttday',dsel);draw()}
   else if(t.dataset.ttimp!=null)ttImport(draw);
-  else if(t.dataset.ttsetme!=null){SV('ms_ttme',sel.t);alert('✓ تم')}
+  else if(t.dataset.ttsetme!=null){if(LS('ms_ttme','')===sel.t){SV('ms_ttme','');}else SV('ms_ttme',sel.t);draw()}
   else if(t.dataset.ttwipe!=null){if(confirm('مسح كل جدول الحصص؟')){SV('ms_stt',[]);draw()}}});
  b.addEventListener('change',e=>{const t=e.target;if(t.dataset.ttsel!=null){sel[mode]=t.value;SV(mode==='c'?'ms_ttsc':'ms_ttst',t.value);draw()}if(t.id==='ttst'||t.id==='ttdu'){const c={start:b.querySelector('#ttst').value||'07:30',dur:+b.querySelector('#ttdu').value||45,n:cfg.n};SV('ms_tt_cfg',c);Object.assign(cfg,c)}});
  draw()}

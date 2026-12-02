@@ -156,3 +156,5 @@ Object.assign(EN,{'🗓️ جدول الحصص':'🗓️ Class timetable','✕ �
 Object.assign(EN,{'🧮 الجدول الشامل':'🧮 Master timetable','المعلم':'Teacher','اضغط أي خانة لتعديلها':'Tap any cell to edit it','كل الأسبوع':'Whole week','💾 حفظ':'💾 Save','🗑️ تفريغ الحصة (متفرغ)':'🗑️ Clear period (free)','✕ إلغاء':'✕ Cancel','المادة':'Subject'});
 
 Object.assign(EN,{'🕒 التوقيت':'🕒 Timings','🕒 التوقيت الزمني للحصص والفسح':'🕒 Period & break timings','من الاثنين إلى الخميس':'Monday to Thursday','يوم الجمعة':'Friday','الحصة':'Period','من':'From','إلى':'To','الاستراحة الأولى':'1st Break','الاستراحة الثانية':'2nd Break'});
+
+Object.assign(EN,{'⭐ هذا أنا (يظهر على الشاشة الرئيسية)':'⭐ This is me (show on Home screen)','🚫 إخفاء من الشاشة الرئيسية':'🚫 Hide from Home screen'});
