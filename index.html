@@ -139,7 +139,7 @@ body{background:radial-gradient(1100px 560px at 85% -8%,rgba(99,102,241,.28),tra
 @media (max-width:480px){.rb{grid-template-columns:1fr}}
 #tst{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10001;background:#111827;color:#fff;padding:11px 16px;border-radius:14px;display:none;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:92vw}#tst button{font:inherit;font-weight:800;background:#14b8a6;color:#fff;border:0;border-radius:10px;padding:6px 12px;cursor:pointer}
 .stl{display:flex;flex-direction:column;gap:6px}.strow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--bd)}.strow.ab{background:rgba(239,68,68,.12);border-color:#ef4444}.strow .no{flex:0 0 26px;text-align:center;opacity:.55;font-size:13px}.strow .nm{flex:1;min-width:0;line-height:1.5}.strow .nm small{display:block;opacity:.7;font-size:12px}.abb{padding:9px 14px;font-size:15px;min-width:76px}.strow .x{border:0;background:transparent;color:var(--tx);opacity:.4;font-size:16px;cursor:pointer;padding:6px}
-.fvh{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap"><link rel="stylesheet" href="theme.css?v=83"><script src="msfile.js?v=83"></script><script src="sfx.js?v=83"></script>
+.fvh{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap"><link rel="stylesheet" href="theme.css?v=84"><script src="msfile.js?v=84"></script><script src="sfx.js?v=84"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style>header{flex-wrap:wrap}.tools{gap:6px;flex-wrap:wrap;justify-content:flex-end}.ic{width:38px;height:38px;font-size:17px}html,body{overflow-x:hidden}</style></head>
 <body>
 <div class="wrap">
@@ -252,7 +252,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]')
  if(a==='theme'){const r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;$('#thm').textContent=n==='dark'?'☀️':'🌙';sv('ctl_th',n);try{localStorage.setItem('ms_th',JSON.stringify(n))}catch(e){}}
  else if(a==='snd'){sound=!sound;sv('ctl_snd',sound);$('#snd').textContent=sound?'🔊':'🔇';if(window.MSFX)MSFX.set(sound)}
  else if(a==='close'){$('#bx').classList.remove('full');close()}
- else if(a==='todayBtn'){$('#vd').value=ymd(new Date());renderToday()}
+ else if(a==='todayBtn'){$('#vd').value=nearD(dayList(ymd(new Date())),ymd(new Date()));renderToday();renderCats()}
  else if(a==='up'){cur.cat=D.k;$('#fi').value='';$('#fi').click()}
  else if(a==='cmp'){const im=$('#pimg');const p=im.src===cur.proc;im.src=p?cur.orig:cur.proc;t.textContent=p?'✨ عرض المعالجة':'👁️ مقارنة بالأصل'}
  else if(a==='save'){const id=Date.now()+'-'+Math.random().toString(36).slice(2,6);try{await dbp('put',{id,cat:cur.cat,img:cur.proc,nm:($('#nm').value||'').trim(),date:ymd(new Date()),ts:Date.now()});ok();showArch(cur.cat)}catch(er){off();alert('تعذر الحفظ')}}
@@ -778,9 +778,9 @@ function showGuide(){ckd=ckd||defDay();const y=$('#ov').scrollTop;
  open(head('📖 الدليل')+admTabs('gd')+`<div class="card hero"><b>دليل تنظيم وإدارة الاختبارات المدرسية 2026/2027</b><div class="prog">ملخص عملي مرتب حسب الحاجة اليومية. الأحدث من تعاميم الوزارة يُقدَّم عند الاختلاف.</div></div>`+S.map(s=>dt('g_'+s[0],`<span class="nb">${s[1]}</span><span class="st">${s[2]}${s[0]==='ck'?`<small>${ckDone(ckd)} / ${GCN}</small>`:''}</span>`,s[3],s[4])).join(''));$('#ov').scrollTop=y}
 /* dashboard + search */
 function dayExams(d){const m={};sched.filter(r=>r.d===d&&r.s).forEach(r=>{(m[r.s]=m[r.s]||[]).push(r.g+(r.t==='متقدم'?'A':'G'))});return Object.entries(m).map(([s,g])=>`<span class="chip"><b>${esc(s)}</b> ${[...new Set(g)].sort().join(' · ')}</span>`).join('')}
-const dayList=d=>[...new Set([...OD,...sched.map(x=>x.d).filter(x=>x<'2027-01-01'),d])].filter(Boolean).sort();
+const dayList=d=>[...new Set([...(refreshOD(),OD),...sched.map(x=>x.d).filter(x=>x<'2027-01-01')])].filter(Boolean).sort();
 function goDay(v){if(!v)return;$('#vd').value=v;renderToday();renderCats()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a=dprev],[data-a=dnext]');if(!t)return;const L=dayList($('#vd').value),i=L.indexOf($('#vd').value),j=t.dataset.a==='dprev'?i-1:i+1;if(j>=0&&j<L.length){ok();goDay(L[j])}else off()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a=dprev],[data-a=dnext]');if(!t)return;const v=$('#vd').value,L=dayList(v),n=t.dataset.a==='dnext'?L.find(x=>x>v):[...L].reverse().find(x=>x<v);if(n){ok();goDay(n)}else off()});
 document.addEventListener('change',e=>{if(e.target.id==='dsel')goDay(e.target.value)});
 function dashHTML(){const d=$('#vd').value,tn=halls.reduce((a,h)=>a+h.st.length,0),ab=Object.keys(abs).filter(k=>k.startsWith(d+'|')).length,inOD=(refreshOD(),OD).includes(d),miss=inOD&&X.obs.length?ORD.filter(k=>k!=='اللجنة الخاصة'&&!obsFor(k,d).length).length:null;
  return `<div class="dash"><div class="dh dn"><button type="button" class="dnb" data-a="dprev" title="اليوم السابق">▶</button><select id="dsel">${dayList(d).map(x=>`<option value="${x}" ${x===d?'selected':''}>${fmt(x)}</option>`).join('')}</select><button type="button" class="dnb" data-a="dnext" title="اليوم التالي">◀</button></div><div class="dx">${dayExams(d)||'<span class="prog">لا اختبار في هذا اليوم</span>'}</div><div class="tiles"><button data-a="abst"><b>${ab}</b><small>غائب من ${tn}</small></button><button data-a="obs"><b>${miss===null?'—':miss}</b><small>قاعة بلا ملاحظ</small></button><button data-a="evs"><b>${halls.reduce((a,h)=>a+(h.ev||[]).filter(e=>e.d===d&&e.open).length,0)}</b><small>حوادث مفتوحة</small></button><button data-a="gd"><b>${ckDone(d)}/${GCN}</b><small>قائمة الإغلاق</small></button></div></div>`}
@@ -902,7 +902,7 @@ function cleanObs(){let ch=false;X.obs.forEach(o=>{if(o.d)Object.keys(o.d).forEa
 /* init */
 let th=null;try{const m=JSON.parse(localStorage.getItem('ms_th')||'null');th=m||'light'}catch(e){th='light'}if(th){document.documentElement.dataset.theme=th;$('#thm').textContent=th==='dark'?'☀️':'🌙'}
 $('#snd').textContent=sound?'🔊':'🔇';
-const T=new Date();$('#today').textContent='اليوم: '+fmt(ymd(T));$('#vd').value=ymd(T)<'2026-11-25'?'2026-11-25':ymd(T);
+const T=new Date();$('#today').textContent='اليوم: '+fmt(ymd(T));{const L=dayList(ymd(T));$('#vd').value=nearD(L,ymd(T))}
 renderCats();renderToday();
 setInterval(()=>{const n=ymd(new Date());if(n!==$('#today').dataset.d){$('#today').dataset.d=n;$('#today').textContent='اليوم: '+fmt(n)}},60000);
 
