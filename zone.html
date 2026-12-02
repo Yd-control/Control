@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=110"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=111"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f6a96">
 <title>my zone</title>
@@ -35,7 +35,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 #pv table{width:100%;table-layout:fixed;word-break:break-word;border-collapse:collapse;margin:10px 0;font-size:13px}#pv td,#pv th{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:right}#pv th{background:#e8edf7}#pv table:not(.ph) th:first-child{width:22%}
 #pv h1,#pv h2{text-align:center;margin:6px 0}#pv h1{font-size:18px}#pv h2{font-size:15px}#pv .m{text-align:center;font-size:12px}
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
-[dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=110"><script src="msfile.js?v=110"></script><script src="sfx.js?v=110"></script></head><body>
+[dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=111"><script src="msfile.js?v=111"></script><script src="sfx.js?v=111"></script></head><body>
 <header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v66</small></div><button class="ib" id="thm">☀️</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -62,8 +62,8 @@ const blank=()=>({id:uid(),ts:Date.now(),teacher:LS('ms_zone_prof',{}).teacher||
 outcomes:'',prior:'',objectives:'',misc:'',vocab:'',chk:{},uae:'',resources:'',materials:'',questions:'',
 ph:PH.map(()=>({t:'',l:'',s:'',q:'',e:''})),as:{d:'',f:'',p:'',w:'',q:'',s:''},lang:'',diff:'',hw:'',support:'',seat:'',refl:'',next:''});
 let plans=LS('ms_zone_plans',[]),cur=null,tab='plan';
-{const _h=location.hash.slice(1);if(['plan','test','rem','dif'].includes(_h))tab=_h}
-const TABS=[['plan','التحضير','📝'],['test','الاختبارات','📄'],['rem','العلاجية والهمم','🤝'],['dif','التمايز','📊']];
+{const _h=location.hash.slice(1);if(_h==='rem')tab='dif';else if(['plan','test','sen','dif'].includes(_h))tab=_h}
+const TABS=[['plan','التحضير','📝'],['test','الاختبارات','📄'],['dif','التمايز','📊'],['sen','أصحاب الهمم','♿']];
 function nav(){$('#nv').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><b>${t[2]}</b>${t[1]}</button>`).join('')}
 $('#nv').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;render();scrollTo(0,0)};
 /* ===== الواجهة ===== */
@@ -87,7 +87,7 @@ function vPlan(){
  <div class="card"><h2>✨ تحضير بالذكاء الاصطناعي (اختياري)</h2><p class="mu">يجهّز نصاً من بيانات الدرس الأساسية، تلصقه في Claude أو Gemini أو ChatGPT، ثم تعيد الرد هنا فتُملأ الخانات. لا يُرسل التطبيق شيئاً بنفسه.</p><div class="row"><button class="btn" data-ai>✨ تجهيز النص</button><button class="btn g" data-aipaste>📥 لصق رد الذكاء الاصطناعي</button></div></div>
  <div class="card"><div class="row"><button class="btn g" data-pdf>👁️ معاينة</button><button class="btn" data-word>💾 Word</button><button class="btn" data-ppd>💾 PDF</button></div><button class="btn g" data-save style="width:100%">💾 حفظ الخطة</button><button class="btn g" data-back style="width:100%;margin-top:8px">← رجوع إلى الخطط</button><p class="mu">ملف Word يملأ قالب الوزارة نفسه. اضغط حفظ فيظهر خيار الحفظ في «الملفات» ومنه ترسله أو تطبعه من جهازك.</p></div>`}
 function vSoon(t,d){return `<div class="card"><h2>${t}</h2><p class="mu">${d}</p><p class="mu">هذا القسم قيد البناء، وسيأتي في المرحلة التالية.</p></div>`}
-function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():tab==='dif'?vDif():sn&&!sn.tmp?vSen():vRem()}
+function render(){nav();$('#m').innerHTML=tab==='plan'?vPlan():tab==='test'?vTest():tab==='dif'?(rm?vRem():vDif()):(sn&&!sn.tmp?vSen():vSenList())}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&cur){setv(k,e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.c&&cur){const k=t.dataset.c;cur.chk[k]=[...document.querySelectorAll(`input[data-c="${k}"]:checked`)].map(x=>x.value)}
  if(t.dataset&&t.dataset.k==='dur'&&cur){render()}});
@@ -360,9 +360,11 @@ function vTest(){
  if(!ex){const pr=exProf();
   return `<div class="card"><h2>📄 الاختبارات</h2><p class="mu">أنشئ اختباراً بأنواع الأسئلة التي تريدها، ثم اطبع ورقة الاختبار ونموذج الإجابة وجدول المواصفات.</p><button class="btn" data-xnew>➕ اختبار جديد</button></div>
   <div class="card"><h2>🏫 بيانات المدرسة</h2><p class="mu">تُحفظ على جهازك وتظهر في ترويسة كل اختبار.</p><label class="l">اسم المدرسة</label><input id="xsch" value="${esc(pr.school||'')}" placeholder="مثال: مدرسة ..."><button class="btn g" data-xsch style="width:100%;margin-top:6px">حفظ</button></div>`+
-  (exams.length?`<div class="card"><h2>اختباراتك المحفوظة (${exams.length})</h2>${exams.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.title||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} · ${eCount(p)} سؤال · ${fmtN(eTotal(p))} درجة</div><div class="row"><button class="btn g" data-xopen="${p.id}">فتح</button><button class="btn g" data-xdup="${p.id}">نسخ</button><button class="btn r" data-xdel="${p.id}" style="flex:0">🗑️</button></div></div>`).join('')}</div>`:'')}
+  (exams.length?`<div class="card"><h2>اختباراتك المحفوظة (${exams.length})</h2>${exams.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.title||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} · ${eCount(p)} سؤال · ${fmtN(eTotal(p))} درجة</div><div class="row"><button class="btn g" data-xopen="${p.id}">فتح</button><button class="btn g" data-xdup="${p.id}">نسخ</button><button class="btn g" data-dfx="${p.id}">📊 تمايز</button><button class="btn r" data-xdel="${p.id}" style="flex:0">🗑️</button></div></div>`).join('')}</div>`:'')+
+  `<div class="card"><h2>📊 التمايز في الاختبارات</h2><p class="mu">بعد تطبيق أي اختبار: ارفع الدرجات فيصنّف التطبيق الطلاب إلى A/B/C، ثم أوراق عمل متمايزة ومتابعة وخطة علاجية وقياس أثر. اضغط «📊 تمايز» بجانب أي اختبار محفوظ لتبدأ دورة تمايز ببياناته (المادة والصف والشعبة والدرس).</p><div class="row"><button class="btn" data-godif>📊 فتح التمايز</button>${difs.length?`<span class="tag">${difs.length} دورة محفوظة</span>`:''}</div></div>`}
  const nq=eCount(ex);
  return `<button class="btn g" data-xback>← الاختبارات</button>
+ <div class="card"><h2>📊 التمايز لهذا الاختبار</h2><p class="mu">بعد تطبيق الاختبار ارفع درجات الطلبة لتصنيفهم A/B/C وتجهيز أوراق عمل متمايزة وخطة علاجية.</p><button class="btn g" data-dfx="${ex.id}">📊 بدء دورة تمايز من هذا الاختبار</button></div>
  <div class="card"><h2>① بيانات الاختبار</h2>
  ${eFld('school','المدرسة')}${eFld('subject','المادة')}
  <div class="row"><div><label class="l">التاريخ</label><input type="date" data-e="date" value="${esc(ex.date)}"></div><div><label class="l">يوم الأسبوع</label><input id="xday" value="${esc(dayName(ex.date,ex.lang))}" readonly></div></div>
@@ -556,7 +558,7 @@ function wsHtml(l){const w=rm.ws[l[0]];
  <button class="btn g" data-radd="${l[0]}" style="width:100%">➕ إضافة سؤال</button></div></details>`}
 function vRem(){
  if(!rm){
-  return vSenList()+`<div class="card"><h2>🤝 الخطة العلاجية وأوراق العمل المتمايزة</h2><p class="mu">أنشئ خطة علاجية لمهارة ضعيفة، مع ثلاث أوراق عمل (داعم / متوسط / متقدم) للطباعة. أسماء الطلبة تبقى على جهازك ولا تدخل في نص الذكاء الاصطناعي.</p><button class="btn" data-rnew>➕ خطة علاجية جديدة</button></div>`+
+  return `<div class="card"><h2>🤝 الخطة العلاجية وأوراق العمل المتمايزة</h2><p class="mu">أنشئ خطة علاجية لمهارة ضعيفة، مع ثلاث أوراق عمل (داعم / متوسط / متقدم) للطباعة. أسماء الطلبة تبقى على جهازك ولا تدخل في نص الذكاء الاصطناعي.</p><button class="btn" data-rnew>➕ خطة علاجية جديدة</button></div>`+
   (rems.length?`<div class="card"><h2>خططك العلاجية المحفوظة (${rems.length})</h2>${rems.slice().sort((a,b)=>b.ts-a.ts).map(p=>`<div class="it"><b>${esc(p.skill||p.lesson||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} · ${wsCount(p)} سؤال</div><div class="row"><button class="btn g" data-ropen="${p.id}">فتح</button><button class="btn g" data-rdup="${p.id}">نسخ</button><button class="btn r" data-rdel="${p.id}">حذف</button></div></div>`).join('')}</div>`:'')}
  return `<button class="btn g" data-rback>← رجوع إلى الخطط العلاجية</button>
  <div class="card"><h2>① بيانات الخطة</h2>
@@ -680,7 +682,7 @@ function rmAiPaste(){const m=document.createElement('div');m.className='bx';m.in
 /* الأحداث */
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.r;if(k&&rm)rset(k,e.target.value)});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.r;if(k&&rm){rset(k,t.value)}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='rem')return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='dif')return;const d=b.dataset;
  if(d.rnew!=null){rm=blankRm();history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.ropen){rm=JSON.parse(JSON.stringify(rems.find(p=>p.id===d.ropen)));history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.rdup){const p=JSON.parse(JSON.stringify(rems.find(p=>p.id===d.rdup)));p.id=uid();p.skill+=' (نسخة)';rems.push(p);SV('ms_zone_rem',rems);render()}
@@ -970,7 +972,7 @@ function senFromEx(){if(!ex)return false;exPersist();sn=blankSen();sn.tmp=1;sn.s
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.xsw!=null||d.xspd!=null){if(d.lid)senFromId(d.lid);else senFromEx()}else if(d.xsp){if(d.lid?senFromId(d.lid):senFromEx()){history.pushState({z:2},'');showSen(d.xsp)}}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rspre&&RCV){RCV.spre=[...document.querySelectorAll('input[data-rspre]:checked')].map(x=>x.dataset.rspre)}if(t.dataset&&t.dataset.xsimp!=null&&ex){ex.nosimp=!t.checked;exPersist()}if(t.dataset&&t.dataset.xspre&&ex){ex.spre=[...document.querySelectorAll('input[data-xspre]:checked')].map(x=>x.dataset.xspre);exPersist()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.xsen==null||!ex)return;exPersist();const e2=JSON.parse(JSON.stringify(ex));sn=blankSen();sn.presets=['read'];senMerge();sn.exId=e2.id;sn.ex=e2;ex=null;tab='rem';history.pushState({z:1},'');render();scrollTo(0,0)});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='rem')return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tab!=='sen')return;const d=b.dataset;
  if(d.snew!=null){sn=blankSen();sn.presets=['read'];senMerge();history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.sopen){sn=JSON.parse(JSON.stringify(sens.find(p=>p.id===d.sopen)));history.pushState({z:1},'');render();scrollTo(0,0)}
  else if(d.sdel){if(confirm('حذف هذا التكييف؟')){sens=sens.filter(p=>p.id!==d.sdel);SV('ms_zone_sen',sens);render()}}
@@ -985,6 +987,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 let difs=LS('ms_zone_dif',[]),df=null,dfT=0;
 const DBN=['A','B','C'];
 const emptyDW=()=>({title:'',instr:'',items:[]});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset)return;const d=b.dataset;
+ if(d.godif!=null){if(ex){exPersist();ex=null}tab='dif';render();scrollTo(0,0);return}
+ if(d.dfx!=null){if(ex)exPersist();const p=exams.find(x=>x.id===d.dfx)||ex;df=blankDf();if(p){['school','teacher','subject','grade','section','track','lang'].forEach(k=>{if(p[k])df[k]=p[k]});df.lesson=p.title||p.unit||''}ex=null;tab='dif';history.pushState({z:1},'');render();scrollTo(0,0)}});
 const blankDf=()=>({id:uid(),ts:Date.now(),school:LS('ms_zone_exprof',{}).school||'',teacher:LS('ms_zone_prof',{}).teacher||'',subject:LS('ms_zone_prof',{}).subject||'',grade:'',section:'',track:'',lesson:'',focus:'',lang:(window.I18N&&I18N.lang==='en')?'en':'ar',date:new Date().toISOString().slice(0,10),aT:80,bT:70,tol:5,n:'6',weeks:'3',
  base:{max:'100',txt:'',rows:[]},fup:{max:'100',txt:'',rows:[]},fin:{max:'100',txt:'',rows:[]},ws:{A:emptyDW(),B:emptyDW(),C:emptyDW()},plan:{diag:'',goals:'',strat:'',acts:'',assess:'',crit:''},notes:''});
 const dget=k=>{let o=df;for(const x of k.split('.'))o=o==null?'':o[x];return o==null?'':o};
@@ -1219,7 +1224,7 @@ function dfWsEd(b){const w=df.ws[b];return `<details><summary>${dMark[b]} ورق
  ${w.items.map((it,i)=>`<div class="it"><b>${i+1}.</b> <button class="btn r fe" data-dfdelit="${b}.${i}" style="flex:0;padding:4px 10px">🗑️</button>${dFld('ws.'+b+'.items.'+i+'.q','نص السؤال',70)}${dFld('ws.'+b+'.items.'+i+'.a','الإجابة')}${dFld('ws.'+b+'.items.'+i+'.hint','تلميح (اختياري)')}</div>`).join('')}
  <button class="btn g" data-dfaddit="${b}" style="width:100%">➕ إضافة سؤال</button></div></details>`}
 function vDif(){
- if(!df){return `<div class="card"><h2>📊 التمايز وقياس الأثر</h2><p class="mu">ارفع درجات اختبار، فيصنّف التطبيق طلابك إلى A/B/C، ثم أوراق عمل متمايزة، ومقارنة اختبار المتابعة، وخطة علاجية لمن لم يتحسن، وقياس الأثر، وتقرير نهائي. كل شيء على جهازك ولا يُرسل أي اسم أو درجة إلى أي تطبيق.</p><button class="btn" data-dfnew>➕ دورة تمايز جديدة</button></div>`+
+ if(!df){return vRem()+`<div class="card"><h2>📊 التمايز وقياس الأثر</h2><p class="mu">ارفع درجات اختبار، فيصنّف التطبيق طلابك إلى A/B/C، ثم أوراق عمل متمايزة، ومقارنة اختبار المتابعة، وخطة علاجية لمن لم يتحسن، وقياس الأثر، وتقرير نهائي. كل شيء على جهازك ولا يُرسل أي اسم أو درجة إلى أي تطبيق.</p><button class="btn" data-dfnew>➕ دورة تمايز جديدة</button></div>`+
   (difs.length?`<div class="card"><h2>دوراتك المحفوظة (${difs.length})</h2>${difs.slice().sort((a,b)=>b.ts-a.ts).map(p=>{const o=df;df=p;const C=dfCalc();df=o;return `<div class="it"><b>${esc(p.lesson||p.subject||'(بلا عنوان)')}</b><div class="mu">${esc(p.subject)} ${p.grade?'· صف '+esc(p.grade):''} ${p.section?'· شعبة '+esc(p.section):''} · ${C.B.length} طالباً${C.B.length?` · A ${C.cnt.A} / B ${C.cnt.B} / C ${C.cnt.C}`:''}${C.hasF?' · متابعة ✓':''}${C.fin.some(x=>x.p3!=null)?' · أثر ✓':''}</div><div class="row"><button class="btn g" data-dfopen="${p.id}">فتح</button><button class="btn g" data-dfdup="${p.id}">نسخ</button><button class="btn r" data-dfdel2="${p.id}">حذف</button></div></div>`}).join('')}</div>`:'')}
  const C=dfCalc();
  return `<button class="btn g" data-dfback>← دورات التمايز</button>
