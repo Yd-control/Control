@@ -4,6 +4,23 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mime=n=>/\.pdf$/i.test(n)?'application/pdf':/\.jpe?g$/i.test(n)?'image/jpeg':/\.png$/i.test(n)?'image/png':/\.json$/i.test(n)?'application/json':/\.csv$/i.test(n)?'text/csv':'application/octet-stream';
 const fmtKB=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+
+async function viewPdf(blob,filename,file,url){
+ const old=document.getElementById('pdfv');if(old)old.remove();
+ const v=document.createElement('div');v.id='pdfv';
+ v.style.cssText='position:fixed;inset:0;z-index:99999;background:#3b3f46;display:flex;flex-direction:column;direction:rtl;font-family:inherit';
+ v.innerHTML='<div style="display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;background:#12263f"><button id="pvb" style="background:#fff;color:#12263f;border:0;border-radius:12px;padding:10px 16px;font:700 16px inherit;font-family:inherit">→ رجوع</button><span style="flex:1;color:#fff;font:600 13px inherit;font-family:inherit;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:ltr;text-align:center">'+esc(filename)+'</span>'+(file&&navigator.canShare&&navigator.canShare({files:[file]})?'<button id="pvs" style="background:#0ea5e9;color:#fff;border:0;border-radius:12px;padding:10px 14px;font:700 15px inherit;font-family:inherit">📤 حفظ</button>':'')+'</div><div id="pvc" style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px"><div style="color:#fff;text-align:center;padding:30px">جارٍ تجهيز العرض…</div></div>';
+ document.body.appendChild(v);
+ v.querySelector('#pvb').onclick=()=>{v.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+ const sb=v.querySelector('#pvs');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:filename})}catch(e){}};
+ try{
+  let lib,pre='lib/';try{lib=await import(new URL(pre+'pdf.min.mjs',location.href).href)}catch(e){pre='';lib=await import(new URL('pdf.min.mjs',location.href).href)}
+  lib.GlobalWorkerOptions.workerSrc=new URL(pre+'pdf.worker.min.mjs',location.href).href;
+  const doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise,box=v.querySelector('#pvc');box.innerHTML='';
+  const W=Math.min(box.clientWidth-20,900);
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),vp0=pg.getViewport({scale:1}),sc=W/vp0.width,dpr=Math.min(2,window.devicePixelRatio||1),vp=pg.getViewport({scale:sc*dpr}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.cssText='display:block;margin:0 auto 12px;width:'+W+'px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)';box.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+ }catch(e){const box=v.querySelector('#pvc');box.innerHTML='<div style="color:#fff;text-align:center;padding:30px">تعذر عرض الملف هنا.<br><br><button id="pvo" style="background:#fff;border:0;border-radius:12px;padding:10px 16px;font:700 15px inherit;font-family:inherit">فتحه في تبويب جديد</button></div>';box.querySelector('#pvo').onclick=()=>window.open(url,'_blank')}
+}
 const dl={save:({filename,data,after})=>{
  const type=mime(filename),blob=new Blob([data],{type}),url=URL.createObjectURL(blob);
  let file=null;try{file=new File([blob],filename,{type})}catch(e){}
@@ -17,7 +34,7 @@ const dl={save:({filename,data,after})=>{
  m.addEventListener('click',async e=>{const b=e.target.closest('[data-d]');if(!b){if(e.target===m){m.remove()}return}
   const a=b.dataset.d;
   if(a==='share'){try{await navigator.share({files:[file],title:filename});after&&after()}catch(er){}}
-  else if(a==='open'){window.open(url,'_blank');after&&after()}
+  else if(a==='open'){if(/\.pdf$/i.test(filename)){m.remove();viewPdf(blob,filename,file,url)}else{window.open(url,'_blank')}after&&after()}
   else if(a==='down'){const l=document.createElement('a');l.href=url;l.download=filename;document.body.appendChild(l);l.click();l.remove();after&&after()}
   else if(a==='x'){m.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}});
  return Promise.resolve()}};
