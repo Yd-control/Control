@@ -35,7 +35,37 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=108"><script src="msfile.js?v=108"></script><script src="sfx.js?v=108"></script><script src="i18n.js?v=108"></script></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=109"><script src="msfile.js?v=109"></script><script src="sfx.js?v=109"></script><script src="i18n.js?v=109"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
+#msSplash .lng{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:0;justify-content:center;color:#8f99b5}
+#msSplash .lng button{background:transparent;color:#aeb8d4;border:1px solid #2b3350;box-shadow:none}
+#msSplash .lng button.on{background:#121a33;border-color:#2fa8ff;color:#fff}
+#sWm{width:min(88vw,430px);height:auto;overflow:visible;animation:mswf 8s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,60,30,.35)) drop-shadow(0 0 22px rgba(20,220,255,.28))}
+@keyframes mswf{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+#msSplash .tg{font:700 19px var(--ms-font);color:#e8ecf8;letter-spacing:.3px;text-shadow:0 0 14px rgba(120,180,255,.45)}
+#msSplash .vs{font:400 14px/1.7 "Aref Ruqaa","Amiri",Tajawal,serif;color:#7d86a3;max-width:300px}
+#msSplash .adm{margin-top:34px;border:0;background:transparent;font:800 22px var(--ms-font);padding:10px 22px;cursor:pointer;background-image:linear-gradient(90deg,#ff2a1a,#ff7a1a 35%,#16e4ff 70%,#3a7bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 10px rgba(80,170,255,.35))}
+#msSplash .adm:active{transform:scale(.96)}
+#msSplash .hint{font:600 13px var(--ms-font);color:#6a7391;animation:mshint 2.6s ease-in-out infinite}
+#msSplash .hint.err{color:#ff6b5e;animation:none;font-weight:800}
+@keyframes mshint{0%,100%{opacity:.45}50%{opacity:1}}
+#msSplash .snd{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);background:transparent;border:1px solid #2b3350;color:#8f99b5;box-shadow:none}
+#msSplash .pin{position:absolute;inset:0;background:rgba(4,5,10,.94);display:flex;align-items:center;justify-content:center;z-index:2}
+#msSplash .pin[hidden]{display:none}
+#msSplash .pb{width:min(86vw,320px);display:flex;flex-direction:column;align-items:center;gap:12px}
+#msSplash .pt{font:800 18px var(--ms-font);color:#fff;text-align:center}
+#msSplash .ps{font:600 12px var(--ms-font);color:#8f99b5;text-align:center;min-height:16px}
+#msSplash .ps.err{color:#ff6b5e}
+#msSplash .pd{display:flex;gap:14px;direction:ltr}
+#msSplash .pd i{width:15px;height:15px;border-radius:50%;border:2px solid #4a5578}
+#msSplash .pd i.on{background:linear-gradient(135deg,#ff3a20,#18e0ff);border-color:transparent;box-shadow:0 0 10px rgba(80,200,255,.6)}
+#msSplash .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;direction:ltr;width:100%}
+#msSplash .pk button{height:58px;border-radius:50%;border:1px solid #2b3350;background:#0d1224;color:#fff;font:700 24px var(--ms-font);cursor:pointer}
+#msSplash .pk button:active{background:#1c2748}
+#msSplash .pr{display:flex;flex-direction:column;gap:10px;width:100%}
+#msSplash .pr input{padding:12px;border-radius:12px;border:1px solid #2b3350;background:#0d1224;color:#fff;font:16px var(--ms-font);text-align:center}
+#msSplash .pr button,#msSplash .pf,#msSplash .pc{padding:10px 18px;border-radius:12px;border:1px solid #2b3350;background:#0d1224;color:#cfd6e6;font:700 14px var(--ms-font);cursor:pointer}
+#msSplash .pr[hidden],#msSplash .pd[hidden],#msSplash .pk[hidden],#msSplash .pf[hidden]{display:none}#msSplash .pf{border:0;background:transparent;color:#6f7aa0;text-decoration:underline}
+</style></head><body>
 <header><img class="mslogo" src="logo-ms.png" alt="مدرستي"><div class="t"><b id="hn" style="display:none">مدرستي</b><small id="hs"></small></div><button class="ib" id="thm">🌙</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -61,7 +91,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=108;
+const BUILD=109;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -78,7 +108,7 @@ function pickFile(accept){return new Promise(res=>{const i=document.createElemen
 function modal(h){const b=document.createElement('div');b.className='bx';b.innerHTML='<div>'+h+'<button class="btn g" style="width:100%;margin-top:10px" data-x>إغلاق</button></div>';b.onclick=e=>{if(e.target===b||e.target.dataset.x!=null)b.remove()};document.body.appendChild(b);return b}
 /* ===== التنقل ===== */
 const TABS=[['home','الرئيسية','🏠'],['ag','الأجندة','📅'],['sc','الجداول','🗓️'],['wd','عالمي','🌐'],['lab','مختبري','🧪']];
-let tab=(LS('ms_start_skip',0)&&LS('ms_role',''))?LS('ms_tab','home'):'start',secOpen=null;if(tab==='start'&&LS('ms_start_skip',0)&&LS('ms_role',''))tab='home';
+let tab=LS('ms_tab','home'),secOpen=null;if(tab==='start'||tab==='tr'||tab==='ad')tab='home';
 const ROLE=()=>LS('ms_role',''),isAdm=()=>ROLE()==='admin';
 function nav(){$('#nv').innerHTML=TABS.filter(t=>t[0]!=='wd'||isAdm()).map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><b>${t[2]}</b>${t[1]}</button>`).join('');}
 $('#nv').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;secOpen=null;SV('ms_tab',tab);render();scrollTo(0,0)};
@@ -206,14 +236,6 @@ async function airLogo(){const f=await pickFile();if(!f)return;const u=URL.creat
 /* ===== الدليل ===== */
 const GCH=[['start','🚀','البدء السريع'],['home','🏠','الرئيسية'],['ctl','🧮','كنترول'],['zone','🎓','my zone'],['lab','🧪','مختبري'],['ag','📅','الأجندة والجداول'],['faq','❓','أسئلة سريعة']];
 function vGuide(){return `<div class="card"><h2>📖 دليل الاستخدام</h2><div class="mu">اختر الفرع لتقرأ شرحه مباشرة:</div><div class="row" style="gap:6px;flex-wrap:wrap">${GCH.map(c=>`<button class="btn g" data-open="guide.html#${c[0]}" style="padding:7px 12px">${c[1]} ${c[2]}</button>`).join('')}</div><button class="btn" data-open="guide.html" style="margin-top:8px">📘 الدليل الكامل</button></div>`}
-const TRT=[['zone.html#plan','📝','التحضير','خطط الدروس وتصديرها'],['zone.html#test','📄','الاختبارات','أسئلة وأوراق وتصدير'],['zone.html#rem','🤝','العلاجية وأصحاب الهمم','خطط ودعم ونماذج إحالة'],['zone.html#dif','📊','التمايز','دورات التمايز وقياس الأثر']];
-function vTr(){return `<div class="card"><h2>👨‍🏫 مسار المعلم</h2><div class="mu">كل ما يحتاجه المعلم في مكان واحد.</div></div>
- <div class="grid">${TRT.map((t,i)=>`<button class="tile c${i%4}" data-open="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join('')}<button class="tile c0" data-go="lab"><b>🧪 مختبري</b><span>جدول المختبر والمراجع</span></button><button class="tile c1" data-open="zone.html"><b>🎓 my zone</b><span>كل أدوات المعلم</span></button></div>
- <div class="card"><h2>🧪 مختبري اليوم</h2><div id="lt" class="mu">جارٍ التحميل…</div></div>
- <div class="grid"><button class="tile c2" data-go="sc" data-s="sup"><b>🗓️ جداولي</b><span>الإشراف · الإذاعة · الاحتياط · الزيارات</span></button><button class="tile c3" data-go="start"><b>✨ Claude</b><span>الأداة المعتمدة لمهام المعلم</span></button></div>`}
-function vAd(){return `<div class="card"><h2>🏫 مسار الإدارة</h2><div class="mu">الإدارة تدخل على جميع المسارات.</div></div>
- <div class="grid"><button class="tile c0" data-open="index.html"><b>🧮 كنترول</b><span>الاختبارات والقاعات والتقارير</span></button><button class="tile c1" data-go="wd"><b>🌐 عالم مدرستي</b><span>13 قسماً</span></button><button class="tile c2" data-go="tr"><b>👨‍🏫 مسار المعلم</b><span>كل أدوات المعلم</span></button><button class="tile c3" data-go="sc" data-s="sup"><b>🗓️ الجداول</b><span>الإشراف · الإذاعة · الاحتياط · الزيارات</span></button></div>
- <div class="card"><button class="btn" data-ttv>📋 جدول الصفوف والمعلمين (متابعة الإدارة)</button></div>`}
 function vHome(){
  const ne=nextEv(),adm=isAdm(),role=ROLE();
  const T=[['zone.html#plan','📝','التحضير','خطط الدروس'],['zone.html#test','📄','الاختبارات','أسئلة وأوراق'],['zone.html#rem','🤝','العلاجية وأصحاب الهمم','خطط ودعم'],['zone.html#dif','📊','التمايز','قياس الأثر']];
@@ -221,23 +243,22 @@ function vHome(){
  ${vTT()}
  <div class="grid">${SCH.map((s,i)=>`<button class="tile c${i}" data-go="sc" data-s="${s[0]}">${s[2]}<b>${s[1]}</b></button>`).join('')}</div>
  <div class="card"><h2>📅 القادم في الأجندة</h2>${ne?`<b>${esc(ne.t)}</b><div class="mu">${fmtD(ne.f)}${ne.e?' — '+fmtD(ne.e):''}</div><div class="cd" id="cd" style="margin-top:10px"></div>`:'<div class="mu">لا توجد مواعيد قادمة. أضف أجندتك من تبويب «الأجندة».</div>'}</div>
- <div class="card"><div class="row" style="align-items:center;justify-content:space-between"><b>${role?(adm?'🏫 مسار الإدارة (يشمل جميع المسارات)':'👨‍🏫 مسار المعلم'):'اختر مسارك'}</b><button class="btn g" data-go="start" style="width:auto;padding:5px 12px">🔄 تغيير المسار</button></div></div>
- <h2 class="sech">المسارات</h2>
- <div class="grid"><button class="tile c0" data-go="tr"><b>👨‍🏫 مسار المعلم</b><span>التحضير · الاختبارات · العلاجية والهمم · التمايز · المختبر</span></button>${adm?`<button class="tile c1" data-go="ad"><b>🏫 مسار الإدارة</b><span>الكنترول · عالم مدرستي · وكل مسارات المعلم</span></button>`:`<button class="tile c1" data-go="start" style="opacity:.6"><b>🔒 مسار الإدارة</b><span>للإدارة — غيّر مسارك لفتحه</span></button>`}</div>
+ <div class="card"><div class="row" style="align-items:center;justify-content:space-between"><b>${adm?'🏫 مسار الإدارة (يشمل جميع المسارات)':'👨‍🏫 مسار المعلم'}</b><button class="btn g" data-chrole style="width:auto;padding:5px 12px">🔄 تغيير المسار</button></div></div>
+ <h2 class="sech">👨‍🏫 أدوات المعلم</h2>
+ <div class="grid">${T.map((t,i)=>`<button class="tile c${i%4}" data-open="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join('')}<button class="tile c0" data-go="lab"><b>🧪 مختبري</b><span>جدول المختبر والمراجع</span></button></div>
+ <div class="card"><h2>🧪 مختبري اليوم</h2><div id="lt" class="mu">جارٍ التحميل…</div></div>
+ ${adm?`<h2 class="sech">🏫 أدوات الإدارة</h2><div class="grid"><button class="tile c0" data-open="index.html"><b>🧮 كنترول</b><span>الاختبارات والقاعات والتقارير</span></button><button class="tile c1" data-go="wd"><b>🌐 عالم مدرستي</b><span>13 قسماً</span></button></div>`:''}
  <h2 class="sech">🧳 خدمات</h2>
  ${vAir()}
  <div class="card"><button class="btn" data-go="start">📖 دليل الاستخدام والمزايا · تنزيل Claude</button></div>
  <div class="card"><button class="btn g" data-bk>💾 حفظ نسخة احتياطية من مدرستي</button> <button class="btn g" data-rs>📂 استرجاع نسخة</button>
  <p class="mu">بياناتك على هذا الجهاز فقط. احفظ نسخة احتياطية من حين لآخر.</p><p class="mu" style="opacity:.6">v${BUILD}</p></div>`}
 const FEAT=[['🗓️','جدول الحصص','حسب الصف وحسب المعلم والجدول الشامل، بالاستراحات، وقابل للتعديل بالضغط على أي خانة.'],['🛡️','الإذاعة والإشراف والاحتياط وتبادل الزيارات','جداول مشتركة تُعبّأ برفع ملف أو بالإضافة، وتُشارَك بضغطة.'],['🎓','my zone للمعلم','التحضير، والاختبارات، والخطط العلاجية وأصحاب الهمم، والتمايز وقياس الأثر.'],['🧪','مختبري','جدول المختبر اليوم والمراجع والأدلة.'],['🧮','كنترول (للإدارة)','الاختبارات والقاعات والملاحظون والتقارير.'],['📅','الأجندة','مواعيد المدرسة وعدّاد للموعد القادم.'],['💾','بياناتك عندك','كل شيء محفوظ على جهازك فقط، مع نسخ احتياطي واسترجاع.']];
-function vStart(){const role=ROLE(),sk=LS('ms_start_skip',0);
- return `<div class="card"><h2>👋 مرحباً بك في مدرستي</h2><p class="mu">اختر مسارك. الإدارة تدخل على جميع المسارات.</p>
- <div class="row"><button class="btn ${role==='teacher'?'':'g'}" data-role="teacher">👨‍🏫 مسار المعلم</button><button class="btn ${role==='admin'?'':'g'}" data-role="admin">🏫 مسار الإدارة</button></div>
- <div class="mu">${role==='admin'?'الإدارة: كل ما للمعلم، إضافة إلى الكنترول وعالم مدرستي.':role==='teacher'?'المعلم: التحضير والاختبارات والعلاجية والتمايز والمختبر والجداول.':'لم تختر مساراً بعد.'}</div></div>
- <div class="card"><h2>✨ مزايا مدرستي</h2>${FEAT.map(f=>`<div class="it"><b>${f[0]} ${f[1]}</b><div class="mu">${f[2]}</div></div>`).join('')}</div>
+function vStart(){
+ return `<div class="card"><h2>✨ مزايا مدرستي</h2>${FEAT.map(f=>`<div class="it"><b>${f[0]} ${f[1]}</b><div class="mu">${f[2]}</div></div>`).join('')}</div>
  ${vGuide()}
- ${claudeCard()}
- <div class="card"><button class="btn" data-startgo>ابدأ ← الصفحة الرئيسية</button><button class="btn g" data-skipst style="margin-top:8px">${sk?'☑':'☐'} لا تعرض هذه الصفحة عند كل فتح</button></div>`}
+ ${claudeCard()}`}
+window.msEnter=function(role){SV('ms_role',role);tab='home';SV('ms_tab','home');render();scrollTo(0,0)};
 function clock(){const d=new Date(),e=$('#ck');if(!e)return;
  e.textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
  $('#dd').textContent=d.toLocaleDateString(LG,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -361,18 +382,16 @@ const prepIt=x=>`<div class="it"><b>${esc(x.title)}</b><div class="mu">${esc(x.l
 function remText(){const t=ymd(new Date()),v=(LAB.visits||[]).filter(x=>x.date===t&&x.title);if(!v.length)return '';
  return v.map(x=>`تذكير تجارب المختبر\n${t}\nالمعلم: ${x.teacher}\nالتجربة: ${x.title}\nالمادة: ${x.subject||''}\nالصف: ${x.grade||''} ${x.track||''}${x.section?' · الشعبة: '+x.section:''}\nالمختبر: ${x.lab||''} · الحصة: ${x.period||''}`).join('\n\n')}
 /* ===== الرسم ===== */
-function render(){if((tab==='wd'||tab==='ad')&&!isAdm())tab='home';nav();const m=$('#m');$('#nv').style.display=tab==='start'?'none':'';
- m.innerHTML=(tab!=='home'&&tab!=='start'?'<div class="bkbar"><button class="btn g" data-go="home">→ رجوع إلى الرئيسية</button></div>':'')+({home:vHome,start:vStart,tr:vTr,ad:vAd,ag:vAg,sc:vSc,wd:vWd,lab:vLab}[tab]||vHome)();
- clearInterval(tick);if(tab==='home'){clock();tick=setInterval(clock,1000);labToday()}if(tab==='tr')labToday();
+function render(){if(tab==='wd'&&!isAdm())tab='home';nav();const m=$('#m');$('#nv').style.display=tab==='start'?'none':'';
+ m.innerHTML=(tab!=='home'?'<div class="bkbar"><button class="btn g" data-go="home">→ رجوع إلى الرئيسية</button></div>':'')+({home:vHome,start:vStart,ag:vAg,sc:vSc,wd:vWd,lab:vLab}[tab]||vHome)();
+ clearInterval(tick);if(tab==='home'){clock();tick=setInterval(clock,1000);labToday()}
  if(tab==='lab'){msLoad();if(!window.__dl){window.__dl=1;docsLoad().then(()=>{if(tab==='lab'&&(labT==='doc'||labT==='sup'))render()})}}
  if(tab==='lab'&&!LAB)idbGet('lab').then(v=>{if(v){LAB=v;render()}}).catch(()=>{})}
 /* ===== الأحداث ===== */
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.go){tab=d.go;if(d.s)schK=d.s;if(tab!=='start')SV('ms_tab',tab);render();scrollTo(0,0)}
  else if(d.open){const q=d.open.split('#');location.href=(q[0]==='index.html'?q[0]:q[0]+'?v='+BUILD)+(q[1]?'#'+q[1]:'')}
- else if(d.role){SV('ms_role',d.role);render()}
- else if(d.skipst!=null){SV('ms_start_skip',LS('ms_start_skip',0)?0:1);render()}
- else if(d.startgo!=null){if(!ROLE()){alert('اختر مسارك أولاً: المعلم أو الإدارة');return}tab='home';SV('ms_tab','home');render();scrollTo(0,0)}
+ else if(d.chrole!=null){try{sessionStorage.removeItem('ms_splash')}catch(x){}location.href='home.html?v='+BUILD}
  else if(d.ttv!=null)ttView()
  else if(d.ttf!=null)ttImport()
  else if(d.ttcl!=null){SV('ms_ttcl',LS('ms_ttcl',0)?0:1);render()}
@@ -469,13 +488,35 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updat
 </script>
 <div id="msSplash" data-noi="1">
  <div class="lng"><span id="sLabel"></span><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
- <div class="sun">☀️</div>
- <div class="sch" id="sSch"></div>
- <div class="wl" id="sWl" aria-label="مدرستي myschool"></div>
+ <svg id="sWm" viewBox="0 0 420 170" role="img" aria-label="مدرستي">
+  <defs>
+   <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0" spreadMethod="reflect">
+    <stop offset="0" stop-color="#ff1f1f"/><stop offset=".3" stop-color="#ff6a00"/><stop offset=".62" stop-color="#14e8ff"/><stop offset="1" stop-color="#2f7bff"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-0.35 0;0.35 0;-0.35 0" dur="10s" repeatCount="indefinite"/>
+   </linearGradient>
+   <filter id="wv" x="-12%" y="-35%" width="124%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.005 0.018" numOctaves="1" seed="4" result="n"><animate attributeName="baseFrequency" dur="16s" values="0.005 0.018;0.009 0.026;0.005 0.018" repeatCount="indefinite"/></feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="7" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="d"/></feMerge>
+   </filter>
+  </defs>
+  <text id="sWt" x="210" y="118" text-anchor="middle" font-size="118" fill="url(#wg)" filter="url(#wv)" direction="rtl">مدرستي</text>
+ </svg>
  <div class="tg" id="sTg"></div>
  <div class="vs" id="sVs"></div>
- <button class="go" id="sGo" type="button"></button>
+ <button class="adm" id="sAdm" type="button"></button>
+ <div class="hint" id="sHint"></div>
  <button class="snd" id="sSnd" type="button"></button>
+ <div class="pin" id="sPin" hidden>
+  <div class="pb">
+   <div class="pt" id="pT"></div><div class="ps" id="pS"></div>
+   <div class="pd" id="pD"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="pk" id="pK"></div>
+   <div class="pr" id="pR" hidden><input id="pRi" type="text" autocomplete="off"><button type="button" id="pRb"></button></div>
+   <button class="pf" id="pF" type="button"></button><button class="pc" id="pC" type="button"></button>
+  </div>
+ </div>
 </div>
 <script>
 (function(){
@@ -483,22 +524,50 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updat
  var seen=false;try{seen=sessionStorage.getItem('ms_splash')==='1'}catch(e){}
  if(seen||new URLSearchParams(location.search).get('nosplash')==='1'){sp.remove();return}
  var L='ar';try{L=localStorage.getItem('ms_lang')==='en'?'en':'ar'}catch(e){}
- var T={ar:{lab:'اختيار اللغة',sch:'مدرستي',tg:'مدرسة تلامس الوجدان',vs:'الله لطيف بعباده<br>يرزق من يشاء',go:'ادخل إلى مدرستي',son:'🔊 الصوت مفعّل عند تفاعلك',soff:'🔇 الصوت مغلق'},
- en:{lab:'Choose language',sch:'My School',tg:'A school that touches the heart',vs:'“Allah is Subtle with His servants;<br>He gives provision to whom He wills.”',go:'Enter Madrasati',son:'🔊 Sound is on when you interact',soff:'🔇 Sound is off'}}[L];
- try{var c=JSON.parse(localStorage.getItem('ctl_school')||'null');if(c&&c.name&&L==='ar')T.sch='مدرسة '+c.name}catch(e){}
- sp.dir=L==='en'?'ltr':'rtl';
- document.getElementById('sLabel').textContent=T.lab;document.getElementById('sSch').textContent=T.sch;document.getElementById('sTg').textContent=T.tg;document.getElementById('sVs').innerHTML=T.vs;document.getElementById('sGo').textContent=T.go;
- if(L==='en')document.getElementById('sVs').style.fontSize='19px';
- sp.querySelectorAll('.lng button').forEach(function(b){if(b.dataset.l===L)b.classList.add('on');b.onclick=function(){if(b.dataset.l===L)return;try{localStorage.setItem('ms_lang',b.dataset.l)}catch(e){}location.reload()}});
- var w=document.getElementById('sWl'),N=30;for(var i=0;i<N;i++){var s=document.createElement('i');s.style.setProperty('--k',i);s.style.setProperty('--lg','url(logo-ms.png)');s.style.backgroundSize=(N*100)+'% 100%';s.style.backgroundPosition=(i/(N-1)*100)+'% 0';w.appendChild(s)}
- var snd=document.getElementById('sSnd');
- function sndTxt(){snd.textContent=(window.MSFX&&MSFX.on)?T.son:T.soff}sndTxt();
- snd.onclick=function(){var v=!(window.MSFX&&MSFX.on);MSFX&&MSFX.set(v);window.MSMusic&&MSMusic.setOn(v);sndTxt()};
+ var TT={ar:{lab:'اختيار اللغة',wm:'مدرستي',tg:'مدرسة تلامس الوجدان',vs:'الله لطيف بعباده يرزق من يشاء',adm:'مسار الإدارة',hint:'المعلم: المس أي مكان للدخول',son:'🔊 الصوت مفعّل',soff:'🔇 الصوت مغلق',
+   enter:'أدخل رقم PIN للإدارة',set1:'عيّن رقم PIN للإدارة (5 أرقام)',set2:'أعد إدخال الرقم للتأكيد',sub1:'سيُطلب هذا الرقم عند كل دخول إلى مسار الإدارة',bad:'رقم غير صحيح',mis:'الرقمان غير متطابقين، ابدأ من جديد',
+   rec:'اكتب كلمة استرجاع تتذكرها (لاستعادة الرقم إن نسيته)',save:'حفظ ودخول',forgot:'نسيت الرقم؟',cancel:'رجوع',recq:'اكتب كلمة الاسترجاع',recbad:'كلمة الاسترجاع غير صحيحة',ok:'تأكيد'},
+  en:{lab:'Choose language',wm:'My School',tg:'A school that touches the heart',vs:'“Allah is Subtle with His servants; He gives provision to whom He wills.”',adm:'Admin track',hint:'Teachers: tap anywhere to enter',son:'🔊 Sound on',soff:'🔇 Sound off',
+   enter:'Enter the admin PIN',set1:'Set an admin PIN (5 digits)',set2:'Re-enter the PIN to confirm',sub1:'This PIN will be asked every time you enter the admin track',bad:'Wrong PIN',mis:'The PINs do not match, start again',
+   rec:'Write a recovery word you will remember (to reset the PIN if forgotten)',save:'Save & enter',forgot:'Forgot the PIN?',cancel:'Back',recq:'Enter the recovery word',recbad:'Wrong recovery word',ok:'Confirm'}}[L];
+ var T=TT;sp.dir=L==='en'?'ltr':'rtl';
+ function $(i){return document.getElementById(i)}
+ $('sLabel').textContent=T.lab;$('sTg').textContent=T.tg;$('sVs').textContent=T.vs;$('sAdm').textContent=T.adm;$('sHint').textContent=T.hint;
+ if(L==='en')$('sWt').textContent=T.wm;
+ sp.querySelectorAll('.lng button').forEach(function(b){if(b.dataset.l===L)b.classList.add('on');b.onclick=function(e){e.stopPropagation();if(b.dataset.l===L)return;try{localStorage.setItem('ms_lang',b.dataset.l)}catch(x){}location.reload()}});
+ var snd=$('sSnd');function sndTxt(){snd.textContent=(window.MSFX&&MSFX.on)?T.son:T.soff}sndTxt();
+ snd.onclick=function(e){e.stopPropagation();var v=!(window.MSFX&&MSFX.on);MSFX&&MSFX.set(v);window.MSMusic&&MSMusic.setOn(v);sndTxt()};
  sp.hidden=false;document.body.style.overflow='hidden';
- document.getElementById('sGo').onclick=function(){
-  try{sessionStorage.setItem('ms_splash','1')}catch(e){}
-  if(window.MSFX)MSFX.ok();
-  sp.classList.add('out');document.body.style.overflow='';setTimeout(function(){sp.remove()},650)};
+ function done(role){try{sessionStorage.setItem('ms_splash','1')}catch(e){}if(window.MSFX)MSFX.ok();if(window.msEnter)window.msEnter(role);sp.classList.add('out');document.body.style.overflow='';setTimeout(function(){sp.remove()},650)}
+ /* المعلم: لمس أي مكان */
+ sp.addEventListener('click',function(e){if(e.target.closest('.lng,#sAdm,#sSnd,#sPin'))return;done('teacher')});
+ /* PIN */
+ function rnd(){var a=new Uint8Array(8);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(a);return Array.prototype.map.call(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+ function H(s,salt){var str=salt+'|'+s;if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}var h=5381;for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return Promise.resolve('x'+h)}
+ function getP(){try{return JSON.parse(localStorage.getItem('ms_apin')||'null')}catch(e){return null}}
+ var mode='',buf='',first='',pin=$('sPin');
+ function dots(){var d=$('pD').children;for(var i=0;i<5;i++)d[i].className=i<buf.length?'on':''}
+ function title(t,s){$('pT').textContent=t;$('pS').textContent=s||'';$('pS').className='ps'}
+ function show(m){mode=m;buf='';dots();$('pD').hidden=false;$('pK').hidden=false;$('pR').hidden=true;pin.hidden=false;
+  if(m==='enter'){title(T.enter);$('pF').hidden=false}
+  else if(m==='set1'){title(T.set1,T.sub1);$('pF').hidden=true}
+  else if(m==='set2'){title(T.set2);$('pF').hidden=true}
+  $('pF').textContent=T.forgot;$('pC').textContent=T.cancel}
+ function close(msg){pin.hidden=true;buf='';if(msg){var h=$('sHint');h.textContent=msg;h.classList.add('err');setTimeout(function(){h.textContent=T.hint;h.classList.remove('err')},2200)}}
+ function recForm(m){mode=m;$('pD').hidden=true;$('pK').hidden=true;$('pF').hidden=true;$('pR').hidden=false;$('pRi').value='';$('pRb').textContent=m==='recnew'?T.save:T.ok;title(m==='recnew'?T.rec:T.recq);setTimeout(function(){$('pRi').focus()},50)}
+ var K='1234567890';var kk=$('pK');['1','2','3','4','5','6','7','8','9','⌫','0','✓'].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;if(x==='✓'){b.style.visibility='hidden'}b.onclick=function(){key(x)};kk.appendChild(b)});
+ function key(x){if(x==='⌫'){buf=buf.slice(0,-1);dots();return}if(buf.length>=5)return;buf+=x;dots();if(buf.length===5)setTimeout(submit,120)}
+ function submit(){var v=buf;buf='';
+  if(mode==='enter'){var p=getP();H(v,p.s).then(function(h){if(h===p.h){pin.hidden=true;done('admin')}else{close(T.bad)}})}
+  else if(mode==='set1'){first=v;show('set2')}
+  else if(mode==='set2'){if(v!==first){show('set1');$('pS').textContent=T.mis;$('pS').className='ps err';return}var s=rnd();H(v,s).then(function(h){window.__np={s:s,h:h};recForm('recnew')})}}
+ $('pRb').onclick=function(){var w=$('pRi').value.trim().toLowerCase();if(!w)return;
+  if(mode==='recnew'){var np=window.__np;H(w,np.s+'r').then(function(rh){np.r=rh;try{localStorage.setItem('ms_apin',JSON.stringify(np))}catch(e){}pin.hidden=true;done('admin')})}
+  else{var p=getP();H(w,p.s+'r').then(function(rh){if(rh===p.r){show('set1')}else{close(T.recbad)}})}};
+ $('pF').onclick=function(){recForm('recq')};
+ $('pC').onclick=function(){close()};
+ $('sAdm').onclick=function(e){e.stopPropagation();show(getP()?'enter':'set1')};
 })();
 </script>
-</body></html>
+</body>
+</html>
