@@ -13,7 +13,7 @@ header{padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;display:flex;
 header img{height:46px}header .t{flex:1}header b{display:block;font-size:17px}header small{color:var(--mu);font-size:12px}
 .ib{border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:14px}
-.card{background:var(--c1);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0}
+.bkbar{position:sticky;top:0;z-index:6;padding:4px 0 2px}.bkbar .btn{width:auto}.card{background:var(--c1);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0}
 .card h2{margin:0 0 8px;font-size:18px}.mu{color:var(--mu);font-size:14px}
 .big{font-size:44px;font-weight:800;color:var(--ac);line-height:1.1;direction:ltr;text-align:right}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -35,7 +35,7 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=93"><script src="msfile.js?v=93"></script><script src="sfx.js?v=93"></script><script src="i18n.js?v=93"></script></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=94"><script src="msfile.js?v=94"></script><script src="sfx.js?v=94"></script><script src="i18n.js?v=94"></script></head><body>
 <header><img class="mslogo" src="logo-ms.png" alt="مدرستي"><div class="t"><b id="hn" style="display:none">مدرستي</b><small id="hs"></small></div><button class="ib" id="thm">🌙</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -61,7 +61,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=93;
+const BUILD=94;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -224,7 +224,7 @@ function remText(){const t=ymd(new Date()),v=(LAB.visits||[]).filter(x=>x.date==
  return v.map(x=>`تذكير تجارب المختبر\n${t}\nالمعلم: ${x.teacher}\nالتجربة: ${x.title}\nالمادة: ${x.subject||''}\nالصف: ${x.grade||''} ${x.track||''}${x.section?' · الشعبة: '+x.section:''}\nالمختبر: ${x.lab||''} · الحصة: ${x.period||''}`).join('\n\n')}
 /* ===== الرسم ===== */
 function render(){nav();const m=$('#m');
- m.innerHTML=({home:vHome,ag:vAg,sc:vSc,wd:vWd,lab:vLab}[tab]||vHome)();
+ m.innerHTML=(tab!=='home'?'<div class="bkbar"><button class="btn g" data-go="home">→ رجوع إلى الرئيسية</button></div>':'')+({home:vHome,ag:vAg,sc:vSc,wd:vWd,lab:vLab}[tab]||vHome)();
  clearInterval(tick);if(tab==='home'){clock();tick=setInterval(clock,1000);labToday()}
  if(tab==='lab'){msLoad();if(!window.__dl){window.__dl=1;docsLoad().then(()=>{if(tab==='lab'&&(labT==='doc'||labT==='sup'))render()})}}
  if(tab==='lab'&&!LAB)idbGet('lab').then(v=>{if(v){LAB=v;render()}}).catch(()=>{})}
