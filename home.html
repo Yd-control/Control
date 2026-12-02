@@ -35,7 +35,7 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=107"><script src="msfile.js?v=107"></script><script src="sfx.js?v=107"></script><script src="i18n.js?v=107"></script></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=108"><script src="msfile.js?v=108"></script><script src="sfx.js?v=108"></script><script src="i18n.js?v=108"></script></head><body>
 <header><img class="mslogo" src="logo-ms.png" alt="مدرستي"><div class="t"><b id="hn" style="display:none">مدرستي</b><small id="hs"></small></div><button class="ib" id="thm">🌙</button></header>
 <main id="m"></main>
 <nav id="nv"></nav>
@@ -61,7 +61,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=107;
+const BUILD=108;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -206,6 +206,14 @@ async function airLogo(){const f=await pickFile();if(!f)return;const u=URL.creat
 /* ===== الدليل ===== */
 const GCH=[['start','🚀','البدء السريع'],['home','🏠','الرئيسية'],['ctl','🧮','كنترول'],['zone','🎓','my zone'],['lab','🧪','مختبري'],['ag','📅','الأجندة والجداول'],['faq','❓','أسئلة سريعة']];
 function vGuide(){return `<div class="card"><h2>📖 دليل الاستخدام</h2><div class="mu">اختر الفرع لتقرأ شرحه مباشرة:</div><div class="row" style="gap:6px;flex-wrap:wrap">${GCH.map(c=>`<button class="btn g" data-open="guide.html#${c[0]}" style="padding:7px 12px">${c[1]} ${c[2]}</button>`).join('')}</div><button class="btn" data-open="guide.html" style="margin-top:8px">📘 الدليل الكامل</button></div>`}
+const TRT=[['zone.html#plan','📝','التحضير','خطط الدروس وتصديرها'],['zone.html#test','📄','الاختبارات','أسئلة وأوراق وتصدير'],['zone.html#rem','🤝','العلاجية وأصحاب الهمم','خطط ودعم ونماذج إحالة'],['zone.html#dif','📊','التمايز','دورات التمايز وقياس الأثر']];
+function vTr(){return `<div class="card"><h2>👨‍🏫 مسار المعلم</h2><div class="mu">كل ما يحتاجه المعلم في مكان واحد.</div></div>
+ <div class="grid">${TRT.map((t,i)=>`<button class="tile c${i%4}" data-open="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join('')}<button class="tile c0" data-go="lab"><b>🧪 مختبري</b><span>جدول المختبر والمراجع</span></button><button class="tile c1" data-open="zone.html"><b>🎓 my zone</b><span>كل أدوات المعلم</span></button></div>
+ <div class="card"><h2>🧪 مختبري اليوم</h2><div id="lt" class="mu">جارٍ التحميل…</div></div>
+ <div class="grid"><button class="tile c2" data-go="sc" data-s="sup"><b>🗓️ جداولي</b><span>الإشراف · الإذاعة · الاحتياط · الزيارات</span></button><button class="tile c3" data-go="start"><b>✨ Claude</b><span>الأداة المعتمدة لمهام المعلم</span></button></div>`}
+function vAd(){return `<div class="card"><h2>🏫 مسار الإدارة</h2><div class="mu">الإدارة تدخل على جميع المسارات.</div></div>
+ <div class="grid"><button class="tile c0" data-open="index.html"><b>🧮 كنترول</b><span>الاختبارات والقاعات والتقارير</span></button><button class="tile c1" data-go="wd"><b>🌐 عالم مدرستي</b><span>13 قسماً</span></button><button class="tile c2" data-go="tr"><b>👨‍🏫 مسار المعلم</b><span>كل أدوات المعلم</span></button><button class="tile c3" data-go="sc" data-s="sup"><b>🗓️ الجداول</b><span>الإشراف · الإذاعة · الاحتياط · الزيارات</span></button></div>
+ <div class="card"><button class="btn" data-ttv>📋 جدول الصفوف والمعلمين (متابعة الإدارة)</button></div>`}
 function vHome(){
  const ne=nextEv(),adm=isAdm(),role=ROLE();
  const T=[['zone.html#plan','📝','التحضير','خطط الدروس'],['zone.html#test','📄','الاختبارات','أسئلة وأوراق'],['zone.html#rem','🤝','العلاجية وأصحاب الهمم','خطط ودعم'],['zone.html#dif','📊','التمايز','قياس الأثر']];
@@ -214,10 +222,8 @@ function vHome(){
  <div class="grid">${SCH.map((s,i)=>`<button class="tile c${i}" data-go="sc" data-s="${s[0]}">${s[2]}<b>${s[1]}</b></button>`).join('')}</div>
  <div class="card"><h2>📅 القادم في الأجندة</h2>${ne?`<b>${esc(ne.t)}</b><div class="mu">${fmtD(ne.f)}${ne.e?' — '+fmtD(ne.e):''}</div><div class="cd" id="cd" style="margin-top:10px"></div>`:'<div class="mu">لا توجد مواعيد قادمة. أضف أجندتك من تبويب «الأجندة».</div>'}</div>
  <div class="card"><div class="row" style="align-items:center;justify-content:space-between"><b>${role?(adm?'🏫 مسار الإدارة (يشمل جميع المسارات)':'👨‍🏫 مسار المعلم'):'اختر مسارك'}</b><button class="btn g" data-go="start" style="width:auto;padding:5px 12px">🔄 تغيير المسار</button></div></div>
- <h2 class="sech">👨‍🏫 مسار المعلم</h2>
- <div class="grid">${T.map((t,i)=>`<button class="tile c${i%4}" data-open="${t[0]}"><b>${t[1]} ${t[2]}</b><span>${t[3]}</span></button>`).join('')}<button class="tile c0" data-go="lab"><b>🧪 مختبري</b><span>جدول المختبر والمراجع</span></button></div>
- <div class="card"><h2>🧪 مختبري اليوم</h2><div id="lt" class="mu">جارٍ التحميل…</div></div>
- ${adm?`<h2 class="sech">🏫 مسار الإدارة</h2><div class="grid"><button class="tile c0" data-open="index.html"><b>🧮 كنترول</b><span>الاختبارات والقاعات والتقارير</span></button><button class="tile c1" data-go="wd"><b>🌐 عالم مدرستي</b><span>13 قسماً</span></button></div>`:''}
+ <h2 class="sech">المسارات</h2>
+ <div class="grid"><button class="tile c0" data-go="tr"><b>👨‍🏫 مسار المعلم</b><span>التحضير · الاختبارات · العلاجية والهمم · التمايز · المختبر</span></button>${adm?`<button class="tile c1" data-go="ad"><b>🏫 مسار الإدارة</b><span>الكنترول · عالم مدرستي · وكل مسارات المعلم</span></button>`:`<button class="tile c1" data-go="start" style="opacity:.6"><b>🔒 مسار الإدارة</b><span>للإدارة — غيّر مسارك لفتحه</span></button>`}</div>
  <h2 class="sech">🧳 خدمات</h2>
  ${vAir()}
  <div class="card"><button class="btn" data-go="start">📖 دليل الاستخدام والمزايا · تنزيل Claude</button></div>
@@ -355,9 +361,9 @@ const prepIt=x=>`<div class="it"><b>${esc(x.title)}</b><div class="mu">${esc(x.l
 function remText(){const t=ymd(new Date()),v=(LAB.visits||[]).filter(x=>x.date===t&&x.title);if(!v.length)return '';
  return v.map(x=>`تذكير تجارب المختبر\n${t}\nالمعلم: ${x.teacher}\nالتجربة: ${x.title}\nالمادة: ${x.subject||''}\nالصف: ${x.grade||''} ${x.track||''}${x.section?' · الشعبة: '+x.section:''}\nالمختبر: ${x.lab||''} · الحصة: ${x.period||''}`).join('\n\n')}
 /* ===== الرسم ===== */
-function render(){if(tab==='wd'&&!isAdm())tab='home';nav();const m=$('#m');$('#nv').style.display=tab==='start'?'none':'';
- m.innerHTML=(tab!=='home'&&tab!=='start'?'<div class="bkbar"><button class="btn g" data-go="home">→ رجوع إلى الرئيسية</button></div>':'')+({home:vHome,start:vStart,ag:vAg,sc:vSc,wd:vWd,lab:vLab}[tab]||vHome)();
- clearInterval(tick);if(tab==='home'){clock();tick=setInterval(clock,1000);labToday()}
+function render(){if((tab==='wd'||tab==='ad')&&!isAdm())tab='home';nav();const m=$('#m');$('#nv').style.display=tab==='start'?'none':'';
+ m.innerHTML=(tab!=='home'&&tab!=='start'?'<div class="bkbar"><button class="btn g" data-go="home">→ رجوع إلى الرئيسية</button></div>':'')+({home:vHome,start:vStart,tr:vTr,ad:vAd,ag:vAg,sc:vSc,wd:vWd,lab:vLab}[tab]||vHome)();
+ clearInterval(tick);if(tab==='home'){clock();tick=setInterval(clock,1000);labToday()}if(tab==='tr')labToday();
  if(tab==='lab'){msLoad();if(!window.__dl){window.__dl=1;docsLoad().then(()=>{if(tab==='lab'&&(labT==='doc'||labT==='sup'))render()})}}
  if(tab==='lab'&&!LAB)idbGet('lab').then(v=>{if(v){LAB=v;render()}}).catch(()=>{})}
 /* ===== الأحداث ===== */
