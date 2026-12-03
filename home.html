@@ -43,7 +43,7 @@ pre{white-space:pre-wrap;font:inherit;margin:6px 0}
 .lmhz{display:flex;gap:6px;align-items:baseline}.lmhz code{flex:none;font:700 11px monospace;direction:ltr;background:var(--c2);border:1px solid var(--bd);border-radius:6px;padding:0 5px;color:var(--mu)}
 .lmcat{display:flex;gap:6px;flex-wrap:wrap}.lmcat button{border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
 .lmleg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lmleg div{display:flex;gap:8px;align-items:center;font-size:13px}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=156"><script src="msfile.js?v=156"></script><script src="labmag.js?v=156"></script><script src="sfx.js?v=156"></script><script src="i18n.js?v=156"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=157"><script src="msfile.js?v=157"></script><script src="labmag.js?v=157"></script><script src="sfx.js?v=157"></script><script src="i18n.js?v=157"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
 #msSplash .lng{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:0;justify-content:center;color:#8f99b5}
 #msSplash .lng button{background:transparent;color:#aeb8d4;border:1px solid #2b3350;box-shadow:none}
 #msSplash .lng button.on{background:#121a33;border-color:#2fa8ff;color:#fff}
@@ -107,7 +107,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=156;
+const BUILD=157;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -448,6 +448,7 @@ function vLab(){
  const head=`<div class="card"><h2>🧪 مختبري</h2><p class="mu">نسخة محلية تُحدَّث من النسخة المستقلة: صدّر نسخة من تطبيق مختبري، ثم استوردها هنا.</p>
  <button class="btn" data-lab-imp>📥 استيراد من النسخة المستقلة</button> ${LAB?'<button class="btn g" data-lab-exp>📤 تصدير نسخة</button>':''}</div>`;
  if(!LAB)return head+'<div class="card mu">لم تُستورد بيانات بعد.</div>';
+ const hero=`<button class="btn" data-rq-new style="width:100%;font-size:20px;padding:16px;margin-bottom:10px;border-radius:20px">🧪 تحضير تجربة جديدة</button>`;
  const D=LAB,T=[['today','اليوم'],['doc','المستندات'],['stat','إحصائيات'],['data','كل البيانات'],['exp','التجارب'],['mat','المواد'],['plan','الخطة'],['sup','التزويد'],['sds','السلامة SDS'],['ast','الأدوات'],['vis','الزيارات'],['prep','التحضير'],['ref','مراجع']];
  const seg=`<div class="seg">${T.map(t=>`<button data-lt="${t[0]}" class="${labT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
  let b='';const q=W(labQ).trim().toLowerCase(),has=(...f)=>!q||f.some(x=>String(x||'').toLowerCase().includes(q));
@@ -455,7 +456,7 @@ function vLab(){
   b=`<div class="card"><h2>جدول اليوم</h2>${r.length?r.map(x=>`<div class="it"><b>${esc(x.lab)}</b><div class="mu">${x.ps.map(p=>(window.I18N&&I18N.lang==='en'?'P':'ح')+p[0]+': '+esc(p[1])).join(' · ')}</div></div>`).join(''):'<div class="mu">لا حصص اليوم في جدول المختبر.</div>'}</div>
   <div class="card"><h2>زيارات اليوم</h2>${v.length?v.map(visIt).join(''):'<div class="mu">لا زيارات مسجلة.</div>'}</div>
   <div class="card"><h2>تحضيرات اليوم</h2>${p.length?p.map(prepIt).join(''):'<div class="mu">لا تحضيرات.</div>'}</div>
-  <button class="btn" data-lab-rem>📤 تجهيز تذكير اليوم للمشاركة</button>`}
+  <div class="card"><h2>🔔 تذكير المعلمين</h2><div class="mu">يجهّز رسالة جاهزة (يوم + تاريخ + حصة + مختبر + تجربة) ترسلها للمعلم عبر واتساب أو الرسائل. التطبيق لا يرسل تلقائياً؛ للتنبيه الآلي استخدم «إضافة للتقويم» فيذكّر جوال المعلم قبل الموعد بيوم وصباح اليوم.</div><div class="row" style="margin-top:8px"><button class="btn" data-lab-rem="t">📤 تذكير اليوم</button><button class="btn" data-lab-rem="n">📤 تذكير الغد</button><button class="btn" data-lab-rem="w">📤 الأسبوع القادم</button></div><button class="btn g" data-ics-all style="margin-top:8px;width:100%">📅 إضافة كل التجارب القادمة إلى التقويم (مع تنبيه)</button></div>`}
  else if(labT==='exp'){const E=D.experiments||[],xk=x=>/^(MAN_|EAPP)/.test(x.id||'')||/يدوي/.test(x.source||'')?'man':(x.kind==='plan'?'plan':'g'),nm=t=>String(t||'').replace(/[\sً-ْ]/g,''),dn=(D.preps||[]).filter(p=>/تم التنفيذ|executed|نُفّذ|منفذ/.test(p.status||'')),bi={},bt={};dn.forEach(p=>{if(p.expId)(bi[p.expId]=bi[p.expId]||[]).push(p);const k=nm(p.title)+'|'+p.grade;(bt[k]=bt[k]||[]).push(p)});
   const ex=x=>bi[x.id]||bt[nm(x.title)+'|'+x.grade]||[],cnt={g:0,plan:0,man:0,done:0};E.forEach(x=>{cnt[xk(x)]++;if(ex(x).length)cnt.done++});
   const l=E.filter(x=>(!labG||String(x.grade)===labG)&&(!labS||x.subject===labS)&&(!labSrc||(labSrc==='plan'?xk(x)==='plan':labSrc==='man'?xk(x)==='man':labSrc==='g'?xk(x)==='g':labSrc==='done'?ex(x).length>0:labSrc==='undone'?!ex(x).length:(xk(x)==='g'&&x.stream===labSrc)))&&has(x.title,x.titleEnglish,x.subject,x.requirements,x.lesson));
@@ -477,7 +478,7 @@ function vLab(){
   const hh=(D.visitsHist||[]).filter(x=>has(x.teacher,x.title,x.subject,x.lab)).sort((a,b)=>(a.date||'z')<(b.date||'z')?-1:1);b=`<div class="card"><input id="lq" value="${esc(labQ)}" placeholder="ابحث في الزيارات…"><div class="mu">${l.length} زيارة منفذة مؤكدة</div></div>`+l.slice(0,80).map(x=>`<div class="card">${visIt(x)}</div>`).join('')+(hh.length?`<div class="card"><details><summary><b>سجلات تاريخية غير مؤكدة التنفيذ (${hh.length})</b></summary><div class="mu">واردة من جداول قديمة ولا تُحسب في الإحصاءات.</div>${hh.map(visIt).join('')}</details></div>`:'')}
  else{const l=(D.preps||[]).filter(x=>has(x.title,x.lesson,x.teacher)).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
   b=`<div class="card"><input id="lq" value="${esc(labQ)}" placeholder="ابحث في التحضيرات…"><div class="mu">${l.length} تحضير</div></div>`+l.map(x=>`<div class="card">${prepIt(x)}<pre class="mu">${esc((x.requirements||'').slice(0,500))}</pre></div>`).join('')}
- return head+seg+b}
+ return hero+head+seg+b}
 function schoolBlk(r){if(!r)return '';const F=l=>{const f=fl(r).find(x=>x.label===l);return f?String(f.value||'').trim():''};
  const clean=t=>String(t||'').split('\n').map(x=>x.trim()).filter(x=>x&&!/^(لم يعثر|لا يتوفر)/.test(x)&&!/^[^:]{0,40}:\s*[ـ\-—لا يتوفر\s]*$/.test(x));
  const sec=(ic,t,L)=>L.length?`<div class="lms"><b>${ic} ${t}</b>${L.map(x=>{const i=x.indexOf(':');return i>0&&i<40?`<div><span style="font-weight:700">${esc(x.slice(0,i))}:</span> ${esc(x.slice(i+1).trim())}</div>`:`<div>${esc(x)}</div>`}).join('')}</div>`:'';
@@ -633,10 +634,16 @@ function labStats(D){const now=new Date().toISOString().slice(0,7),by=(a,f)=>a.r
  <div class="card"><h2>الزيارات حسب الشهر</h2>${bars(by(D.visits||[],x=>(x.date||'').slice(0,7)))}</div>
  <div class="card"><h2>حصص الجدول الأسبوعي حسب المختبر</h2>${bars(by(D.weeklyRows||[],x=>x.lab))}</div>`}
 function showRef(r){const f=fl(r).filter(x=>x.value&&String(x.value).trim()),col=r.kind==='sds'?'#ef4444':'#0ea5a4';modal('<h2>'+esc(r.title)+'</h2>'+(r.kind==='sds'?'<div style="text-align:center">'+(window.LM?LM.matImg(r.title,sdsEn(r.id)||'',150):bottle(sdsEn(r.id)||r.title,r.id))+'</div>':'')+'<div class="rf3" style="--c:'+col+'">'+f.map(x=>`<div class="k">${esc(x.label)}</div><div class="v">${esc(String(x.value).slice(0,1500)).replace(/\n/g,'<br>')}</div>`).join('')+'</div>')}
-const visIt=x=>`<div class="it"><b>${esc(x.title||'(بدون عنوان)')}</b><div class="mu">${esc(x.teacher)} · ${esc(x.subject||'')} · ${x.grade?'صف '+esc(x.grade):''} ${esc(x.track||'')} ${x.section?'· شعبة '+esc(x.section):''}</div><span class="tag">${x.date?fmtD(x.date):'بلا تاريخ'}</span><span class="tag">${x.period?'حصة '+esc(x.period):''}</span><span class="tag">${esc(x.lab||'')}</span></div>`;
-const prepIt=x=>`<div class="it"><b>${esc(x.title)}</b><div class="mu">${esc(x.lesson||'')} · ${esc(x.teacher||'')}</div><span class="tag">${x.date?fmtD(x.date):''}</span><span class="tag">${esc(x.status||'')}</span></div>`;
-function remText(){const t=ymd(new Date()),v=(LAB.visits||[]).filter(x=>x.date===t&&x.title);if(!v.length)return '';
- return v.map(x=>`تذكير تجارب المختبر\n${t}\nالمعلم: ${x.teacher}\nالتجربة: ${x.title}\nالمادة: ${x.subject||''}\nالصف: ${x.grade||''} ${x.track||''}${x.section?' · الشعبة: '+x.section:''}\nالمختبر: ${x.lab||''} · الحصة: ${x.period||''}`).join('\n\n')}
+const visIt=x=>`<div class="it"><b>${esc(x.title||'(بدون عنوان)')}</b><div class="mu">${esc(x.teacher)} · ${esc(x.subject||'')} · ${x.grade?'صف '+esc(x.grade):''} ${esc(x.track||'')} ${x.section?'· شعبة '+esc(x.section):''}</div><span class="tag">${x.date?fmtD(x.date):'بلا تاريخ'}</span><span class="tag">${x.period?'حصة '+esc(x.period):''}</span><span class="tag">${esc(x.lab||'')}</span>${x.date&&x.date>=ymd(new Date())?remBtns(x):''}</div>`;
+const prepIt=x=>`<div class="it"><b>${esc(x.title)}</b><div class="mu">${esc(x.lesson||'')} · ${esc(x.teacher||'')}</div><span class="tag">${x.date?fmtD(x.date):''}</span><span class="tag">${esc(x.status||'')}</span>${x.date&&x.date>=ymd(new Date())?remBtns(x):''}</div>`;
+function remAll(){const L=[],seen=new Set();[...(LAB.visits||[]),...(LAB.preps||[])].forEach(x=>{if(!x.date||!x.title)return;const k=[x.teacher,x.date,x.section,x.period,x.title].join('|');if(seen.has(k))return;seen.add(k);L.push(x)});return L.sort((a,b)=>(a.date+(a.period||'')).localeCompare(b.date+(b.period||'')))}
+function remRange(sc){const a=new Date();a.setHours(12,0,0,0);const f=n=>{const d=new Date(a);d.setDate(d.getDate()+n);return ymd(d)};return sc==='n'?[f(1),f(1)]:sc==='w'?[f(0),f(7)]:[f(0),f(0)]}
+function remMsg(x){const d=new Date(x.date+'T12:00:00');return `🔔 تذكير بتجربة مختبر\n📅 يوم ${TTD[d.getDay()]} ${x.date}\n👤 المعلم: ${x.teacher||''}\n🧪 التجربة: ${x.title}\n📚 ${x.subject||''} · صف ${x.grade||''} ${x.track||''}${x.section?' · شعبة '+x.section:''}\n🏫 ${x.lab||''}${x.period?' · الحصة '+x.period:''}\nيرجى مراجعة المواد والأدوات المطلوبة قبل الموعد.`}
+function remText(sc){const [a,b]=remRange(sc||'t'),v=remAll().filter(x=>x.date>=a&&x.date<=b);return v.length?v.map(remMsg).join('\n\n──────────\n\n'):''}
+function remIcs(L){const z=n=>String(n).padStart(2,'0'),now=new Date(),st=now.getUTCFullYear()+z(now.getUTCMonth()+1)+z(now.getUTCDate())+'T'+z(now.getUTCHours())+z(now.getUTCMinutes())+'00Z',e=t=>String(t||'').replace(/[\\;,]/g,' ').replace(/\n/g,' ');
+ return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Madrasati//Lab//AR\r\nCALSCALE:GREGORIAN\r\n'+L.map(x=>{const d=x.date.replace(/-/g,''),n=new Date(x.date+'T12:00:00');n.setDate(n.getDate()+1);const d2=ymd(n).replace(/-/g,'');
+ return 'BEGIN:VEVENT\r\nUID:'+e(x.id||d+x.title)+'@madrasati\r\nDTSTAMP:'+st+'\r\nDTSTART;VALUE=DATE:'+d+'\r\nDTEND;VALUE=DATE:'+d2+'\r\nSUMMARY:'+e('🧪 '+x.title+(x.period?' (الحصة '+x.period+')':''))+'\r\nLOCATION:'+e(x.lab)+'\r\nDESCRIPTION:'+e('المعلم: '+x.teacher+' · صف '+(x.grade||'')+' '+(x.track||'')+(x.section?' · شعبة '+x.section:''))+'\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:تذكير بتجربة غداً\r\nTRIGGER:-PT6H\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:تجربة اليوم\r\nTRIGGER:PT7H\r\nEND:VALARM\r\nEND:VEVENT\r\n'}).join('')+'END:VCALENDAR\r\n'}
+const remBtns=x=>`<div class="row" style="margin-top:6px"><button class="btn g" data-rem1="${esc(x.id)}">🔔 تذكير المعلم</button><button class="btn g" data-ics1="${esc(x.id)}">📅 للتقويم</button></div>`;
 /* ===== الرسم ===== */
 let NAVH=[];function navKey(){return tab+'|'+(tab==='lab'?labT:tab==='sc'?schK:'')}
 function goBack(){const m=document.querySelector('.bx');if(m){m.remove();return}if(NAVH.length>1){NAVH.pop();const k=NAVH[NAVH.length-1].split('|');tab=k[0];if(tab==='lab')labT=k[1]||'today';if(tab==='sc'&&k[1])schK=k[1];window.__back=1;render();scrollTo(0,0)}else if(tab!=='home'){tab='home';render();scrollTo(0,0)}}
@@ -739,7 +746,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.dsk){dsK=d.dsk;dsS=[-1,1];render()}else if(d.dsort!==undefined){const i=+d.dsort;dsS=dsS[0]===i?[i,-dsS[1]]:[i,1];render()}
  else if(d.spc!==undefined){spC=d.spc;render()}else if(d.stt){stT=d.stt;render()}else if(d.stf!==undefined){stF=d.stf;render()}else if(d.lmg){const e=document.getElementById('lm-'+d.lmg);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(d.labChk!=null){labChk(d.labChk)}
- else if(d.labRem!=null){const x=remText();x?shareTxt(x):alert('لا تجارب مسجلة لليوم.')}
+ else if(d.labRem!=null){const x=remText(d.labRem||'t');x?shareTxt(x):alert('لا تجارب مسجلة في هذه الفترة.')}
+ else if(d.rem1){const x=remAll().find(y=>y.id===d.rem1);if(x)shareTxt(remMsg(x))}
+ else if(d.ics1||d.icsAll!=null){const t=ymd(new Date()),L=d.ics1?remAll().filter(y=>y.id===d.ics1):remAll().filter(y=>y.date>=t);if(!L.length){alert('لا تجارب قادمة');return}saveFile(d.ics1?'تذكير تجربة '+L[0].title+' '+L[0].date+'.ics':'تذكيرات تجارب المختبر القادمة.ics',remIcs(L),'text/calendar')}
  else if(d.bk!=null)backup();
  else if(d.rs!=null)restore();else if(d.bkt!=null)restore(true);else if(d.bkx!=null){SV('ms_bk_snooze',Date.now());render()}
 });
