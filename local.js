@@ -95,7 +95,8 @@ css.textContent=`#adm{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,
 #dlm .dln{margin:8px 0 12px;font-size:14px;word-break:break-all;direction:ltr}
 #dlm .dlp{width:100%;padding:13px;border:0;border-radius:14px;background:#c4283f;color:#fff;font:700 16px Tajawal,system-ui,sans-serif;margin-top:8px;cursor:pointer}#dlm .dlp.g{background:#e5e7eb;color:#111}
 #dlm .dls{font-size:12px;opacity:.7;margin:12px 0 0;line-height:1.7}
-#bkb{position:fixed;top:0;inset-inline:0;z-index:8000;background:#fef3c7;color:#78350f;padding:9px 12px;display:none;align-items:center;gap:8px;font:600 13px Tajawal,system-ui,sans-serif}
+#bkb{position:fixed;top:0;inset-inline:0;z-index:99990;box-shadow:0 2px 10px rgba(0,0,0,.2);background:#fef3c7;color:#78350f;padding:9px 12px;display:none;align-items:center;gap:8px;font:600 13px Tajawal,system-ui,sans-serif}
+body.hasbk{padding-top:var(--bkh,0px)}body.hasbk .ov{padding-top:calc(var(--bkh,0px) + 14px + env(safe-area-inset-top,0px))}
 #bkb button{border:0;border-radius:10px;padding:6px 10px;font:700 12px Tajawal,system-ui,sans-serif;cursor:pointer}`;
 document.head.appendChild(css);
 const adm=()=>{let e=$('#adm');if(!e){e=document.createElement('div');e.id='adm';document.body.appendChild(e)}return e};
@@ -118,7 +119,7 @@ async function panel(){
  <h3>🗑️ حذف</h3><button class="pbtn r" data-u="wp">مسح كل بيانات هذا الجهاز</button></div>`}
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest&&ev.target.closest('[data-a="bk"]');if(b){panel();return}
- const bb=ev.target.closest&&ev.target.closest('#bkb [data-b]');if(bb){const a=bb.dataset.b,bar=$('#bkb');if(a==='go'){bar.style.display='none';if(await saveBackup(true))bar.style.display='none'}else{W('ctl_snooze',Date.now());bar.style.display='none'}return}
+ const bb=ev.target.closest&&ev.target.closest('#bkb [data-b]');if(bb){const a=bb.dataset.b,bar=$('#bkb');if(a==='go'){bar.style.display='none';document.body.classList.remove('hasbk');if(await saveBackup(true)){bar.style.display='none';document.body.classList.remove('hasbk')}}else{W('ctl_snooze',Date.now());bar.style.display='none';document.body.classList.remove('hasbk')}return}
  const t=ev.target.closest&&ev.target.closest('#adm [data-u]');if(!t)return;const a=t.dataset.u,m=()=>$('#um');
  if(a==='x')adm().style.display='none';
  else if(a==='dd'){const n=dedupe();$('#um3').textContent=n?('تمت إزالة '+n+' تكرار، جارٍ التحديث…'):'لا توجد تكرارات.';if(n)setTimeout(()=>(window.__rl?window.__rl():location.reload()),900)}
@@ -145,7 +146,7 @@ function remind(){
  const last=LS('ctl_lastbk',0),snooze=LS('ctl_snooze',0),now=Date.now();
  if(now-snooze<864e5)return;const days=last?(now-last)/864e5:99;if(days<7)return;
  let bar=$('#bkb');if(!bar){bar=document.createElement('div');bar.id='bkb';document.body.appendChild(bar)}
- bar.innerHTML=`<span style="flex:1">💾 ${last?'لم تحفظ نسخة احتياطية منذ '+Math.floor(days)+' أيام':'لم تحفظ نسخة احتياطية بعد'}</span><button style="background:#c4283f;color:#fff" data-b="go">احفظ الآن</button><button style="background:#fde68a;color:#78350f" data-b="later">لاحقًا</button>`;bar.style.display='flex'}
+ bar.innerHTML=`<span style="flex:1">💾 ${last?'لم تحفظ نسخة احتياطية منذ '+Math.floor(days)+' أيام':'لم تحفظ نسخة احتياطية بعد'}</span><button style="background:#c4283f;color:#fff" data-b="go">احفظ الآن</button><button style="background:#fde68a;color:#78350f" data-b="later">لاحقًا</button>`;bar.style.display='flex';document.documentElement.style.setProperty('--bkh',bar.offsetHeight+'px');document.body.classList.add('hasbk')}
 /* ---------- التشغيل ---------- */
 function dedupe(){let cnt=0;try{const hs=LS('ctl_halls',[]),by={},out=[];
  hs.forEach(h=>{const k=h.n;if(by[k]){const t=by[k];(h.st||[]).forEach(x=>t.st.push(x));Object.assign(t.sup=t.sup||{},h.sup||{});t.ch=(t.ch||[]).concat(h.ch||[]);t.ev=(t.ev||[]).concat(h.ev||[]);cnt++}else{by[k]=Object.assign({},h,{st:(h.st||[]).slice()});out.push(by[k])}});
