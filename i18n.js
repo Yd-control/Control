@@ -179,3 +179,4 @@ Object.assign(EN,{'المعلم البديل (الذي سيغطي)…':'Covering
 Object.assign(EN,{'الغياب في:':'Absent for:','✕ إزالة':'✕ Remove','حصة ':'Period ','⚡ إدخال الغائبين وبناء الاحتياط':'⚡ Enter absent teachers & build cover','✍️ إضافة يدوية (تعديل استثنائي)':'✍️ Manual entry (exception)','البديل يحدده التطبيق بعدالة: أدخل المعلمين الغائبين فقط، وهو يوزع الحصص.':'The app picks covers fairly: just enter the absent teachers.','لا حصص له في هذا اليوم.':'No lessons this day.'});
 Object.assign(EN,{'🖼️ مشاركة كصورة جدول':'🖼️ Share as table image','📝 مشاركة كنص منسق':'📝 Share as formatted text'});
 Object.assign(EN,{'🧹 إزالة المكرر':'🧹 Remove duplicates'});
+Object.assign(EN,{'🔎 مطابقة المخزون':'🔎 Match with inventory','كل المواد':'All subjects','كل المصادر':'All sources','خطة المدرسة 2026-2027':'School plan 2026-2027','دليل المسار العام':'General stream guide','دليل المسار المتقدم':'Advanced stream guide','⛔ لا مطابق في المخزون':'⛔ No match in inventory'});
