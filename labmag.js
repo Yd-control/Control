@@ -143,6 +143,34 @@ function parse(e){const hh=(e[8]||'').split(' ').filter(Boolean),pics=(e[6]||'')
  const fa=[];const hj=hh.join(' ');FA.forEach(f=>{if(f[0].test(hj))fa.push(f[1])});
  return {p:e[0],n:e[1],en:e[2],cat:e[3],form:e[4],col:e[5],pics,sig:e[7],h:hs,sto:sto,prev:pics.map(x=>PREV[x]),fa,sp:CATSP[e[3]],fire:CATFIRE[e[3]],raw:e}}
 const DB=D.map(parse);
+/* مواد من كشف المختبر ليست في ملف MSDS PDF: [اسم الصحيفة, EN, فئة, شكل, لون, رموز, إشارة, H, تخزين] */
+const X=[
+['نيترات الفضة','Silver nitrate','sl','crystal','#f3f3ee','03 05 09','خطر','H272 H314 H410','عبوة معتمة بعيداً عن الضوء والمواد العضوية؛ تُسوّد الجلد والأقمشة.'],
+['كلوريد النحاس الثنائي','Copper(II) chloride','sl','crystal','#3aa07a','05 07 09','خطر','H302 H312 H318 H410'],
+['كلوريد الحديد الثنائي','Iron(II) chloride','sl','crystal','#9fc08a','05 07','خطر','H302 H314','عبوة محكمة: يتأكسد بالهواء والرطوبة.'],
+['كلوريد الحديد الثلاثي','Iron(III) chloride','sl','crystal','#c28a3a','05 07','خطر','H290 H302 H315 H318','عبوة محكمة: ماص للرطوبة وأكّال للمعادن.'],
+['نيترات الصوديوم','Sodium nitrate','sl','crystal','#f3f3ee','03 07','تحذير','H272 H319'],
+['ثيوسيانات الأمونيوم','Ammonium thiocyanate','sl','crystal','#f3f3ee','07','تحذير','H302+H332 H312+H332 H412'],
+['كلوريد الكوبلت الثنائي','Cobalt(II) chloride','sl','crystal','#c2527a','07 08 09','خطر','H302 H317 H334 H341 H350 H360 H410','مادة مسرطنة محتملة: خزانة مقفلة وتقليل التعامل معها.'],
+['نيترات النيكل','Nickel(II) nitrate','sl','crystal','#3aa05a','03 05 07 08 09','خطر','H272 H302+H332 H315 H318 H334 H317 H341 H350 H360 H372 H410'],
+['كرات الرصاص','Lead shot','sl','pellets','#7d868e','08 09','خطر','H360 H373 H410','اغسل اليدين بعد اللمس؛ لا تُستعمل قرب الطعام؛ تُجمع كنفايات خطرة.'],
+['كبريتات الأمونيوم','Ammonium sulfate','sl','crystal','#f3f3ee','','—',''],
+['أزرق البروموثيمول','Bromothymol blue','in','powder','#3a8fe0','','—',''],
+['محلول بندكت','Benedict\'s solution','in','liq','#2d7fe0','','—','','راجع نص مرجع المدرسة أدناه؛ محلول قلوي يحتوي كبريتات النحاس.'],
+['نفط خام','Crude oil','or','liq','#2d2a26','02 08','خطر','','سائل قابل للاشتعال بشدة وأبخرته خطرة؛ خزانة المواد القابلة للاشتعال.'],
+['برادة الحديد','Iron filings','sl','powder','#7d868e','','—','','مكان جاف: تصدأ بالرطوبة.'],
+['جرافيت','Graphite','ot','powder','#3a3a3d','','—',''],
+['بوكسيت','Bauxite','ot','powder','#b5653a','','—',''],
+['عنصر النحاس','Copper (metal)','ot','block','#c77b46','','—',''],
+['خارصين','Zinc','sl','powder','#9aa6ae','','—','','مسحوق الخارصين دقيق الحبيبات قابل للاشتعال ويتفاعل مع الأحماض مولداً الهيدروجين؛ راجع نص مرجع المدرسة.']
+];
+const XD=X.map(x=>parse([0,x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8]]));
+/* مطابقة اسم المادة بصحيفة المدرسة */
+const K=s=>String(s||'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/نيترات/g,'نترات').replace(/جليسرول|جلسرول/g,'جليسرول').replace(/كاليسيوم/g,'كالسيوم').replace(/ووم/g,'وم').replace(/[()|\-–—_،,]|\b(ii|iii)\b/gi,' ').replace(/(^|\s)ال/g,'$1').replace(/\s+/g,' ').trim();
+const tk=s=>new Set(K(s).split(' ').filter(Boolean));
+const ALIAS={'يوديد الرصاص الثنائي':'يوديد الرصاص (II)','محلول فهلنج 1':'فهلنج 1','محلول فهلنج 2':'فهلنج 2','كبريت':'','بودرة الكبريت':'بودرة الكبريت'};
+function refFor(n,refs){const t=ALIAS[n]!=null?ALIAS[n]:n;if(!t)return null;const A=tk(t);let best=null,bs=0;refs.forEach(r=>{const B=tk(r.title);let i=0;A.forEach(x=>{if(B.has(x))i++});const s=i/Math.max(A.size,B.size||1);if(s>bs){bs=s;best=r}});return bs>=0.99?best:null}
+
 /* ---------- رسم المواد ---------- */
 function matSvg(form,col,lab,sz){sz=sz||96;const L=String(lab||'').slice(0,14).replace(/[&<>"]/g,'');col=col||'#e9eef2';
  const dark=/^#(2|3|4|5|1|0)/.test(col)&&parseInt(col.slice(1,3),16)<0x70;
@@ -208,5 +236,5 @@ const FORMS=[[/برمنجنات/,'crystal','#4b1a63'],[/كبريتات النح�
 function matImg(name,en,sz){const n=N(name+' '+(en||''));let f=null;for(const r of FORMS){if(r[0].test(name)||r[0].test(n)){f=r;break}}
  if(!f){const d=DB.find(x=>N(x.n)===N(name))||DB.find(x=>N(x.en)===N(en));if(d)return matSvg(d.form,d.col,(en||d.en||''),sz);f=[0,'crystal','#f3f3ee']}
  return matSvg(f[1],f[2],String(en||'').split(/[ (]/)[0],sz)}
-window.LM={N,G,pic,H,CAT,DB,matSvg,toolSvg,matImg,byPage:p=>DB.find(x=>x.p===p),find:n=>{const a=N(n);if(a.length<3)return null;return DB.find(x=>N(x.n)===a)||DB.find(x=>{const b=N(x.n);return b.length>=5&&(a.includes(b)||b.includes(a))})||null}};
+window.LM={N,K,tk,refFor,XD,G,pic,H,CAT,DB,matSvg,toolSvg,matImg,byPage:p=>DB.find(x=>x.p===p),find:n=>{const a=N(n);if(a.length<3)return null;return DB.find(x=>N(x.n)===a)||DB.find(x=>{const b=N(x.n);return b.length>=5&&(a.includes(b)||b.includes(a))})||null}};
 })();
