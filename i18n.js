@@ -169,3 +169,4 @@ Object.assign(EN,{'التمايز والخطة العلاجية':'Differentiatio
 Object.assign(EN,{'📖 دليل الاستخدام والمزايا':'📖 User guide & features','ابدأ من هنا — شرح كل شيء':'Start here — everything explained','✨ تنزيل Claude':'✨ Download Claude','الأداة المعتمدة لمهام المعلم':'The approved tool for teacher tasks'});
 
 Object.assign(EN,{'🎓 my zone — مساحة المعلم':'🎓 my zone — Teacher space','🎓 فتح my zone':'🎓 Open my zone'});
+Object.assign(EN,{'🛡️ حماية بياناتك':'🛡️ Protect your data','💾 حفظ نسخة احتياطية الآن':'💾 Save a backup now','📂 استرجاع نسخة':'📂 Restore a backup','🔍 فحص ملف نسخة':'🔍 Check a backup file','💾 احفظ الآن':'💾 Save now','لاحقاً':'Later'});

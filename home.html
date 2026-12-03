@@ -35,7 +35,7 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=116"><script src="msfile.js?v=116"></script><script src="sfx.js?v=116"></script><script src="i18n.js?v=116"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=117"><script src="msfile.js?v=117"></script><script src="sfx.js?v=117"></script><script src="i18n.js?v=117"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
 #msSplash .lng{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:0;justify-content:center;color:#8f99b5}
 #msSplash .lng button{background:transparent;color:#aeb8d4;border:1px solid #2b3350;box-shadow:none}
 #msSplash .lng button.on{background:#121a33;border-color:#2fa8ff;color:#fff}
@@ -91,7 +91,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=116;
+const BUILD=117;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -240,7 +240,7 @@ function vGuide(){return `<div class="card"><h2>📖 دليل الاستخدام
 function vHome(){
  const ne=nextEv(),adm=isAdm(),role=ROLE();
  const T=[['zone.html#plan','📝','التحضير','خطط الدروس'],['zone.html#test','📄','الاختبارات','أسئلة وأوراق'],['zone.html#dif','🤝','التمايز والخطة العلاجية','أوراق متمايزة وقياس أثر'],['zone.html#sen','♿','أصحاب الهمم','تكييف الاختبارات']];
- return `<div class="card"><div class="mu" id="dd"></div><div class="big" id="ck"></div><div class="mu" id="hj"></div></div>
+ return `${bkBanner()}<div class="card"><div class="mu" id="dd"></div><div class="big" id="ck"></div><div class="mu" id="hj"></div></div>
  <button class="hb g3" data-open="zone.html" style="width:100%;margin-top:12px"><b>🎓 my zone</b><span>التحضير · الاختبارات · التمايز · أصحاب الهمم</span></button>
  <div class="hl"><button class="hb g1${LS('ms_seen_guide',0)?'':' pl'}" data-go="start" data-sg><b>📖 دليل الاستخدام والمزايا</b><span>ابدأ من هنا — شرح كل شيء</span></button><button class="hb g2${LS('ms_seen_claude',0)?'':' pl'}" data-claude><b>✨ تنزيل Claude</b><span>الأداة المعتمدة لمهام المعلم</span></button></div>
  ${vTT()}
@@ -254,8 +254,11 @@ function vHome(){
  ${adm?`<h2 class="sech">🏫 أدوات الإدارة</h2><div class="grid"><button class="tile c0" data-open="index.html"><b>🧮 كنترول</b><span>الاختبارات والقاعات والتقارير</span></button><button class="tile c1" data-go="wd"><b>🌐 عالم مدرستي</b><span>13 قسماً</span></button></div>`:''}
  <h2 class="sech">🧳 خدمات</h2>
  ${vAir()}
- <div class="card"><button class="btn g" data-bk>💾 حفظ نسخة احتياطية من مدرستي</button> <button class="btn g" data-rs>📂 استرجاع نسخة</button>
- <p class="mu">بياناتك على هذا الجهاز فقط. احفظ نسخة احتياطية من حين لآخر.</p><p class="mu" style="opacity:.6">v${BUILD}</p></div>`}
+ <div class="card" id="bkcard"><h3 style="margin:0 0 6px">🛡️ حماية بياناتك</h3>
+ <p class="mu" style="margin:0 0 8px">${bkStatus()}</p>
+ <button class="btn" data-bk style="width:100%">💾 حفظ نسخة احتياطية الآن</button>
+ <div style="display:flex;gap:8px;margin-top:8px"><button class="btn g" data-rs style="flex:1">📂 استرجاع نسخة</button><button class="btn g" data-bkt style="flex:1">🔍 فحص ملف نسخة</button></div>
+ <p class="mu" style="margin-top:8px">بياناتك محفوظة على هذا الجهاز فقط. احفظ النسخة في «الملفات» أو iCloud، و«فحص ملف نسخة» يتأكد أن الملف سليم دون تغيير شيء. كنترول له نسخته الخاصة داخل صفحته.</p><p class="mu" style="opacity:.6">v${BUILD}</p></div>`}
 const FEAT=[['🗓️','جدول الحصص','حسب الصف وحسب المعلم والجدول الشامل، بالاستراحات، وقابل للتعديل بالضغط على أي خانة.'],['🛡️','الإذاعة والإشراف والاحتياط وتبادل الزيارات','جداول مشتركة تُعبّأ برفع ملف أو بالإضافة، وتُشارَك بضغطة.'],['🎓','my zone للمعلم','التحضير، والاختبارات، والخطط العلاجية وأصحاب الهمم، والتمايز وقياس الأثر.'],['🧪','مختبري','جدول المختبر اليوم والمراجع والأدلة.'],['🧮','كنترول (للإدارة)','الاختبارات والقاعات والملاحظون والتقارير.'],['📅','الأجندة','مواعيد المدرسة وعدّاد للموعد القادم.'],['💾','بياناتك عندك','كل شيء محفوظ على جهازك فقط، مع نسخ احتياطي واسترجاع.']];
 function vStart(){
  return `<div class="card"><h2>✨ مزايا مدرستي</h2>${FEAT.map(f=>`<div class="it"><b>${f[0]} ${f[1]}</b><div class="mu">${f[2]}</div></div>`).join('')}</div>
@@ -469,7 +472,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.lt){labT=d.lt;labQ='';render()}
  else if(d.labRem!=null){const x=remText();x?shareTxt(x):alert('لا تجارب مسجلة لليوم.')}
  else if(d.bk!=null)backup();
- else if(d.rs!=null)restore();
+ else if(d.rs!=null)restore();else if(d.bkt!=null)restore(true);else if(d.bkx!=null){SV('ms_bk_snooze',Date.now());render()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='lq'){labQ=e.target.value;clearTimeout(window.__lt);window.__lt=setTimeout(()=>{const p=e.target.selectionStart;render();const n=$('#lq');if(n){n.focus();n.setSelectionRange(p,p)}},350)}
  if(e.target.id==='sq'){const q=e.target.value.trim();document.querySelectorAll('#sl .tile').forEach(b=>{b.style.display=!q||b.textContent.includes(q)?'':'none'})}});
@@ -505,12 +508,34 @@ async function labImport(){const f=await pickFile();if(!f)return;let j;
  const c=(d.preps||[]).length+' تحضير، '+(d.visits||[]).length+' زيارة، '+(d.experiments||[]).length+' تجربة، '+(d.materials||[]).length+' مادة';
  if(LAB&&!confirm('سيستبدل الاستيراد بيانات المختبر الحالية بما في الملف:\n'+c+'\nمتابعة؟'))return;
  await idbSet('lab',d);LAB=d;render();alert('تم الاستيراد: '+c)}
-async function backup(){const o={_ms:1,at:Date.now(),ls:{}};Object.keys(localStorage).filter(k=>k.indexOf('ms_')===0).forEach(k=>o.ls[k]=localStorage.getItem(k));o.lab=LAB||await idbGet('lab').catch(()=>null);
- await saveFile('madrasati-backup-'+ymd(new Date())+'.json',JSON.stringify(o))}
-async function restore(){const f=await pickFile();if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){alert('تعذرت قراءة الملف');return}
- if(!o||!o._ms){alert('ليس ملف نسخة مدرستي');return}if(!confirm('سيستبدل هذا بيانات مدرستي الحالية. متابعة؟'))return;
- Object.keys(localStorage).filter(k=>k.indexOf('ms_')===0).forEach(k=>localStorage.removeItem(k));Object.keys(o.ls||{}).forEach(k=>{if(k.indexOf('ms_')===0)localStorage.setItem(k,o.ls[k])});
- if(o.lab)await idbSet('lab',o.lab);location.reload()}
+const BK_SKIP=/^ms_(tab|ttday|ttv|splash|seen_|zone_draft|bk_|th$|sfx$|role$|apin$)/;
+const bkKeys=()=>Object.keys(localStorage).filter(k=>(k.indexOf('ms_')===0||k.indexOf('ctl_')===0));
+function bkFp(){let n=0,c=0;bkKeys().forEach(k=>{if(BK_SKIP.test(k))return;n+=(localStorage.getItem(k)||'').length;c++});return c+':'+n}
+const bkDay=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'اليوم':d===1?'أمس':'منذ '+d+' أيام'};
+function bkStatus(){const t=LS('ms_bk_last',0),ch=LS('ms_bk_fp','')!==bkFp();let s=t?'آخر نسخة احتياطية: <b>'+bkDay(t)+'</b>'+(ch?' — <b style="color:#e0653a">وتوجد تغييرات بعدها</b>':' — <b style="color:#22a06b">لا تغييرات جديدة ✓</b>'):'<b style="color:#e0653a">لم تحفظ نسخة احتياطية بعد</b>';
+ s+='<br>التخزين: '+(window._persisted?'<b style="color:#22a06b">محمي من الحذف التلقائي ✓</b>':'عادي (قد يحذفه المتصفح عند امتلاء الجهاز)');
+ if(window._priv)s+='<br><b style="color:#e0653a">⚠️ يبدو أنك في تصفح خاص: ستضيع البيانات عند إغلاق التبويب. افتح التطبيق من الأيقونة.</b>';return s}
+function bkBanner(){let m='';const t=LS('ms_bk_last',0),sn=LS('ms_bk_snooze',0),has=bkKeys().some(k=>!BK_SKIP.test(k));
+ if(window._priv)m='⚠️ أنت في <b>تصفح خاص</b>: كل بياناتك ستُمحى عند إغلاق التبويب. افتح مدرستي من أيقونة الشاشة الرئيسية.';
+ else if(has&&LS('ms_bk_fp','')!==bkFp()&&Date.now()-t>6048e5&&Date.now()-sn>864e5)m='💾 '+(t?'مرّ أكثر من أسبوع على آخر نسخة احتياطية وبياناتك تغيّرت.':'لم تحفظ نسخة احتياطية بعد وفي تطبيقك بيانات.');
+ if(!m)return '';return `<div class="card" style="border:2px solid #e0653a"><p style="margin:0 0 8px">${m}</p>${window._priv?'':'<div style="display:flex;gap:8px"><button class="btn" data-bk style="flex:1">💾 احفظ الآن</button><button class="btn g" data-bkx style="flex:1">لاحقاً</button></div>'}</div>`}
+async function backup(){const o={_ms:2,at:Date.now(),ls:{}};bkKeys().forEach(k=>o.ls[k]=localStorage.getItem(k));o.lab=LAB||await idbGet('lab').catch(()=>null);
+ await saveFile('madrasati-backup-'+ymd(new Date())+'.json',JSON.stringify(o));SV('ms_bk_last',Date.now());SV('ms_bk_fp',bkFp());render()}
+function bkSum(o){const g=(k,d)=>{try{return JSON.parse(o.ls[k])}catch(e){return d}};const L=o.lab||{};
+ return ['خطط تحضير: '+(g('ms_zone_plans',[]).length),'اختبارات: '+(g('ms_zone_exams',[]).length),'حصص الجدول: '+(g('ms_stt',[]).length),'أجندة: '+(g('ms_agenda',[]).length),'مختبري: '+(L.preps||[]).length+' تحضير، '+(L.experiments||[]).length+' تجربة','تاريخ النسخة: '+new Date(o.at||0).toLocaleDateString('en-GB')].join('\n')}
+async function restore(testOnly){const f=await pickFile();if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){alert('الملف غير سليم: تعذرت قراءته');return}
+ if(!o||!o._ms||!o.ls){alert('ليس ملف نسخة مدرستي');return}const sm=bkSum(o);
+ if(testOnly===true){alert('✅ الملف سليم ويمكن استرجاعه.\n\n'+sm+'\n\n(لم يتغير شيء في تطبيقك)');return}
+ if(!confirm('محتوى النسخة:\n'+sm+'\n\nسيستبدل هذا بيانات مدرستي الحالية. متابعة؟'))return;
+ try{sessionStorage.setItem('ms_pre_restore',JSON.stringify(Object.fromEntries(bkKeys().map(k=>[k,localStorage.getItem(k)]))))}catch(e){}
+ Object.keys(localStorage).filter(k=>k.indexOf('ms_')===0&&!/^ms_(bk_|splash)/.test(k)).forEach(k=>localStorage.removeItem(k));
+ Object.keys(o.ls).forEach(k=>{if(k.indexOf('ms_')===0||k.indexOf('ctl_')===0)localStorage.setItem(k,o.ls[k])});
+ if(o.lab)await idbSet('lab',o.lab);SV('ms_bk_last',Date.now());SV('ms_bk_fp',bkFp());alert('تم الاسترجاع ✅');location.reload()}
+/* حماية: تخزين دائم + كشف التصفح الخاص */
+(async()=>{try{if(navigator.storage&&navigator.storage.persist){window._persisted=await navigator.storage.persisted()||await navigator.storage.persist()}}catch(e){}
+ try{if(navigator.storage&&navigator.storage.estimate){const q=(await navigator.storage.estimate()).quota;if(q&&q<1.2e8&&!navigator.standalone)window._priv=true}}catch(e){}
+ try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){window._priv=true}
+ if(tab==='home'&&!document.activeElement.matches('input,textarea'))render()})();
 agenda=LS('ms_agenda',agenda);sch=LS('ms_sched',{});sec=LS('ms_sec',{});
 render();
 /* حماية البيانات: لا إعادة تحميل تلقائية أثناء الكتابة أو وجود نافذة مفتوحة */
