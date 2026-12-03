@@ -167,3 +167,5 @@ Object.assign(EN,{'المسارات':'Tracks','التحضير · الاختبا�
 Object.assign(EN,{'التمايز والخطة العلاجية':'Differentiation & remedial plan','أوراق متمايزة وقياس أثر':'Differentiated worksheets & impact','أصحاب الهمم':'SEN (Students of Determination)','تكييف الاختبارات':'Exam adaptations','📊 التمايز في الاختبارات':'📊 Differentiation in exams','📊 تمايز':'📊 Differentiate','📊 فتح التمايز':'📊 Open differentiation','📊 التمايز لهذا الاختبار':'📊 Differentiation for this exam','📊 بدء دورة تمايز من هذا الاختبار':'📊 Start a differentiation cycle from this exam'});
 
 Object.assign(EN,{'📖 دليل الاستخدام والمزايا':'📖 User guide & features','ابدأ من هنا — شرح كل شيء':'Start here — everything explained','✨ تنزيل Claude':'✨ Download Claude','الأداة المعتمدة لمهام المعلم':'The approved tool for teacher tasks'});
+
+Object.assign(EN,{'🎓 my zone — مساحة المعلم':'🎓 my zone — Teacher space','🎓 فتح my zone':'🎓 Open my zone'});
