@@ -35,7 +35,7 @@ textarea{min-height:90px}
 .seg{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:#06201c;border-color:var(--ac);font-weight:700}
 .bx{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.bx>div{background:var(--c1);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=125"><script src="msfile.js?v=125"></script><script src="sfx.js?v=125"></script><script src="i18n.js?v=125"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=127"><script src="msfile.js?v=127"></script><script src="sfx.js?v=127"></script><script src="i18n.js?v=127"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
 #msSplash .lng{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:0;justify-content:center;color:#8f99b5}
 #msSplash .lng button{background:transparent;color:#aeb8d4;border:1px solid #2b3350;box-shadow:none}
 #msSplash .lng button.on{background:#121a33;border-color:#2fa8ff;color:#fff}
@@ -91,7 +91,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=125;
+const BUILD=127;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -144,6 +144,9 @@ const TT_MT=[['07:25','08:10'],['08:15','09:00'],['09:05','09:50'],['10:10','10:
 const TT_MB=[['الاستراحة الأولى','09:50','10:10'],['الاستراحة الثانية','12:35','12:50']],TT_FB=[['الاستراحة الأولى','08:40','08:55']];
 const ttMin=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
 const ttTm2=(p,d)=>{const x=(d===5?TT_F:TT_MT)[p-1];return x?[x[0],x[1],ttMin(x[0]),ttMin(x[1])]:null};
+function ttNowLine(tt){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();if(d<1||d>5)return '<div class="mu">اليوم عطلة — اختر يوماً من «الآن والمتفرغون».</div>';const mp=d===5?4:8;let p=0;for(let i=1;i<=mp;i++){const t=ttTm2(i,d);if(m>=t[2]&&m<t[3]){p=i;break}}
+ if(!p)return '<div class="mu">لا توجد حصة جارية الآن (استراحة أو خارج الدوام).</div>';const busy=new Set(tt.filter(r=>r.d===d&&r.p===p).map(r=>r.t));const T=sttU('t');
+ return `<div class="mu" style="margin:6px 0"><b>الحصة ${p} جارية:</b> ${busy.size} معلماً يدرّسون · <b style="color:#047857">${T.filter(t=>!busy.has(t)).length} متفرغون</b></div>`}
 function vTT(){const tt=STT(),cfg=ttCfg(),cl=LS('ms_ttcl',0);
  const head=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🗓️ جدول الحصص</h2><button class="btn g" data-ttcl style="width:auto;padding:5px 12px">${cl?'▾ فتح':'✕ إغلاق'}</button></div>`;
  if(cl)return `<div class="card">${head}</div>`;
@@ -154,7 +157,7 @@ function vTT(){const tt=STT(),cfg=ttCfg(),cl=LS('ms_ttcl',0);
  else{let d=td,note='';if(!tt.some(r=>r.d===d&&r.t===me)){let k=1;while(k<8&&!tt.some(r=>r.d===(td+k)%7&&r.t===me))k++;d=(td+k)%7;note=`لا حصص لك اليوم — حصص ${TTD[d]} القادم`}
   const rows=tt.filter(r=>r.d===d&&r.t===me).sort((a,b)=>a.p-b.p);
   body=`<div class="mu">${esc(me)} · ${note||TTD[d]} </div><div class="ttl">${rows.map(r=>{const t=ttTm2(r.p,d)||['','',0,0],on=!note&&cur>=t[2]&&cur<t[3];return `<div class="ttr${on?' on':''}"><b>${r.p}</b><span class="ttt">${t[0]}–${t[1]}</span><span class="tts">${esc(r.c)} · ${esc(r.s)}</span>${on?'<em>الآن</em>':''}</div>`}).join('')||'<div class="mu">—</div>'}</div>`}
- return `<div class="card">${head}${body}<div class="row"><button class="btn" data-ttv>📋 جدول الصفوف والمعلمين</button>${me&&sttU('t').includes(me)?'<button class="btn g" data-ttme0>🚫 إخفاء من الشاشة الرئيسية</button>':''}</div></div>`}
+ return `<div class="card">${head}${body}${isAdm()?ttNowLine(tt):''}<div class="row"><button class="btn" data-ttv>📋 جدول الصفوف والمعلمين</button>${isAdm()?'<button class="btn" data-ttvn>🔔 الآن والمتفرغون</button>':''}${me&&sttU('t').includes(me)?'<button class="btn g" data-ttme0>🚫 إخفاء من الشاشة الرئيسية</button>':''}</div></div>`}
 function ttParseWide(g){g=g.map(r=>r.map(c=>String(c==null?'':c).trim()));
  const dr=g.findIndex(r=>r.filter(c=>ttDay(c)>=0).length>=2);if(dr<0)return [];
  const dc=[];g[dr].forEach((c,i)=>{const d=ttDay(c);if(d>=0)dc.push([i,d])});
@@ -200,7 +203,22 @@ function ttView(mode){const cfg=ttCfg();mode=mode||'c';let sel={c:LS('ms_ttsc','
      const nr={d,p,s,[key]:val,[other]:v};const clash=a.find(r=>r.d===d&&r.p===p&&(other==='t'?r.t===v:r.c===v));
      if(clash&&!confirm('تعارض: '+(other==='t'?'المعلم '+v+' لديه حصة مع '+clash.c:'الصف '+v+' عنده حصة مع '+clash.t)+' في نفس الحصة. حفظ على أي حال؟'))return;a.push(nr)}
     SV('ms_stt',a);o.remove();draw()}}};
- const grid=()=>{const tt=STT();let L=mode==='c'?sttU('c'):sttU('t');if(mode!=='a'&&!L.includes(sel[mode]))sel[mode]=L[0]||'';
+ const nowSel=()=>{const n=new Date();let d=n.getDay();const m=n.getHours()*60+n.getMinutes();if(d<1||d>5)return {d:1,p:1,live:false};const mp=d===5?4:8;for(let p=1;p<=mp;p++){const t=ttTm2(p,d);if(m<t[3])return {d,p,live:m>=t[2]}}return {d:d===5?1:d+1,p:1,live:false}};
+ let NS=nowSel();
+ const nowTxt=(tt)=>{const rows=tt.filter(r=>r.d===NS.d&&r.p===NS.p),busy=new Set(rows.map(r=>r.t)),free=sttU('t').filter(t=>!busy.has(t)),ts=ttTm2(NS.p,NS.d);
+  return 'جدول الحصص — '+TTD[NS.d]+' · الحصة '+NS.p+(ts?' ('+ts[0]+'–'+ts[1]+')':'')+'\n\nيدرّسون الآن ('+rows.length+'):\n'+rows.sort((a,b)=>String(a.c).localeCompare(String(b.c),'ar',{numeric:true})).map(r=>'• '+r.c+' — '+r.t+' ('+r.s+')').join('\n')+'\n\nالمتفرغون ('+free.length+'):\n'+free.map(t=>'• '+t).join('\n')};
+ const nowView=(tt)=>{const mp=NS.d===5?4:8,ts=ttTm2(NS.p,NS.d),T=sttU('t'),C=sttU('c');
+  const rows=tt.filter(r=>r.d===NS.d&&r.p===NS.p).sort((a,b)=>String(a.c).localeCompare(String(b.c),'ar',{numeric:true})),busy=new Set(rows.map(r=>r.t));
+  const load=t=>tt.filter(r=>r.d===NS.d&&r.t===t).length,free=T.filter(t=>!busy.has(t)).sort((a,b)=>load(a)-load(b)||String(a).localeCompare(String(b),'ar')),noT=C.filter(c=>!rows.some(r=>r.c===c));
+  const isNow=new Date().getDay()===NS.d&&NS.live;
+  return `<div class="row" style="gap:5px;flex-wrap:wrap;margin-top:6px">${DAYS5.map(d=>`<button class="btn ${NS.d===d?'':'g'}" data-ttnd="${d}" style="width:auto;padding:5px 10px">${TTD[d]}</button>`).join('')}<button class="btn g" data-ttnow style="width:auto;padding:5px 10px">🔄 الآن</button></div>
+  <div class="row" style="gap:5px;flex-wrap:wrap;margin-top:6px">${Array.from({length:mp},(_,i)=>i+1).map(p=>`<button class="btn ${NS.p===p?'':'g'}" data-ttnp="${p}" style="width:auto;padding:5px 12px">${p}</button>`).join('')}</div>
+  <div class="card" style="margin-top:8px"><b>${TTD[NS.d]} · الحصة ${NS.p}</b>${ts?' <span class="mu">'+ts[0]+'–'+ts[1]+'</span>':''}${isNow?' <em style="color:#047857;font-style:normal;font-weight:700">● جارية الآن</em>':''}<div class="mu">${rows.length} يدرّسون · ${free.length} متفرغون${noT.length?' · '+noT.length+' صفوف بلا حصة':''}</div></div>
+  <div class="card"><b>👨‍🏫 من يدرّس الآن (${rows.length})</b><div class="ttl">${rows.map(r=>`<div class="ttr"><b style="min-width:54px">${esc(r.c)}</b><span class="tts">${esc(r.t)} · ${esc(r.s)}</span></div>`).join('')||'<div class="mu">لا حصص في هذه الحصة</div>'}</div></div>
+  <div class="card"><b>🟢 المتفرغون في هذه الحصة (${free.length})</b><div class="mu">مرتبون من الأقل حصصاً في هذا اليوم، مناسبون للاحتياط</div><div class="ttl">${free.map(t=>`<div class="ttr" style="display:block;line-height:1.7"><span style="font-weight:700;display:block">${esc(t)}</span><span class="tts" style="display:block;font-size:13px;opacity:.85">${esc(subjOf(t))} · حصص اليوم: ${load(t)}</span></div>`).join('')||'<div class="mu">كل المعلمين لديهم حصص</div>'}</div></div>
+  ${noT.length?`<div class="card"><b>⚪ صفوف بلا حصة (${noT.length})</b><div class="mu">${noT.map(esc).join(' · ')}</div></div>`:''}
+  <button class="btn g" data-ttnsh style="width:100%">📤 مشاركة القائمة (واتساب وغيره)</button>`};
+ const grid=()=>{const tt=STT();if(mode==='n')return nowView(tt);let L=mode==='c'?sttU('c'):sttU('t');if(mode!=='a'&&!L.includes(sel[mode]))sel[mode]=L[0]||'';
   const maxP=Math.max(cfg.n,...tt.map(r=>r.p),1);
   if(mode==='a'){const T=sttU('t'),days=dsel>=0?[dsel]:DAYS5;
    let h=`<div class="row" style="gap:5px;flex-wrap:wrap">${DAYS5.map(d=>`<button class="btn ${dsel===d?'':'g'}" data-ttdy="${d}" style="width:auto;padding:5px 10px">${TTD[d]}</button>`).join('')}<button class="btn ${dsel<0?'':'g'}" data-ttdy="-1" style="width:auto;padding:5px 10px">كل الأسبوع</button></div><div class="ttsc"><table class="ttg ttgw"><tr><th class="stk">المعلم</th>${days.map(d=>`<th colspan="${ttSeq(d,maxP).length}" class="dh">${TTD[d]}</th>`).join('')}</tr><tr><th class="stk"></th>${days.map(d=>ttSeq(d,maxP).map(s=>{if(s.b)return `<th class="bh">☕<small>${s.b.split('–')[0]}</small></th>`;const x=ttTm2(s.p,d);return `<th>${s.p}<small>${x?x[0]:''}</small></th>`}).join('')).join('')}</tr>`;
@@ -213,17 +231,21 @@ function ttView(mode){const cfg=ttCfg();mode=mode||'c';let sel={c:LS('ms_ttsc','
    h+=`<td data-ce="${d}|${p}|${esc(v)}">${c}</td>`});h+='</tr>';h+=ttBrk(p)}
   return h+'</table></div>'};
  const draw=()=>{const tt=STT();const L=mode==='c'?sttU('c'):sttU('t');
-  const tabs=[['c','👥 حسب الصف'],['t','👨‍🏫 حسب المعلم'],['a','🧮 الجدول الشامل'],['d','⚙️ البيانات']];
+  const tabs=[['c','👥 حسب الصف'],['t','👨‍🏫 حسب المعلم'],['a','🧮 الجدول الشامل']].concat(isAdm()?[['n','🔔 الآن والمتفرغون']]:[]).concat([['d','⚙️ البيانات']]);
   b.innerHTML=`<div class="ttw"><div class="row" style="justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--c1);z-index:3;padding:4px 0"><button class="btn g" data-ttb style="width:auto">→ رجوع</button><b>🗓️ جدول الحصص</b><button class="btn g" data-ttb style="width:auto">✕ إغلاق</button></div>
   <div class="row" style="gap:5px;flex-wrap:wrap">${tabs.map(x=>`<button class="btn ${mode===x[0]?'':'g'}" data-ttm="${x[0]}" style="width:auto;padding:7px 11px">${x[1]}</button>`).join('')}</div>
   ${mode==='m'?ttTimes():mode==='d'?`<div class="card"><div class="mu">${tt.length} حصة · ${sttU('c').length} صف · ${sttU('t').length} معلم</div><div class="row"><button class="btn" data-ttimp>📎 رفع ملف الجدول</button></div><div class="mu">يقبل جدول المعلمين الأسبوعي (معلم × أيام × حصص وفي الخانة اسم الصف) كما تصدره الوزارة، أو ملفاً بأعمدة: اليوم، الحصة، الصف، المادة، المعلم. لتعديل أي حصة اضغط عليها في الجداول.</div><button class="btn g" data-ttwipe>🗑️ مسح كل الجدول</button></div>`
-  :(tt.length||mode==='a'?'':'')+(!tt.length?'<div class="mu">لا توجد بيانات. افتح «⚙️ البيانات» وارفع الجدول.</div>':`${mode==='a'?'':`<select data-ttsel style="width:100%;font-size:16px">${L.map(x=>`<option${x===sel[mode]?' selected':''}>${esc(x)}</option>`).join('')}</select>${mode==='t'?`<div class="row"><button class="btn g" data-ttsetme style="width:auto">${(()=>{const T=sttU('t');if(!T.includes(sel.t))sel.t=T[0]||'';return LS('ms_ttme','')&&LS('ms_ttme','')===sel.t})()?'🚫 إخفاء من الشاشة الرئيسية':'⭐ هذا أنا (يظهر على الشاشة الرئيسية)'}</button></div>`:''}`}<div class="mu">اضغط أي خانة لتعديلها</div>${grid()}`)}
+  :(tt.length||mode==='a'?'':'')+(!tt.length?'<div class="mu">لا توجد بيانات. افتح «⚙️ البيانات» وارفع الجدول.</div>':`${mode==='a'||mode==='n'?'':`<select data-ttsel style="width:100%;font-size:16px">${L.map(x=>`<option${x===sel[mode]?' selected':''}>${esc(x)}</option>`).join('')}</select>${mode==='t'?`<div class="row"><button class="btn g" data-ttsetme style="width:auto">${(()=>{const T=sttU('t');if(!T.includes(sel.t))sel.t=T[0]||'';return LS('ms_ttme','')&&LS('ms_ttme','')===sel.t})()?'🚫 إخفاء من الشاشة الرئيسية':'⭐ هذا أنا (يظهر على الشاشة الرئيسية)'}</button></div>`:''}`}${mode==='n'?'':'<div class="mu">اضغط أي خانة لتعديلها</div>'}${grid()}`)}
   <button class="btn g" data-ttb style="width:100%;margin-top:10px">→ رجوع إلى الرئيسية</button></div>`};
  b.addEventListener('click',e=>{const t=e.target.closest('button'),ce=e.target.closest('[data-ce]');if(e.target===b){close();return}
   if(ce){const [d,p,v]=ce.dataset.ce.split('|');const key=mode==='a'?'t':mode;editCell(+d,+p,key,v);return}
   if(!t)return;
   if(t.dataset.ttb!=null)close();else if(t.dataset.ttm){mode=t.dataset.ttm;draw()}
   else if(t.dataset.ttdy!=null){dsel=+t.dataset.ttdy;SV('ms_ttday',dsel);draw()}
+  else if(t.dataset.ttnd!=null){NS.d=+t.dataset.ttnd;NS.live=false;if(NS.p>(NS.d===5?4:8))NS.p=1;draw()}
+  else if(t.dataset.ttnp!=null){NS.p=+t.dataset.ttnp;NS.live=false;draw()}
+  else if(t.dataset.ttnow!=null){NS=nowSel();draw()}
+  else if(t.dataset.ttnsh!=null)shareTxt(nowTxt(STT()));
   else if(t.dataset.ttimp!=null)ttImport(draw);
   else if(t.dataset.ttsetme!=null){if(LS('ms_ttme','')===sel.t){SV('ms_ttme','');}else SV('ms_ttme',sel.t);draw()}
   else if(t.dataset.ttwipe!=null){if(confirm('مسح كل جدول الحصص؟')){SV('ms_stt',[]);draw()}}});
@@ -424,7 +446,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.open){const q=d.open.split('#');location.href=(q[0]==='index.html'?q[0]:q[0]+'?v='+BUILD)+(q[1]?'#'+q[1]:'')}
  else if(d.claude!=null){SV('ms_seen_claude',1);window.open(CL[clK()],'_blank','noopener');render()}
  else if(d.chrole!=null){try{sessionStorage.removeItem('ms_splash')}catch(x){}location.href='home.html?v='+BUILD}
- else if(d.ttv!=null)ttView()
+ else if(d.ttv!=null)ttView();else if(d.ttvn!=null)ttView('n')
  else if(d.ttf!=null)ttImport()
  else if(d.ttcl!=null){SV('ms_ttcl',LS('ms_ttcl',0)?0:1);render()}
  else if(d.ttme0!=null){SV('ms_ttme','');render()}

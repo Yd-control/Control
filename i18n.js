@@ -170,3 +170,4 @@ Object.assign(EN,{'📖 دليل الاستخدام والمزايا':'📖 User
 
 Object.assign(EN,{'🎓 my zone — مساحة المعلم':'🎓 my zone — Teacher space','🎓 فتح my zone':'🎓 Open my zone'});
 Object.assign(EN,{'🛡️ حماية بياناتك':'🛡️ Protect your data','💾 حفظ نسخة احتياطية الآن':'💾 Save a backup now','📂 استرجاع نسخة':'📂 Restore a backup','🔍 فحص ملف نسخة':'🔍 Check a backup file','💾 احفظ الآن':'💾 Save now','لاحقاً':'Later'});
+Object.assign(EN,{'🔔 الآن والمتفرغون':'🔔 Now & free teachers','🔄 الآن':'🔄 Now','👨‍🏫 من يدرّس الآن':'👨‍🏫 Who is teaching now','📤 مشاركة القائمة (واتساب وغيره)':'📤 Share the list','مرتبون من الأقل حصصاً في هذا اليوم، مناسبون للاحتياط':'Sorted by fewest lessons that day, good for cover','● جارية الآن':'● In progress','لا حصص في هذه الحصة':'No lessons this period','كل المعلمين لديهم حصص':'All teachers have lessons'});
