@@ -27,6 +27,13 @@ nav button.on{color:var(--ac);font-weight:700}
 input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:11px;font:inherit;margin:4px 0}
 textarea{min-height:90px}
 .btn{border:0;background:var(--ac);color:#06201c;border-radius:12px;padding:11px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer;margin:4px 0}
+.cuk{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:16px;padding:10px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-width:132px;justify-content:center}
+.cuk i{display:inline-block;width:24px;height:24px;border-radius:7px;border:2px solid #9aa3b2;background:transparent;text-align:center;line-height:20px;font-style:normal;font-size:17px}
+.cuk.y{border-color:#1b9e5a;box-shadow:0 0 12px #1b9e5a55}.cuk.y i{background:#1b9e5a;border-color:#1b9e5a;color:#fff}
+.cuk.n{border-color:#e0506a;box-shadow:0 0 12px #e0506a44}.cuk.n i{background:#ffe3e8;border-color:#e0506a}
+.cun{width:84px;text-align:center;font-size:18px;font-weight:700;padding:10px 6px;border-radius:12px}
+.cub{height:10px;border-radius:99px;background:var(--c2);overflow:hidden;display:flex;margin:8px 0}.cub b{display:block;height:100%}
+.cud{width:100%;border-radius:14px;padding:11px;font:inherit;font-weight:700;border:1.5px solid #0ea5a4;background:var(--c2);color:var(--tx);margin:8px 0;cursor:pointer}
 .btn.g{background:var(--c2);color:var(--tx);border:1px solid var(--bd)}.btn.r{background:#3a1620;color:#ff9aa8;border:1px solid #6a2434}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 .it{border-bottom:1px dashed var(--bd);padding:10px 0}.it:last-child{border:0}
@@ -43,7 +50,7 @@ pre{white-space:pre-wrap;font:inherit;margin:6px 0}
 .lmhz{display:flex;gap:6px;align-items:baseline}.lmhz code{flex:none;font:700 11px monospace;direction:ltr;background:var(--c2);border:1px solid var(--bd);border-radius:6px;padding:0 5px;color:var(--mu)}
 .lmcat{display:flex;gap:6px;flex-wrap:wrap}.lmcat button{border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
 .lmleg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lmleg div{display:flex;gap:8px;align-items:center;font-size:13px}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=157"><script src="msfile.js?v=157"></script><script src="labmag.js?v=157"></script><script src="sfx.js?v=157"></script><script src="i18n.js?v=157"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=158"><script src="msfile.js?v=158"></script><script src="labmag.js?v=158"></script><script src="sfx.js?v=158"></script><script src="i18n.js?v=158"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
 #msSplash .lng{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:0;justify-content:center;color:#8f99b5}
 #msSplash .lng button{background:transparent;color:#aeb8d4;border:1px solid #2b3350;box-shadow:none}
 #msSplash .lng button.on{background:#121a33;border-color:#2fa8ff;color:#fff}
@@ -107,7 +114,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['admin','الإدارة','تنظيم يساند الجميع'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=157;
+const BUILD=158;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -439,17 +446,38 @@ async function seImport(){const f=await pickFile();if(!f)return;let o;try{o=JSON
  let n=0;for(const k of Object.keys(o.sec)){if(!SEC.some(s=>s[0]===k))continue;const cur=sec[k]=sec[k]||[];for(const x of o.sec[k]){if(cur.some(c=>c.id===x.id))continue;const y={...x};if(x.attd){const id=uid();await idbSet('att_'+id,{n:x.attd.n,t:x.attd.t,b:b64Arr(x.attd.b)});y.att={id,n:x.attd.n};delete y.attd}cur.push(y);n++}}
  SV('ms_sec',sec);alert('أُضيف '+n+' عنصراً');render()}
 /* ===== مختبري ===== */
-let dsK='exp',dsS=[-1,1],spC='',stT='teachers',stF='',labT='today',labQ='',labG='',labS='',labSrc='';
+let cuL='',cuS='',cuN=60,dsK='exp',dsS=[-1,1],spC='',stT='teachers',stF='',labT='today',labQ='',labG='',labS='',labSrc='';
 const lnz=s=>String(s||'').toLowerCase().replace(/[ًٌٍَُِّْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^a-z0-9\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim();
 const LSTOP=new Set('سعه مل لكل مجموعه عدد ثلاث ثلاثه اثنان قطعه او من في على مع ذات and the of with for per each small large'.split(' '));
 function labMatch(line){const tk=lnz(line).split(' ').filter(t=>t.length>=3&&!LSTOP.has(t)&&!/^\d+$/.test(t));if(!tk.length)return[];const M=(LAB&&LAB.materials)||[];return M.map(m=>{const nm=lnz(m.name+' '+(m.english||''));const hit=tk.filter(t=>nm.includes(t)).length;return{m,s:hit/tk.length,hit,head:nm.includes(tk[0])}}).filter(x=>x.head&&x.s>=0.5).sort((a,b)=>b.s-a.s).slice(0,3)}
 function labChk(id){const x=((LAB&&LAB.experiments)||[]).find(e=>e.id===id);if(!x)return;const ls=String(x.requirementsArabic||x.requirements||'').split(/\n|[–—]\s|\s-\s/).map(s=>s.replace(/^[•\-\s]+/,'').trim()).filter(s=>s.length>2);let ok=0;const rows=ls.map(l=>{const r=labMatch(l);if(r.length)ok++;return `<div class="it"><b>${esc(l)}</b><div class="mu">${r.length?r.map(z=>'✅ '+esc(z.m.name)+' — '+esc(z.m.location||'')+(z.m.expiryMonth&&z.m.expiryMonth.slice(0,7)<new Date().toISOString().slice(0,7)?' ⚠ منتهي':'')).join('<br>'):(/[\u0621-\u064A]/.test(l)?'⛔ لا مطابق في المخزون':'⛔ لا مطابق بالاسم (أسماء الأدوات في الكشوف بالعربية)')}</div></div>`}).join('');modal('<h2>🔎 مطابقة المخزون</h2><div class="mu">'+esc(x.title)+'</div><div><span class="tag">مطابق '+ok+' من '+ls.length+'</span></div><div class="mu" style="margin:6px 0">مطابقة تقريبية بالاسم مع كشوف غرف التحضير؛ تأكد من الكمية والصلاحية ميدانياً.</div><div style="max-height:55vh;overflow:auto">'+rows+'</div>')}
+const CUL=['مختبر الفيزياء','مختبر الكيمياء','مختبر الاحياء'];
+function cusAll(){const C=(LAB&&LAB.custody)||{};return refs('assets').map(r=>({r,id:r.id,name:r.title,lab:fv(r,'المختبر الأصلي'),n0:parseInt(fv(r,'العدد الأصلي'))||0,st:fv(r,'الحالة الأصلية'),yr:fv(r,'سنة الجرد'),rec:C[r.id]}))}
+const cuSt=x=>!x.rec?'u':(x.rec.h?'y':'n');
+function cusSave(){return idbSet('lab',LAB)}
+function cusCsv(L,lab){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',H=['م','الصنف','المختبر','العدد الأصلي','الحالة الأصلية','سنة الجرد','الموقف','العدد الموجود','الفرق','الحالة الحالية','تاريخ الجرد'];
+ const rows=L.map((x,i)=>{const s=cuSt(x),c=x.rec||{};return [i+1,x.name,x.lab,x.n0,x.st,x.yr,s==='y'?'موجود':s==='n'?'غير موجود':'لم يُجرد',s==='u'?'':(c.n||0),s==='u'?'':(c.n||0)-x.n0,c.c||'',c.t||''].map(q).join(',')});
+ saveFile('سجل العهدة'+(lab?' - '+lab:' - جميع المختبرات')+' - '+ymd(new Date())+'.csv','\ufeff'+H.map(q).join(',')+'\r\n'+rows.join('\r\n'),'text/csv')}
+function cusView(D){const A=cusAll(),q=W(labQ).trim().toLowerCase(),base=A.filter(x=>(!cuL||x.lab===cuL)&&(!q||(x.name+' '+x.lab).toLowerCase().includes(q))),
+ cnt={y:0,n:0,u:0},pc={o:0,c:0};base.forEach(x=>{const s=cuSt(x);cnt[s]++;pc.o+=x.n0;if(s==='y')pc.c+=(x.rec.n||0)});
+ const L=base.filter(x=>!cuS||cuSt(x)===cuS),tot=base.length||1,pct=Math.round((cnt.y+cnt.n)/tot*100),chip=(k,v,t,c)=>`<button data-cus="${k}" class="${cuS===k?'on':''}">${t} <b>${v}</b></button>`;
+ return `<div class="card"><h2>📋 سجل العهدة</h2><div class="mu">حدّد لكل صنف: يوجد أو لا يوجد، وعدد القطع الموجودة فعلياً. يُحفظ تلقائياً على الجهاز ويدخل في النسخة الاحتياطية.</div>
+ <div class="seg" style="margin-top:8px"><button data-cul="" class="${!cuL?'on':''}">الكل</button>${CUL.map(l=>`<button data-cul="${esc(l)}" class="${cuL===l?'on':''}">${esc(l.replace('مختبر ',''))}</button>`).join('')}</div>
+ <input id="lq" value="${esc(labQ)}" placeholder="ابحث باسم الصنف…">
+ <div class="cub"><b style="width:${cnt.y/tot*100}%;background:#1b9e5a"></b><b style="width:${cnt.n/tot*100}%;background:#e0506a"></b></div>
+ <div class="seg"><button data-cus="" class="${!cuS?'on':''}">الكل <b>${base.length}</b></button>${chip('y',cnt.y,'✅ موجود')}${chip('n',cnt.n,'❌ غير موجود')}${chip('u',cnt.u,'⏳ لم يُجرد')}</div>
+ <div class="mu">نسبة الجرد ${pct}% · القطع الموجودة ${pc.c} من ${pc.o} حسب السجل الأصلي</div>
+ <button class="btn g" data-cu-exp style="width:100%;margin-top:6px">📤 تصدير سجل العهدة (Excel)${cuL?' – '+esc(cuL):''}</button></div>`+
+ L.slice(0,cuN).map(x=>{const s=cuSt(x),c=x.rec||{};return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${window.LM?LM.toolSvg(x.name,84):''}<div style="flex:1;min-width:0"><b style="font-size:17px">${esc(x.name)}</b><div><span class="tag">العدد الأصلي ${x.n0}</span><span class="tag" style="${x.st==='تالف'?'color:#e0506a':''}">${esc(x.st)}</span>${x.yr?`<span class="tag">جرد ${esc(x.yr)}</span>`:''}</div></div></div>
+ <button class="cud" data-ref="${esc(x.id)}">${esc(x.lab)} · التفاصيل</button>
+ <div style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap"><button class="cuk ${s}" data-cut="${esc(x.id)}"><i>${s==='y'?'✓':''}</i>${s==='y'?'يوجد':s==='n'?'لا يوجد':'لم يُجرد'}</button><input class="cun" type="number" min="0" inputmode="numeric" data-cun="${esc(x.id)}" value="${s==='u'?'':(c.n||0)}" placeholder="العدد">
+ <select data-cuc="${esc(x.id)}" style="max-width:150px"><option value="">الحالة</option>${['سليم','تالف','يحتاج صيانة'].map(o=>`<option ${c.c===o?'selected':''}>${o}</option>`).join('')}</select></div>${c.t?`<div class="mu" style="text-align:center;margin-top:4px">آخر جرد ${esc(c.t)} <button class="btn g" data-cur="${esc(x.id)}" style="padding:1px 10px;font-size:12px">✖ مسح</button></div>`:''}</div>`}).join('')+(L.length>cuN?`<button class="btn" data-cu-more style="width:100%">عرض المزيد (${L.length-cuN} متبقٍ)</button>`:'')+(L.length?'':'<div class="card mu">لا أصناف مطابقة.</div>')}
 function vLab(){
  const head=`<div class="card"><h2>🧪 مختبري</h2><p class="mu">نسخة محلية تُحدَّث من النسخة المستقلة: صدّر نسخة من تطبيق مختبري، ثم استوردها هنا.</p>
  <button class="btn" data-lab-imp>📥 استيراد من النسخة المستقلة</button> ${LAB?'<button class="btn g" data-lab-exp>📤 تصدير نسخة</button>':''}</div>`;
  if(!LAB)return head+'<div class="card mu">لم تُستورد بيانات بعد.</div>';
  const hero=`<button class="btn" data-rq-new style="width:100%;font-size:20px;padding:16px;margin-bottom:10px;border-radius:20px">🧪 تحضير تجربة جديدة</button>`;
- const D=LAB,T=[['today','اليوم'],['doc','المستندات'],['stat','إحصائيات'],['data','كل البيانات'],['exp','التجارب'],['mat','المواد'],['plan','الخطة'],['sup','التزويد'],['sds','السلامة SDS'],['ast','الأدوات'],['vis','الزيارات'],['prep','التحضير'],['ref','مراجع']];
+ const D=LAB,T=[['today','اليوم'],['cus','سجل العهدة'],['doc','المستندات'],['stat','إحصائيات'],['data','كل البيانات'],['exp','التجارب'],['mat','المواد'],['plan','الخطة'],['sup','التزويد'],['sds','السلامة SDS'],['ast','الأدوات'],['vis','الزيارات'],['prep','التحضير'],['ref','مراجع']];
  const seg=`<div class="seg">${T.map(t=>`<button data-lt="${t[0]}" class="${labT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
  let b='';const q=W(labQ).trim().toLowerCase(),has=(...f)=>!q||f.some(x=>String(x||'').toLowerCase().includes(q));
  if(labT==='today'){const t=ymd(new Date()),r=todayRows(t),v=(D.visits||[]).filter(x=>x.date===t),p=(D.preps||[]).filter(x=>x.date===t);
@@ -457,6 +485,7 @@ function vLab(){
   <div class="card"><h2>زيارات اليوم</h2>${v.length?v.map(visIt).join(''):'<div class="mu">لا زيارات مسجلة.</div>'}</div>
   <div class="card"><h2>تحضيرات اليوم</h2>${p.length?p.map(prepIt).join(''):'<div class="mu">لا تحضيرات.</div>'}</div>
   <div class="card"><h2>🔔 تذكير المعلمين</h2><div class="mu">يجهّز رسالة جاهزة (يوم + تاريخ + حصة + مختبر + تجربة) ترسلها للمعلم عبر واتساب أو الرسائل. التطبيق لا يرسل تلقائياً؛ للتنبيه الآلي استخدم «إضافة للتقويم» فيذكّر جوال المعلم قبل الموعد بيوم وصباح اليوم.</div><div class="row" style="margin-top:8px"><button class="btn" data-lab-rem="t">📤 تذكير اليوم</button><button class="btn" data-lab-rem="n">📤 تذكير الغد</button><button class="btn" data-lab-rem="w">📤 الأسبوع القادم</button></div><button class="btn g" data-ics-all style="margin-top:8px;width:100%">📅 إضافة كل التجارب القادمة إلى التقويم (مع تنبيه)</button></div>`}
+ else if(labT==='cus'){b=cusView(D)}
  else if(labT==='exp'){const E=D.experiments||[],xk=x=>/^(MAN_|EAPP)/.test(x.id||'')||/يدوي/.test(x.source||'')?'man':(x.kind==='plan'?'plan':'g'),nm=t=>String(t||'').replace(/[\sً-ْ]/g,''),dn=(D.preps||[]).filter(p=>/تم التنفيذ|executed|نُفّذ|منفذ/.test(p.status||'')),bi={},bt={};dn.forEach(p=>{if(p.expId)(bi[p.expId]=bi[p.expId]||[]).push(p);const k=nm(p.title)+'|'+p.grade;(bt[k]=bt[k]||[]).push(p)});
   const ex=x=>bi[x.id]||bt[nm(x.title)+'|'+x.grade]||[],cnt={g:0,plan:0,man:0,done:0};E.forEach(x=>{cnt[xk(x)]++;if(ex(x).length)cnt.done++});
   const l=E.filter(x=>(!labG||String(x.grade)===labG)&&(!labS||x.subject===labS)&&(!labSrc||(labSrc==='plan'?xk(x)==='plan':labSrc==='man'?xk(x)==='man':labSrc==='g'?xk(x)==='g':labSrc==='done'?ex(x).length>0:labSrc==='undone'?!ex(x).length:(xk(x)==='g'&&x.stream===labSrc)))&&has(x.title,x.titleEnglish,x.subject,x.requirements,x.lesson));
@@ -721,6 +750,12 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.qAtt){const f=await pickFile('application/pdf,.pdf');if(!f)return;const q=QUOTES.find(x=>x.id===d.qAtt);const ab=await f.arrayBuffer();const o={id:uid(),name:'عرض سعر '+q.no+' - '+q.supplier,type:'PDF',size:ab.byteLength,buf:ab};await docsLoad();DOCS.push(o);await docsSave();q.docId=o.id;SV('ms_quotes',QUOTES);render()}
  else if(d.qPdf){const q=QUOTES.find(x=>x.id===d.qPdf),x=DOCS.find(y=>y.id===q.docId);if(x&&x.buf)pdfView(x.buf,x.name)}
  else if(d.labImp!=null)labImport();
+ else if(d.cul!=null){cuL=d.cul;cuN=60;render()}
+ else if(d.cus!=null){cuS=d.cus;cuN=60;render()}
+ else if(d.cuMore!=null){cuN+=60;render()}
+ else if(d.cuExp!=null){const A=cusAll();cusCsv(A.filter(x=>!cuL||x.lab===cuL),cuL)}
+ else if(d.cut){const x=cusAll().find(y=>y.id===d.cut);if(!x)return;LAB.custody=LAB.custody||{};const o=x.rec;LAB.custody[x.id]=o&&o.h?{...o,h:0,n:0,t:ymd(new Date())}:{...(o||{}),h:1,n:(o&&o.n>0)?o.n:(x.n0||1),t:ymd(new Date())};await cusSave();render()}
+ else if(d.cur){if(LAB.custody)delete LAB.custody[d.cur];await cusSave();render()}
  else if(d.labExp!=null)saveFile('lab-daily-backup-'+ymd(new Date())+'.json',JSON.stringify({app:'lab-daily',data:LAB}));
  else if(d.lt){labT=d.lt;labQ='';render()}
 
@@ -755,7 +790,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
 document.addEventListener('change',e=>{if(e.target.id==='sw'){const o=document.getElementById('sw2');if(o)o.style.display=e.target.value==='__other'?'block':'none'}});
 document.addEventListener('input',e=>{if(e.target.id==='lq'){labQ=e.target.value;clearTimeout(window.__lt);window.__lt=setTimeout(()=>{const p=e.target.selectionStart;render();const n=$('#lq');if(n){n.focus();n.setSelectionRange(p,p)}},350)}
  if(e.target.id==='sq'){seQ=e.target.value;const q=seQ.trim();document.querySelectorAll('#sl .tile').forEach(b=>{b.style.display=!q||b.textContent.includes(q)?'':'none'});clearTimeout(window._sqt);window._sqt=setTimeout(()=>{const p=e.target.selectionStart;render();const i=document.getElementById('sq');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(x){}}},350)}});
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ttme!=null){SV('ms_ttme',e.target.value);render();return}if(e.target.id==='pc'){planC=e.target.value;render()}
+document.addEventListener('change',async e=>{const t=e.target,dd=t.dataset||{};if(dd.cun||dd.cuc){LAB.custody=LAB.custody||{};const id=dd.cun||dd.cuc,x=cusAll().find(y=>y.id===id);if(!x)return;const o=LAB.custody[id]||{h:0,n:0};if(dd.cun){o.n=Math.max(0,parseInt(t.value)||0);o.h=o.n>0?1:0}else o.c=t.value;o.t=ymd(new Date());LAB.custody[id]=o;await cusSave();render();return}if(e.target.dataset&&e.target.dataset.ttme!=null){SV('ms_ttme',e.target.value);render();return}if(e.target.id==='pc'){planC=e.target.value;render()}
  if(e.target.dataset&&e.target.dataset.qSt){const q=QUOTES.find(x=>x.id===e.target.dataset.qSt);if(q){q.status=e.target.value;SV('ms_quotes',QUOTES)}}
  if(e.target.dataset&&e.target.dataset.plSt!=null){const id=e.target.dataset.plSt,v=e.target.value,t=PTASKS.find(x=>x.id===id);if(t)t.st=v,SV('ms_ptasks',PTASKS);else{PLAN[id]=Object.assign(PLAN[id]||{},{st:v});SV('ms_plan',PLAN)}}
  if(e.target.id==='lg'){labG=e.target.value;render()}if(e.target.id==='ls'){labS=e.target.value;render()}if(e.target.id==='lsrc'){labSrc=e.target.value;render()}});
