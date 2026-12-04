@@ -5,8 +5,8 @@ const KEY='adv',$=s=>document.querySelector(s);
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A=window.ADV={tab:LS('ms_advtab','ov'),d:null,loading:false,q:'',fg:'',fs:'',fh:false,ft:'',lim:60,evalv:LS('ms_adveval',{}),open:null};
 const GR=['الصف التاسع','الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'],GS={'الصف التاسع':'9','الصف العاشر':'10','الصف الحادي عشر':'11','الصف الثاني عشر':'12'};
-const D0=()=>({students:[],staff:[],notes:{},vals:{},chk:{},at:''});
-async function load(){if(A.d||A.loading)return;A.loading=true;try{A.d=Object.assign(D0(),await idbGet(KEY)||{})}catch(e){A.d=D0()}A.loading=false;if(typeof secOpen!=='undefined'&&secOpen==='advisor')rr()}
+const D0=()=>({students:[],staff:[],notes:{},vals:{},chk:{},cases:[],progs:[],at:''});
+async function load(){if(A.d||A.loading)return;A.loading=true;try{A.d=Object.assign(D0(),await idbGet(KEY)||{});A.d.cases=A.d.cases||[];A.d.progs=A.d.progs||[]}catch(e){A.d=D0()}A.loading=false;if(typeof secOpen!=='undefined'&&secOpen==='advisor')rr()}
 async function save(){try{await idbSet(KEY,A.d)}catch(e){alert('تعذر الحفظ على الجهاز')}}
 function rr(){const y=scrollY;render();scrollTo(0,y)}
 /* ---------- CSS ---------- */
@@ -59,10 +59,10 @@ const cnt=(a,f)=>{const m={};a.forEach(x=>{const k=f(x)||'—';m[k]=(m[k]||0)+1}
 const sortKeys=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]);
 const gnum=g=>GS[g]||g;
 /* ---------- التبويبات ---------- */
-const TABS=[['ov','📊 لوحة الطلاب'],['st','👥 الطلاب'],['sf','🧑‍🏫 الهيئة'],['gd','📘 دليل المرشد'],['ev','🧮 تقييم الأداء'],['cp','📋 بيانات الرقابة']];
+const TABS=[['ov','📊 لوحة الطلاب'],['st','👥 الطلاب'],['cs','📂 الحالات'],['pg','🎯 البرامج'],['rp','📑 التقارير'],['sf','🧑‍🏫 الهيئة'],['gd','📘 دليل المرشد'],['ev','🧮 تقييم الأداء'],['cp','📋 بيانات الرقابة']];
 A.html=function(){load();const d=A.d;let b;
  if(!d)b='<div class="card mu">جارٍ التحميل…</div>';
- else b=({ov:vOv,st:vSt,sf:vSf,gd:vGd,ev:vEv,cp:vCp}[A.tab]||vOv)(d);
+ else b=({ov:vOv,st:vSt,cs:vCs,pg:vPg,rp:vRp,sf:vSf,gd:vGd,ev:vEv,cp:vCp}[A.tab]||vOv)(d);
  return `<div class="adv"><div class="card" style="padding-bottom:4px"><div class="seg2">${TABS.map(t=>`<button class="${A.tab===t[0]?'on':''}" data-adv="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${b}</div></div>`};
 function impBox(d){return `<div class="imp"><div style="font-size:34px">📥</div><b>استيراد ملفات النظام</b><div class="mu">اختر ملف «بيانات الطلاب التفصيلية» وملف «تفاصيل الموظفين» (xls أو xlsx) — يمكن اختيار الملفين معاً. تُحفظ على هذا الجهاز فقط ولا تُرفع لأي موقع.</div><button class="btn" data-adv="imp">📂 اختيار الملفات</button>${d.at?`<div class="mu">آخر استيراد: ${E(d.at)} · ${d.students.length} طالب · ${d.staff.length} معلم</div>`:''}</div>`}
 /* ----- لوحة الطلاب ----- */
@@ -97,7 +97,8 @@ function card(id){const d=A.d,x=d.students.find(s=>s.id===id);if(!x)return;const
  ${T3('c2',['البند','القيمة'],[['رقم الطالب',E(x.id)],['الصف / الشعبة',E(x.gr)+' / '+E(x.s)],['المسار',E(x.t)],['الجنسية',E(x.nat)],['المواطنة',E(x.cit)],['الميلاد',E(x.dob)+' (العمر '+E(x.age)+')'],['صاحب همم',x.sp?'<span class="pill wr">نعم</span>':'لا'],['المواصلات',x.tr?'نعم':'لا'],['الالتحاق',E(x.en)],['المنطقة',E(x.ar)]])}
  <div class="row">${tels(x.ph).map(t=>`<a class="btn g" style="text-decoration:none;text-align:center" href="tel:${t}">📞 ${E(t)}</a><a class="btn g" style="text-decoration:none;flex:0" href="https://wa.me/${intl(t)}" target="_blank" rel="noopener">💬</a>`).join('')||'<span class="mu">لا يوجد هاتف</span>'}</div>
  <h3>📝 السجل الإرشادي</h3><div id="advnl">${nlist(nt)}</div>
- <select id="advnk"><option>جلسة فردية</option><option>ملاحظة سلوكية</option><option>متابعة أكاديمية</option><option>اتصال بولي الأمر</option><option>إحالة</option><option>توجيه مهني</option></select><textarea id="advnx" placeholder="اكتب الملاحظة… (تبقى على جهازك فقط)"></textarea><button class="btn" id="advnadd">➕ إضافة للسجل</button>`);
+ <select id="advnk"><option>جلسة فردية</option><option>ملاحظة سلوكية</option><option>متابعة أكاديمية</option><option>اتصال بولي الأمر</option><option>إحالة</option><option>توجيه مهني</option></select><textarea id="advnx" placeholder="اكتب الملاحظة… (تبقى على جهازك فقط)"></textarea><button class="btn" id="advnadd">➕ إضافة للسجل</button><button class="btn g" id="advcase">📂 فتح حالة (إحالة) لهذا الطالب</button>`);
+ m.querySelector('#advcase').onclick=()=>{m.remove();newCase(id)};
  m.querySelector('#advnadd').onclick=async()=>{const t=m.querySelector('#advnx').value.trim();if(!t)return;(d.notes[id]=d.notes[id]||[]).unshift({d:new Date().toLocaleDateString('en-GB'),k:m.querySelector('#advnk').value,x:t});await save();m.querySelector('#advnx').value='';m.querySelector('#advnl').innerHTML=nlist(d.notes[id])};
  m.onclick=async e=>{const b=e.target.closest('[data-ndel]');if(b){if(!confirm('حذف هذه الملاحظة؟'))return;d.notes[id].splice(+b.dataset.ndel,1);await save();m.querySelector('#advnl').innerHTML=nlist(d.notes[id]);return}if(e.target===m||e.target.dataset.x!=null){m.remove();rr()}}}
 function nlist(n){return n.length?n.map((x,i)=>`<div class="it"><b>${E(x.k)}</b> <span class="mu">${E(x.d)}</span><div style="white-space:pre-wrap">${E(x.x)}</div><button class="btn g" data-ndel="${i}" style="width:auto;padding:3px 10px">🗑️</button></div>`).join(''):'<div class="mu">لا توجد ملاحظات بعد.</div>'}
@@ -148,15 +149,94 @@ function vCp(d){const ck=d.chk,done=DOCS.filter((_,i)=>ck['d'+i]).length;
  <h3>📂 الوثائق المطلوبة (${DOCS.length})</h3>`+DOCS.map((x,i)=>`<details class="dd"><summary>${ck['d'+i]?'✅':'⬜'} ${E(x[0])}</summary><div><div class="mu" style="margin-bottom:6px">${E(x[1])}</div><label class="row" style="align-items:center"><input type="checkbox" data-adv="doc" data-k="d${i}" ${ck['d'+i]?'checked':''} style="width:22px;height:22px;flex:0 0 auto"> جاهزة وموثقة</label></div></details>`).join('')
  +`<h3>🧾 البيانات الأساسية المطلوبة</h3>`+CPG.map((g,gi)=>`<details class="dd" ${gi===4?'open':''}><summary>${g[0]} <span class="pill ok">${g[1].length}</span></summary><div>${g[1].map(it=>{const k='v'+gi+'_'+it[0]+'_'+it[1].length,a=it[2]==='auto'?autoVal(+it[0]||0,d):'',val=d.vals[k]!=null?d.vals[k]:a;return `<div class="cpi"><span class="cpn">${it[0]}</span><label>${E(it[1])}</label><input type="text" data-adv="val" data-k="${k}" value="${E(val)}" placeholder="${a!==''?'':'—'}" inputmode="text">${a!==''&&d.vals[k]==null?'<span class="pill ok">آلي</span>':''}</div>`}).join('')}</div></details>`).join('')
  +`<div class="row"><button class="btn" data-adv="cpx">📤 مشاركة ملخص البيانات</button></div>`}
+
+/* ----- الحالات ----- */
+const iso=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const fmt=i=>{if(!i)return'';const p=i.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
+function addWD(i,n){const d=new Date(i+'T12:00:00');while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)n--}return iso(d)}
+const dleft=i=>Math.round((new Date(i+'T12:00:00')-new Date(iso()+'T12:00:00'))/864e5);
+const UR={'عادية':'ok','عاجلة (خلال 48 ساعة)':'wr','طارئة (فورية)':'no'};
+function vCs(d){const C=d.cases,op=C.filter(c=>c.st!=='closed'),ov=op.filter(c=>c.st==='open'&&dleft(c.due)<0),cl=C.filter(c=>c.st==='closed');
+ const list=C.slice().sort((a,b)=>(a.st==='closed')-(b.st==='closed')||b.rcv.localeCompare(a.rcv));
+ return `<div class="kp"><div class="k3"><b>${op.length}</b><span>مفتوحة</span></div><div class="k4"><b>${ov.length}</b><span>متأخرة عن 5 أيام</span></div><div class="k6"><b>${cl.length}</b><span>مغلقة</span></div></div>
+ <button class="btn" data-adv="newcase">➕ حالة / إحالة جديدة</button><div class="mu">تُحسب مهلة بدء دراسة الحالة تلقائياً: 5 أيام عمل من تاريخ الاستلام.</div>`
+ +(list.length?T3('c4',['الطالب','الحالة','المهلة'],list.map(c=>({ck:'case',c:[`<span data-id="${c.id}" style="display:block">${E(c.name)} <span class="pill ${UR[c.urg]||'ok'}">${E((c.urg||'').split(' ')[0])}</span></span>`,{open:'جديدة',plan:'قيد المتابعة',closed:'مغلقة'}[c.st],c.st==='closed'?'—':(c.st==='plan'?'بدأت':(dleft(c.due)<0?`<span class="pill no">متأخرة ${-dleft(c.due)} ي</span>`:`${fmt(c.due)}`))]})),{from:99}):'<div class="mu">لا توجد حالات بعد.</div>')}
+function pickStudent(m,cb){const d=A.d;m.querySelector('.stsel').innerHTML=`<input id="advps" placeholder="🔎 ابحث عن الطالب بالاسم أو الرقم"><div id="advpr"></div>`;const inp=m.querySelector('#advps'),res=m.querySelector('#advpr');
+ inp.oninput=()=>{const q=inp.value.trim().toLowerCase();res.innerHTML=q.length<2?'':d.students.filter(x=>x.n.includes(q)||x.id.includes(q)||x.e.toLowerCase().includes(q)).slice(0,8).map(x=>`<button class="btn g" data-pid="${x.id}" style="text-align:right">${E(x.n)} — ${gnum(x.gr)}/${x.s}</button>`).join('')};
+ res.onclick=e=>{const b=e.target.closest('[data-pid]');if(b)cb(b.dataset.pid)}}
+function newCase(sid){const d=A.d;let cur=sid||null;
+ const m=modal(`<h2>📂 حالة / إحالة جديدة</h2><div class="stsel"></div><div id="advchosen" class="mu"></div>
+ <div class="mu">جهة الإحالة</div><select id="cs_s"><option>معلم</option><option>إدارة</option><option>لجنة السلوك</option><option>ولي أمر</option><option>طلب ذاتي</option><option>ملاحظة المرشد</option></select>
+ <textarea id="cs_r" placeholder="سبب الإحالة (وصف موضوعي للسلوك أو الحاجة)"></textarea><textarea id="cs_p" placeholder="الإجراءات السابقة المتخذة"></textarea>
+ <div class="mu">درجة الاستعجال</div><select id="cs_u"><option>عادية</option><option>عاجلة (خلال 48 ساعة)</option><option>طارئة (فورية)</option></select>
+ <div class="mu">تاريخ الاستلام</div><input id="cs_d" type="date" value="${iso()}"><button class="btn" id="cs_ok">💾 حفظ الحالة</button>`);
+ const show=()=>{const x=d.students.find(s=>s.id===cur);m.querySelector('#advchosen').innerHTML=x?`<b>${E(x.n)}</b> — ${E(x.gr)}/${E(x.s)}`:'';if(x)m.querySelector('.stsel').style.display='none'};
+ if(cur)show();else pickStudent(m,id=>{cur=id;show()});
+ m.querySelector('#cs_ok').onclick=async()=>{const x=d.students.find(s=>s.id===cur);if(!x){alert('اختر الطالب أولاً');return}const r=m.querySelector('#cs_d').value||iso();
+  d.cases.push({id:Math.random().toString(36).slice(2,9),sid:x.id,name:x.n,gr:x.gr,s:x.s,src:m.querySelector('#cs_s').value,why:m.querySelector('#cs_r').value.trim(),prev:m.querySelector('#cs_p').value.trim(),urg:m.querySelector('#cs_u').value,rcv:r,due:addWD(r,5),st:'open',plan:'',log:[]});
+  await save();m.remove();A.tab='cs';SV('ms_advtab','cs');rr()}}
+function caseView(id){const d=A.d,c=d.cases.find(x=>x.id===id);if(!c)return;
+ const draw=()=>`<h2>${E(c.name)}</h2><div class="mu">${E(c.gr)} / ${E(c.s)}</div>${T3('c4',['البند','التفاصيل'],[['جهة الإحالة',E(c.src)],['الاستعجال',`<span class="pill ${UR[c.urg]||'ok'}">${E(c.urg)}</span>`],['الاستلام',fmt(c.rcv)],['مهلة بدء الدراسة',fmt(c.due)],['السبب',E(c.why)||'—'],['الإجراءات السابقة',E(c.prev)||'—']])}
+ <div class="mu">الحالة</div><select id="cv_s"><option value="open" ${c.st==='open'?'selected':''}>جديدة (لم تبدأ الدراسة)</option><option value="plan" ${c.st==='plan'?'selected':''}>قيد المتابعة (خطة تدخل)</option><option value="closed" ${c.st==='closed'?'selected':''}>مغلقة</option></select>
+ <textarea id="cv_p" placeholder="خطة التدخل الفردية">${E(c.plan)}</textarea><button class="btn g" id="cv_sv">💾 حفظ الحالة والخطة</button>
+ <h3>📝 المتابعات</h3>${(c.log||[]).map((l,i)=>`<div class="it"><span class="mu">${E(l.d)}</span><div style="white-space:pre-wrap">${E(l.x)}</div></div>`).join('')||'<div class="mu">لا توجد متابعات.</div>'}
+ <textarea id="cv_x" placeholder="متابعة جديدة (جلسة، اتصال، نتيجة…)"></textarea><button class="btn" id="cv_add">➕ إضافة متابعة</button>
+ <div class="row"><button class="btn g" id="cv_sh">📤 مشاركة</button><button class="btn r" id="cv_del">🗑️ حذف</button></div>`;
+ const m=modal(draw());const re=()=>{m.querySelector('div').innerHTML='<button class="btn g" style="width:100%;margin-bottom:8px" data-x>→ رجوع</button>'+draw()+'<button class="btn g" style="width:100%;margin-top:10px" data-x>إغلاق</button>'};
+ m.addEventListener('click',async e=>{const t=e.target.id;
+  if(t==='cv_sv'){c.st=m.querySelector('#cv_s').value;c.plan=m.querySelector('#cv_p').value.trim();if(c.st==='closed'&&!c.closed)c.closed=iso();if(c.st!=='closed')c.closed='';await save();re()}
+  else if(t==='cv_add'){const x=m.querySelector('#cv_x').value.trim();if(!x)return;(c.log=c.log||[]).unshift({d:new Date().toLocaleDateString('en-GB'),x});if(c.st==='open')c.st='plan';await save();re()}
+  else if(t==='cv_del'){if(confirm('حذف هذه الحالة نهائياً؟')){d.cases=d.cases.filter(x=>x.id!==id);await save();m.remove();rr()}}
+  else if(t==='cv_sh')shareTxt('حالة إرشادية — '+c.name+' ('+c.gr+'/'+c.s+')\nجهة الإحالة: '+c.src+' | الاستعجال: '+c.urg+'\nالاستلام: '+fmt(c.rcv)+'\nالسبب: '+(c.why||'—')+'\nالخطة: '+(c.plan||'—'))
+  else if(e.target===m||e.target.dataset.x!=null){m.remove();rr()}})}
+/* ----- البرامج ----- */
+const PK=['وقائي','نمائي','علاجي','توجيه مهني','لقاء ولي أمر','تدريب معلمين','حصة توجيه جمعي'];
+function vPg(d){const P=d.progs,att=P.reduce((s,p)=>s+(+p.n||0),0),c=cnt(P,p=>p.k);
+ return `<div class="kp"><div class="k2"><b>${P.length}</b><span>برنامج</span></div><div class="k6"><b>${att}</b><span>مستفيد</span></div><div class="k5"><b>${Object.keys(c).length}</b><span>أنواع</span></div></div><button class="btn" data-adv="newprog">➕ برنامج / نشاط إرشادي</button>`
+ +(P.length?T3('c2',['البرنامج','النوع','التاريخ','عدد'],P.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>({ck:'prog',c:[`<span data-id="${p.id}" style="display:block">${E(p.t)}</span>`,E(p.k),fmt(p.date),p.n||'—']})),{from:99})+T3('c3',['النوع','العدد'],sortKeys(c).map(k=>[E(k),c[k]]),{num:1}):'<div class="mu">سجّل المحاضرات واللقاءات والبرامج الوقائية لتظهر في التقرير الفصلي.</div>')}
+function progForm(id){const d=A.d,p=d.progs.find(x=>x.id===id)||{t:'',k:PK[0],tg:'',date:iso(),n:'',note:''};
+ const m=modal(`<h2>🎯 ${id?'تعديل':'إضافة'} برنامج / نشاط</h2><input id="pg_t" placeholder="اسم البرنامج أو النشاط" value="${E(p.t)}"><select id="pg_k">${PK.map(k=>`<option ${p.k===k?'selected':''}>${k}</option>`).join('')}</select><input id="pg_g" placeholder="الفئة المستهدفة (مثال: الصف العاشر)" value="${E(p.tg)}"><input id="pg_d" type="date" value="${E(p.date)}"><input id="pg_n" type="number" inputmode="numeric" placeholder="عدد المستفيدين" value="${E(p.n)}"><textarea id="pg_x" placeholder="ملاحظات / النتائج">${E(p.note)}</textarea><button class="btn" id="pg_ok">💾 حفظ</button>${id?'<button class="btn r" id="pg_del">🗑️ حذف</button>':''}`);
+ m.querySelector('#pg_ok').onclick=async()=>{const t=m.querySelector('#pg_t').value.trim();if(!t){alert('اكتب اسم البرنامج');return}const o={id:id||Math.random().toString(36).slice(2,9),t,k:m.querySelector('#pg_k').value,tg:m.querySelector('#pg_g').value.trim(),date:m.querySelector('#pg_d').value||iso(),n:m.querySelector('#pg_n').value,note:m.querySelector('#pg_x').value.trim()};
+  if(id)d.progs=d.progs.map(x=>x.id===id?o:x);else d.progs.push(o);await save();m.remove();rr()};
+ const dl=m.querySelector('#pg_del');if(dl)dl.onclick=async()=>{if(confirm('حذف البرنامج؟')){d.progs=d.progs.filter(x=>x.id!==id);await save();m.remove();rr()}}}
+/* ----- التقارير والنسخ ----- */
+const pd=s=>{const p=String(s).split('/');return p.length===3?p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0'):''};
+A.rf=LS('ms_advrf','2026-08-24');A.rt=iso();
+function stats(d){const f=A.rf,t=A.rt,inr=x=>x&&x>=f&&x<=t,ss=[];Object.keys(d.notes).forEach(id=>d.notes[id].forEach(n=>{if(inr(pd(n.d)))ss.push({id,k:n.k,d:pd(n.d)})}));
+ const cs=d.cases.filter(c=>inr(c.rcv)),cl=d.cases.filter(c=>c.closed&&inr(c.closed)),pr=d.progs.filter(p=>inr(p.date)),days=cl.map(c=>(new Date(c.closed)-new Date(c.rcv))/864e5);
+ return {ss,cs,cl,pr,stu:new Set(ss.map(x=>x.id)).size,att:pr.reduce((s,p)=>s+(+p.n||0),0),avg:days.length?(days.reduce((a,b)=>a+b,0)/days.length).toFixed(1):'—'}}
+function vRp(d){const r=stats(d),ck=cnt(r.ss,x=>x.k),pk=cnt(r.pr,p=>p.k),sk=cnt(r.cs,c=>c.src);
+ return `<div class="row"><div style="flex:1"><div class="mu">من</div><input type="date" data-adv="rf" value="${A.rf}"></div><div style="flex:1"><div class="mu">إلى</div><input type="date" data-adv="rt" value="${A.rt}"></div></div>
+ <div class="kp"><div class="k1"><b>${r.ss.length}</b><span>جلسة / ملاحظة</span></div><div class="k2"><b>${r.stu}</b><span>طالب استفاد</span></div><div class="k3"><b>${r.cs.length}</b><span>حالة جديدة</span></div><div class="k6"><b>${r.cl.length}</b><span>حالة مغلقة</span></div><div class="k5"><b>${r.pr.length}</b><span>برنامج</span></div><div class="k4"><b>${r.att}</b><span>مستفيد من البرامج</span></div></div>`
+ +(Object.keys(ck).length?`<h3>📝 الجلسات حسب النوع</h3>`+T3('c1',['النوع','العدد'],sortKeys(ck).map(k=>[E(k),ck[k]]),{num:1}):'')
+ +(Object.keys(sk).length?`<h3>📥 الحالات حسب جهة الإحالة</h3>`+T3('c4',['الجهة','العدد'],sortKeys(sk).map(k=>[E(k),sk[k]]),{num:1}):'')
+ +(Object.keys(pk).length?`<h3>🎯 البرامج حسب النوع</h3>`+T3('c2',['النوع','العدد'],sortKeys(pk).map(k=>[E(k),pk[k]]),{num:1}):'')
+ +`<div class="mu">متوسط أيام إغلاق الحالة: ${r.avg}</div><div class="row"><button class="btn" data-adv="rpsh">📤 مشاركة التقرير الفصلي</button></div>
+ <h3>💾 النسخ الاحتياطي والتصدير</h3><div class="nt">بياناتك على هذا الجهاز فقط. احفظ نسخة احتياطية دورياً في «الملفات» أو iCloud.</div>
+ <div class="row"><button class="btn g" data-adv="bk">📦 نسخة احتياطية (ملاحظات وحالات وبرامج)</button><button class="btn g" data-adv="rs">♻️ استرجاع نسخة</button></div><button class="btn g" data-adv="csv">📊 تصدير السجل الإرشادي (Excel)</button>`}
+function repText(d){const r=stats(d),ck=cnt(r.ss,x=>x.k),pk=cnt(r.pr,p=>p.k);return 'التقرير الفصلي للمرشد الأكاديمي والمهني\nمدرسة الخليل بن أحمد – الحلقة 3 بنين\nالفترة: '+fmt(A.rf)+' إلى '+fmt(A.rt)+'\n\n• الجلسات والملاحظات: '+r.ss.length+' (طلاب مستفيدون: '+r.stu+')\n'+Object.keys(ck).map(k=>'   - '+k+': '+ck[k]).join('\n')+'\n• الحالات الجديدة: '+r.cs.length+' | المغلقة: '+r.cl.length+' | متوسط أيام الإغلاق: '+r.avg+'\n• البرامج والأنشطة: '+r.pr.length+' (مستفيدون: '+r.att+')\n'+Object.keys(pk).map(k=>'   - '+k+': '+pk[k]).join('\n')+'\n• إجمالي الطلاب: '+d.students.length+' (أصحاب الهمم: '+d.students.filter(x=>x.sp).length+')'}
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
+function csvOut(d){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',nm=id=>(d.students.find(s=>s.id===id)||{}).n||id,rows=[['النوع','التاريخ','رقم الطالب','الاسم','الصف/الشعبة','النوع الفرعي','التفاصيل']];
+ Object.keys(d.notes).forEach(id=>d.notes[id].forEach(n=>{const s=d.students.find(x=>x.id===id)||{};rows.push(['جلسة/ملاحظة',n.d,id,nm(id),gnum(s.gr||'')+'/'+(s.s||''),n.k,n.x])}));
+ d.cases.forEach(c=>rows.push(['حالة',fmt(c.rcv),c.sid,c.name,gnum(c.gr)+'/'+c.s,c.src+' – '+c.urg+' – '+c.st,c.why+' | الخطة: '+c.plan]));
+ d.progs.forEach(p=>rows.push(['برنامج',fmt(p.date),'','','',p.k+' – '+p.tg,p.t+' (مستفيدون: '+p.n+')']));
+ return '﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')}
 /* ---------- الأحداث ---------- */
 document.addEventListener('input',e=>{if(e.target.id==='advq'){A.q=e.target.value;A.lim=60;clearTimeout(A._t);A._t=setTimeout(()=>{rr();const i=document.getElementById('advq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}});
 document.addEventListener('change',async e=>{const t=e.target.closest('[data-adv]');if(!t)return;const k=t.dataset.adv;
  if(k==='fg'){A.fg=t.value;A.lim=60;rr()}else if(k==='fs'){A.fs=t.value;A.lim=60;rr()}else if(k==='fh'){A.fh=t.checked;rr()}else if(k==='ft'){A.ft=t.checked?'1':'';rr()}
  else if(k==='val'){const v=t.value.trim();if(v===''){delete A.d.vals[t.dataset.k]}else A.d.vals[t.dataset.k]=v;await save()}
+ else if(k==='rf'){A.rf=t.value||A.rf;SV('ms_advrf',A.rf);rr()}else if(k==='rt'){A.rt=t.value||A.rt;rr()}
  else if(k==='doc'){A.d.chk[t.dataset.k]=t.checked?1:0;await save();const sm=t.closest('details').querySelector('summary');sm.textContent=sm.textContent.replace(/^[✅⬜]/,t.checked?'✅':'⬜')}});
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-adv]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;const k=t.dataset.adv,d=A.d;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-adv]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT'||t.tagName==='TEXTAREA')return;const k=t.dataset.adv,d=A.d;
  if(k==='tab'){A.tab=t.dataset.v;SV('ms_advtab',A.tab);rr()}
  else if(k==='imp')pick();
+ else if(k==='newcase')newCase();else if(k==='case'){const id=(t.querySelector('[data-id]')||{dataset:{}}).dataset.id;if(id)caseView(id)}
+ else if(k==='newprog')progForm();else if(k==='prog'){const id=(t.querySelector('[data-id]')||{dataset:{}}).dataset.id;if(id)progForm(id)}
+ else if(k==='rpsh')shareTxt(repText(d))
+ else if(k==='csv')dl('السجل الإرشادي للمرشد - '+iso()+'.csv',new Blob([csvOut(d)],{type:'text/csv;charset=utf-8'}))
+ else if(k==='bk')dl('نسخة المرشد الأكاديمي والمهني - '+iso()+'.json',new Blob([JSON.stringify({app:'adv',notes:d.notes,cases:d.cases,progs:d.progs,vals:d.vals,chk:d.chk})],{type:'application/json'}))
+ else if(k==='rs'){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());if(o.app!=='adv')throw 0;if(!confirm('استرجاع النسخة يستبدل الملاحظات والحالات والبرامج الحالية. متابعة؟'))return;d.notes=o.notes||{};d.cases=o.cases||[];d.progs=o.progs||[];d.vals=o.vals||{};d.chk=o.chk||{};await save();rr();alert('✓ تم الاسترجاع')}catch(e){alert('الملف ليس نسخة صالحة للمرشد')}};i.click()}
  else if(k==='more'){A.lim+=60;rr()}
  else if(k==='stu'){const id=(e.target.closest('[data-id]')||t.querySelector('[data-id]')||{dataset:{}}).dataset.id;if(id)card(id)}
  else if(k==='dd'){if(e.target.closest('summary'))A.open=A.open===t.dataset.k&&t.open?null:t.dataset.k}
