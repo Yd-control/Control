@@ -50,7 +50,11 @@ async function importFiles(files){let ns=0,nt=0,bad=[];A.d=A.d||D0();
  for(const f of files){try{const g=await readGrid(f);let r=mapRows(g,'رقم الطالب');
   if(r){const s=stuFrom(r),old=new Map(A.d.students.map(x=>[x.id,x]));s.forEach(x=>old.set(x.id,x));A.d.students=[...old.values()];ns+=s.length;continue}
   r=mapRows(g,'رقم اوراكل');if(r){A.d.staff=staffFrom(r);nt+=A.d.staff.length;continue}
-  bad.push(f.name)}catch(e){bad.push(f.name+' ('+e.message+')')}}
+  const hi=g.findIndex(x=>x.some(c=>/^الاسم بالعربي/.test(nz(c))));
+  if(hi>=0){const h=g[hi].map(nz),ix=re=>h.findIndex(c=>re.test(c)),iN=ix(/^الاسم بالعربي/),iI=ix(/رقم اوراكل|الرقم المالي|رقم الموظف|الرقم الوظيفي/),iR=ix(/^الوظيفة/),iM=ix(/نوع مهمة التدريس|^المادة|التخصص/),iS=ix(/المواد المربوط/),m=new Map();
+   for(let i=hi+1;i<g.length;i++){const x=g[i],n=nz(x[iN]);if(!n)continue;const id=(iI>=0&&nz(x[iI]))||n,cur=m.get(id)||{id,n,e:'',fin:'',role:iR>=0?nz(x[iR]):'',main:iM>=0?nz(x[iM]):'',subj:[]};if(iS>=0)nz(x[iS]).split(',').map(nz).filter(Boolean).forEach(z=>{if(!cur.subj.includes(z))cur.subj.push(z)});m.set(id,cur)}
+   if(m.size){A.d.staff=[...m.values()];nt+=A.d.staff.length;continue}}
+  const pv=g.slice(0,6).map(x=>x.map(nz).filter(Boolean).slice(0,6).join(' | ')).filter(Boolean).join('\n');bad.push(f.name+'\nأول الصفوف:\n'+pv)}catch(e){bad.push(f.name+' ('+e.message+')')}}
  A.d.at=new Date().toLocaleDateString('en-GB');await save();rr();
  alert((ns?'✓ طلاب: '+A.d.students.length+' (دون تكرار)\n':'')+(nt?'✓ هيئة تدريس: '+A.d.staff.length+'\n':'')+(bad.length?'⚠️ لم أتعرف على: '+bad.join('، '):''))}
 function pick(){const i=document.createElement('input');i.type='file';i.multiple=true;i.onchange=()=>{if(i.files.length)importFiles([...i.files])};i.click()}
