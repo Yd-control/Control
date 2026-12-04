@@ -116,7 +116,7 @@ function vSf(d){if(!d.staff.length)return impBox(d);const c=cnt(d.staff,subjOf);
  return `<div class="kp"><div class="k1"><b>${d.staff.length}</b><span>معلم</span></div><div class="k2"><b>${Object.keys(c).length}</b><span>مادة</span></div><div class="k3"><b>${(d.students.length/d.staff.length).toFixed(1)}</b><span>طالب لكل معلم</span></div></div><h3>📚 المعلمون حسب المادة</h3>`
  +T3('c2',['المادة','العدد'],sortKeys(c).map(k=>[E(k),c[k]]).concat([{tot:1,c:['المجموع',d.staff.length]}]),{num:1})
  +`<h3>🧑‍🏫 قائمة المعلمين</h3>`+T3('c6',['#','الاسم','المادة'],d.staff.slice().sort((a,b)=>subjOf(a).localeCompare(subjOf(b),'ar')).map((t,i)=>[i+1,E(t.n),E(subjOf(t))]),{from:99})
- +`<div class="nt">ملف الموظفين المرفوع يضم المعلمين فقط (بلا إدارة أو فنيين)، وقد حُذف التكرار بالرقم الوظيفي.</div><button class="btn g" data-adv="imp">🔄 تحديث الملفات</button>`}
+ +(d.staff.every(t=>!t.role||t.role==='معلم')?`<div class="nt">الملف المرفوع يضم المعلمين فقط (بلا إدارة أو فنيين)، وقد حُذف التكرار بالرقم الوظيفي.</div>`:'')+`<button class="btn g" data-adv="imp">🔄 تحديث الملفات</button>`}
 /* ----- الدليل ----- */
 const REL='<div class="nt"><b>القاعدة الحاكمة:</b> المرشد الأكاديمي والمهني طرف داعم وعلاجي في منظومة المدرسة، وليس طرفاً رقابياً أو تأديبياً؛ فهو لا يقوم بمهام الإشراف والمراقبة على الطلبة، ولا يحرر المخالفات السلوكية ولا يوقع العقوبات، حفاظاً على العلاقة المهنية التي تُمكّنه من الوصول إلى الطالب ودعمه.</div>';
 function vGd(d){const dd=(k,t,b)=>`<details class="dd" data-adv="dd" data-k="${k}" ${A.open===k?'open':''}><summary>${t}</summary><div>${b}</div></details>`;
