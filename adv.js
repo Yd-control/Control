@@ -8,7 +8,8 @@ const GR=['الصف التاسع','الصف العاشر','الصف الحادي
 const D0=()=>({students:[],staff:[],notes:{},vals:{},chk:{},cases:[],progs:[],at:''});
 async function load(){if(A.d||A.loading)return;A.loading=true;try{A.d=Object.assign(D0(),await idbGet(KEY)||{});A.d.cases=A.d.cases||[];A.d.progs=A.d.progs||[]}catch(e){A.d=D0()}A.loading=false;if(typeof secOpen!=='undefined'&&secOpen==='advisor')rr()}
 async function save(){try{await idbSet(KEY,A.d)}catch(e){alert('تعذر الحفظ على الجهاز')}}
-function rr(){const y=scrollY;render();scrollTo(0,y)}
+function rr(){const y=scrollY,o=document.querySelector('.adv .seg2'),sl=o?o.scrollLeft:null;render();const n=document.querySelector('.adv .seg2');
+ if(n){if(sl!=null)n.scrollLeft=sl;const on=n.querySelector('.on');if(on){const r=on.getBoundingClientRect(),q=n.getBoundingClientRect();if(r.left<q.left+6||r.right>q.right-6)n.scrollLeft+=(r.left+r.right)/2-(q.left+q.right)/2}}scrollTo(0,y)}
 /* ---------- CSS ---------- */
 const css=document.createElement('style');css.textContent=`
 .adv .seg2{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.adv .seg2::-webkit-scrollbar{display:none}
@@ -52,7 +53,7 @@ async function importFiles(files){let ns=0,nt=0,bad=[];A.d=A.d||D0();
   bad.push(f.name)}catch(e){bad.push(f.name+' ('+e.message+')')}}
  A.d.at=new Date().toLocaleDateString('en-GB');await save();rr();
  alert((ns?'✓ طلاب: '+A.d.students.length+' (دون تكرار)\n':'')+(nt?'✓ هيئة تدريس: '+A.d.staff.length+'\n':'')+(bad.length?'⚠️ لم أتعرف على: '+bad.join('، '):''))}
-function pick(){const i=document.createElement('input');i.type='file';i.multiple=true;i.accept='.xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';i.onchange=()=>{if(i.files.length)importFiles([...i.files])};i.click()}
+function pick(){const i=document.createElement('input');i.type='file';i.multiple=true;i.onchange=()=>{if(i.files.length)importFiles([...i.files])};i.click()}
 /* ---------- أدوات العرض ---------- */
 function T3(c,heads,rows,o){o=o||{};return `<div class="t3w"><table class="t3 ${c}"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.tot?'tot':''}${r.ck?' ck':''}" ${r.ck?`data-adv="${r.ck}"`:''}>${(r.c||r).map((v,i)=>`<td class="${o.num&&i>=(o.from||1)?'n':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 const cnt=(a,f)=>{const m={};a.forEach(x=>{const k=f(x)||'—';m[k]=(m[k]||0)+1});return m};
@@ -63,7 +64,8 @@ const TABS=[['ov','📊 لوحة الطلاب'],['st','👥 الطلاب'],['cs'
 A.html=function(){load();const d=A.d;let b;
  if(!d)b='<div class="card mu">جارٍ التحميل…</div>';
  else b=({ov:vOv,st:vSt,cs:vCs,pg:vPg,rp:vRp,sf:vSf,gd:vGd,ev:vEv,cp:vCp}[A.tab]||vOv)(d);
- return `<div class="adv"><div class="card" style="padding-bottom:4px"><div class="seg2">${TABS.map(t=>`<button class="${A.tab===t[0]?'on':''}" data-adv="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${b}</div></div>`};
+ const nb=d&&!d.students.length&&!['ov','st','sf','gd','ev'].includes(A.tab)?`<div class="nt">⚠️ <b>لم تُستورد ملفات الطلاب والهيئة بعد</b> — هذا التبويب يعتمد عليها.<button class="btn" data-adv="imp">📥 استيراد الملفات الآن</button></div>`:'';
+ return `<div class="adv"><div class="card" style="padding-bottom:4px"><div class="seg2">${TABS.map(t=>`<button class="${A.tab===t[0]?'on':''}" data-adv="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${nb}${b}</div></div>`};
 function impBox(d){return `<div class="imp"><div style="font-size:34px">📥</div><b>استيراد ملفات النظام</b><div class="mu">اختر ملف «بيانات الطلاب التفصيلية» وملف «تفاصيل الموظفين» (xls أو xlsx) — يمكن اختيار الملفين معاً. تُحفظ على هذا الجهاز فقط ولا تُرفع لأي موقع.</div><button class="btn" data-adv="imp">📂 اختيار الملفات</button>${d.at?`<div class="mu">آخر استيراد: ${E(d.at)} · ${d.students.length} طالب · ${d.staff.length} معلم</div>`:''}</div>`}
 /* ----- لوحة الطلاب ----- */
 function vOv(d){const S=d.students;if(!S.length)return impBox(d);
