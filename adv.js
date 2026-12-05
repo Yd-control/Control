@@ -142,7 +142,7 @@ function vLh(d){const dd=(k,t,b)=>`<details class="dd" data-adv="dd" data-k="${k
  +dd('l9','٩) فهرس النماذج (28 نموذجاً)',T3('c6',['رقم','النموذج'],FRM.map(f=>[f[0],E(f[1])])))}
 /* ----- متابعة حسم الدرجات ----- */
 const vio=id=>(A.d.vio=A.d.vio||{},A.d.vio[id]=A.d.vio[id]||[]);
-const vPts=a=>{const s={1:0,2:0,3:0,4:0};a.forEach(x=>s[x.l]+=x.p);return s};
+const vPts=a=>{const s={1:0,2:0,3:0,4:0};a.forEach(x=>s[x.l]+=x.l===4?1:x.p);return s};
 function vVl(d){if(!d.students.length)return impBox(d);
  const q=(A.vq||'').trim().toLowerCase(),V=d.vio||{};
  const rows=Object.keys(V).filter(id=>V[id].length).map(id=>{const s=d.students.find(x=>x.id===id);if(!s)return null;const p=vPts(V[id]),tot=p[1]+p[2]+p[3];return {s,p,tot,n:V[id].length}}).filter(Boolean).sort((a,b)=>b.tot-a.tot);
@@ -258,7 +258,7 @@ function progForm(id){const d=A.d,p=d.progs.find(x=>x.id===id)||{t:'',k:PK[0],tg
  const dl=m.querySelector('#pg_del');if(dl)dl.onclick=async()=>{if(confirm('حذف البرنامج؟')){d.progs=d.progs.filter(x=>x.id!==id);await save();m.remove();rr()}}}
 /* ----- التقارير والنسخ ----- */
 const pd=s=>{const p=String(s).split('/');return p.length===3?p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0'):''};
-A.rf=LS('ms_advrf','2026-08-24');A.rt=iso();
+A.rf=LS('ms_advrf',(()=>{const n=new Date(),y=n.getMonth()>=7?n.getFullYear():n.getFullYear()-1;return y+'-08-24'})());A.rt=iso();
 function stats(d){const f=A.rf,t=A.rt,inr=x=>x&&x>=f&&x<=t,ss=[];Object.keys(d.notes).forEach(id=>d.notes[id].forEach(n=>{if(inr(pd(n.d)))ss.push({id,k:n.k,d:pd(n.d)})}));
  const cs=d.cases.filter(c=>inr(c.rcv)),cl=d.cases.filter(c=>c.closed&&inr(c.closed)),pr=d.progs.filter(p=>inr(p.date)),days=cl.map(c=>(new Date(c.closed)-new Date(c.rcv))/864e5);
  return {ss,cs,cl,pr,stu:new Set(ss.map(x=>x.id)).size,att:pr.reduce((s,p)=>s+(+p.n||0),0),avg:days.length?(days.reduce((a,b)=>a+b,0)/days.length).toFixed(1):'—'}}
