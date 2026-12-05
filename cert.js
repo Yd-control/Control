@@ -7,7 +7,8 @@ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const rid=()=>Math.random().toString(36).slice(2,9);
-const adm=()=>typeof isAdm==='function'?isAdm():LSg('ms_role','')==='admin';
+const realAdm=()=>typeof isAdm==='function'?isAdm():LSg('ms_role','')==='admin';
+let MODE='st';const adm=()=>MODE==='adm';const LK=()=>MODE==='adm'?'ms_cert_log_adm':'ms_cert_log';
 const pad=(n,l)=>String(n).padStart(l||2,'0');
 const dmy=iso=>{const p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -289,7 +290,7 @@ function recHtml(){const k=S.kind,L=S.list[k];
  return chips+pick+manual}
 function html(){const k=S.kind,D=dsOf(S.ds[k]||DEF_D[k]),A=adm();const rsL=RS[k],sel=S.rs[k]||[];
  const opts=g=>DS.filter(d=>g==='st'?(d.g==='st'||d.g==='all'):d.g==='lux').map(d=>{const rec=k==='st'&&S.stage!=='0'&&d.stg.includes(+S.stage);return `<option value="${d.id}" ${d.id===D.id?'selected':''}>${rec?'⭐ ':''}${isEN()?d.en:d.ar}</option>`}).join('');
- return `<div class="cxh"><button class="btn g" data-cx>${T('→ رجوع','← Back')}</button><b>🏅 ${T('شهادات التقدير','Certificates')}</b><button class="btn g" data-cx>✕</button></div><main>
+ return `<div class="cxh"><button class="btn g" data-cx>${T('→ رجوع','← Back')}</button><b>🏅 ${A?T('شهادات المدير','Principal certificates'):T('شهادات تقدير الطلاب','Student certificates')}</b><button class="btn g" data-cx>✕</button></div><main>
  ${A?`<div class="kd">${KINDS.map(x=>`<button data-ck="${x[0]}" class="${k===x[0]?'on':''}"><span>${x[1]}</span>${isEN()?x[3]:x[2]}</button>`).join('')}</div>`:''}
  <div class="card"><div class="stp"><i>1</i><b>${k==='st'?T('اختر الطالب أو الطلاب','Choose the student(s)'):k==='tc'?T('اختر المعلم أو المعلمين','Choose the teacher(s)'):k==='sf'?T('العاملون والموظفون الداعمون','Staff & support workers'):T('الجهة أو المؤسسة','Entity or institution')}</b></div>${recHtml()}</div>
  <div class="card"><div class="stp"><i>2</i><b>${T('سبب التكريم','Reason for recognition')}</b></div>
@@ -320,7 +321,7 @@ function html(){const k=S.kind,D=dsOf(S.ds[k]||DEF_D[k]),A=adm();const rsL=RS[k]
   <div class="ex"><button class="e1" data-cout="pdf"><span>📄</span>PDF</button><button class="e2" data-cout="doc"><span>📝</span>Word</button><button class="e3" data-cout="img"><span>🖼️</span>${T('صورة','Image')}</button></div>
   <div class="mu" style="margin-top:8px">${T('عدة أسماء = ملف واحد بعدة صفحات (شهادة لكل اسم). الصورة تُحفظ لكل اسم على حدة وهي مناسبة للواتساب. ملف Word يطابق الشهادة تماماً كصفحة جاهزة للطباعة.','Several names = one file with a page per name. Images are saved one per name (good for WhatsApp). The Word file matches the certificate exactly as a print-ready page.')}</div></div>
  ${logHtml()}</main>`}
-function logHtml(){const L=LSg('ms_cert_log',[]);if(!L.length)return '';
+function logHtml(){const L=LSg(LK(),[]);if(!L.length)return '';
  return `<div class="card lg"><details><summary style="list-style:none;cursor:pointer"><b>🗂️ ${T('الشهادات الصادرة','Issued certificates')} <span class="tag">${L.length}</span></b></summary>${L.slice(0,60).map((x,i)=>`<div class="it"><div><b>${E(x.names.slice(0,3).join('، '))}${x.names.length>3?' +'+(x.names.length-3):''}</b><div class="mu">${E(x.title)} · ${dmy(x.date)} · ${E(x.ser||'')}</div></div><button class="btn g" data-creuse="${i}" style="width:auto;padding:5px 10px">↺ ${T('إعادة','Reuse')}</button></div>`).join('')}<button class="btn g" data-clogx style="margin-top:6px">🗑 ${T('مسح السجل','Clear log')}</button></details></div>`}
 function cur(){const k=S.kind;return {kind:k,ds:S.ds[k]||DEF_D[k],lang:S.lang,period:S.period,date:S.date}}
 function previewRecs(){const L=S.list[S.kind];if(L.length)return L;const k=S.kind;return [{n:k==='st'?T('اسم الطالب','Student name'):k==='tc'?T('اسم المعلم','Teacher name'):k==='sf'?T('اسم الموظف','Staff name'):T('اسم الجهة','Entity name'),g:'m',cls:k==='st'?'9/3':'',ra:k==='sf'?ROLES[2][0]:'',re:k==='sf'?ROLES[2][2]:'',demo:1}]}
@@ -342,7 +343,7 @@ async function out(kind){if(busy)return;const k=S.kind,L=S.list[k];if(!L.length)
   for(const r of L){n0++;const ser=y+'/'+pad(n0,4);sers.push(ser);const cv=document.createElement('canvas');await paint(cv,K,r,d,ser);const b=await toJpg(cv);pages.push({u:new Uint8Array(await b.arrayBuffer()),w:cv.width,h:cv.height,b,n:r.n});cv.width=cv.height=1}
   CFG.ser[y]=n0;saveCfg();
   const base=L.length===1?fsafe(tt+' - '+(d.lang==='en'&&L[0].e?L[0].e:L[0].n)):fsafe((d.lang==='en'?tt.replace(/^Certificate/,'Certificates'):tt.replace(/^شهادة/,'شهادات'))+' - '+(k==='st'&&S.cls?S.cls+' - ':'')+L.length+(d.lang==='en'?' certificates':' شهادة'));
-  const log=LSg('ms_cert_log',[]);log.unshift({at:Date.now(),date:d.date,kind:k,title:tt,names:L.map(r=>r.n),ser:sers[0]+(sers.length>1?' – '+sers[sers.length-1]:''),st:{kind:k,ds:d.ds,rs:(S.rs[k]||[]).slice(),other:S.other[k]||'',period:S.period,lang:S.lang,title:S.title[k]||0,list:L}});LSs('ms_cert_log',log.slice(0,200));
+  const log=LSg(LK(),[]);log.unshift({at:Date.now(),date:d.date,kind:k,title:tt,names:L.map(r=>r.n),ser:sers[0]+(sers.length>1?' – '+sers[sers.length-1]:''),st:{kind:k,ds:d.ds,rs:(S.rs[k]||[]).slice(),other:S.other[k]||'',period:S.period,lang:S.lang,title:S.title[k]||0,list:L}});LSs(LK(),log.slice(0,200));
   if(kind==='pdf')await deliver(new File([await pdfOf(pages)],base+'.pdf',{type:'application/pdf'}));
   else if(kind==='doc')await deliver(new File([docxOf(pages,tt)],base+'.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
   else{const fs=pages.map(p=>new File([p.b],fsafe(tt+' - '+p.n)+'.jpg',{type:'image/jpeg'}));
@@ -350,7 +351,7 @@ async function out(kind){if(busy)return;const k=S.kind,L=S.list[k];if(!L.length)
  }catch(e){alert(T('تعذر إنشاء الملف: ','Could not create the file: ')+(e&&e.message||e))}
  busy=false;draw()}
 function open(kind){if(PNL)PNL.remove();PNL=document.createElement('div');PNL.className='cxp';PNL.dir=isEN()?'ltr':'rtl';document.body.appendChild(PNL);document.documentElement.style.overflow='hidden';
- if(kind&&KINDS.some(x=>x[0]===kind))S.kind=kind;if(!adm())S.kind='st';
+ MODE=kind==='adm'&&realAdm()?'adm':'st';if(MODE==='st')S.kind='st';
  PNL.innerHTML=`<div class="cxh"><b>🏅 ${T('شهادات التقدير','Certificates')}</b></div><main><div class="card mu">${T('جارٍ التحميل…','Loading…')}</div></main>`;
  loadData().then(()=>draw(false));
  PNL.addEventListener('click',e=>{const b=e.target.closest('button,input[type=checkbox]');if(!b)return;const d=b.dataset;
@@ -370,8 +371,8 @@ function open(kind){if(PNL)PNL.remove();PNL=document.createElement('div');PNL.cl
   else if(d.caddtc!=null){S.addTc=b.checked;saveSt();draw()}
   else if(d.cpg){const n=previewRecs().length;S.pg=(S.pg+ +d.cpg+n)%n;preview()}
   else if(d.cout)out(d.cout);
-  else if(d.creuse!=null){const x=LSg('ms_cert_log',[])[+d.creuse];if(x&&x.st){const s=x.st;S.kind=adm()?s.kind:'st';S.ds[S.kind]=s.ds;S.rs[S.kind]=s.rs;S.other[S.kind]=s.other;S.period=s.period;S.lang=s.lang;S.title[S.kind]=s.title;S.list[S.kind]=JSON.parse(JSON.stringify(s.list||[]));S.pg=0;saveSt();draw(false);PNL.scrollTop=0}}
-  else if(d.clogx!=null){if(confirm(T('مسح سجل الشهادات الصادرة؟','Clear the issued certificates log?'))){LSs('ms_cert_log',[]);draw()}}
+  else if(d.creuse!=null){const x=LSg(LK(),[])[+d.creuse];if(x&&x.st){const s=x.st;S.kind=adm()?s.kind:'st';S.ds[S.kind]=s.ds;S.rs[S.kind]=s.rs;S.other[S.kind]=s.other;S.period=s.period;S.lang=s.lang;S.title[S.kind]=s.title;S.list[S.kind]=JSON.parse(JSON.stringify(s.list||[]));S.pg=0;saveSt();draw(false);PNL.scrollTop=0}}
+  else if(d.clogx!=null){if(confirm(T('مسح سجل الشهادات الصادرة؟','Clear the issued certificates log?'))){LSs(LK(),[]);draw()}}
  });
  PNL.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.cset){const v=t.value;if(d.cset==='ds')S.ds[S.kind]=v;else if(d.cset==='title')S.title[S.kind]=v;else if(d.cset==='cls'){S.cls=v;S.sec=''}else S[d.cset]=v;saveSt();draw()}
