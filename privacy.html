@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدرستي — الخصوصية والأمان</title>
+<style>
+:root{--bg:#f6f8fb;--c:#0f2236;--mu:#475569;--card:#fff;--ac:#0ea5e9;--bd:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--c:#e2e8f0;--mu:#cbd5e1;--card:#111c33;--bd:#24324f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--c);font:16px/1.8 -apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;padding:16px 14px 40px}
+main{max-width:760px;margin:auto}h1{font-size:24px;margin:6px 0 2px}h2{font-size:19px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin:12px 0}
+.mu{color:var(--mu);font-size:14px}ul{margin:4px 0;padding-inline-start:22px}li{margin:3px 0}
+.top{display:flex;gap:8px;flex-wrap:wrap}.top a,.top button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:10px;font:700 15px inherit;font-family:inherit;background:var(--card);color:var(--c);border:1px solid var(--bd)}
+.ok{color:#059669;font-weight:700}.no{color:#dc2626;font-weight:700}
+[data-en]{display:none}body.en [data-en]{display:block}body.en [data-ar]{display:none}body.en{direction:ltr}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="home.html">→ رجوع إلى مدرستي</a><button onclick="document.body.classList.toggle('en');document.documentElement.dir=document.body.classList.contains('en')?'ltr':'rtl'">English / العربية</button></div>
+
+<div data-ar>
+<h1>🔒 الخصوصية والأمان في «مدرستي»</h1>
+<div class="mu">تطبيق داخلي خاص بمدرسة الخليل بن أحمد – الحلقة 3 – بنين، ولا يُستخدم خارجها.</div>
+
+<div class="card"><h2>1. ما البيانات التي يتعامل معها التطبيق؟</h2><ul>
+<li>التعميمات ومحتوى أقسام المدرسة.</li><li>الجداول: الحصص، الإشراف، الإذاعة، تبادل الزيارات، الاحتياط.</li>
+<li>قوائم الطلاب: الاسم والصف والشعبة والمسار وعلامة أصحاب الهمم فقط.</li>
+<li>البلاغات والمراسلات بين المعلمين والمرشد والخدمات وأخصائي أصحاب الهمم.</li>
+<li>طلبات المختبر وزياراته.</li><li>بيانات المعلم الخاصة: التحضير والاختبارات والأجندة وجدوله.</li></ul>
+<div class="mu">لا يجمع التطبيق أرقام هوية ولا أرقام هواتف ولا عناوين ولا صوراً شخصية للطلاب، ولا يتتبّع المستخدمين، ولا يعرض إعلانات.</div></div>
+
+<div class="card"><h2>2. أين تُحفظ؟</h2><ul>
+<li><b>على جهاز كل مستخدم</b> أولاً.</li>
+<li><b>على خادم المدرسة</b> (Google Firebase) عند تفعيله من المدير، لمزامنة البيانات المشتركة بين الأجهزة.</li>
+<li><b>النسخة الاحتياطية الشخصية</b> على الخادم نفسه، مشفّرة برمز لا يعرفه إلا صاحبها.</li></ul></div>
+
+<div class="card"><h2>3. كيف تُحمى؟</h2><ul>
+<li><span class="ok">تشفير كامل على الجهاز</span> (AES-256-GCM) قبل أي رفع: الخادم لا يخزّن إلا رموزاً غير مقروءة، ولا تستطيع Google ولا مطوّر التطبيق قراءتها.</li>
+<li><span class="ok">مفتاح التشفير لا يُرفع أبداً</span>: ينتقل بين أجهزة المدرسة داخل رابط الانضمام فقط.</li>
+<li><span class="ok">توقيع رقمي</span> (ECDSA P-256) لبيانات الإدارة: لا يمكن لأحد غير فريق الإدارة نشر تعميم أو جدول أو قائمة مزوّرة.</li>
+<li><span class="ok">قواعد حماية دائمة</span> على الخادم: لا يُقبل إلا محتوى مشفّر داخل المسار السري للمدرسة، ولا يمكن تصفّح الخادم أو البحث فيه.</li>
+<li><span class="ok">صلاحيات حسب المسار</span>: المدير، المرشد، الخدمات، المعلم، ولكل مسار رقم سري.</li>
+<li><span class="ok">روابط الانضمام</span> صالحة 14 يوماً فقط.</li></ul></div>
+
+<div class="card"><h2>4. تحكّم الإدارة الكامل</h2><ul>
+<li><b>إيقاف رفع قوائم الطلاب</b> بضغطة، مع حذفها من الخادم ومن أجهزة المعلمين.</li>
+<li><b>حذف كل البيانات من الخادم وإيقافه</b> بضغطة محمية برقم المدير، مع إمكانية الاستعادة من جهاز المدير.</li>
+<li><b>تجديد مفتاح المدرسة</b> عند مغادرة أحد أو تسرّب رابط: تتوقف كل الأجهزة القديمة فوراً حتى تستلم الرابط الجديد.</li></ul></div>
+
+<div class="card"><h2>5. حدود يجب معرفتها</h2><ul>
+<li>من يملك رابط الانضمام يستطيع الدخول، فلا يُرسل إلا في مجموعة المعلمين الرسمية.</li>
+<li>قد تحتفظ Google بنسخ محذوفة في أرشيفها لفترة محدودة، لكنها مشفّرة ولا يمكن قراءتها دون مفتاح المدرسة.</li>
+<li>«مستشارك الذكي» إرشادات تربوية عامة لا تغني عن المرشد أو الأخصائي المختص.</li>
+<li>رفع بيانات الطلاب إلى الخادم يتم بقرار إدارة المدرسة وموافقة الجهات المختصة.</li></ul></div>
+
+<div class="card"><h2>6. التواصل</h2><div>لأي استفسار أو طلب حذف بيانات: إدارة المدرسة.</div><div class="mu">آخر تحديث: ديسمبر 2026</div></div>
+</div>
+
+<div data-en>
+<h1>🔒 Privacy &amp; Security in “My School”</h1>
+<div class="mu">An internal app for Al Khalil Bin Ahmed School – Cycle 3 – Boys only.</div>
+<div class="card"><h2>1. What data does the app handle?</h2><ul>
+<li>Circulars and school section content.</li><li>Schedules: timetable, supervision, broadcast, visits, cover.</li>
+<li>Student lists: name, grade, section, track and SEN flag only.</li>
+<li>Reports and messages between teachers, counselor, services and the SEN specialist.</li>
+<li>Lab requests and visits.</li><li>Teachers' own data: plans, exams, agenda, timetable.</li></ul>
+<div class="mu">No ID numbers, phone numbers, addresses or student photos are collected. No tracking, no ads.</div></div>
+<div class="card"><h2>2. Where is it stored?</h2><ul><li>On each user's device first.</li><li>On the school server (Google Firebase) when the principal activates it, to sync shared data.</li><li>Personal backups on the same server, encrypted with a code known only to their owner.</li></ul></div>
+<div class="card"><h2>3. How is it protected?</h2><ul>
+<li><span class="ok">End-to-end encryption</span> (AES-256-GCM) on the device before upload: the server stores unreadable ciphertext only.</li>
+<li><span class="ok">The key is never uploaded</span>; it travels only inside the join link.</li>
+<li><span class="ok">Digital signatures</span> (ECDSA P-256) on administration data, so nobody else can publish forged circulars, schedules or lists.</li>
+<li><span class="ok">Permanent server rules</span>: only encrypted content inside the school's secret path is accepted; the server cannot be browsed.</li>
+<li><span class="ok">Role-based tracks</span> with a PIN for each.</li><li><span class="ok">Join links</span> expire after 14 days.</li></ul></div>
+<div class="card"><h2>4. Full administrative control</h2><ul><li>Stop uploading student lists in one tap, deleting them from the server and teachers' devices.</li><li>Delete everything from the server and pause it (PIN-protected, restorable from the principal's device).</li><li>Renew the school key when someone leaves or a link leaks: all old devices stop until they receive the new link.</li></ul></div>
+<div class="card"><h2>5. Limits to know</h2><ul><li>Anyone holding the join link can enter, so share it only in the official teachers' group.</li><li>Google may keep deleted copies in its archives for a limited time, but they are encrypted and unreadable without the school key.</li><li>The Smart Advisor gives general guidance and does not replace the counselor or a qualified specialist.</li><li>Uploading student data is a decision of the school administration with the approval of the competent authorities.</li></ul></div>
+<div class="card"><h2>6. Contact</h2><div>For questions or data deletion requests: the school administration.</div><div class="mu">Last updated: December 2026</div></div>
+</div>
+</main>
+</body>
+</html>

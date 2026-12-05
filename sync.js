@@ -72,8 +72,31 @@ async function delNames(names){const c=cfg();for(let i=0;i<names.length;i+=400)a
 async function wipe(what){const c=cfg();if(!c||!c.sk)throw new Error('الحذف متاح لجهاز المدير فقط');let n=0;
  if(what==='stu'){n=await delNames((await listNames('ch')).filter(x=>/\/ch\/stu(__\d+)?$/.test(x)));await putCh('ctl',{stuDel:Date.now(),stu:0});return n}
  if(what==='msg'){n=await delNames(await listNames('msg'));return n}
- if(what==='all'){for(const col of ['ch','labreq','msg','meta'])n+=await delNames(await listNames(col));await putCh('ctl',{off:Date.now(),stuDel:Date.now(),stu:0});return n}
+ if(what==='all'||what==='move'){for(const col of ['ch','labreq','msg','meta','bk'])n+=await delNames(await listNames(col));await putCh('ctl',{off:Date.now(),stuDel:Date.now(),stu:0,moved:what==='move'?1:0});return n}
  return 0}
+/* تجديد مفتاح المدرسة: مسار ومفتاح وتوقيع جديد في المشروع نفسه، والقديم يُمسح ويُوقف */
+async function rotate(){const old=cfg();if(!old||!old.sk)throw new Error('التجديد متاح لجهاز المدير فقط');
+ const kp=await crypto.subtle.generateKey(EC,true,['sign','verify']);
+ const c={v:2,p:old.p,k:old.k,sid:rnd(20),key:b64(crypto.getRandomValues(new Uint8Array(32))),pk:await crypto.subtle.exportKey('jwk',kp.publicKey),sk:await crypto.subtle.exportKey('jwk',kp.privateKey),at:Date.now()};
+ const probe=rnd(8);await req(c,'PATCH',DOCS(c)+'/'+PATH(c,'meta','init'),{fields:{e:S(await enc(c,probe)),u:I(Date.now())}});
+ await wipe('move');p('ms_cloud',c);p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return c}
+/* نسخة احتياطية شخصية: مشفّرة برمز استعادة شخصي لا يعرفه غير صاحبه */
+async function pkey(code){const raw=te.encode(String(code).replace(/[^a-z0-9]/gi,'').toLowerCase());
+ const base=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey','deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode('madrasati-bk-id'),iterations:60000,hash:'SHA-256'},base,128));
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('madrasati-bk-key'),iterations:60000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ return {id:[...bits].map(x=>x.toString(16).padStart(2,'0')).join(''),key}}
+async function encK(key,str){const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(str))))}
+async function decK(key,s){const i=s.indexOf('.');return td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(s.slice(0,i))},key,ub64(s.slice(i+1))))}
+async function bkPut(code,obj){const c=cfg();if(!c)throw new Error('غير مربوط بالخادم');const k=await pkey(code),e=await encK(k.key,JSON.stringify(obj)),parts=[];
+ for(let i=0;i<e.length;i+=CH)parts.push(e.slice(i,i+CH));if(parts.length>12)throw new Error('النسخة أكبر من الحد المسموح');const u=Date.now();
+ const writes=parts.map((x,i)=>({update:{name:ROOT(c)+'/'+PATH(c,'bk',k.id+(i?'_'+i:'')),fields:i?{e:S(x)}:{e:S(x),u:I(u),n:I(parts.length)}}}));
+ for(let i=0;i<writes.length;i+=4)await req(c,'POST',DOCS(c)+':commit',{writes:writes.slice(i,i+4)});return u}
+async function bkGet(code){const c=cfg();if(!c)throw new Error('اربط جهازك بالخادم أولاً برابط المدير');const k=await pkey(code);
+ const d=await req(c,'GET',DOCS(c)+'/'+PATH(c,'bk',k.id),null,true);if(!d||!d.fields)return null;const n=fv(d.fields,'n')||1,u=fv(d.fields,'u')||0;let e=fv(d.fields,'e')||'';
+ for(let i=1;i<n;i++){const x=await req(c,'GET',DOCS(c)+'/'+PATH(c,'bk',k.id+'_'+i),null,true);e+=x&&x.fields?fv(x.fields,'e')||'':''}
+ try{return {u,o:JSON.parse(await decK(k.key,e))}}catch(x){throw new Error('الرمز غير صحيح')}}
+function newCode(){const r=rnd(12);return r.slice(0,4)+'-'+r.slice(4,8)+'-'+r.slice(8)}
 /* التفعيل لأول مرة (المدير) */
 async function setup(project,apiKey){project=String(project||'').trim().toLowerCase().replace(/^.*project\//,'').replace(/[\/\s].*$/,'');
  if(!/^[a-z0-9-]{4,40}$/.test(project))throw new Error('معرّف المشروع غير صحيح. انسخه من Firebase ← ⚙️ Project settings ← Project ID');
@@ -85,14 +108,15 @@ async function setup(project,apiKey){project=String(project||'').trim().toLowerC
  p('ms_cloud',c);p('ms_cloud_u',{});return c}
 async function test(){const c=cfg();if(!c)return false;const d=await req(c,'GET',DOCS(c)+'/'+PATH(c,'meta','init'),null,true);if(!d)throw new Error('لم يُعثر على بيانات المدرسة على الخادم');await dec(c,fv(d.fields,'e'));return true}
 function links(){const c=cfg();if(!c)return null;const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'home.html';
- const t={v:2,p:c.p,sid:c.sid,key:c.key,pk:c.pk};if(c.k)t.k=c.k;
+ const t={v:2,p:c.p,sid:c.sid,key:c.key,pk:c.pk,exp:Date.now()+14*864e5};if(c.k)t.k=c.k;
  return {t:base+'#ms='+b64u(JSON.stringify(t)),w:c.sk?base+'#ms='+b64u(JSON.stringify(Object.assign({},t,{sk:c.sk}))):''}}
 function join(code){try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[0,String(code||'').trim()];const o=JSON.parse(ub64u(m[1]));
- if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;o.at=Date.now();p('ms_cloud',o);p('ms_cloud_u',{});KC={};return o.sk?'w':'t'}catch(e){return false}}
-window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,writer:async()=>{},
+ if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;if(o.exp&&Date.now()>o.exp)return 'exp';delete o.exp;o.at=Date.now();p('ms_cloud',o);p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return o.sk?'w':'t'}catch(e){return false}}
+window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,rotate,bkPut,bkGet,newCode,writer:async()=>{},
  leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');localStorage.removeItem('ms_cloud_off');KC={}}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);if(h){const r=join('ms='+h[1]);history.replaceState(null,'',location.pathname+location.search);
- if(r)setTimeout(()=>{alert(r==='w'?'✅ تم ربط هذا الجهاز بخادم مدرستي مع صلاحية النشر (فريق الإدارة).':'✅ تم ربط هذا الجهاز بخادم مدرستي.\nمن الآن تصلك التعميمات والجداول والقوائم تلقائياً عند فتح التطبيق.');if(window.MSCLOUD_onJoin)MSCLOUD_onJoin()},900);
+ if(r==='exp')setTimeout(()=>alert('⏳ انتهت صلاحية هذا الرابط (14 يوماً).\nاطلب من المدير رابطاً جديداً.'),900);
+ else if(r)setTimeout(()=>{alert(r==='w'?'✅ تم ربط هذا الجهاز بخادم مدرستي مع صلاحية النشر (فريق الإدارة).':'✅ تم ربط هذا الجهاز بخادم مدرستي.\nمن الآن تصلك التعميمات والجداول والقوائم تلقائياً عند فتح التطبيق.');if(window.MSCLOUD_onJoin)MSCLOUD_onJoin()},900);
  else setTimeout(()=>alert('رابط الربط غير صالح أو ناقص. اطلب من المدير إرساله مرة أخرى.'),900)}}catch(e){}
 })();
