@@ -19,13 +19,14 @@ async function token(){
   if(AU&&AU.refreshToken){const r=await fetch(B().tok+'/v1/token?key='+API_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.refreshToken)});
    if(r.ok){const j=await r.json();AU={idToken:j.id_token,refreshToken:j.refresh_token,uid:j.user_id,exp:Date.now()+(+j.expires_in||3600)*1000};p('ms_cloud_auth',AU);return AU.idToken}}
   const r=await fetch(B().id+'/v1/accounts:signUp?key='+API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
-  if(!r.ok){const t=await r.text();throw new Error(/ADMIN_ONLY_OPERATION|OPERATION_NOT_ALLOWED/.test(t)?'الدخول المجهول غير مفعّل في Firebase':'تعذر الاتصال بالخادم ('+r.status+')')}
+  if(!r.ok){const t=await r.text();let c='';try{c=JSON.parse(t).error.message}catch(e){c=t.slice(0,80)}
+   throw new Error(/CONFIGURATION_NOT_FOUND/.test(c)?'خدمة Authentication لم تُفعَّل بعد في Firebase.\nافتح Authentication واضغط Get started، ثم فعّل Anonymous (الخطوات 5 إلى 8).':/ADMIN_ONLY_OPERATION|OPERATION_NOT_ALLOWED/.test(c)?'الدخول المجهول (Anonymous) غير مفعّل في Firebase.\nأكمل الخطوات 5 إلى 8 ثم حاول مجدداً.':/API_KEY|API key/i.test(c)?'مفتاح المشروع مرفوض من Firebase ('+c+').':'تعذر الاتصال بالخادم ('+r.status+(c?' – '+c:'')+')')}
   const j=await r.json();AU={idToken:j.idToken,refreshToken:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn||3600)*1000};p('ms_cloud_auth',AU);
   const c=cfg();if(c&&c.wr&&c.wr!==AU.uid){c.wr='';p('ms_cloud',c)}
   return AU.idToken}finally{tokP=null}})();
  return tokP}
 async function req(method,url,body){const t=await token();const r=await fetch(url,{method,headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});
- if(r.status===404)return null;if(!r.ok){const tx=await r.text().catch(()=>'');const e=new Error(r.status===403?'لا تملك صلاحية الكتابة على الخادم':'خطأ من الخادم ('+r.status+')');e.status=r.status;e.body=tx;throw e}
+ if(r.status===404)return null;if(!r.ok){const tx=await r.text().catch(()=>'');let c='';try{c=JSON.parse(tx).error.message||''}catch(x){}const e=new Error(r.status===403?'لا تملك صلاحية الكتابة على الخادم.\nتأكد من لصق قواعد الحماية والضغط على Publish (الخطوات 9 إلى 14).':/database .* does not exist|NOT_FOUND/i.test(c)?'قاعدة بيانات Firestore غير موجودة في المشروع.':'خطأ من الخادم ('+r.status+(c?' – '+c.slice(0,120):'')+')');e.status=r.status;e.body=tx;throw e}
  return r.json()}
 const S=s=>({stringValue:String(s)}),I=n=>({integerValue:String(Math.round(n))});
 const path=(...a)=>'msync/'+cfg().sid+'/'+a.join('/');
