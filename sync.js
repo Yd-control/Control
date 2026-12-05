@@ -50,9 +50,12 @@ const LABF=['id','expId','teacher','date','grade','track','subject','title','tit
 async function putLab(x){const f={};LABF.forEach(k=>{if(x[k]!=null&&x[k]!=='')f[k]=k==='u'?I(x[k]):k==='del'?{booleanValue:true}:S(x[k])});if(!f.u)f.u=I(Date.now());
  await req('PATCH',DOCS()+'/'+path('labreq',encodeURIComponent(x.id)),{fields:f})}
 async function listLab(){const out=[];let tk='';do{const d=await req('GET',DOCS()+'/'+path('labreq')+'?pageSize=300'+(tk?'&pageToken='+encodeURIComponent(tk):''));if(!d)break;(d.documents||[]).forEach(doc=>{const o={},f=doc.fields||{};Object.keys(f).forEach(k=>{const v=f[k];o[k]=v.integerValue!=null?+v.integerValue:v.booleanValue!=null?v.booleanValue:v.stringValue});if(o.id)out.push(o)});tk=d.nextPageToken||''}while(tk);return out}
+/* بلاغات الخدمات غير الشخصية */
+async function putMsg(m){const y={...m};delete y.files;delete y.seen;await req('PATCH',DOCS()+'/'+path('msg',encodeURIComponent(m.id)),{fields:{j:S(JSON.stringify(y)),to:S(m.to&&m.to.role||''),u:I(Date.now())}})}
+async function listMsg(){const out=[];let tk='';do{const d=await req('GET',DOCS()+'/'+path('msg')+'?pageSize=300'+(tk?'&pageToken='+encodeURIComponent(tk):''));if(!d)break;(d.documents||[]).forEach(doc=>{try{const o=JSON.parse(doc.fields.j.stringValue);o.files=[];out.push(o)}catch(e){}});tk=d.nextPageToken||''}while(tk);return out}
 function join(code){const m=String(code||'').trim().match(/^([a-z2-9]{20})(?:\.([a-z2-9]{24}))?$/);if(!m)return false;const old=cfg()||{};p('ms_cloud',{sid:m[1],wk:m[2]||(old.sid===m[1]?old.wk:'')||'',at:Date.now()});return true}
 function links(){const c=cfg();if(!c)return null;const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'home.html';return {t:base+'#j='+c.sid,w:c.wk?base+'#j='+c.sid+'.'+c.wk:''}}
-window.MSCLOUD={cfg,on:()=>!!(cfg()&&cfg().sid),canWrite:()=>!!(cfg()&&cfg().wk),token,getCh,putCh,writer,setup,putLab,listLab,join,links,leave(){localStorage.removeItem('ms_cloud')}};
+window.MSCLOUD={cfg,putMsg,listMsg,on:()=>!!(cfg()&&cfg().sid),canWrite:()=>!!(cfg()&&cfg().wk),token,getCh,putCh,writer,setup,putLab,listLab,join,links,leave(){localStorage.removeItem('ms_cloud')}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]j=([a-z2-9.]+)/);if(h){const ok=join(h[1]);history.replaceState(null,'',location.pathname+location.search);if(ok)setTimeout(()=>{alert(cfg().wk?'✅ تم ربط هذا الجهاز بالخادم (صلاحية النشر للإدارة والمرشد والخدمات وأخصائي المختبر).':'✅ تم ربط هذا الجهاز بالخادم. من الآن يكفي الضغط على «🔄 تحديث البيانات».');if(window.MSCLOUD_onJoin)MSCLOUD_onJoin()},900)}}catch(e){}
 })();
