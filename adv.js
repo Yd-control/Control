@@ -366,4 +366,5 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-adv]
  else if(k==='rf'){const g=i=>(document.getElementById(i)||{}).value||'';shareTxt('نموذج إحالة طالب إلى المرشد الأكاديمي والمهني\nالطالب: '+g('rfn')+'\nجهة الإحالة: '+g('rfs')+'\nسبب الإحالة: '+g('rfr')+'\nالإجراءات السابقة: '+g('rfp')+'\nدرجة الاستعجال: '+g('rfu')+'\nالتاريخ: '+new Date().toLocaleDateString('en-GB'))}
  else if(k==='cpx'){shareTxt('ملخص بيانات المدرسة للرقابة 2026–2027\n'+CPG.map(g=>g[0]+'\n'+g[1].map(it=>{const kk='v'+CPG.indexOf(g)+'_'+it[0]+'_'+it[1].length,a=it[2]==='auto'?autoVal(+it[0]||0,d):'',v=d.vals[kk]!=null?d.vals[kk]:a;return v===''?null:'• '+it[1]+': '+v}).filter(Boolean).join('\n')).join('\n\n'))}
 });
+window.ADVK={T3,E,iso,fmt,dl,cnt};
 })();
