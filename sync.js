@@ -19,7 +19,7 @@ const ub64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
-const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis']);
+const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis','ctl']);
 let KC={};
 async function aesKey(c){if(KC.ak!==c.key){KC.a=await crypto.subtle.importKey('raw',ub64(c.key),'AES-GCM',false,['encrypt','decrypt']);KC.ak=c.key}return KC.a}
 async function enc(c,str){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(c),te.encode(str)));return b64(iv)+'.'+b64(ct)}
@@ -65,6 +65,15 @@ async function listDocs(col){const c=cfg();if(!c)return [];const out=[];let tk='
 const putLab=x=>{const y={...x};delete y.mine;delete y.sy;return putDoc('labreq',x.id,y)},listLab=()=>listDocs('labreq');
 function msgSize(m){return (m.files||[]).reduce((a,f)=>a+((f.b||f.d||'').length||0),0)}
 const putMsg=m=>{const y={...m};delete y.seen;return putDoc('msg',m.id,y)},listMsg=()=>listDocs('msg');
+/* الحذف من الخادم */
+async function listNames(col){const c=cfg();if(!c)return [];const out=[];let tk='';
+ do{const d=await req(c,'GET',DOCS(c)+'/'+PATH(c,col)+'?pageSize=300&mask.fieldPaths=u'+(tk?'&pageToken='+encodeURIComponent(tk):''),null,true);if(!d)break;(d.documents||[]).forEach(x=>out.push(x.name));tk=d.nextPageToken||''}while(tk);return out}
+async function delNames(names){const c=cfg();for(let i=0;i<names.length;i+=400)await req(c,'POST',DOCS(c)+':commit',{writes:names.slice(i,i+400).map(n=>({delete:n}))});return names.length}
+async function wipe(what){const c=cfg();if(!c||!c.sk)throw new Error('الحذف متاح لجهاز المدير فقط');let n=0;
+ if(what==='stu'){n=await delNames((await listNames('ch')).filter(x=>/\/ch\/stu(__\d+)?$/.test(x)));await putCh('ctl',{stuDel:Date.now(),stu:0});return n}
+ if(what==='msg'){n=await delNames(await listNames('msg'));return n}
+ if(what==='all'){for(const col of ['ch','labreq','msg','meta'])n+=await delNames(await listNames(col));await putCh('ctl',{off:Date.now(),stuDel:Date.now(),stu:0});return n}
+ return 0}
 /* التفعيل لأول مرة (المدير) */
 async function setup(project,apiKey){project=String(project||'').trim().toLowerCase().replace(/^.*project\//,'').replace(/[\/\s].*$/,'');
  if(!/^[a-z0-9-]{4,40}$/.test(project))throw new Error('معرّف المشروع غير صحيح. انسخه من Firebase ← ⚙️ Project settings ← Project ID');
@@ -80,7 +89,7 @@ function links(){const c=cfg();if(!c)return null;const base=location.origin+loca
  return {t:base+'#ms='+b64u(JSON.stringify(t)),w:c.sk?base+'#ms='+b64u(JSON.stringify(Object.assign({},t,{sk:c.sk}))):''}}
 function join(code){try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[0,String(code||'').trim()];const o=JSON.parse(ub64u(m[1]));
  if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;o.at=Date.now();p('ms_cloud',o);p('ms_cloud_u',{});KC={};return o.sk?'w':'t'}catch(e){return false}}
-window.MSCLOUD={cfg,on:()=>!!cfg(),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,writer:async()=>{},
+window.MSCLOUD={cfg,on:()=>!!cfg(),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,writer:async()=>{},
  leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');KC={}}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);if(h){const r=join('ms='+h[1]);history.replaceState(null,'',location.pathname+location.search);
