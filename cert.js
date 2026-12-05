@@ -384,7 +384,7 @@ function open(kind){if(PNL)PNL.remove();PNL=document.createElement('div');PNL.cl
   else if(d.cg2){CFG[d.cg2]=t.value;saveCfg();preview()}});
  addEventListener('resize',preview)}
 function close(){if(PNL){PNL.remove();PNL=null}document.documentElement.style.overflow='';if(location.hash==='#cert')history.replaceState(null,'',location.pathname+location.search)}
-window.CERT={open,close,_paint:paint,_texts:texts,_pdf:pdfOf,_docx:docxOf,_S:()=>S,_CFG:()=>CFG,DS};
+window.CERT={open,close,_zip:zip,_deliver:deliver,_paint:paint,_texts:texts,_pdf:pdfOf,_docx:docxOf,_S:()=>S,_CFG:()=>CFG,DS};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cert]');if(b){e.preventDefault();e.stopPropagation();open(b.dataset.cert||'')}},true);
 const hk=()=>{if(location.hash==='#cert')setTimeout(()=>open(),400)};if(document.readyState==='complete')hk();else addEventListener('load',hk);
 })();
