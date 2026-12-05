@@ -89,8 +89,8 @@ function links(){const c=cfg();if(!c)return null;const base=location.origin+loca
  return {t:base+'#ms='+b64u(JSON.stringify(t)),w:c.sk?base+'#ms='+b64u(JSON.stringify(Object.assign({},t,{sk:c.sk}))):''}}
 function join(code){try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[0,String(code||'').trim()];const o=JSON.parse(ub64u(m[1]));
  if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;o.at=Date.now();p('ms_cloud',o);p('ms_cloud_u',{});KC={};return o.sk?'w':'t'}catch(e){return false}}
-window.MSCLOUD={cfg,on:()=>!!cfg(),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,writer:async()=>{},
- leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');KC={}}};
+window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,writer:async()=>{},
+ leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');localStorage.removeItem('ms_cloud_off');KC={}}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);if(h){const r=join('ms='+h[1]);history.replaceState(null,'',location.pathname+location.search);
  if(r)setTimeout(()=>{alert(r==='w'?'✅ تم ربط هذا الجهاز بخادم مدرستي مع صلاحية النشر (فريق الإدارة).':'✅ تم ربط هذا الجهاز بخادم مدرستي.\nمن الآن تصلك التعميمات والجداول والقوائم تلقائياً عند فتح التطبيق.');if(window.MSCLOUD_onJoin)MSCLOUD_onJoin()},900);
