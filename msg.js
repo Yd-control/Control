@@ -8,7 +8,7 @@ const p=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const fsafe=s=>String(s||'').replace(/[\\/:*?"<>|#&]/g,' ').replace(/\s+/g,' ').trim().slice(0,90);
+const fsafe=s=>String(s||'').replace(/[\\/:*?"<>|#&]/g,' ').replace(/\s+/g,' ').trim().slice(0,150);
 const senSpec=()=>g('ms_senspec',0)===1;
 const role=()=>{const r=typeof RL==='function'?RL():'teacher';return r==='teacher'&&senSpec()?'sen':r};
 const myName=()=>g('ms_myname','')||((g('ms_zone_prof',{})||{}).teacher||'');
@@ -82,7 +82,7 @@ function collect(){const q=s=>PNL.querySelector(s),v=s=>(q(s)&&q(s).value||'').t
  let cat=v('#mgC');if(k==='srv'){const c=SRV_C.find(x=>x[0]===cat);cat=c?c[1]:cat}
  const sc=k==='srv'?SRV_C.find(x=>x[0]===v('#mgC')):null;
  return {id:rid(),kind:k,from:{role:role(),name:myName()},to,cat,title:v('#mgTi')||'',students:(k==='srv'&&sc&&!sc[2])?[]:st,cls:G?(G+(S?' / '+S:'')):'',wing:v('#mgW'),room:v('#mgR'),date:v('#mgD'),time:v('#mgT'),per:v('#mgP'),urg:u?u.value:'n',text:v('#mgX'),files:FILES.slice(),at:Date.now(),st:'new'}}
-function pkgName(m){const t={adv:'بلاغ إلى المرشد',srv:'بلاغ إلى الخدمات',sen:'إلى أخصائي الهمم',alr:'تنبيه للمعلمين',senT:'توجيهات أخصائي الهمم'}[m.kind]||'رسالة';return fsafe(t+' - '+(m.title||m.cat)+(m.cls?' - '+m.cls.replace(/\//g,'-'):'')+(m.to&&m.to.name?' - '+m.to.name:'')+' - '+(m.date||ymd()))+'.json'}
+function pkgName(m){const t={adv:'بلاغ إلى المرشد',srv:'بلاغ إلى الخدمات',sen:'إلى أخصائي الهمم',alr:'تنبيه للمعلمين',senT:'توجيهات أخصائي الهمم'}[m.kind]||'رسالة';const d=new Date(),st=ymd()+' الساعة '+String(d.getHours()).padStart(2,'0')+'-'+String(d.getMinutes()).padStart(2,'0');return fsafe('مدرستي - '+t+' - '+(m.title||m.cat)+(m.cls?' - '+m.cls.replace(/\//g,'-'):'')+' - من '+(m.from.name||'')+(m.to&&m.to.name?' إلى '+m.to.name:'')+' - '+st).slice(0,150)+'.json'}
 async function share(file){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return true}catch(e){if(e&&e.name==='AbortError')return false}}
  if(window.CERT&&CERT._deliver){await CERT._deliver(file);return true}const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();return true}
 async function send(){if(busy)return;const m=collect();
@@ -93,7 +93,7 @@ async function send(){if(busy)return;const m=collect();
  busy=true;try{
   const cloud=m.kind==='srv'&&!m.students.length&&!m.files.length&&window.MSCLOUD&&MSCLOUD.on();
   if(cloud){m.via='cloud';await MSCLOUD.putMsg(m);BOX.out.push(m);await save();FILES=[];KIND='';TAB='out';draw();alert('✅ وصل البلاغ إلى الخدمات عبر الخادم.\nستظهر حالته هنا عند «🔄 تحديث البيانات».');return}
-  m.via='file';const f=new File([JSON.stringify({type:'ms-msg',v:1,at:Date.now(),msgs:[m]})],pkgName(m),{type:'application/json'});
+  m.via='file';const f=new File([JSON.stringify({type:'ms-msg',v:1,at:Date.now(),uid:rid(),msgs:[m]})],pkgName(m),{type:'application/json'});
   BOX.out.push(m);await save();FILES=[];KIND='';TAB='out';draw();
   alert('📁 جُهّز الملف «'+f.name+'».\nأرسله الآن إلى '+(m.to.name||RN[m.to.role])+' (واتساب أو غيره)، فيفتحه بزر «🔄 تحديث البيانات».');await share(f)}
  catch(e){alert('تعذر الإرسال: '+(e.message||e))}finally{busy=false}}
@@ -107,7 +107,7 @@ async function pull(){if(!window.MSCLOUD||!MSCLOUD.on())return 0;await load();le
  await save();return ch}
 async function setStatus(id,st,reply){const m=BOX.in.find(x=>x.id===id);if(!m)return;m.st=st;if(reply!=null)m.reply=reply;m.stAt=Date.now();m.seen=true;await save();
  if(m.via==='cloud'&&window.MSCLOUD&&MSCLOUD.on()){try{await MSCLOUD.putMsg(m);draw();alert('✅ وصلت الحالة والرد إلى المرسل عبر الخادم');return}catch(e){}}
- const f=new File([JSON.stringify({type:'ms-msg',v:1,at:Date.now(),status:[{id:m.id,st:m.st,reply:m.reply||'',at:m.stAt}]})],fsafe('رد على '+(m.title||m.cat)+' - '+(m.from.name||'')+' - '+ymd())+'.json',{type:'application/json'});
+ const f=new File([JSON.stringify({type:'ms-msg',v:1,at:Date.now(),status:[{id:m.id,st:m.st,reply:m.reply||'',at:m.stAt}]})],fsafe('مدرستي - رد على بلاغ - '+(m.title||m.cat)+' - إلى '+(m.from.name||'')+' - '+ymd()+' الساعة '+hm().replace(':','-'))+'.json',{type:'application/json'});
  draw();alert('📁 جُهّز ملف الرد. أرسله إلى '+(m.from.name||'المرسل')+' ليفتحه بزر «🔄 تحديث البيانات».');await share(f)}
 function b64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 function unb64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}

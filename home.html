@@ -51,7 +51,7 @@ pre{white-space:pre-wrap;font:inherit;margin:6px 0}
 .lmcat{display:flex;gap:6px;flex-wrap:wrap}.lmcat button{border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
 .lmleg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lmleg div{display:flex;gap:8px;align-items:center;font-size:13px}
 .hzd{margin:6px 0}.hzd summary{cursor:pointer;font-weight:800;padding:8px 10px;border-radius:12px;background:rgba(239,68,68,.12);color:#c0392b;list-style:none}.hzd[open] summary{margin-bottom:6px}.hzb{padding:4px 2px}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=213"><script src="msfile.js?v=213"></script><script src="labmag.js?v=213"></script><script src="labimg.js?v=213"></script><script src="sfx.js?v=213"></script><script src="xlsold.js?v=213"></script><script defer src="adv.js?v=213"></script><script defer src="srv.js?v=213"></script><script defer src="cert.js?v=213"></script><script defer src="care.js?v=213"></script><script defer src="stu.js?v=213"></script><script defer src="msg.js?v=213"></script><script src="i18n.js?v=213"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=214"><script src="msfile.js?v=214"></script><script src="labmag.js?v=214"></script><script src="labimg.js?v=214"></script><script src="sfx.js?v=214"></script><script src="xlsold.js?v=214"></script><script defer src="adv.js?v=214"></script><script defer src="srv.js?v=214"></script><script defer src="cert.js?v=214"></script><script defer src="care.js?v=214"></script><script defer src="stu.js?v=214"></script><script defer src="msg.js?v=214"></script><script src="i18n.js?v=214"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
 #msSplash .lng{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:0;justify-content:center;color:#8f99b5}
 #msSplash .lng button{background:transparent;color:#aeb8d4;border:1px solid #2b3350;box-shadow:none}
 #msSplash .lng button.on{background:#121a33;border-color:#2fa8ff;color:#fff}
@@ -143,7 +143,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['admin','المدير','قرارات وتنظيم يساند الجميع'],['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=213;
+const BUILD=214;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -164,6 +164,14 @@ let tab=LS('ms_tab','home'),secOpen=null;if(tab==='start'||tab==='tr'||tab==='ad
 const ROLE=()=>LS('ms_role',''),RL=()=>{const r=ROLE();return ['admin','advisor','services'].includes(r)?r:'teacher'},isAdm=()=>RL()==='admin',isPriv=()=>RL()!=='teacher',canSch=()=>RL()==='admin',canStu=()=>RL()==='admin'||RL()==='advisor';
 const RNAME={admin:'المدير',advisor:'المرشد الأكاديمي والمهني',services:'الخدمات المدرسية',teacher:'المعلم',lab:'أخصائي المختبر',sen:'أخصائي أصحاب الهمم'};
 const labSpec=()=>LS('ms_labspec',0)===1;
+const fstamp=()=>{const d=new Date();return ymd(d)+' الساعة '+String(d.getHours()).padStart(2,'0')+'-'+String(d.getMinutes()).padStart(2,'0')};
+const fclean=x=>String(x||'').replace(/[\\/:*?"<>|#&]/g,' ').replace(/\s+/g,' ').trim();
+function nextSeq(k){const m=LS('ms_seq',{});m[k]=(m[k]||0)+1;SV('ms_seq',m);return m[k]}
+function impCheck(o,key,label){if(!o.uid)return true;const L=LS('ms_imp',{}),r=L[key]||{seq:0,uids:[]};
+ if(r.uids.includes(o.uid)){if(!confirm('📂 هذا الملف ('+label+' رقم '+(o.seq||'?')+') استلمته سابقاً.\nإعادة تطبيقه على أي حال؟'))return false}
+ else if(o.seq&&r.seq&&o.seq<r.seq){if(!confirm('⚠️ هذا ملف أقدم: '+label+' رقم '+o.seq+'، وآخر ما استلمته رقم '+r.seq+'.\nابحث عن الملف الأحدث (رقمه أكبر). متابعة بهذا الملف القديم؟'))return false}
+ r.uids=(r.uids||[]).concat(o.uid).slice(-60);r.seq=Math.max(r.seq||0,o.seq||0);r.at=Date.now();L[key]=r;SV('ms_imp',L);return true}
+function lastImp(){const L=LS('ms_imp',{}),k=Object.keys(L).filter(x=>x.startsWith('world:')).sort((a,b)=>(L[b].at||0)-(L[a].at||0))[0];return k?L[k]:null}
 function updNote(from,lines){SV('ms_upd_note',{from,lines:lines.slice(0,8),at:Date.now()})}
 function vUpd(){const n=LS('ms_upd_note',null);if(!n||!n.lines||!n.lines.length)return '';return `<div class="updn"><div class="uh"><b>🔔 تحديث جديد وصل</b><span>${esc(n.from||'')} · ${new Date(n.at).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></div><ul>${n.lines.map(l=>'<li>'+esc(l)+'</li>').join('')}</ul><button data-updok>✅ اطلعت</button></div>`}
 const PIN0={admin:{s:'d9738a19d8a05867',h:'0aab13f0c0c12d177c149ebeacb13a8131e3c46aa94bf946c796d1833ccc98d3'},advisor:{s:'dfaf1e86e55efbf0',h:'1f6576d2a932d1ab9778aea56e6174b11c581f1ea15d6943e52628aa93e536fb'},services:{s:'d100de053988a2cf',h:'29b5ba0c1d5b2f564362004d2d4c150ad303ca5eaf5d9def330269a48ce8ba61'},lab:{s:'ab0c9d70da6c2848',h:'f84517522356e236add5fb612454230f7b41bee35229e23cedbcb41fe90ead4d'},sen:{s:'81869e66a7a86c0d',h:'ffd2ae7ca472c1f426a47e1b28baf3ad6cb776c79ba261ad1f4e4d1f65ed3426'}};
@@ -530,10 +538,12 @@ async function seExport(k){const keys=k==='*'?secPub().map(s=>s[0]):[k],o={type:
  if(o.sched)lines.push('🗓️ الجداول (الاحتياط · الإشراف · الزيارات · الإذاعة)');if(o.stt)lines.push('📋 جدول الحصص');if(o.stu)lines.push('👥 قوائم الطلاب ('+o.stu.list.length+' طالب)');if(o.pins)lines.push('🔐 أرقام الدخول');
  o.note={from:RNAME[RL()],at:Date.now(),lines};
  const msg='🔔 تحديث جديد لبيانات «مدرستي» من '+RNAME[RL()]+' – '+new Date().toLocaleDateString('en-GB')+'\n'+lines.map(l=>'• '+l).join('\n')+'\n\n📲 افتح التطبيق ← «🔄 تحديث البيانات» ← اختر هذا الملف.';
- SV('ms_last_exp',Date.now());await saveFile('تحديث بيانات مدرستي - '+ymd(new Date())+'.json',JSON.stringify(o),null,msg);if(skipped)alert('تم تجاوز '+skipped+' مرفقاً كبيراً (أكثر من 1.5 ميغابايت) فأُرسل نصّه ورابطه فقط')}
-async function seImport(){const f=await pickFile();if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){alert('الملف غير سليم');return}if(o&&o.type==='ms-lab'){await labMerge(o);return}
- if(o&&o.type==='ms-msg'&&window.MSG){const r=await MSG.importPkg(o);if(r.n)updNote((o.msgs&&o.msgs[0]&&o.msgs[0].from&&o.msgs[0].from.name)||'زميل',(o.msgs||[]).map(m=>'📨 '+(m.title||m.cat)+(m.students&&m.students.length?' – '+m.students.join('، '):'')));else if(r.s)updNote('المختص',['💬 وصل رد وحالة بلاغك']);alert(r.n?'📨 وصل '+r.n+' (بلاغ / ملف / تنبيه) — تجده في «📥 الوارد»':r.s?'✅ وصل الرد وحالة البلاغ — تجدها في «📤 المرسل»':'هذا الملف وصل سابقاً');MSG.open(r.n?'in':'out');return}
+ const seq=nextSeq('world');o.seq=seq;o.uid=uid();o.from=RL();
+ SV('ms_last_exp',Date.now());await saveFile(fclean('مدرستي - تحديث البيانات - من '+RNAME[RL()]+' - '+fstamp()+' - رقم '+seq)+'.json',JSON.stringify(o),null,msg.replace('🔔 تحديث جديد','🔔 تحديث جديد رقم '+seq));if(skipped)alert('تم تجاوز '+skipped+' مرفقاً كبيراً (أكثر من 1.5 ميغابايت) فأُرسل نصّه ورابطه فقط')}
+async function seImport(){const f=await pickFile();if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){alert('الملف غير سليم');return}if(o&&o.type==='ms-lab'){if(!impCheck(o,'lab:'+(o.kind==='full'?'spec':(o.by||'t')),o.kind==='full'?'تحديث مختبري':'طلبات مختبري من '+(o.by||'معلم')))return;await labMerge(o);return}
+ if(o&&o.type==='ms-msg'&&window.MSG){if(!impCheck(o,'msg:'+((o.msgs&&o.msgs[0]&&o.msgs[0].from&&o.msgs[0].from.name)||'r'),'ملف المراسلات'))return;const r=await MSG.importPkg(o);if(r.n)updNote((o.msgs&&o.msgs[0]&&o.msgs[0].from&&o.msgs[0].from.name)||'زميل',(o.msgs||[]).map(m=>'📨 '+(m.title||m.cat)+(m.students&&m.students.length?' – '+m.students.join('، '):'')));else if(r.s)updNote('المختص',['💬 وصل رد وحالة بلاغك']);alert(r.n?'📨 وصل '+r.n+' (بلاغ / ملف / تنبيه) — تجده في «📥 الوارد»':r.s?'✅ وصل الرد وحالة البلاغ — تجدها في «📤 المرسل»':'هذا الملف وصل سابقاً');MSG.open(r.n?'in':'out');return}
  if(!o||o.type!=='ms-world'||!o.sec){alert('ليس ملف تحديث من مدرستي');return}
+ if(!impCheck(o,'world:'+(o.from||'admin'),'تحديث البيانات من '+(RNAME[o.from]||'الإدارة')))return;
  const r=await applyWorld(o,false);
  {const L=(o.note&&o.note.lines&&o.note.lines.length)?o.note.lines.slice():[];if(!L.length){if(r.n)L.push('📢 محتوى جديد ('+r.n+')');if(r.nu)L.push('✏️ محتوى معدّل ('+r.nu+')');if(r.nd)L.push('🗑️ محتوى محذوف ('+r.nd+')');L.push(...r.rep)}if(L.length)updNote(o.note&&o.note.from||'الإدارة',L)}if(o.cloud&&o.cloud.sid&&window.MSCLOUD&&!MSCLOUD.on()){MSCLOUD.join(o.cloud.sid);r.rep.push('☁️ رُبط جهازك بالخادم: من الآن يكفي «🔄 تحديث البيانات»')}
  alert('✅ تم تحديث البيانات\n• جديد: '+r.n+(r.nu?' · معدّل: '+r.nu:'')+(r.nd?' · محذوف: '+r.nd:'')+(r.rep.length?'\n• '+r.rep.join('\n• '):''));render()}
@@ -924,7 +934,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.sePin){const x=(sec[d.k]||[]).find(y=>y.id===d.sePin);if(x){x.pin=!x.pin;SV('ms_sec',sec);render()}}
  else if(d.seFile!=null)seFile();else if(d.seFx!=null){seAtt=null;render()}
  else if(d.seAtt)seOpenAtt(d.seAtt,d.n)
- else if(d.seExp){if(d.seExp==='*'&&d.file==null)cloudPush();else seExport(d.seExp)}else if(d.seImp!=null){if(d.file!=null)seImport();else cloudPull(false)}
+ else if(d.seExp){if(d.seExp==='*'&&d.file==null)cloudPush();else seExport(d.seExp)}else if(d.seImp!=null){const li=lastImp();toast('📂 اختر الملف الذي يبدأ اسمه بـ «مدرستي -»'+(li&&li.seq?' — آخر تحديث استلمته رقم '+li.seq+'، فاختر رقماً أكبر':' — الأحدث تاريخاً ورقماً'),6500);if(d.file!=null)seImport();else cloudPull(false)}
  else if(d.seSh){const x=(sec[d.k||secOpen]||[]).find(x=>x.id===d.seSh);if(x)shareTxt(x.t+'\n'+x.x+(x.link?'\n'+x.link:''))}
  else if(d.sds){const r=refs('sds').find(x=>x.id===d.sds);r?showRef(r):alert('لا توجد تفاصيل لهذه الصحيفة')}
  else if(d.ref){showRef((LAB.references||[]).find(x=>x.id===d.ref))}
@@ -958,7 +968,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.cur){if(LAB.custody)delete LAB.custody[d.cur];await cusSave();render()}
  else if(d.cdel){const r=(LAB.references||[]).find(x=>x.id===d.cdel);if(!r)return;if(!confirm('حذف «'+r.title+'» نهائياً من سجل العهدة وسجل الأدوات؟\nلا يمكن التراجع.'))return;LAB.trash=LAB.trash||[];LAB.trash.push({type:'reference',at:Date.now(),item:r,custody:(LAB.custody||{})[r.id]||null});LAB.references=LAB.references.filter(x=>x.id!==r.id);if(LAB.custody)delete LAB.custody[r.id];await cusSave();document.querySelectorAll('.bx').forEach(n=>n.remove());render()}
  else if(d.mdel){const m=(LAB.materials||[]).find(x=>x.id===d.mdel);if(!m)return;if(!confirm('حذف «'+m.name+'» نهائياً من سجل المواد والأدوات؟\nلا يمكن التراجع.'))return;LAB.trash=LAB.trash||[];LAB.trash.push({type:'material',at:Date.now(),item:m});LAB.materials=LAB.materials.filter(x=>x.id!==m.id);await cusSave();render()}
- else if(d.labExp!=null)saveFile('lab-daily-backup-'+ymd(new Date())+'.json',JSON.stringify({app:'lab-daily',data:LAB}));
+ else if(d.labExp!=null)saveFile(fclean('مدرستي - نسخة احتياطية لمختبري - '+fstamp())+'.json',JSON.stringify({app:'lab-daily',data:LAB}));
  else if(d.lt){labT=d.lt;labQ='';render()}
 
  else if(d.rqNew!=null||d.rqEdit){const D=LAB||{},ed=d.rqEdit?(D.preps||[]).find(x=>x.id===d.rqEdit):null,E=D.experiments||[],T=[...new Set([...(D.teachers||[]),...(D.preps||[]).map(x=>x.teacher)].filter(Boolean))].sort(),SB=[...new Set(E.map(x=>x.subject).filter(Boolean))].sort(),GR=[...new Set(E.map(x=>String(x.grade)))].sort(),op=(a,v)=>a.map(x=>`<option value="${esc(x)}" ${String(x)===String(v)?'selected':''}>${esc(x)}</option>`).join(''),f=ed||{};
@@ -1069,11 +1079,11 @@ function labLogin(){const m=modal(`<div style="font-size:34px;text-align:center"
  m.querySelector('#lpok').onclick=go;m.querySelector('#lpin').oninput=e=>{if(e.target.value.length===5)go()};setTimeout(()=>m.querySelector('#lpin').focus(),80)}
 async function labPush(){if(!labSpec())return;const D=LAB||await idbGet('lab').catch(()=>null);if(!D){alert('لا توجد بيانات مختبر');return}
  const data=Object.assign({},D,{preps:(D.preps||[]).map(p=>{const y={...p};delete y.mine;return y}),experiments:(D.experiments||[]).map(x=>{const y={...x};delete y.mine;return y})});
- await saveFile('تحديث بيانات مختبري - '+ymd(new Date())+'.json',JSON.stringify({type:'ms-lab',kind:'full',v:1,at:Date.now(),data}))}
+ await (async()=>{const seq=nextSeq('labfull');await saveFile(fclean('مدرستي - تحديث مختبري - من أخصائي المختبر - '+fstamp()+' - رقم '+seq)+'.json',JSON.stringify({type:'ms-lab',kind:'full',v:1,at:Date.now(),seq,uid:uid(),data}),null,'🔔 تحديث جديد لبيانات مختبري رقم '+seq+' – '+(data.preps||[]).length+' طلب/تحضير · '+(data.visits||[]).length+' زيارة\n📲 افتح التطبيق ← مختبري ← «🔄 تحديث البيانات» ← اختر هذا الملف.')})()}
 async function labSend(){const D=LAB;if(!D)return;const P=(D.preps||[]).filter(p=>p.mine),X=(D.experiments||[]).filter(x=>x.mine);
  if(!P.length&&!(D._del||[]).length){alert('لا توجد طلبات منك لإرسالها. أضف طلب تجربة أولاً.');return}
  const who=(LS('ms_zone_prof',{}).teacher||(P[0]&&P[0].teacher)||'معلم').replace(/[\\/:*?"<>|#&]/g,' ').trim();
- await saveFile('طلبات مختبري - '+who+' - '+ymd(new Date())+'.json',JSON.stringify({type:'ms-lab',kind:'req',v:1,at:Date.now(),by:who,preps:P,exps:X,del:(D._del||[]).slice(-300)}));SV('ms_lab_sent',Date.now());render()}
+ await saveFile(fclean('مدرستي - طلبات مختبري - من '+who+' - '+fstamp()+' - رقم '+nextSeq('labreq'))+'.json',JSON.stringify({type:'ms-lab',kind:'req',v:1,at:Date.now(),seq:LS('ms_seq',{}).labreq,uid:uid(),by:who,preps:P,exps:X,del:(D._del||[]).slice(-300)}),null,'🧪 طلبات مختبري من '+who+' ('+P.length+')\n📲 افتحه في التطبيق ← مختبري ← «🔄 تحديث البيانات».');SV('ms_lab_sent',Date.now());render()}
 async function labMerge(o){let L=LAB||await idbGet('lab').catch(()=>null);
  if(o.kind==='full'&&o.data){const inc=o.data;inc.preps=inc.preps||[];inc.experiments=inc.experiments||[];
   if(labSpec()&&L&&!confirm('هذا ملف بيانات كاملة من أخصائي مختبر آخر. استبدال بيانات المختبر على جهازك به؟'))return;
@@ -1107,7 +1117,7 @@ function bkBanner(){let m='';const t=LS('ms_bk_last',0),sn=LS('ms_bk_snooze',0),
  else if(has&&LS('ms_bk_fp','')!==bkFp()&&Date.now()-t>6048e5&&Date.now()-sn>864e5)m='💾 '+(t?'مرّ أكثر من أسبوع على آخر نسخة احتياطية وبياناتك تغيّرت.':'لم تحفظ نسخة احتياطية بعد وفي تطبيقك بيانات.');
  if(!m)return '';return `<div class="card" style="border:2px solid #e0653a"><p style="margin:0 0 8px">${m}</p>${window._priv?'':'<div style="display:flex;gap:8px"><button class="btn" data-bk style="flex:1">💾 احفظ الآن</button><button class="btn g" data-bkx style="flex:1">لاحقاً</button></div>'}</div>`}
 async function backup(){const o={_ms:2,at:Date.now(),ls:{}};bkKeys().forEach(k=>o.ls[k]=localStorage.getItem(k));o.lab=LAB||await idbGet('lab').catch(()=>null);o.ph=await idbGet('labphotos').catch(()=>null);o.att={};try{for(const k of Object.keys(sec)){for(const x of sec[k]||[]){if(x.att){const r=await idbGet('att_'+x.att.id).catch(()=>null);if(r&&r.b.byteLength<=1500000)o.att[x.att.id]={n:r.n,t:r.t,b:arrB64(r.b)}}}}}catch(e){}
- await saveFile('madrasati-backup-'+ymd(new Date())+'.json',JSON.stringify(o));SV('ms_bk_last',Date.now());SV('ms_bk_fp',bkFp());render()}
+ await saveFile(fclean('مدرستي - نسخة احتياطية - '+fstamp())+'.json',JSON.stringify(o));SV('ms_bk_last',Date.now());SV('ms_bk_fp',bkFp());render()}
 function bkSum(o){const g=(k,d)=>{try{return JSON.parse(o.ls[k])}catch(e){return d}};const L=o.lab||{};
  return ['خطط تحضير: '+(g('ms_zone_plans',[]).length),'اختبارات: '+(g('ms_zone_exams',[]).length),'حصص الجدول: '+(g('ms_stt',[]).length),'أجندة: '+(g('ms_agenda',[]).length),'مختبري: '+(L.preps||[]).length+' تحضير، '+(L.experiments||[]).length+' تجربة','تاريخ النسخة: '+new Date(o.at||0).toLocaleDateString('en-GB')].join('\n')}
 async function restore(testOnly){const f=await pickFile();if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){alert('الملف غير سليم: تعذرت قراءته');return}
