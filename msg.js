@@ -1,5 +1,5 @@
 /* msg.js — البلاغات والمراسلات بين المعلم والمرشد والخدمات وأخصائي الهمم
-   كل ما يخص الطلاب يُنقل بملف (لا يُرفع للخادم). بلاغات الخدمات التي لا تذكر طالباً تمر عبر الخادم إن كان مفعّلاً. */
+   إن كان «خادم مدرستي» مفعّلاً تصل كل الرسائل عبره مشفّرة (الملفات حتى 600 كيلوبايت)، وإلا بملف. */
 (function(){
 'use strict';
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -91,8 +91,8 @@ async function send(){if(busy)return;const m=collect();
  if(m.kind==='srv'&&!m.room&&!m.wing&&!m.text){alert('حدد المكان أو اكتب التفاصيل');return}
  if(m.wing){const W=g('ms_wings',[]);if(!W.includes(m.wing)){W.unshift(m.wing);p('ms_wings',W.slice(0,20))}}
  busy=true;try{
-  const cloud=m.kind==='srv'&&!m.students.length&&!m.files.length&&window.MSCLOUD&&MSCLOUD.on();
-  if(cloud){m.via='cloud';await MSCLOUD.putMsg(m);BOX.out.push(m);await save();FILES=[];KIND='';TAB='out';draw();alert('✅ وصل البلاغ إلى الخدمات عبر الخادم.\nستظهر حالته هنا عند «🔄 تحديث البيانات».');return}
+  const cloud=window.MSCLOUD&&MSCLOUD.on()&&MSCLOUD.msgSize(m)<800000;
+  if(cloud){m.via='cloud';try{await MSCLOUD.putMsg(m);BOX.out.push(m);await save();FILES=[];KIND='';TAB='out';draw();alert('✅ وصلت رسالتك إلى '+(m.to.name||RN[m.to.role])+' عبر خادم مدرستي.\nستظهر حالتها والرد هنا تلقائياً.');return}catch(e){if(!e.net)throw e;alert('تعذر الوصول للخادم الآن ('+e.message+')\nسيُجهَّز ملف بدلاً من ذلك.')}}
   m.via='file';const f=new File([JSON.stringify({type:'ms-msg',v:1,at:Date.now(),uid:rid(),msgs:[m]})],pkgName(m),{type:'application/json'});
   BOX.out.push(m);await save();FILES=[];KIND='';TAB='out';draw();
   alert('📁 جُهّز الملف «'+f.name+'».\nأرسله الآن إلى '+(m.to.name||RN[m.to.role])+' (واتساب أو غيره)، فيفتحه بزر «🔄 تحديث البيانات».');await share(f)}
@@ -101,9 +101,12 @@ async function importPkg(o){await load();let n=0,s=0;
  (o.msgs||[]).forEach(m=>{if(BOX.in.some(x=>x.id===m.id)||BOX.out.some(x=>x.id===m.id))return;m.seen=false;BOX.in.push(m);n++});
  (o.status||[]).forEach(u=>{const m=BOX.out.find(x=>x.id===u.id);if(m&&(u.at||0)>=(m.stAt||0)){m.st=u.st;m.reply=u.reply||m.reply;m.stAt=u.at;s++}});
  await save();if(PNL)draw();return {n,s}}
+function forMe(m){const r=role(),t=m.to||{};if(m.from&&m.from.role===r&&(m.from.name||'')===myName())return false;
+ if(t.role==='advisor')return r==='advisor'||r==='admin';if(t.role==='services')return r==='services'||r==='admin';if(t.role==='sen')return r==='sen';
+ if(t.role==='all')return true;if(t.role==='teacher')return !t.name||t.name.trim()===myName().trim();return false}
 async function pull(){if(!window.MSCLOUD||!MSCLOUD.on())return 0;await load();let ch=0;const L=await MSCLOUD.listMsg();const r=role();
  L.forEach(m=>{const o=BOX.out.find(x=>x.id===m.id);if(o){if((m.stAt||0)>(o.stAt||0)){o.st=m.st;o.reply=m.reply;o.stAt=m.stAt;ch++}return}
-  if((r==='services'||r==='admin')&&m.to&&m.to.role==='services'){const i=BOX.in.find(x=>x.id===m.id);if(!i){m.seen=false;BOX.in.push(m);ch++}else if((m.stAt||0)>(i.stAt||0)){Object.assign(i,{st:m.st,reply:m.reply,stAt:m.stAt})}}});
+  if(forMe(m)){const i=BOX.in.find(x=>x.id===m.id);if(!i){m.seen=false;BOX.in.push(m);ch++}else if((m.stAt||0)>(i.stAt||0)){Object.assign(i,{st:m.st,reply:m.reply,stAt:m.stAt})}}});
  await save();return ch}
 async function setStatus(id,st,reply){const m=BOX.in.find(x=>x.id===id);if(!m)return;m.st=st;if(reply!=null)m.reply=reply;m.stAt=Date.now();m.seen=true;await save();
  if(m.via==='cloud'&&window.MSCLOUD&&MSCLOUD.on()){try{await MSCLOUD.putMsg(m);draw();alert('✅ وصلت الحالة والرد إلى المرسل عبر الخادم');return}catch(e){}}
