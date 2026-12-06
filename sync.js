@@ -64,6 +64,7 @@ async function listDocs(col){const c=cfg();if(!c)return [];const out=[];let tk='
   for(const doc of (d.documents||[])){try{out.push(JSON.parse(await dec(c,fv(doc.fields,'e')||'')))}catch(e){}}tk=d.nextPageToken||''}while(tk);return out}
 const putLab=x=>{const y={...x};delete y.mine;delete y.sy;return putDoc('labreq',x.id,y)},listLab=()=>listDocs('labreq');
 function msgSize(m){return (m.files||[]).reduce((a,f)=>a+((f.b||f.d||'').length||0),0)}
+const putGrd=x=>putDoc('grd',x.id,x),listGrd=()=>listDocs('grd');
 const putMsg=m=>{const y={...m};delete y.seen;return putDoc('msg',m.id,y)},listMsg=()=>listDocs('msg');
 /* الحذف من الخادم */
 async function listNames(col){const c=cfg();if(!c)return [];const out=[];let tk='';
@@ -72,7 +73,7 @@ async function delNames(names){const c=cfg();for(let i=0;i<names.length;i+=400)a
 async function wipe(what){const c=cfg();if(!c||!c.sk)throw new Error('الحذف متاح لجهاز المدير فقط');let n=0;
  if(what==='stu'){n=await delNames((await listNames('ch')).filter(x=>/\/ch\/stu(__\d+)?$/.test(x)));await putCh('ctl',{stuDel:Date.now(),stu:0});return n}
  if(what==='msg'){n=await delNames(await listNames('msg'));return n}
- if(what==='all'||what==='move'){for(const col of ['ch','labreq','msg','meta','bk'])n+=await delNames(await listNames(col));await putCh('ctl',{off:Date.now(),stuDel:Date.now(),stu:0,moved:what==='move'?1:0});return n}
+ if(what==='all'||what==='move'){for(const col of ['ch','labreq','msg','meta','bk','grd'])n+=await delNames(await listNames(col));await putCh('ctl',{off:Date.now(),stuDel:Date.now(),stu:0,moved:what==='move'?1:0});return n}
  return 0}
 /* تجديد مفتاح المدرسة: مسار ومفتاح وتوقيع جديد في المشروع نفسه، والقديم يُمسح ويُوقف */
 async function rotate(){const old=cfg();if(!old||!old.sk)throw new Error('التجديد متاح لجهاز المدير فقط');
@@ -112,7 +113,7 @@ function links(){const c=cfg();if(!c)return null;const base=location.origin+loca
  return {t:base+'#ms='+b64u(JSON.stringify(t)),w:c.sk?base+'#ms='+b64u(JSON.stringify(Object.assign({},t,{sk:c.sk}))):''}}
 function join(code){try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[0,String(code||'').trim()];const o=JSON.parse(ub64u(m[1]));
  if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;if(o.exp&&Date.now()>o.exp)return 'exp';delete o.exp;o.at=Date.now();p('ms_cloud',o);p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return o.sk?'w':'t'}catch(e){return false}}
-window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,rotate,bkPut,bkGet,newCode,writer:async()=>{},
+window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,putGrd,listGrd,rotate,bkPut,bkGet,newCode,writer:async()=>{},
  leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');localStorage.removeItem('ms_cloud_off');KC={}}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);const sa=!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);

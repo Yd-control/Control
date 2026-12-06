@@ -3,13 +3,13 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // madrasati: all content is encrypted on the devices; access only through a secret 20-char school path
     match /madrasati/{sid}/{col}/{doc} {
-      allow get, list: if sid.size() == 20 && col in ['ch', 'labreq', 'msg', 'meta', 'bk'];
+      allow get, list: if sid.size() == 20 && col in ['ch', 'labreq', 'msg', 'meta', 'bk', 'grd'];
       allow create, update: if sid.size() == 20
-        && col in ['ch', 'labreq', 'msg', 'meta', 'bk']
+        && col in ['ch', 'labreq', 'msg', 'meta', 'bk', 'grd']
         && request.resource.data.keys().hasOnly(['e', 'u', 'n', 'by'])
         && request.resource.data.e is string
         && request.resource.data.e.size() < 1000000;
-      allow delete: if sid.size() == 20 && col in ['ch', 'labreq', 'msg', 'meta', 'bk'];
+      allow delete: if sid.size() == 20 && col in ['ch', 'labreq', 'msg', 'meta', 'bk', 'grd'];
     }
   }
 }
