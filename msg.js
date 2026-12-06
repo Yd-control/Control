@@ -115,8 +115,8 @@ async function setStatus(id,st,reply){const m=BOX.in.find(x=>x.id===id);if(!m)re
 function b64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 function unb64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 async function pickFiles(){const i=document.createElement('input');i.type='file';i.multiple=true;return new Promise(r=>{i.onchange=()=>r([...i.files]);i.click()})}
-function senLogin(){if(senSpec()){if(confirm('الخروج من وضع أخصائي أصحاب الهمم على هذا الجهاز؟')){p('ms_senspec',0);KIND='';draw()}return}
- const v=prompt('رقم دخول أخصائي أصحاب الهمم (5 أرقام):','');if(!v)return;MSPIN.check('sen',v.trim()).then(ok=>{if(ok){p('ms_senspec',1);KIND='';TAB='in';draw();alert('✅ مرحباً بك في وضع أخصائي أصحاب الهمم')}else alert('رقم غير صحيح')})}
+function senLogin(){if(senSpec()){if(confirm('الخروج من وضع أخصائي أصحاب الهمم على هذا الجهاز؟')){p('ms_senspec',0);KIND='';if(PNL)draw();if(typeof render==='function')render()}return}
+ const v=prompt('رقم دخول أخصائي أصحاب الهمم (5 أرقام):','');if(!v)return;MSPIN.check('sen',v.trim()).then(ok=>{if(ok){p('ms_senspec',1);KIND='';TAB='in';if(PNL)draw();if(typeof render==='function')render();alert('✅ مرحباً بك في وضع أخصائي أصحاب الهمم')}else alert('رقم غير صحيح')})}
 async function open(tab){await load();STU=await students();if(tab)TAB=tab;if(PNL)PNL.remove();PNL=document.createElement('div');PNL.className='cxp';PNL.dir='rtl';document.body.appendChild(PNL);document.documentElement.style.overflow='hidden';draw();
  PNL.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.mx!=null)return close();
@@ -131,5 +131,5 @@ async function open(tab){await load();STU=await students();if(tab)TAB=tab;if(PNL
   else if(d.mpull!=null){close();if(window.MSCLOUD&&MSCLOUD.on()&&typeof cloudPull==='function'){await cloudPull(false);open('in')}else if(typeof seImport==='function'){await seImport();open('in')}}
   else if(d.msen!=null)senLogin()})}
 function close(){if(PNL){PNL.remove();PNL=null}document.documentElement.style.overflow='';if(typeof render==='function')render()}
-window.MSG={open,close,importPkg,pull,load,unread:()=>{if(!BOX){load().then(()=>{if(unread()&&typeof render==='function')render()});return 0}return unread()},senSpec};
+window.MSG={open,close,importPkg,pull,load,unread:()=>{if(!BOX){load().then(()=>{if(unread()&&typeof render==='function')render()});return 0}return unread()},senSpec,senLogin};
 })();
