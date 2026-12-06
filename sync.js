@@ -19,7 +19,7 @@ const ub64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
-const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis','labph','labmsds','ctl']);
+const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis','labph','labmsds','labmore','ctl']);
 let KC={};
 async function aesKey(c){if(KC.ak!==c.key){KC.a=await crypto.subtle.importKey('raw',ub64(c.key),'AES-GCM',false,['encrypt','decrypt']);KC.ak=c.key}return KC.a}
 async function enc(c,str){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(c),te.encode(str)));return b64(iv)+'.'+b64(ct)}
@@ -115,7 +115,10 @@ function join(code){try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[
 window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,rotate,bkPut,bkGet,newCode,writer:async()=>{},
  leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');localStorage.removeItem('ms_cloud_off');KC={}}};
 /* الانضمام برابط */
-try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);if(h){const r=join('ms='+h[1]);history.replaceState(null,'',location.pathname+location.search);
+try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);const sa=!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let sok=0;try{sok=sessionStorage.getItem('ms_sf_ok')}catch(e){}
+if(h&&sa&&mob&&!sok){try{sessionStorage.setItem('ms_join',location.origin+location.pathname.replace(/[^/]*$/,'')+'home.html#ms='+h[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
+else if(h){const r=join('ms='+h[1]);history.replaceState(null,'',location.pathname+location.search);
  if(r==='exp')setTimeout(()=>alert('⏳ انتهت صلاحية هذا الرابط (14 يوماً).\nاطلب من المدير رابطاً جديداً.'),900);
  else if(r)setTimeout(()=>{alert(r==='w'?'✅ تم ربط هذا الجهاز بخادم مدرستي مع صلاحية النشر (فريق الإدارة).':'✅ تم ربط هذا الجهاز بخادم مدرستي.\nمن الآن تصلك التعميمات والجداول والقوائم تلقائياً عند فتح التطبيق.');if(window.MSCLOUD_onJoin)MSCLOUD_onJoin()},900);
  else setTimeout(()=>alert('رابط الربط غير صالح أو ناقص. اطلب من المدير إرساله مرة أخرى.'),900)}}catch(e){}
