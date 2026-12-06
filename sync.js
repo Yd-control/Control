@@ -19,14 +19,31 @@ const ub64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
-const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis','labph','labmsds','labmore','ctl']);
+const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis','labph','labmsds','labmore','ctl','deleg','sen','secl','secs']);
+/* صلاحيات الأخصائيين: كل قناة يملكها دور، ينشرها صاحب الدور بمفتاح يفتحه رقمه السري (لا يحتاج رابط فريق الإدارة) */
+const DROLE={labcat:'lab',labvis:'lab',labph:'lab',labmsds:'lab',labmore:'lab',sen:'sen',secl:'lab',secs:'sen'};
 let KC={};
 async function aesKey(c){if(KC.ak!==c.key){KC.a=await crypto.subtle.importKey('raw',ub64(c.key),'AES-GCM',false,['encrypt','decrypt']);KC.ak=c.key}return KC.a}
 async function enc(c,str){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(c),te.encode(str)));return b64(iv)+'.'+b64(ct)}
 async function dec(c,s){const i=s.indexOf('.');return td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(s.slice(0,i))},await aesKey(c),ub64(s.slice(i+1))))}
 const EC={name:'ECDSA',namedCurve:'P-256'},ES={name:'ECDSA',hash:'SHA-256'};
-async function sign(c,str){if(!c.sk)return '';if(KC.skr!==c.sk.d){KC.s=await crypto.subtle.importKey('jwk',c.sk,EC,false,['sign']);KC.skr=c.sk.d}return b64(new Uint8Array(await crypto.subtle.sign(ES,KC.s,te.encode(str))))}
-async function verify(c,str,sig){if(!c.pk)return true;if(!sig)return false;try{if(KC.pkr!==c.pk.x){KC.v=await crypto.subtle.importKey('jwk',c.pk,EC,false,['verify']);KC.pkr=c.pk.x}return await crypto.subtle.verify(ES,KC.v,ub64(sig),te.encode(str))}catch(e){return false}}
+async function sign(c,str,name){
+ if(c.sk){if(KC.skr!==c.sk.d){KC.s=await crypto.subtle.importKey('jwk',c.sk,EC,false,['sign']);KC.skr=c.sk.d}return {g:b64(new Uint8Array(await crypto.subtle.sign(ES,KC.s,te.encode(str)))),d:''}}
+ const r=DROLE[name],k=r&&c.dk&&c.dk[r];if(!k)return {g:'',d:''};
+ const key=await crypto.subtle.importKey('jwk',k,EC,false,['sign']);return {g:b64(new Uint8Array(await crypto.subtle.sign(ES,key,te.encode(str)))),d:r}}
+async function verify(c,str,sig,name,d){if(!c.pk)return true;if(!sig)return false;
+ try{if(d){if(DROLE[name]!==d)return false;const dl=g('ms_deleg',{})[d];if(!dl||!dl.pub)return false;const key=await crypto.subtle.importKey('jwk',dl.pub,EC,false,['verify']);return await crypto.subtle.verify(ES,key,ub64(sig),te.encode(str))}
+  if(KC.pkr!==c.pk.x){KC.v=await crypto.subtle.importKey('jwk',c.pk,EC,false,['verify']);KC.pkr=c.pk.x}return await crypto.subtle.verify(ES,KC.v,ub64(sig),te.encode(str))}catch(e){return false}}
+/* مفتاح الأخصائي: زوج مفاتيح ينشئه المدير، والجزء السري مشفّر برقم الأخصائي (PBKDF2) */
+async function pinKey(pin,salt){const base=await crypto.subtle.importKey('raw',te.encode(String(pin)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub64(salt),iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function mkDeleg(role,pin){const kp=await crypto.subtle.generateKey(EC,true,['sign','verify']);const pub=await crypto.subtle.exportKey('jwk',kp.publicKey),priv=await crypto.subtle.exportKey('jwk',kp.privateKey);
+ const salt=b64(crypto.getRandomValues(new Uint8Array(16))),iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await pinKey(pin,salt),te.encode(JSON.stringify(priv))));
+ const dl=g('ms_deleg',{});dl[role]={pub,salt,iv:b64(iv),ct:b64(ct),u:Date.now()};p('ms_deleg',dl);return dl}
+async function unlock(role,pin){const c=cfg();if(!c)return false;try{const r=await getCh('deleg');if(r&&r.v)p('ms_deleg',r.v)}catch(e){}
+ const x=g('ms_deleg',{})[role];if(!x)return false;
+ try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(x.iv)},await pinKey(pin,x.salt),ub64(x.ct));const jwk=JSON.parse(td.decode(pt));const cc=cfg();cc.dk=Object.assign({},cc.dk||{},{[role]:jwk});p('ms_cloud',cc);return true}catch(e){return false}}
+function lock(role){const c=cfg();if(c&&c.dk&&c.dk[role]){delete c.dk[role];p('ms_cloud',c)}}
+function canPub(role){const c=cfg();return !!(c&&(c.sk||(c.dk&&c.dk[role])))}
 function errMsg(st,c){
  if(st===403||/PERMISSION_DENIED/.test(c))return 'الخادم رفض الطلب.\nتأكد أنك اخترت «Start in test mode» عند إنشاء قاعدة البيانات، أو أن قواعد الحماية لصقت كما هي.';
  if(st===404||/does not exist|NOT_FOUND/i.test(c))return 'قاعدة البيانات غير موجودة.\nتأكد من معرّف المشروع (Project ID) ومن إنشاء Firestore Database فيه.';
@@ -44,7 +61,7 @@ const CH=700000;
 function myRole(){try{return typeof RL==='function'?RL():''}catch(e){return ''}}
 /* قناة: نص مشفّر مقسّم إلى أجزاء إن كبر */
 async function putCh(name,obj){const c=cfg();if(!c)throw new Error('غير مربوط بالخادم');
- const s=JSON.stringify(obj),e=await enc(c,JSON.stringify({s,g:SIGNED.has(name)?await sign(c,s):''}));const parts=[];for(let i=0;i<e.length;i+=CH)parts.push(e.slice(i,i+CH));
+ const s=JSON.stringify(obj),sg=SIGNED.has(name)?await sign(c,s,name):{g:'',d:''};if(SIGNED.has(name)&&!sg.g)throw new Error('لا يملك هذا الجهاز صلاحية النشر');const e=await enc(c,JSON.stringify({s,g:sg.g,d:sg.d||undefined}));const parts=[];for(let i=0;i<e.length;i+=CH)parts.push(e.slice(i,i+CH));
  const u=Date.now(),writes=parts.map((x,i)=>({update:{name:ROOT(c)+'/'+PATH(c,'ch',i?name+'__'+i:name),fields:i?{e:S(x)}:{e:S(x),u:I(u),n:I(parts.length),by:S(myRole())}}}));
  for(let i=0;i<writes.length;i+=4)await req(c,'POST',DOCS(c)+':commit',{writes:writes.slice(i,i+4)});
  const L=g('ms_cloud_u',{});L[name]=u;p('ms_cloud_u',L);return u}
@@ -54,7 +71,7 @@ async function getCh(name,since){const c=cfg();if(!c)return null;
  const d=await req(c,'GET',DOCS(c)+'/'+PATH(c,'ch',name),null,true);if(!d||!d.fields)return null;const f=d.fields,n=fv(f,'n')||1,u=fv(f,'u')||0;
  let e=fv(f,'e')||'';for(let i=1;i<n;i++){const x=await req(c,'GET',DOCS(c)+'/'+PATH(c,'ch',name+'__'+i),null,true);e+=x&&x.fields?fv(x.fields,'e')||'':''}
  let o;try{o=JSON.parse(await dec(c,e))}catch(x){console.warn('decrypt fail',name);if(c.sk&&window.MSCLOUD_onBad)MSCLOUD_onBad(name);return null}
- if(SIGNED.has(name)&&!(await verify(c,o.s,o.g))){console.warn('bad signature',name);if(c.sk&&window.MSCLOUD_onBad)MSCLOUD_onBad(name);return null}
+ if(SIGNED.has(name)&&!(await verify(c,o.s,o.g,name,o.d))){console.warn('bad signature',name);if(c.sk&&window.MSCLOUD_onBad)MSCLOUD_onBad(name);return null}
  try{return {u,v:JSON.parse(o.s)}}catch(x){return null}}
 /* مستندات مفردة مشفّرة: طلبات المختبر والبلاغات */
 async function putDoc(col,id,obj){const c=cfg();if(!c)throw new Error('غير مربوط بالخادم');const u=obj.u||Date.now();
@@ -112,8 +129,8 @@ function links(){const c=cfg();if(!c)return null;const base=location.origin+loca
  const t={v:2,p:c.p,sid:c.sid,key:c.key,pk:c.pk,exp:Date.now()+14*864e5};if(c.k)t.k=c.k;
  return {t:base+'#ms='+b64u(JSON.stringify(t)),w:c.sk?base+'#ms='+b64u(JSON.stringify(Object.assign({},t,{sk:c.sk}))):''}}
 function join(code){try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[0,String(code||'').trim()];const o=JSON.parse(ub64u(m[1]));
- if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;if(o.exp&&Date.now()>o.exp)return 'exp';delete o.exp;o.at=Date.now();p('ms_cloud',o);p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return o.sk?'w':'t'}catch(e){return false}}
-window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,putGrd,listGrd,rotate,bkPut,bkGet,newCode,writer:async()=>{},
+ if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;if(o.exp&&Date.now()>o.exp)return 'exp';delete o.exp;o.at=Date.now();const od=g('ms_cloud',null);if(od&&od.dk&&!o.sk)o.dk=od.dk;p('ms_cloud',o);p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return o.sk?'w':'t'}catch(e){return false}}
+window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),canPub,mkDeleg,unlock,lock,dkeys:()=>{const c=cfg();return c&&c.dk?Object.keys(c.dk):[]},getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,putGrd,listGrd,rotate,bkPut,bkGet,newCode,writer:async()=>{},
  leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');localStorage.removeItem('ms_cloud_off');KC={}}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);const sa=!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);

@@ -273,3 +273,4 @@ try{Object.assign(EN,{
 try{Object.assign(EN,{'✅ تم الحفظ — يُنشر للجميع تلقائياً':'✅ Saved — published to everyone automatically','🔄 مزامنة الآن':'🔄 Sync now'})}catch(e){}
 try{Object.assign(EN,{'✅ متزامن — كل شيء منشور ومحدّث لدى الجميع':'✅ In sync — everything is published and up to date for everyone'})}catch(e){}
 try{Object.assign(EN,{'🏫 لوحة المدير':'🏫 Principal’s panel','التعميمات · الجداول · الطلاب · الدرجات · أرقام الدخول · خادم مدرستي':'Circulars · Timetables · Students · Grades · PINs · Madrasati server'})}catch(e){}
+try{Object.assign(EN,{'☁️ يُنشر للمعلمين تلقائياً.':'☁️ Published to teachers automatically.'})}catch(e){}
