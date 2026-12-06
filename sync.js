@@ -19,7 +19,7 @@ const ub64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
-const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis','ctl']);
+const SIGNED=new Set(['world','sched','pins','stu','labcat','labvis','labph','labmsds','ctl']);
 let KC={};
 async function aesKey(c){if(KC.ak!==c.key){KC.a=await crypto.subtle.importKey('raw',ub64(c.key),'AES-GCM',false,['encrypt','decrypt']);KC.ak=c.key}return KC.a}
 async function enc(c,str){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(c),te.encode(str)));return b64(iv)+'.'+b64(ct)}
