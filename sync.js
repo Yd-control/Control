@@ -82,6 +82,12 @@ async function listDocs(col){const c=cfg();if(!c)return [];const out=[];let tk='
 const putLab=x=>{const y={...x};delete y.mine;delete y.sy;return putDoc('labreq',x.id,y)},listLab=()=>listDocs('labreq');
 function msgSize(m){return (m.files||[]).reduce((a,f)=>a+((f.b||f.d||'').length||0),0)}
 const putGrd=x=>putDoc('grd',x.id,x),listGrd=()=>listDocs('grd');
+/* مساهمات المعلمين في الأقسام المفتوحة (المبادرات، البحوث، المسابقات، وثيقة السلوك، المختبرات) */
+const putCtb=(id,o)=>putDoc('meta','ctb_'+id,o);
+async function listCtb(since){const c=cfg();if(!c)return [];const want=[];let tk='';
+ do{const d=await req(c,'GET',DOCS(c)+'/'+PATH(c,'meta')+'?pageSize=300&mask.fieldPaths=u'+(tk?'&pageToken='+encodeURIComponent(tk):''),null,true);if(!d)break;
+  for(const doc of (d.documents||[])){const id=doc.name.split('/').pop();if(!/^ctb_/.test(id))continue;const u=fv(doc.fields,'u')||0;if(u>(since||0))want.push(doc.name)}tk=d.nextPageToken||''}while(tk);
+ const out=[];for(const n of want){try{const x=await req(c,'GET',BASE()+'/v1/'+n,null,true);if(x&&x.fields){const o=JSON.parse(await dec(c,fv(x.fields,'e')||''));o._u=fv(x.fields,'u')||0;out.push(o)}}catch(e){}}return out}
 const putMsg=m=>{const y={...m};delete y.seen;return putDoc('msg',m.id,y)},listMsg=()=>listDocs('msg');
 /* الحذف من الخادم */
 async function listNames(col){const c=cfg();if(!c)return [];const out=[];let tk='';
@@ -130,7 +136,7 @@ function links(){const c=cfg();if(!c)return null;const base=location.origin+loca
  return {t:base+'#ms='+b64u(JSON.stringify(t)),w:c.sk?base+'#ms='+b64u(JSON.stringify(Object.assign({},t,{sk:c.sk}))):''}}
 function join(code){try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[0,String(code||'').trim()];const o=JSON.parse(ub64u(m[1]));
  if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;if(o.exp&&Date.now()>o.exp)return 'exp';delete o.exp;o.at=Date.now();const od=g('ms_cloud',null);if(od&&od.dk&&!o.sk)o.dk=od.dk;p('ms_cloud',o);p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return o.sk?'w':'t'}catch(e){return false}}
-window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),canPub,mkDeleg,unlock,lock,dkeys:()=>{const c=cfg();return c&&c.dk?Object.keys(c.dk):[]},getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,putGrd,listGrd,rotate,bkPut,bkGet,newCode,writer:async()=>{},
+window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk),canPub,mkDeleg,unlock,lock,dkeys:()=>{const c=cfg();return c&&c.dk?Object.keys(c.dk):[]},getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,putGrd,listGrd,putCtb,listCtb,rotate,bkPut,bkGet,newCode,writer:async()=>{},
  leave(){localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');localStorage.removeItem('ms_cloud_off');KC={}}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);const sa=!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
