@@ -51,7 +51,7 @@ pre{white-space:pre-wrap;font:inherit;margin:6px 0}
 .lmcat{display:flex;gap:6px;flex-wrap:wrap}.lmcat button{border:1px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
 .lmleg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lmleg div{display:flex;gap:8px;align-items:center;font-size:13px}
 .hzd{margin:6px 0}.hzd summary{cursor:pointer;font-weight:800;padding:8px 10px;border-radius:12px;background:rgba(239,68,68,.12);color:#c0392b;list-style:none}.hzd[open] summary{margin-bottom:6px}.hzb{padding:4px 2px}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=230"><script src="msfile.js?v=230"></script><script src="labmag.js?v=230"></script><script src="labimg.js?v=230"></script><script src="sfx.js?v=230"></script><script src="xlsold.js?v=230"></script><script defer src="adv.js?v=230"></script><script defer src="srv.js?v=230"></script><script defer src="cert.js?v=230"></script><script defer src="care.js?v=230"></script><script defer src="stu.js?v=230"></script><script defer src="sync.js?v=230"></script><script defer src="msg.js?v=230"></script><script src="i18n.js?v=230"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=231"><script src="msfile.js?v=231"></script><script src="labmag.js?v=231"></script><script src="labimg.js?v=231"></script><script src="sfx.js?v=231"></script><script src="xlsold.js?v=231"></script><script defer src="adv.js?v=231"></script><script defer src="srv.js?v=231"></script><script defer src="cert.js?v=231"></script><script defer src="care.js?v=231"></script><script defer src="stu.js?v=231"></script><script defer src="sync.js?v=231"></script><script defer src="msg.js?v=231"></script><script src="i18n.js?v=231"></script><style>#msSplash{background:radial-gradient(60% 40% at 20% 30%,rgba(255,40,20,.16),transparent 70%),radial-gradient(60% 40% at 82% 70%,rgba(20,200,255,.16),transparent 70%),#04050a!important;color:#cfd6e6;gap:10px;justify-content:center}
 #msSplash .lng{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:0;justify-content:center;color:#8f99b5}
 #msSplash .lng button{background:transparent;color:#aeb8d4;border:1px solid #2b3350;box-shadow:none}
 #msSplash .lng button.on{background:#121a33;border-color:#2fa8ff;color:#fff}
@@ -152,7 +152,7 @@ const SCH=[['sup','جدول الإشراف اليومي','🛡️'],['rad','جد
 let sch=LS('ms_sched',{});
 const SEC=[['admin','المدير','قرارات وتنظيم يساند الجميع'],['advisor','المرشد الأكاديمي المهني','إرشاد يصنع المستقبل'],['services','الخدمات المدرسية','خدماتك… في مكان واحد'],['circulars','التعميمات','كن على اطلاع'],['labs','المختبرات','اكتشف… جرّب… تعلّم'],['safety','الصحة والسلامة','سلامتنا مسؤولية مشتركة'],['clinic','العيادة المدرسية','رعاية واهتمام'],['inclusion','أصحاب الهمم','فرص عادلة… للجميع'],['initiatives','المبادرات','فكرة صغيرة… أثر كبير'],['research','البحوث والمشاريع','أفكار تتجاوز المألوف'],['competitions','المسابقات','تحدّ… أبدع… تألّق'],['trips','الرحلات','نتعلّم خارج الجدران'],['conduct','وثيقة السلوك المهني','قيم نؤمن بها… ونعيشها']];
 let sec=LS('ms_sec',{});
-const BUILD=230;
+const BUILD=231;
 const LG=window.I18N&&I18N.lang==='en'?'en-GB':'ar-AE-u-nu-latn';
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString(LG,{day:'numeric',month:'long',year:'numeric'})};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -223,7 +223,11 @@ const TT_MT=[['07:25','08:10'],['08:15','09:00'],['09:05','09:50'],['10:10','10:
 const TT_MB=[['الاستراحة الأولى','09:50','10:10'],['الاستراحة الثانية','12:35','12:50']],TT_FB=[['الاستراحة الأولى','08:40','08:55']];
 const ttMin=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
 const ttTm2=(p,d)=>{const x=(d===5?TT_F:TT_MT)[p-1];return x?[x[0],x[1],ttMin(x[0]),ttMin(x[1])]:null};
-function ttNowLine(tt){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();if(d<1||d>5)return '<div class="mu">اليوم عطلة — اختر يوماً من «الآن والمتفرغون».</div>';const mp=d===5?4:8;let p=0;for(let i=1;i<=mp;i++){const t=ttTm2(i,d);if(m>=t[2]&&m<t[3]){p=i;break}}
+const WEEKEND=[6,0];
+function dayOff(dt){const y=ymd(dt);const h=(agenda||[]).find(a=>/إجازة|عطلة/.test((a.k||'')+' '+(a.t||''))&&a.f&&y>=a.f&&y<=(a.e||a.f));if(h)return {why:h.t,kind:'h'};if(WEEKEND.includes(dt.getDay()))return {why:'إجازة أسبوعية',kind:'w'};return null}
+function schoolDay(){const n=new Date(),m=n.getHours()*60+n.getMinutes();if(!dayOff(n)&&m>=855){const t=new Date(n);t.setDate(t.getDate()+1);t.setHours(0,0,0,0);return t}return n}
+function nextWork(dt){const t=new Date(dt);for(let i=0;i<60;i++){t.setDate(t.getDate()+1);if(!dayOff(t))return new Date(t)}return null}
+function ttNowLine(tt){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),off=dayOff(n);if(off||d<1||d>5)return '<div class="mu">'+(off&&off.kind==='h'?'🎉 اليوم: <b>'+esc(off.why)+'</b>':'🌴 اليوم إجازة أسبوعية')+' — لا حصص.</div>';const mp=d===5?4:8;let p=0;for(let i=1;i<=mp;i++){const t=ttTm2(i,d);if(m>=t[2]&&m<t[3]){p=i;break}}
  if(!p)return '<div class="mu">لا توجد حصة جارية الآن (استراحة أو خارج الدوام).</div>';const busy=new Set(tt.filter(r=>r.d===d&&r.p===p).map(r=>r.t));const T=sttU('t');
  return `<div class="mu" style="margin:6px 0"><b>الحصة ${p} جارية:</b> ${busy.size} معلماً يدرّسون · <b style="color:#047857">${T.filter(t=>!busy.has(t)).length} متفرغون</b></div>`}
 function vTT(){const tt=STT(),cfg=ttCfg(),cl=LS('ms_ttcl',0);
@@ -282,7 +286,10 @@ function ttView(mode){const cfg=ttCfg();mode=mode||'c';let sel={c:LS('ms_ttsc','
      const nr={d,p,s,[key]:val,[other]:v};const clash=a.find(r=>r.d===d&&r.p===p&&(other==='t'?r.t===v:r.c===v));
      if(clash&&!confirm('تعارض: '+(other==='t'?'المعلم '+v+' لديه حصة مع '+clash.c:'الصف '+v+' عنده حصة مع '+clash.t)+' في نفس الحصة. حفظ على أي حال؟'))return;a.push(nr)}
     SV('ms_stt',a);o.remove();draw()}}};
- const nowSel=()=>{const n=new Date();let d=n.getDay();const m=n.getHours()*60+n.getMinutes();if(d<1||d>5)return {d:1,p:1,live:false};const mp=d===5?4:8;for(let p=1;p<=mp;p++){const t=ttTm2(p,d);if(m<t[3])return {d,p,live:m>=t[2]}}return {d:d===5?1:d+1,p:1,live:false}};
+ const nowSel=()=>{const D=schoolDay(),off=dayOff(D);if(off||D.getDay()<1||D.getDay()>5){const nw=nextWork(D);return {d:nw&&nw.getDay()>=1&&nw.getDay()<=5?nw.getDay():1,p:1,live:false,off:off||{why:'إجازة أسبوعية',kind:'w'},date:D,next:nw}}
+  const d=D.getDay(),today=ymd(D)===ymd(new Date()),n=new Date(),m=today?n.getHours()*60+n.getMinutes():-1,mp=d===5?4:8;
+  for(let p=1;p<=mp;p++){const t=ttTm2(p,d);if(m<t[3])return {d,p,live:today&&m>=t[2],date:D,up:!today}}
+  return {d,p:mp,live:false,ended:true,date:D}};
  let NS=nowSel();
  const nowTxt=(tt)=>{const rows=tt.filter(r=>r.d===NS.d&&r.p===NS.p),busy=new Set(rows.map(r=>r.t)),free=sttU('t').filter(t=>!busy.has(t)),ts=ttTm2(NS.p,NS.d);
   return 'جدول الحصص — '+TTD[NS.d]+' · الحصة '+NS.p+(ts?' ('+ts[0]+'–'+ts[1]+')':'')+'\n\nيدرّسون الآن ('+rows.length+'):\n'+rows.sort((a,b)=>String(a.c).localeCompare(String(b.c),'ar',{numeric:true})).map(r=>'• '+r.c+' — '+r.t+' ('+r.s+')').join('\n')+'\n\nالمتفرغون ('+free.length+'):\n'+free.map(t=>'• '+t).join('\n')};
@@ -292,9 +299,11 @@ function ttView(mode){const cfg=ttCfg();mode=mode||'c';let sel={c:LS('ms_ttsc','
   const isNow=new Date().getDay()===NS.d&&NS.live;
   const sc=s=>ttColH(ttIdxHue('s',s)),cc=c=>ttCol(c);
   const chip=(att,v,lab,on)=>`<button class="nwc${on?' on':''}" ${att}="${v}">${lab}</button>`;
+  if(NS.off)return `<div class="nwx"><div class="nwr">${DAYS5.map(d=>chip('data-ttnd',d,TTD[d],false)).join('')}<button class="nwc now" data-ttnow>🔄 الآن</button></div>
+  <div class="nws" style="text-align:center;padding:22px 14px"><div style="font-size:58px;line-height:1.1">${NS.off.kind==='h'?'🎉':'🌴'}</div><div style="font-size:24px;font-weight:800;margin:6px 0">${esc(NS.off.why)}</div><div class="mu">${TTD[NS.date.getDay()]||({6:'السبت',0:'الأحد'})[NS.date.getDay()]} · ${fmtD(ymd(NS.date))}</div><div style="margin-top:10px;font-size:15px">لا حصص اليوم.</div>${NS.next?`<div style="margin-top:8px;font-size:15px">📅 أول يوم دراسي قادم: <b>${TTD[NS.next.getDay()]} ${fmtD(ymd(NS.next))}</b></div>`:''}<div class="mu" style="margin-top:8px">لعرض جدول أي يوم اختره من الأعلى.</div></div></div>`;
   return `<div class="nwx"><div class="nwr">${DAYS5.map(d=>chip('data-ttnd',d,TTD[d],NS.d===d)).join('')}<button class="nwc now" data-ttnow>🔄 الآن</button></div>
   <div class="nwr">${Array.from({length:mp},(_,i)=>i+1).map(p=>chip('data-ttnp',p,p,NS.p===p)).join('')}</div>
-  <div class="nws"><div class="nwh">${TTD[NS.d]} · الحصة ${NS.p}${ts?' <span class="nwt">'+ts[0]+'–'+ts[1]+'</span>':''}${isNow?' <span class="nwl">● جارية الآن</span>':''}</div>
+  <div class="nws"><div class="nwh">${TTD[NS.d]} · الحصة ${NS.p}${ts?' <span class="nwt">'+ts[0]+'–'+ts[1]+'</span>':''}${isNow?' <span class="nwl">● جارية الآن</span>':''}${NS.up?' <span class="nwt">📅 اليوم الدراسي التالي</span>':''}${NS.ended?' <span class="nwt">انتهت حصص اليوم</span>':''}</div>
    <div class="nwk"><div class="nwkb" style="background:linear-gradient(160deg,#e0f2fe,#bae6fd)"><b>${rows.length}</b><small>يدرّسون</small></div><div class="nwkb" style="background:linear-gradient(160deg,#dcfce7,#bbf7d0)"><b>${free.length}</b><small>متفرغون</small></div>${noT.length?`<div class="nwkb" style="background:linear-gradient(160deg,#fef9c3,#fde68a)"><b>${noT.length}</b><small>صفوف بلا حصة</small></div>`:''}</div></div>
   <div class="nws"><div class="nwh">👨‍🏫 من يدرّس الآن <span class="nwt">${rows.length}</span></div>${rows.map(r=>{const k=sc(r.s),c=cc(r.c);return `<div class="nwrow" style="${ttBg(k)}"><span class="nwp" style="background:linear-gradient(160deg,#fff,${c.a});box-shadow:0 3px 0 ${c.d},0 5px 8px rgba(0,0,0,.18)">${esc(r.c)}</span><span class="nwn"><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span></div>`}).join('')||'<div class="mu">لا حصص في هذه الحصة</div>'}</div>
   <div class="nws"><div class="nwh">🟢 المتفرغون في هذه الحصة <span class="nwt">${free.length}</span></div><div class="mu" style="margin:0 0 4px">مرتبون من الأقل حصصاً في اليوم — مناسبون للاحتياط</div>${free.map(t=>{const s=subjOf(t),k=sc(s),n=load(t);return `<div class="nwrow" style="${ttBg(k)}"><span class="nwp ld" style="background:linear-gradient(160deg,#fff,${k.a});box-shadow:0 3px 0 ${k.d},0 5px 8px rgba(0,0,0,.18)">${n}<small>حصص</small></span><span class="nwn"><b>${esc(t)}</b><small>${esc(s)}</small></span></div>`}).join('')||'<div class="mu">كل المعلمين لديهم حصص</div>'}</div>
@@ -324,7 +333,7 @@ function ttView(mode){const cfg=ttCfg();mode=mode||'c';let sel={c:LS('ms_ttsc','
   if(!t)return;
   if(t.dataset.ttb!=null)close();else if(t.dataset.ttm){mode=t.dataset.ttm;draw()}
   else if(t.dataset.ttdy!=null){dsel=+t.dataset.ttdy;SV('ms_ttday',dsel);draw()}
-  else if(t.dataset.ttnd!=null){NS.d=+t.dataset.ttnd;NS.live=false;if(NS.p>(NS.d===5?4:8))NS.p=1;draw()}
+  else if(t.dataset.ttnd!=null){NS.d=+t.dataset.ttnd;NS.live=false;NS.off=null;NS.up=false;NS.ended=false;if(NS.p>(NS.d===5?4:8))NS.p=1;draw()}
   else if(t.dataset.ttnp!=null){NS.p=+t.dataset.ttnp;NS.live=false;draw()}
   else if(t.dataset.ttnow!=null){NS=nowSel();draw()}
   else if(t.dataset.ttnsh!=null)shareTxt(nowTxt(STT()));
