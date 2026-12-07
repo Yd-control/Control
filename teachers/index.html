@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" href="icon-192.png?v=3">
 <link rel="preload" href="fonts/lalezar.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="tt.css?v=10">
+<link rel="stylesheet" href="tt.css?v=11">
 <script>try{const t=JSON.parse(localStorage.getItem('tt_theme')||'"night"');document.documentElement.dataset.t=t==='day'?'day':'night';const l=JSON.parse(localStorage.getItem('tt_lang')||'"ar"');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 </head>
 <body>
@@ -22,16 +22,16 @@
 <div id="splash"><img class="po" src="splash.jpg" alt=""><video id="spv" src="splash.mp4" poster="splash.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="lgw"><div class="lgb"><button data-lg="ar">العربية</button><button data-lg="en">English</button></div><div class="go">اختر اللغة للدخول · Choose your language</div></div></div>
 <header class="top"><button class="ib" id="hset" aria-label="الإعدادات"></button><button class="ib" id="hmus" aria-label="الموسيقى"></button><button class="ib" id="hthm" aria-label="الوضع"></button><div class="brand" id="hbr">The Teachers</div></header>
 <main id="m"></main>
-<script src="en.js?v=3"></script>
-<script src="../msfile.js?v=1"></script>
-<script src="../xlsold.js?v=1"></script>
+<script src="en.js?v=4"></script>
+<script src="msfile.js?v=1"></script>
+<script src="xlsold.js?v=1"></script>
 <script>
 'use strict';
-const BUILD=6;
+const BUILD=7;
 const $=s=>document.querySelector(s);
-const SHARED=new Set(['tt_theme','tt_music','tt_stt','tt_stu','tt_accts','tt_zone_owner','tt_lang','tt_ownk']);
+const SHARED=new Set(['tt_zth','tt_zlang','tt_zmbase','tt_zmon','tt_zmpos','tt_zmtrack','tt_zsfx','tt_mig2','tt_theme','tt_music','tt_stt','tt_stu','tt_accts','tt_zone_owner','tt_lang','tt_ownk']);
 let CUR=null;try{const s0=sessionStorage.getItem('tt_ses'),A0=JSON.parse(localStorage.getItem('tt_accts')||'[]');if(s0&&A0.some(a=>a.id===s0))CUR=s0}catch(e){}
-const K=k=>(CUR&&/^tt_/.test(k)&&!SHARED.has(k))?'ttu_'+CUR+'_'+k.slice(3):k;
+const K=k=>(CUR&&/^tt_/.test(k)&&!/^tt_zone_/.test(k)&&!SHARED.has(k))?'ttu_'+CUR+'_'+k.slice(3):k;
 const LS=(k,d)=>{try{const v=localStorage.getItem(K(k));return v==null?d:JSON.parse(v)}catch(e){return d}};
 const SV=(k,v)=>{try{localStorage.setItem(K(k),JSON.stringify(v));return true}catch(e){toast('تعذر الحفظ: المساحة ممتلئة');return false}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -85,11 +85,11 @@ const ic=k=>`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${ICP[k]||'
 
 /* ===== الثيم والموسيقى ===== */
 let theme=LS('tt_theme','night');
-function setTheme(t){theme=t;SV('tt_theme',t);document.documentElement.dataset.t=t==='day'?'day':'night';$('#hthm').innerHTML=ic(t==='day'?'moon':'sun');document.querySelector('meta[name=theme-color]').content=t==='day'?'#f5efe5':'#0b0b0e';try{localStorage.setItem('ms_th',JSON.stringify(t==='day'?'light':'dark'))}catch(e){}}
+function setTheme(t){theme=t;SV('tt_theme',t);document.documentElement.dataset.t=t==='day'?'day':'night';$('#hthm').innerHTML=ic(t==='day'?'moon':'sun');document.querySelector('meta[name=theme-color]').content=t==='day'?'#f5efe5':'#0b0b0e';try{localStorage.setItem('tt_zth',JSON.stringify(t==='day'?'light':'dark'))}catch(e){}}
 setTheme(theme);
 $('#hthm').onclick=()=>{setTheme(theme==='day'?'night':'day');render()};
 let mus=null,musOn=LS('tt_music',1)===1;
-function musEl(){if(!mus){mus=new Audio('../saxophone.mp3');mus.loop=true;mus.volume=.35;mus.preload='auto'}return mus}
+function musEl(){if(!mus){mus=new Audio('saxophone.mp3');mus.loop=true;mus.volume=.35;mus.preload='auto'}return mus}
 function musPlay(){if(!musOn)return;musEl().play().catch(()=>{})}
 $('#hset').innerHTML=ic('gear');$('#hmus').innerHTML=ic('music');
 function musUI(){$('#hmus').style.opacity=musOn?1:.45;$('#hmus').title=musOn?'إيقاف الموسيقى':'تشغيل الموسيقى'}
@@ -104,7 +104,7 @@ document.addEventListener('pointerdown',function f(){if(musOn&&(!mus||mus.paused
  const go=lg=>{try{sessionStorage.setItem('tt_spl','1')}catch(e){}if(lg&&lg!==LANG){SV('tt_lang',lg);location.reload();return}musPlay();sp.classList.add('out');setTimeout(()=>sp.remove(),550)};
  sp.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');go(b?b.dataset.lg:null)})})();
 
-/* ===== أوقات الحصص والإجازات (من مدرستي) ===== */
+/* ===== أوقات الحصص والإجازات ===== */
 const TT_MT=[['07:25','08:10'],['08:15','09:00'],['09:05','09:50'],['10:10','10:55'],['11:00','11:45'],['11:50','12:35'],['12:50','13:35'],['13:35','14:20']],TT_F=[['07:10','07:55'],['07:55','08:40'],['08:55','09:40'],['09:40','10:35']];
 const DN=ISEN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WD=[1,2,3,4,5],WEEKEND=[6,0];
 const MN=ISEN?['January','February','March','April','May','June','July','August','September','October','November','December']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -124,8 +124,8 @@ function nextEv(){const y=ymd(new Date());return agAll().find(a=>(a.e||a.f)>=y)}
 /* ===== جدول المدرسة + تعديلاتي الخاصة ===== */
 const me=()=>{const A=LS('tt_accts',[]).find(a=>a.id===CUR);return A?A.n:''};
 const nm=s=>String(s||'').replace(/^\s*(أ\.|أ\/|أ |الأستاذ|أستاذ|المعلم|المعلمة|أ\s)\s*/,'').replace(/[ًٌٍَُِّْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة\b/g,'ه').replace(/\s+/g,' ').trim();
-const STT=()=>{const t=LS('tt_stt',[]);if(t.length)return t;try{const m=JSON.parse(localStorage.getItem('ms_stt')||'[]');return Array.isArray(m)?m:[]}catch(e){return []}};
-const sttSrc=()=>LS('tt_stt',[]).length?'':(STT().length?'مدرستي على هذا الجهاز':'');
+const STT=()=>LS('tt_stt',[]);
+const sttSrc=()=>'';
 const OV=()=>LS('tt_ov',{});
 const ns=(a,b)=>String(a).localeCompare(String(b),'ar',{numeric:true});
 const sttU=k=>[...new Set(STT().map(r=>r[k]).filter(Boolean))].sort(ns);
@@ -178,7 +178,7 @@ function vHome(){const n=me();
  return `<div class="hero">${graf(n?'أهلاً '+sh2(n):'أهلاً بك',32,1)}</div><p class="lead">${DN[new Date().getDay()]} ${new Date().getDate()} ${MN[new Date().getMonth()]} · كل ما يحتاجه يومك في مكان واحد</p>
  ${todayCard()}${bookBanner()}
  <div class="tiles">${TILES.map((t,i)=>`<div class="tile tilt${t[0]==='care'?' wide':''}" data-tile="${t[3]}" style="--h:${t[4]};animation-delay:${(i*55)}ms"><span class="bd">${ic(t[0])}</span><span class="tn">${t[1]}</span><small>${t[2]}</small></div>`).join('')}</div>
- ${instCard()}${!n?`<div class="card" style="margin-top:22px"><b>👋 أول مرة؟</b><div class="mu">اكتب اسمك من الترس أعلى الشاشة، ثم استورد ملف «مدرستي» من «انظر إلى جدولك» لتظهر حصصك وقوائم طلابك.</div></div>`:''}`}
+ ${instCard()}${!n?`<div class="card" style="margin-top:22px"><b>👋 أول مرة؟</b><div class="mu">استورد جدول المدرسة من «انظر إلى جدولك»، وقوائم الطلاب من «قوائم طلابي»، لتظهر حصصك وطلابك.</div></div>`:''}`}
 function bookBanner(){const L=books();if(!L.length)return `<div class="card tilt bookb" data-go="book"><span class="bd2">${ic('book')}</span><div><b>أضف مادتك وكتابك</b><div class="mu" style="font-size:14px">ليُبنى التحضير والاختبارات وأوراق العمل على دروس كتابك</div></div></div>`;return `<div class="chips sc" style="margin:-4px 0 16px">${L.map(b=>`<span class="chip" data-go="book">📚 ${esc(b.sub)} · ${esc(b.gr)}</span>`).join('')}<span class="chip" data-go="book">＋ كتاب</span></div>`}
 function dLeft(e){const t=evStart(e)-new Date();if(t<=0)return 'جارٍ الآن';const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5);return d?`بعد ${d} يوم${h?' و'+h+' س':''}`:`بعد ${h} ساعة`}
 
@@ -191,19 +191,19 @@ function weekGrid(cell){const td=new Date().getDay();return `<div class="tbw"><t
 function vTT(){const st=STT(),has=st.length>0,n=me(),mine=meIn();
  const tabs=[['me','جدولي'],['cls','حسب الصف'],['tch','حسب المعلم'],['all','الشامل'],['now','المتفرغون الآن']];
  let body='';
- if(ttTab!=='me'&&!has)body=`<div class="card empty"><span class="e">🗂️</span>جدول المدرسة غير موجود بعد.<br>استورد «ملف التحديث» من مدرستي لتظهر جداول الصفوف والمعلمين والمتفرغين.<br><br><button class="btn sm" data-tt-imp>📥 ملف من مدرستي</button></div>`;
+ if(ttTab!=='me'&&!has)body=`<div class="card empty"><span class="e">🗂️</span>جدول المدرسة غير موجود بعد.<br>استورد جدول الحصص (ملف Excel أو ملف المدرسة) لتظهر جداول الصفوف والمعلمين والمتفرغين.<br><br><button class="btn sm" data-tt-imp>📥 استيراد جدول المدرسة</button></div>`;
  else body={me:ttMe,cls:ttByCls,tch:ttByTch,all:ttAll,now:ttNow}[ttTab]();
  return `${back()}<div class="hero">${graf('انظر إلى جدولك',38,2)}</div><p class="lead">${n?esc(n):'اكتب اسمك من الترس'}${has?` · جدول المدرسة: ${sttU('c').length} صفاً · ${sttU('t').length} معلماً`:''}</p>
  <div class="chips sc">${tabs.map(t=>`<span class="chip ${ttTab===t[0]?'on':''}" data-ttab="${t[0]}">${t[1]}</span>`).join('')}</div>${body}
- <div class="card noprint"><h2>مصدر الجدول</h2><div class="row"><button class="btn sm" data-tt-imp>📥 ملف من مدرستي</button>${has?`<button class="btn g sm" data-tt-who>👤 ${mine?'تغيير اسمي':'اختر اسمك'}</button>`:''}</div>
- <div class="mu" style="font-size:13.5px;margin-top:8px">${has?'الجدول الشامل للعرض فقط ولا يتغير. تعديلاتك تخص جدولك أنت وتظهر للزملاء في هذا الجهاز فقط.':'اطلب من الإدارة «ملف التحديث» من مدرستي، ففيه جدول المدرسة كاملاً وقوائم الطلاب. أو اضغط أي خانة في جدولي لتكتب حصصك بنفسك.'}${(sttSrc()||LS('tt_src',''))?' · المصدر: '+esc(sttSrc()||LS('tt_src','')):''}</div></div>`}
+ <div class="card noprint"><h2>مصدر الجدول</h2><div class="row"><button class="btn sm" data-tt-imp>📥 استيراد جدول المدرسة</button>${has?`<button class="btn g sm" data-tt-who>👤 ${mine?'تغيير اسمي':'اختر اسمك'}</button>`:''}</div>
+ <div class="mu" style="font-size:13.5px;margin-top:8px">${has?'الجدول الشامل للعرض فقط ولا يتغير. تعديلاتك تخص جدولك أنت وتظهر للزملاء في هذا الجهاز فقط.':'استورد جدول الحصص من ملف Excel (أعمدة: اليوم، الحصة، الصف، المادة، المعلم) أو ملف المدرسة من الإدارة. أو اضغط أي حصة في جدولي لتكتبها بنفسك.'}${(sttSrc()||LS('tt_src',''))?' · المصدر: '+esc(sttSrc()||LS('tt_src','')):''}</div></div>`}
 const hueC=c=>{const m=String(c||'').match(/^(\d+)/),g=m?+m[1]:String(c).length*37,l=(String(c).match(/[A-Za-z]/)||['A'])[0].toUpperCase().charCodeAt(0)-65,n=+((String(c).match(/(\d+)\s*$/)||[0,0])[1]);return ((g*47)+(l*31)+(n*13))%360};
 const hueS=s=>{let h=0;for(const ch of String(s||''))h=(h*31+ch.charCodeAt(0))%360;return h};
 const blk=(a,b,h,x)=>`<div class="wb${x?' '+x:''}" style="--h:${h}"><b>${esc(a)}</b>${b?`<small>${esc(b)}</small>`:''}</div>`;
 const BRK=d=>d===5?{2:['الاستراحة','08:40','08:55']}:{3:['الاستراحة الأولى','09:50','10:10'],6:['الاستراحة الثانية','12:35','12:50']};
 function emptyTT(){return `<div class="card emptt"><div class="et3">${[0,1,2].map(i=>`<i style="--h:${[24,205,322][i]};--i:${i}"></i>`).join('')}</div><h2>جدولك لم يصل بعد</h2>
- <div class="mu" style="margin-bottom:14px">جدول المدرسة غير موجود على هذا الجهاز. استورد «ملف التحديث» من مدرستي، أو اكتب حصصك بنفسك بلمسة على كل حصة.</div>
- <div class="row"><button class="btn" data-tt-imp>📥 ملف من مدرستي</button><button class="btn g" data-ttself>✍️ أكتب حصصي</button></div></div>`}
+ <div class="mu" style="margin-bottom:14px">جدول المدرسة غير موجود على هذا الجهاز. استورد جدول الحصص (ملف Excel أو ملف المدرسة)، أو اكتب حصصك بنفسك بلمسة على كل حصة.</div>
+ <div class="row"><button class="btn" data-tt-imp>📥 استيراد جدول المدرسة</button><button class="btn g" data-ttself>✍️ أكتب حصصي</button></div></div>`}
 let ttSelf=false;
 function ttMe(){const ni=nowInfo(),tt=ni.tt,ov=OV(),d=dayPick(),row=tt[d]||{},nOv=Object.keys(ov).length,any=Object.values(tt).some(x=>Object.keys(x).length);
  if(!any&&!STT().length&&!ttSelf)return emptyTT();
@@ -252,12 +252,22 @@ function ttNow(){const ns0=nowSel();if(!nwSel)nwSel={d:ns0.d,p:ns0.p};const {d}=
  <h2 class="sh">المتفرغون (${free.length})</h2><div class="tlist" style="margin-bottom:18px">${free.map(x=>`<div style="${x===mine?'border-color:var(--ac)':''}">✅ ${esc(sh2(x))}<small>${esc(ttSub((STT().find(r=>r.t===x)||{}).s||''))}</small></div>`).join('')||'<div class="mu">لا أحد</div>'}</div>
  <h2 class="sh">يدرّسون (${rows.length})</h2><div class="tbw"><table class="t3"><thead><tr><th>الصف</th><th>المادة</th><th>المعلم</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="b ${r.t===mine?'me':''}">${esc(r.c)}</td><td>${esc(ttSub(r.s))}</td><td class="n">${esc(sh2(r.t))}</td></tr>`).join('')}</tbody></table></div>
  <div class="row noprint"><button class="btn g sm" data-nwcopy>📋 نسخ القائمة</button></div>`}
-async function ttImport(){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){alert('هذا ليس ملفاً من مدرستي');return}
- const v=o&&(o.v||o),st=(o&&(o.stt||(o.v&&o.v.stt)))||[],su=(o&&(o.stu||(o.v&&o.v.stu)))||null,rep=[];
- if(Array.isArray(st)&&st.length){SV('tt_stt',st);SV('tt_my',null);rep.push(`🗓️ جدول المدرسة (${st.length} حصة)`)}
- if(su&&Array.isArray(su.list)&&su.list.length){SV('tt_stu',{at:Date.now(),src:'ملف مدرستي',list:su.list.map(x=>({id:x.id,n:x.n,gr:x.gr||'',s:x.s==null?'':String(x.s),t:x.t||'',sp:x.sp?1:0}))});rep.push(`👥 قوائم الطلاب (${su.list.length} طالب)`)}
- if(!rep.length){alert('الملف لا يحتوي جدول الحصص ولا قوائم الطلاب. اطلب من الإدارة «ملف التحديث» من مدرستي.');return}
- SV('tt_src','ملف مدرستي · '+new Date().toLocaleDateString('ar-AE-u-nu-latn'));toast('✅ '+rep.join(' · '),3600);
+const ttN=s=>String(s==null?'':s).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const ttDayN=s=>{const n=ttN(s);if(!n||n.length>14)return -1;const A={'الاحد':0,'احد':0,'الاثنين':1,'اثنين':1,'الثلاثاء':2,'ثلاثاء':2,'الاربعاء':3,'اربعاء':3,'الخميس':4,'خميس':4,'الجمعه':5,'جمعه':5,'السبت':6,'سبت':6};if(n in A)return A[n];const E=['sun','mon','tue','wed','thu','fri','sat'];return E.findIndex(x=>n.startsWith(x))};
+function ttLong(g){g=g.map(r=>r.map(c=>AR(c==null?'':c).trim()));const hi=g.findIndex(r=>r.some(c=>/معلم|مدرس|teacher/i.test(c))&&r.some(c=>/صف|فصل|شعب|class/i.test(c)));if(hi<0)return [];const H=g[hi],ix={},re={c:/صف|فصل|شعب|class/i,s:/ماد|مقرر|subject/i,t:/معلم|مدرس|teacher/i,d:/يوم|day/i,p:/حصة|فترة|period|lesson/i};for(const k in re)ix[k]=H.findIndex(c=>re[k].test(c));if(ix.c<0||ix.t<0||ix.p<0||ix.d<0)return [];
+ const R=[];g.slice(hi+1).forEach(r=>{const d=ttDayN(r[ix.d]),p=parseInt(r[ix.p]),c=r[ix.c],t=r[ix.t],s=ix.s>=0?r[ix.s]:'';if(d>=0&&p>0&&c&&t)R.push({d,p,c,s,t})});return R}
+function ttWide(g){g=g.map(r=>r.map(c=>AR(c==null?'':c).trim()));const dr=g.findIndex(r=>r.filter(c=>ttDayN(c)>=0).length>=2);if(dr<0)return [];const dc=[];g[dr].forEach((c,i)=>{const d=ttDayN(c);if(d>=0)dc.push([i,d])});
+ let pr=-1;for(let i=dr;i<Math.min(g.length,dr+4);i++){if(dc.filter(([c])=>/^(الحصة\s*)?\d{1,2}$/.test(g[i][c])).length>=2){pr=i;break}}if(pr<0)return [];
+ const cm=[];dc.forEach(([c,d],k)=>{const end=k+1<dc.length?dc[k+1][0]:g[pr].length;for(let j=c;j<end;j++){const m=String(g[pr][j]).match(/(\d{1,2})$/);if(m)cm.push([j,d,+m[1]])}});
+ let nc=2,sc=0;for(let i=0;i<=pr;i++)g[i].forEach((c,j)=>{if(/اسم\s*المعلم|teacher\s*name/i.test(c))nc=j;if(/^المادة|^subject/i.test(c))sc=j});
+ const R=[];let subj='';for(let i=pr+1;i<g.length;i++){const r=g[i];if(r[sc])subj=r[sc].replace(/[A-Za-z][A-Za-z\s\-–\/&,.()]*/g,'').trim()||r[sc];if(R.length&&!r.some(x=>x))break;const t=r[nc];if(!t||!isNaN(+t))continue;cm.forEach(([j,d,p])=>{const c=r[j];if(c&&!/^[-–—]+$/.test(c))R.push({d,p,c,s:subj,t})})}return R}
+async function ttImport(){const f=await pickFile('.json,.xlsx,.xls,.csv,application/json');if(!f)return;const rep=[];let st=[],su=null;
+ if(/\.json$/i.test(f.name)||f.type==='application/json'){let o;try{o=JSON.parse(await f.text())}catch(e){alert('تعذّرت قراءة الملف');return}st=(o&&(o.stt||(o.v&&o.v.stt)))||[];su=(o&&(o.stu||(o.v&&o.v.stu)))||null}
+ else{try{const SH=await MSFile.sheets(f);for(const g of SH){const x=ttLong(g),y=x.length?x:ttWide(g);if(y.length>st.length)st=y}}catch(e){alert('تعذّرت قراءة الملف: '+(e.message||e));return}}
+ if(Array.isArray(st)&&st.length){const seen={};st=st.filter(r=>{const k=r.d+'|'+r.p+'|'+r.c+'|'+r.t;if(seen[k])return false;seen[k]=1;return true});SV('tt_stt',st);SV('tt_my',null);rep.push(`🗓️ جدول المدرسة (${st.length} حصة)`)}
+ if(su&&Array.isArray(su.list)&&su.list.length){SV('tt_stu',{at:Date.now(),src:'ملف المدرسة',list:su.list.map(x=>({id:x.id,n:x.n,gr:x.gr||'',s:x.s==null?'':String(x.s),t:x.t||'',sp:x.sp?1:0}))});rep.push(`👥 قوائم الطلاب (${su.list.length} طالب)`)}
+ if(!rep.length){alert('لم أجد في الملف جدول حصص ولا قوائم طلاب. يلزم ملف Excel بأعمدة: اليوم، الحصة، الصف، المادة، المعلم.');return}
+ SV('tt_src','ملف المدرسة · '+new Date().toLocaleDateString('ar-AE-u-nu-latn'));toast('✅ '+rep.join(' · '),3600);
  if(st.length&&!meIn())pickMe();else render()}
 function pickMe(){const names=sttU('t');if(!names.length)return;
  const b=modal(`<h2>من أنت؟</h2><div class="mu">اختر اسمك من جدول المدرسة (${names.length} معلماً):</div><input class="f" id="pmq" placeholder="ابحث باسمك…"><div id="pml" style="max-height:52vh;overflow:auto"></div><button class="btn g w" data-x style="margin-top:10px">إغلاق</button>`);
@@ -282,7 +292,7 @@ function stuView(){const L=STU();let V;if(sF.c)V=L.filter(x=>cKey(x)===sF.c);els
 function stuLabel(){return sF.c?cLab(sF.c):[sF.g&&gName(sF.g),sF.t,sF.s!==''&&('الشعبة '+sF.s)].filter(Boolean).join(' · ')||'كل الطلاب'}
 function stuRow(x,i){const sn=senOf(x);return `<div class="st1${sn.on?' sen':''}" data-stu="${esc(x.id)}"><span class="no">${i+1}</span><div class="bd"><b>${esc(x.n)}</b><div class="mu" style="font-size:12.5px">${esc(cLab(cKey(x)))}${x.id&&!/^x\d/.test(x.id)?' · '+esc(x.id):''}</div>${sn.on?`<div class="snl"><span class="snb">♿</span>${esc(sn.cat||'من أصحاب الهمم')}${sn.need?` · <span class="mu">${esc(sn.need)}</span>`:''}</div>`:''}</div></div>`}
 function vStu(){const L=STU();
- if(!L.length)return `${back()}<div class="hero">${graf('قوائم طلابي',38)}</div><p class="lead">طلاب المدرسة حسب الصف والمسار والشعبة</p><div class="card empty"><span class="e">👥</span>لا توجد قوائم طلاب بعد.<br>استورد «ملف التحديث» من مدرستي (يصدّره المدير أو المرشد)، أو ملف Excel من منظومة الطلاب.<br><br><div class="row"><button class="btn sm" data-tt-imp>📥 ملف من مدرستي</button><button class="btn g sm" data-stx>📎 ملف Excel</button></div></div>`;
+ if(!L.length)return `${back()}<div class="hero">${graf('قوائم طلابي',38)}</div><p class="lead">طلاب المدرسة حسب الصف والمسار والشعبة</p><div class="card empty"><span class="e">👥</span>لا توجد قوائم طلاب بعد.<br>استورد ملف Excel لقوائم الطلاب من منظومة الطلاب، أو ملف المدرسة الذي تزوّدك به الإدارة.<br><br><div class="row"><button class="btn sm" data-tt-imp>📥 استيراد جدول المدرسة</button><button class="btn g sm" data-stx>📎 ملف Excel</button></div></div>`;
  const G=[...new Set(L.map(x=>x.gr))].sort((a,b)=>gOrd(a)-gOrd(b)||ns(a,b)),MC=MYC().filter(k=>L.some(x=>cKey(x)===k)),q=nm(sF.q||'');
  const inG=sF.g?L.filter(x=>x.gr===sF.g):[],TR=[...new Set(inG.map(x=>x.t||''))].filter(Boolean).sort(ns),SC=[...new Set(inG.filter(x=>!sF.t||(x.t||'')===sF.t).map(x=>String(x.s)))].sort(ns);
  const showList=sF.c||sF.s!==''||q,V=showList?stuView():[];
@@ -303,8 +313,8 @@ function vStu(){const L=STU();
  ${sF.g&&!sF.c&&TR.length?`<div class="mu b" style="font-size:13px;margin:0 0 6px">المسار</div><div class="chips sc"><span class="chip ${!sF.t?'on':''}" data-st="">الكل</span>${TR.map(t=>`<span class="chip ${sF.t===t?'on':''}" data-st="${esc(t)}">${esc(t)}</span>`).join('')}</div>`:''}
  ${sF.g&&!sF.c?`<div class="mu b" style="font-size:13px;margin:0 0 6px">الشعبة</div><div class="chips sc" style="margin:0"><span class="chip ${sF.s===''?'on':''}" data-ss="">الكل</span>${SC.map(s=>`<span class="chip ${sF.s===s?'on':''}" data-ss="${esc(s)}">${esc(s||'—')}</span>`).join('')}</div>`:''}</div>
  ${over}${list}
- <div class="row noprint" style="margin-top:10px"><button class="btn g sm" data-tt-imp>📥 تحديث من مدرستي</button><button class="btn g sm" data-stx>📎 ملف Excel</button></div>
- <div class="mu" style="font-size:12.5px;margin-top:10px">🔒 القوائم محفوظة على جهازك فقط${(LS('tt_stu',{})||{}).src?' · المصدر: '+esc(LS('tt_stu',{}).src==='auto'?'مدرستي على هذا الجهاز':LS('tt_stu',{}).src):''}.</div>`}
+ <div class="row noprint" style="margin-top:10px"><button class="btn g sm" data-tt-imp>📥 استيراد ملف المدرسة</button><button class="btn g sm" data-stx>📎 ملف Excel</button></div>
+ <div class="mu" style="font-size:12.5px;margin-top:10px">🔒 القوائم محفوظة على جهازك فقط${(LS('tt_stu',{})||{}).src?' · المصدر: '+esc(LS('tt_stu',{}).src==='auto'?'هذا الجهاز':LS('tt_stu',{}).src):''}.</div>`}
 function myClsPick(){const L=STU();let sel=new Set(MYC());const G=[...new Set(L.map(x=>x.gr))].sort((a,b)=>gOrd(a)-gOrd(b)||ns(a,b));
  const b=modal(`<h2>اختر صفوفي</h2><div class="mu" style="margin-bottom:10px">اضغط الشُّعب التي تدرّسها ثم «حفظ».</div><div id="mcp"></div><div class="row" style="position:sticky;bottom:0;background:var(--bg);padding-top:10px"><button class="btn k" id="mcs">💾 حفظ صفوفي</button><button class="btn g" data-x>إلغاء</button></div>`);
  const draw=()=>{b.querySelector('#mcp').innerHTML=G.map(g=>{const X=L.filter(x=>x.gr===g),T=[...new Set(X.map(x=>x.t||''))].sort(ns);return `<div class="card" style="padding:12px;margin-bottom:12px"><b style="font-size:17px">${esc(gName(g))}</b>${T.map(t=>{const S=[...new Set(X.filter(x=>(x.t||'')===t).map(x=>String(x.s)))].sort(ns);return `${t?`<div class="mu b" style="font-size:13px;margin:8px 0 6px">${esc(t)}</div>`:'<div style="height:8px"></div>'}<div class="chips" style="margin:0">${S.map(s=>{const k=[g,t,s].join('|');return `<span class="chip ${sel.has(k)?'on':''}" data-mk="${esc(k)}">${sel.has(k)?'✓ ':''}شعبة ${esc(s||'—')}</span>`}).join('')}</div>`}).join('')}</div>`}).join('')};draw();
@@ -326,7 +336,7 @@ function stuCard(id){const x=STU().find(s=>String(s.id)===String(id));if(!x)retu
  const on=b.querySelector('#sno');on.onchange=()=>{b.querySelector('#snx').style.display=on.checked?'':'none'};
  const save=()=>{const S=LS('tt_sen',{});S[x.id]={on:on.checked?1:0,cat:b.querySelector('#snc').value,need:b.querySelector('#snn').value.trim()};SV('tt_sen',S)};
  b.querySelector('#sns').onclick=()=>{save();b.remove();toast('✅ حُفظ');render()};
- b.querySelectorAll('[data-senws]').forEach(btn=>btn.onclick=()=>{save();const cat=b.querySelector('#snc').value;try{sessionStorage.setItem('tt_senx',JSON.stringify({on:1,cat,opts:senDef(cat),who:x.n,need:b.querySelector('#snn').value.trim()}))}catch(e){}location.href='../zone.html?tt=1&lang='+LANG+'&clang='+(LS('tt_tlang','')||LANG)+'#'+btn.dataset.senws})}
+ b.querySelectorAll('[data-senws]').forEach(btn=>btn.onclick=()=>{save();const cat=b.querySelector('#snc').value;try{sessionStorage.setItem('tt_senx',JSON.stringify({on:1,cat,opts:senDef(cat),who:x.n,need:b.querySelector('#snn').value.trim()}))}catch(e){}location.href='studio.html?tt=1&lang='+LANG+'&clang='+(LS('tt_tlang','')||LANG)+'#'+btn.dataset.senws})}
 /* تسهيلات مقترحة لكل حالة (تُستخدم في أوراق العمل والاختبارات) */
 const SENO=['لغة مبسطة وجمل قصيرة','تقليل عدد الأسئلة','خياران فقط في الاختيار من متعدد','بنك كلمات للإكمال','مثال محلول قبل كل نوع','تجزئة المهمة إلى خطوات مرقمة','دعم بصري بالصور والرموز','خط كبير ومسافات واسعة','مطابقة وتوصيل بدل الكتابة الطويلة','أسئلة شفهية أو يقرؤها المعلم','وقت إضافي','تعزيز وتشجيع بعد كل جزء'];
 function senDef(c){const D={'صعوبات تعلم (قراءة وكتابة)':[0,3,4,6,7,8,9],'صعوبات تعلم (حساب)':[0,4,5,6,10],'اضطراب طيف التوحد':[0,5,6,7,8,11],'فرط الحركة وتشتت الانتباه':[1,5,7,10,11],'إعاقة ذهنية بسيطة / بطء تعلم':[0,1,2,3,4,6,8,11],'إعاقة بصرية (ضعف بصر)':[7,9,10],'إعاقة سمعية':[0,4,6],'إعاقة حركية':[2,8,10],'اضطرابات النطق واللغة':[0,3,6,8]}[c]||[0,4,5];return D.map(i=>SENO[i])}
@@ -358,7 +368,7 @@ const ACC=()=>ACCS().find(a=>a.id===CUR)||null;
 async function pinHash(pin,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin+':the-teachers'));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function setAcc(f){const A=ACCS(),a=A.find(x=>x.id===CUR);if(!a)return;f(a);SV('tt_accts',A)}
 /* أعمال my zone (التحضير والاختبارات والأوراق) لكل معلم على حدة */
-function zoneSwap(id){const own=localStorage.getItem('tt_zone_owner');if(own===id)return;const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^ms_zone_/.test(k))ks.push(k)}
+function zoneSwap(id){const own=localStorage.getItem('tt_zone_owner');if(own===id)return;const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^tt_zone_/.test(k))ks.push(k)}
  if(own){ks.forEach(k=>{localStorage.setItem('ttz_'+own+'_'+k,localStorage.getItem(k));localStorage.removeItem(k)});const pre='ttz_'+id+'_',R=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre))R.push(k)}R.forEach(k=>{localStorage.setItem(k.slice(pre.length),localStorage.getItem(k));localStorage.removeItem(k)})}
  localStorage.setItem('tt_zone_owner',id)}
 function enter(id){zoneSwap(id);try{sessionStorage.setItem('tt_ses',id)}catch(e){}location.reload()}
@@ -425,7 +435,7 @@ function ownerTool(){const K0=LS('tt_ownk',null);
   b.querySelector('#oko').innerHTML=A.length?`<div class="tbw" style="margin:0"><table class="t3"><thead><tr><th>المعلم</th><th>المادة</th><th>الرمز</th></tr></thead><tbody>${R.map(x=>`<tr><td class="n"><b>${esc(x.a.n)}</b></td><td>${esc(x.a.sub||'')}</td><td>${x.p?`<b class="pinv" dir="ltr">${esc(x.p)}</b>`:'<small class="mu">يظهر بعد أول دخول له</small>'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="mu">لا توجد حسابات على هذا الجهاز.</div>'};
  b.querySelector('#oks').onclick=show;b.querySelector('#okp').addEventListener('keydown',e=>{if(e.key==='Enter')show()});
  b.querySelector('#okd').onclick=()=>{if(!confirm('إزالة مفتاح المالك من هذا الجهاز؟'))return;SV('tt_ownk',null);b.remove()}}
-function accDel(id){const R=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ttu_'+id+'_')||k.startsWith('ttz_'+id+'_'))R.push(k)}R.forEach(k=>localStorage.removeItem(k));if(localStorage.getItem('tt_zone_owner')===id){const Z=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^ms_zone_/.test(k))Z.push(k)}Z.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tt_zone_owner')}SV('tt_accts',ACCS().filter(a=>a.id!==id))}
+function accDel(id){const R=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ttu_'+id+'_')||k.startsWith('ttz_'+id+'_'))R.push(k)}R.forEach(k=>localStorage.removeItem(k));if(localStorage.getItem('tt_zone_owner')===id){const Z=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^tt_zone_/.test(k))Z.push(k)}Z.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tt_zone_owner')}SV('tt_accts',ACCS().filter(a=>a.id!==id))}
 function pinChange(){const a=ACC();if(!a)return;document.querySelector('.bx')&&document.querySelector('.bx').remove();authScreen();let nw='';
  const back=()=>{AUTH.remove();AUTH=null;document.body.classList.remove('locked')};
  pinPad({title:'الرمز الحالي',back,onPin:async(p,api)=>{if(await pinHash(p,a.salt)!==a.h){api.err('الرمز غير صحيح');return}
@@ -565,7 +575,7 @@ const IDB=(()=>{let db=null;const op=()=>db?Promise.resolve(db):new Promise((res
  const tx=(m,f)=>op().then(d=>new Promise((res,rej)=>{const t=d.transaction('kv',m),s=t.objectStore('kv'),q=f(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
  return {get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
 const books=()=>LS('tt_books',[]);
-function zoneProf(){const p=LS('ms_zone_prof',{});p.teacher=me()||p.teacher||'';const b=books()[0];p.subject=(b&&b.sub)||LS('tt_sub','')||p.subject||'';SV('ms_zone_prof',p);try{localStorage.setItem('ms_th',JSON.stringify(theme==='day'?'light':'dark'))}catch(e){}}
+function zoneProf(){const p=LS('tt_zone_prof',{});p.teacher=me()||p.teacher||'';const b=books()[0];p.subject=(b&&b.sub)||LS('tt_sub','')||p.subject||'';SV('tt_zone_prof',p);try{localStorage.setItem('tt_zth',JSON.stringify(theme==='day'?'light':'dark'))}catch(e){}}
 let bkOpen=null;
 function vBook(){const L=books();
  return `${back()}${graf('مادتي وكتابي',42,2)}<p class="lead" style="margin-top:6px">أضف مادتك وكتابك المدرسي مرة واحدة، فيصير «حضّر درسك» و«ضع اختبارك» و«ولّد أوراق العمل» مبنية على دروس كتابك ونصّه.</p>
@@ -590,7 +600,7 @@ function bkToc(id){const L=books(),x=L.find(b=>b.id===id);if(!x)return;
  const ta=b.querySelector('#tct'),pv=()=>{const U=tocParse(ta.value);b.querySelector('#tcp').textContent=U.length?`${U.length} وحدات · ${U.reduce((s,u)=>s+u.lessons.length,0)} درساً`:''};pv();ta.oninput=pv;
  b.querySelector('#tcpst').onclick=async()=>{try{ta.value=await navigator.clipboard.readText();pv()}catch(e){alert('اضغط مطولاً داخل المربع واختر «لصق»')}};
  b.querySelector('#tcsv').onclick=async()=>{const U=tocParse(ta.value);if(!U.length){alert('اكتب الفهرس أولاً');return}const M=books(),o=M.find(z=>z.id===id);o.units=U;SV('tt_books',M);if(o.pages)await bkLink(o);b.remove();bkOpen=id;toast('✅ حُفظ الفهرس');render()}}
-async function pdfLib(){const lib=await import(new URL('../pdf.min.mjs',location.href).href);lib.GlobalWorkerOptions.workerSrc=new URL('../pdf.worker.min.mjs',location.href).href;return lib}
+async function pdfLib(){const lib=await import(new URL('pdf.min.mjs',location.href).href);lib.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.mjs',location.href).href;return lib}
 async function bkPdf(id){const f=await pickFile('.pdf,application/pdf');if(!f)return;const w=modal(`<h2 style="margin:0 0 6px">📄 قراءة الكتاب…</h2><div class="mu" id="pdst">جارٍ الفتح</div><div class="bar" style="margin-top:10px"><i id="pdbr" style="width:0%"></i></div>`);
  try{const lib=await pdfLib(),doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,N=doc.numPages,P=[];let good=0,all=0;
   for(let i=1;i<=N;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();let t='',ly=null;for(const it of tc.items){const y=it.transform?Math.round(it.transform[5]):0;if(ly!==null&&Math.abs(y-ly)>4)t+='\n';else if(t&&!t.endsWith(' '))t+=' ';t+=it.str;ly=y}t=t.replace(/[ \t]+/g,' ').trim();P.push(t);const c=t.replace(/\s/g,'');all+=c.length;good+=(c.match(/[؀-ۿA-Za-z0-9]/g)||[]).length;
@@ -619,19 +629,19 @@ function settings(){const a=ACC()||{};const b=modal(`<h2>الإعدادات</h2>
  b.querySelectorAll('[data-setlg]').forEach(x=>x.onclick=()=>{SV('tt_lang',x.dataset.setlg);location.reload()});
  b.querySelector('#stpin').onclick=pinChange;b.querySelector('#stout').onclick=logout;
  b.querySelector('#stdel').onclick=()=>{const t=prompt('سيُحذف حسابك وكل بياناته من هذا الجهاز نهائياً.\nللتأكيد اكتب: حذف');if((t||'').trim()!=='حذف')return;accDel(CUR);logout()};
- b.querySelector('#stbk').onclick=()=>{const o={type:'the-teachers',v:2,at:Date.now(),data:{}},pre='ttu_'+CUR+'_';for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre)&&!/_(view|tab)$/.test(k))o.data['tt_'+k.slice(pre.length)]=localStorage.getItem(k);else if(/^ms_zone_/.test(k))o.data[k]=localStorage.getItem(k)}const d=new Date();saveFile(new Blob([JSON.stringify(o)],{type:'application/json'}),`نسخة The Teachers - ${me()||'معلم'} - ${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.json`)};
- b.querySelector('#strs').onclick=async()=>{const f=await pickFile('.json,application/json');if(!f)return;try{const o=JSON.parse(await f.text());if(o.type!=='the-teachers'||!o.data)throw 0;if(!confirm('استعادة النسخة تستبدل بياناتك الحالية في حسابك. متابعة؟'))return;Object.entries(o.data).forEach(([k,v])=>{if(/^tt_/.test(k)&&!SHARED.has(k)&&k!=='tt_me')localStorage.setItem(K(k),v);else if(/^ms_zone_/.test(k))localStorage.setItem(k,v)});b.remove();toast('✅ تمت الاستعادة');setTimeout(()=>location.reload(),600)}catch(e){alert('هذا ليس ملف نسخة من The Teachers')}}}
+ b.querySelector('#stbk').onclick=()=>{const o={type:'the-teachers',v:2,at:Date.now(),data:{}},pre='ttu_'+CUR+'_';for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre)&&!/_(view|tab)$/.test(k))o.data['tt_'+k.slice(pre.length)]=localStorage.getItem(k);else if(/^tt_zone_/.test(k))o.data[k]=localStorage.getItem(k)}const d=new Date();saveFile(new Blob([JSON.stringify(o)],{type:'application/json'}),`نسخة The Teachers - ${me()||'معلم'} - ${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.json`)};
+ b.querySelector('#strs').onclick=async()=>{const f=await pickFile('.json,application/json');if(!f)return;try{const o=JSON.parse(await f.text());if(o.type!=='the-teachers'||!o.data)throw 0;if(!confirm('استعادة النسخة تستبدل بياناتك الحالية في حسابك. متابعة؟'))return;Object.entries(o.data).forEach(([k,v])=>{if(/^tt_/.test(k)&&!SHARED.has(k)&&k!=='tt_me')localStorage.setItem(K(k),v);else if(/^tt_zone_/.test(k))localStorage.setItem(k,v)});b.remove();toast('✅ تمت الاستعادة');setTimeout(()=>location.reload(),600)}catch(e){alert('هذا ليس ملف نسخة من The Teachers')}}}
 $('#hset').onclick=settings;
 
-/* ===== الدعم: مستشارك الذكي من مدرستي ===== */
-function care(){if(window.CARE){CARE.open();return}const s=document.createElement('script');s.src='../care.js?v=1';s.onload=()=>window.CARE&&CARE.open();s.onerror=()=>alert('تعذّر تحميل «أريد دعماً». تحقق من الاتصال بالإنترنت ثم أعد المحاولة.');document.head.appendChild(s)}
+/* ===== الدعم: مستشارك الذكي ===== */
+function care(){window.I18N=window.I18N||{lang:LANG};if(window.CARE){CARE.open();return}const s=document.createElement('script');s.src='care.js?v=1';s.onload=()=>window.CARE&&CARE.open();s.onerror=()=>alert('تعذّر تحميل «أريد دعماً». تحقق من الاتصال بالإنترنت ثم أعد المحاولة.');document.head.appendChild(s)}
 
 /* ===== العرض ===== */
 function render(){const V={home:vHome,tt:vTT,ag:vAG,tasks:vTasks,grades:vGrades,book:vBook,stu:vStu}[view]||vHome;$('#m').innerHTML=V();tiltBind()}
 function tiltBind(){document.querySelectorAll('.tilt').forEach(el=>{if(el._t)return;el._t=1;const mv=(x,y)=>{const r=el.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${(px*14).toFixed(2)}deg) rotateX(${(-py*12).toFixed(2)}deg) translateZ(6px)`};const rs=()=>{el.style.transform=''};
  el.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));el.addEventListener('pointerleave',rs);el.addEventListener('pointerup',()=>setTimeout(rs,120));el.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});el.addEventListener('touchend',rs)})}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-tile],[data-go],[data-inst],[data-ttd],[data-tt-imp],[data-ttself],[data-ttab],[data-slot],[data-ov-clear],[data-tcls],[data-tallby],[data-print],[data-nwd],[data-nwp],[data-nwcopy],[data-tt-who],[data-sg],[data-st],[data-ss],[data-sgo],[data-scls],[data-stx],[data-mycls],[data-mydl],[data-myprint],[data-stu],[data-stcsv],[data-stga],[data-agf],[data-evnew],[data-eved],[data-tkf],[data-tkck],[data-tked],[data-tknew],[data-ganew],[data-gaopen],[data-gaback],[data-gadel],[data-gacsv],[data-gaprint],[data-gasen],[data-gas],[data-bknew],[data-bked],[data-bktoc],[data-bkpdf],[data-bkview],#tkadd');if(!t)return;const d=t.dataset;
- if(d.tile){const v=d.tile;if(v.startsWith('z:')){location.href='../zone.html?tt=1&lang='+LANG+'&clang='+(LS('tt_tlang','')||LANG)+'#'+v.slice(2);return}if(v==='care'){care();return}go(v);return}
+ if(d.tile){const v=d.tile;if(v.startsWith('z:')){location.href='studio.html?tt=1&lang='+LANG+'&clang='+(LS('tt_tlang','')||LANG)+'#'+v.slice(2);return}if(v==='care'){care();return}go(v);return}
  if(d.go){go(d.go);return}if(d.inst!=null){install();return}
  if(d.ttd){ttDay=+d.ttd;render();return}
  if(d.ttImp!=null){ttImport();return}if(d.ttself!=null){ttSelf=true;render();return}
@@ -666,10 +676,14 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-tile
 document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-tclsel]')){ttCls=t.value;SV('tt_cls',ttCls);render()}else if(t.matches('[data-ttchsel]')){ttTch=t.value.replace(/ \(أنا\)$/,'');SV('tt_tch',ttTch);render()}});
 let stqT=0;document.addEventListener('input',e=>{if(e.target.id!=='stq')return;sF.q=e.target.value;if(sF.q)sF.c='';clearTimeout(stqT);stqT=setTimeout(()=>{SV('tt_sf',sF);render();const q=$('#stq');if(q){q.focus();const n=q.value.length;try{q.setSelectionRange(n,n)}catch(_){}}},260)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tkq'){e.preventDefault();$('#tkadd').click()}});
+/* انفصال تام عن مدرستي: نقل أعمال التحضير القديمة إلى مفاتيح The Teachers، وإرجاع ما يخص مدرستي إليها */
+(function(){if(localStorage.getItem('tt_mig2'))return;try{const own=localStorage.getItem('tt_zone_owner'),A=JSON.parse(localStorage.getItem('tt_accts')||'[]'),ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));
+ if(own)ks.filter(k=>/^ms_zone_/.test(k)).forEach(k=>{const n='tt_zone_'+k.slice(8);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k))});
+ ks.filter(k=>/^ttz_[^_]+_ms_zone_/.test(k)).forEach(k=>{localStorage.setItem(k.replace('_ms_zone_','_tt_zone_'),localStorage.getItem(k))});
+ if(A.length&&!ks.some(k=>/^ms_zone_/.test(k))){const first=A[0].id,pre='ttz_'+first+'_ms_zone_';ks.filter(k=>k.startsWith(pre)).forEach(k=>localStorage.setItem('ms_zone_'+k.slice(pre.length),localStorage.getItem(k)))}
+ ks.filter(k=>/^ttz_[^_]+_ms_zone_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}localStorage.setItem('tt_mig2','1')})();
 if(CUR){zoneProf();render()}else authScreen();
-/* قوائم الطلاب من مدرستي على الجهاز نفسه، إن وُجدت ولم يستورد المعلم ملفاً */
-(function(){const cur=LS('tt_stu',null);if(cur&&cur.list&&cur.list.length&&cur.src!=='auto')return;try{let made=false;const r=indexedDB.open('mschool');r.onupgradeneeded=()=>{made=true;r.transaction.abort()};r.onerror=()=>{if(made)try{indexedDB.deleteDatabase('mschool')}catch(e){}};
- r.onsuccess=()=>{const db=r.result;try{if(!db.objectStoreNames.contains('k')){db.close();return}const q=db.transaction('k').objectStore('k').get('adv');q.onsuccess=()=>{const a=q.result;db.close();if(a&&a.students&&a.students.length){SV('tt_stu',{at:Date.now(),src:'auto',list:a.students.map(x=>({id:x.id,n:x.n,gr:x.gr||'',s:x.s==null?'':String(x.s),t:x.t||'',sp:x.sp?1:0}))});if(CUR&&view==='stu')render()}}}catch(e){db.close()}}}catch(e){}})();
+
 setInterval(()=>{if(CUR&&(view==='home'||view==='tt')){if(!document.querySelector('.bx'))render()}},60000);
 /* جمرات تتصاعد في الوضع الليلي */
 (function(){const c=$('#emb'),x=c.getContext('2d');if(!x||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let W,H,P=[];const dpr=Math.min(2,devicePixelRatio||1);
@@ -680,7 +694,7 @@ setInterval(()=>{if(CUR&&(view==='home'||view==='tt')){if(!document.querySelecto
   P.forEach((p,i)=>{p.y-=day?p.v*.45:p.v;p.w+=.02;p.x+=Math.sin(p.w)*.35;if(p.y<-60){const h=p.h;Object.assign(p,mk(H+40));p.h=h}
    if(day){if(i%2)return;const R=p.r*9+8,g=x.createRadialGradient(p.x-R*.3,p.y-R*.3,R*.1,p.x,p.y,R);g.addColorStop(0,`hsla(${p.h},100%,85%,${p.a*.55})`);g.addColorStop(.7,`hsla(${p.h},100%,72%,${p.a*.28})`);g.addColorStop(1,`hsla(${p.h},100%,70%,0)`);x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,R,0,6.29);x.fill();return}
    const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,200,90,${p.a})`);g.addColorStop(.4,`rgba(255,110,20,${p.a*.5})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.29);x.fill()});requestAnimationFrame(f)};requestAnimationFrame(f)})();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 </script>
 </body>
 </html>

@@ -1,0 +1,508 @@
+/* care.js — مستشارك الذكي: دعم نفسي ومهني للمعلم — يعمل دون إنترنت ولا يحفظ أي شيء عن المشكلة */
+(function(){
+'use strict';
+const isEN=()=>!!(window.I18N&&I18N.lang==='en');
+const T=(a,e)=>isEN()?e:a;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* كل مشكلة: [مفتاح, عنوان عربي, عنوان إنجليزي, محتوى عربي, محتوى إنجليزي]
+   المحتوى: {v: تفهّم, now: تصرّف الآن, plan: خطة المعالجة, say: عبارات جاهزة, avoid: تجنّب, self: لنفسك, help: متى تطلب الدعم} */
+const C=[
+['stress','😮‍💨','الضغوط وعبء العمل','Stress & workload',[
+['load','كثرة المهام والأعباء الإدارية','Too many tasks and admin duties',
+{v:'كثرة المهام المتزامنة تُرهق أي إنسان، والشعور بأنك «متأخر دائماً» علامة على حجم العبء لا على تقصيرك.',
+now:['اكتب كل المهام على ورقة واحدة لتخرج من رأسك.','قسّمها إلى: عاجل ومهم / مهم غير عاجل / يمكن تأجيله أو تفويضه.','اختر 3 مهام فقط لليوم وابدأ بأصغرها لتكسب زخماً.'],
+plan:['خصص فترة ثابتة يومياً (20–30 دقيقة) للمهام الإدارية بدل توزيعها طوال اليوم.','استخدم قوالب جاهزة للتقارير والرسائل المتكررة (والتطبيق يوفر كثيراً منها).','اجمع المهام المتشابهة معاً: كل التصحيح في جلسة، وكل الرصد في جلسة.','ناقش مع منسقك أو الإدارة أولويات المهام بهدوء ومع قائمة مكتوبة.'],
+say:['«لدي حالياً هذه المهام، أيها تقترح أن أبدأ به أولاً؟»','«أستطيع إنجاز هذا بجودة إن كان الموعد يوم الخميس بدل الغد.»'],
+avoid:['قبول كل مهمة جديدة فوراً دون النظر إلى ما لديك.','العمل المتواصل بلا فواصل؛ فهو يقلل التركيز ويزيد الأخطاء.'],
+self:'امنح نفسك 5 دقائق بين الحصص بلا شاشة: ماء، نفس عميق، خطوات قليلة.',
+help:'إن أصبح العبء دائماً ويؤثر على صحتك أو نومك، فاطلب لقاءً رسمياً مع الإدارة لإعادة توزيع المهام.'},
+{v:'Juggling many tasks at once exhausts anyone. Feeling "always behind" reflects the size of the load, not a personal failure.',
+now:['Write every task on one sheet to get it out of your head.','Sort: urgent & important / important not urgent / can wait or be delegated.','Pick only 3 tasks for today and start with the smallest to build momentum.'],
+plan:['Set a fixed daily slot (20–30 min) for admin work instead of scattering it.','Use ready templates for recurring reports and messages (the app has many).','Batch similar tasks: all marking in one session, all data entry in another.','Discuss priorities calmly with your coordinator or principal, list in hand.'],
+say:['"These are my current tasks — which would you like me to start with?"','"I can deliver this well if the deadline is Thursday rather than tomorrow."'],
+avoid:['Accepting every new task instantly without checking your load.','Working non-stop without breaks; it lowers focus and raises mistakes.'],
+self:'Give yourself 5 screen-free minutes between lessons: water, a deep breath, a short walk.',
+help:'If the load is constant and affects your health or sleep, request a formal meeting to rebalance duties.'}],
+['burn','الإرهاق والاحتراق الوظيفي','Exhaustion and burnout',
+{v:'الاحتراق ليس ضعفاً، بل نتيجة طبيعية لعطاء طويل دون تعويض كافٍ للطاقة. اعترافك به هو أول خطوة للتعافي.',
+now:['توقف لحظة واسأل: ما الذي يستنزفني أكثر هذا الأسبوع تحديداً؟','خفف معاييرك مؤقتاً: «جيد بما يكفي» يكفي لبعض المهام.','نم مبكراً الليلة؛ النوم أسرع علاج للإنهاك.'],
+plan:['حدد مصدرين للطاقة في يومك (زميل مقرب، مشي، هواية) واحمِ وقتهما.','ضع حدوداً واضحة لساعات الرد على الرسائل بعد الدوام.','تذكر «لماذا» بدأت التدريس: احتفظ برسالة شكر أو موقف جميل مع طالب واقرأه.','نوّع أساليبك أحياناً؛ التجديد يعيد الشغف لك وللطلاب.'],
+say:['«أحتاج أن أخفف من مهامي الإضافية هذا الشهر لأحافظ على جودة تدريسي.»'],
+avoid:['إخفاء الإرهاق حتى ينفجر غضباً أو مرضاً.','لوم نفسك على التعب؛ أنت إنسان لا آلة.'],
+self:'خصص يوماً واحداً في الأسبوع بلا تصحيح ولا تحضير في البيت.',
+help:'إن رافق الإرهاقَ حزنٌ مستمر أو فقدان للرغبة في كل شيء لأكثر من أسبوعين، فتحدث مع مختص نفسي أو مع طبيبك.'},
+{v:'Burnout is not weakness; it is the natural result of giving for a long time without refilling your energy. Naming it is the first step to recovery.',
+now:['Pause and ask: what drains me most this particular week?','Lower your standards temporarily: "good enough" is enough for some tasks.','Go to bed early tonight; sleep is the fastest remedy for exhaustion.'],
+plan:['Name two energy sources in your day (a close colleague, a walk, a hobby) and protect them.','Set clear limits for answering messages after school hours.','Remember why you started teaching: keep a thank-you note or a good moment with a student and reread it.','Vary your methods now and then; novelty brings back passion for you and the students.'],
+say:['"I need to reduce extra duties this month to keep my teaching quality."'],
+avoid:['Hiding exhaustion until it bursts out as anger or illness.','Blaming yourself for being tired; you are a person, not a machine.'],
+self:'Keep one day a week free of marking and planning at home.',
+help:'If exhaustion comes with persistent sadness or loss of interest for more than two weeks, speak with a mental-health professional or your doctor.'}],
+['time','ضيق الوقت وتراكم التصحيح والتحضير','No time; marking and planning pile up',
+{v:'التصحيح والتحضير بلا نهاية، والإحساس بأن الوقت لا يكفي شعور يتقاسمه أغلب المعلمين.',
+now:['صحّح عينة سريعة لتعرف الأخطاء الشائعة، ثم قدم تغذية راجعة جماعية بدل التعليق على كل ورقة.','حدد مدة للتصحيح (مثلاً 40 دقيقة) واستخدم مؤقتاً.','أجّل ما ليس له موعد قريب.'],
+plan:['استخدم سلالم تقدير مختصرة ورموزاً متفق عليها للتعليقات.','اجعل الطلاب يصححون بعض التمارين ذاتياً أو تبادلياً بمفتاح إجابة.','حضّر وحدات كاملة مرة واحدة وأعد استخدام المواد بين الشعب.','استعن بـ my zone وClaude لتجهيز الخطط والأوراق بسرعة ثم راجعها.'],
+say:['«سنصحح هذا التمرين معاً الآن، وكل واحد يراجع ورقته بالقلم الأخضر.»'],
+avoid:['التعليق المطوّل على كل خطأ صغير.','حمل كل الأوراق إلى البيت يومياً.'],
+self:'احتفل بإنجاز صغير: إنهاء رزمة تصحيح يستحق كوب شاي هادئ.',
+help:'إن كان نصاب الحصص أو عدد الشعب يفوق المعتاد، ناقش ذلك مع الإدارة بالأرقام.'},
+{v:'Endless marking and planning, and feeling there is never enough time, is shared by most teachers.',
+now:['Mark a quick sample to spot common errors, then give whole-class feedback instead of commenting on every paper.','Set a time box (e.g. 40 minutes) and use a timer.','Postpone anything without a near deadline.'],
+plan:['Use short rubrics and agreed feedback codes.','Let students self- or peer-mark some exercises with an answer key.','Plan whole units at once and reuse materials across sections.','Use my zone and Claude to prepare plans and worksheets quickly, then review them.'],
+say:['"We will mark this exercise together now; everyone checks their paper in green pen."'],
+avoid:['Long comments on every small mistake.','Carrying all papers home every day.'],
+self:'Celebrate small wins: finishing a stack of marking deserves a calm cup of tea.',
+help:'If your lesson load or number of sections is above normal, raise it with the administration using numbers.'}],
+['eval','القلق من الزيارات الصفية وتقييم الأداء','Anxiety about observations and appraisal',
+{v:'القلق قبل الزيارة طبيعي ويعني أنك تهتم. الزائر يبحث غالباً عن تعلّم الطلاب لا عن حصة مثالية.',
+now:['راجع هدف الحصة ومخرجاتها وجهّز ورقة الخطة.','جهّز بداية قوية (أول 5 دقائق) ونشاطاً يُظهر مشاركة الطلاب.','خذ 3 أنفاس بطيئة قبل الدخول: شهيق 4 ثوانٍ وزفير 6.'],
+plan:['اجعل التقويم التكويني ظاهراً: أسئلة، بطاقات خروج، عمل ثنائي.','وضّح التمايز ولو بنشاط واحد بمستويين.','اطلب زيارة ودية من زميل قبل الزيارة الرسمية.','بعد الزيارة اطلب نقطتي قوة ونقطة تطوير واحدة واعتبرها خطة نمو.'],
+say:['«أهلاً بك، هدف حصتنا اليوم هو… وسترى الطلاب يعملون في مجموعات بعد قليل.»'],
+avoid:['تغيير أسلوبك كلياً يوم الزيارة؛ الطلاب يرتبكون.','تفسير الملاحظات كحكم على شخصك.'],
+self:'ذكّر نفسك بثلاثة أشياء تتقنها في التدريس قبل الحصة.',
+help:'إن شعرت أن التقييم غير عادل فاطلب لقاء مراجعة مهنياً ومعك أدلتك.'},
+{v:'Pre-observation nerves are normal and show you care. Observers usually look for student learning, not a perfect lesson.',
+now:['Review the lesson objective and outcomes and have the plan ready.','Prepare a strong start (first 5 minutes) and an activity that shows student participation.','Take 3 slow breaths before entering: in for 4, out for 6.'],
+plan:['Make formative assessment visible: questions, exit tickets, pair work.','Show differentiation, even one activity at two levels.','Ask a colleague for a friendly visit before the formal one.','After the visit, ask for two strengths and one target and treat them as a growth plan.'],
+say:['"Welcome — today our goal is… and you will see the students working in groups shortly."'],
+avoid:['Changing your style completely on the day; students get confused.','Taking feedback as a judgement of you as a person.'],
+self:'Remind yourself of three things you do well in teaching before the lesson.',
+help:'If you feel the appraisal was unfair, request a professional review meeting with your evidence.'}],
+['bal','صعوبة الفصل بين العمل والحياة الشخصية','Hard to separate work and personal life',
+{v:'التدريس عمل يرافقك ذهنياً إلى البيت، ووضع حدود له حماية لعطائك وليس تقصيراً.',
+now:['حدد اليوم ساعة تتوقف بعدها عن العمل تماماً.','أطفئ إشعارات مجموعات العمل بعد تلك الساعة.','اصنع «طقس إغلاق»: رتّب مكتبك واكتب مهام الغد ثم أغلق الحاسوب.'],
+plan:['أنجز أكبر قدر من العمل داخل المدرسة في الحصص الفارغة.','اتفق مع أولياء الأمور على أوقات تواصل معلنة.','خصص وقتاً ثابتاً للأسرة والرياضة كأنه موعد رسمي.'],
+say:['«سأرد على رسالتك صباح الغد خلال الدوام، شكراً لتفهمك.»'],
+avoid:['الرد على الرسائل في وقت متأخر ليلاً؛ ذلك يرسّخ توقعاً دائماً.'],
+self:'ضع هاتفك خارج غرفة النوم ليلة واحدة هذا الأسبوع ولاحظ الفرق.',
+help:'إن سبّب التداخل خلافات أسرية متكررة، فالحديث مع مستشار أسري خطوة حكيمة.'},
+{v:'Teaching follows you home mentally. Setting limits protects your energy; it is not neglect.',
+now:['Choose a time today after which you stop working completely.','Mute work group notifications after that time.','Create a closing ritual: tidy your desk, write tomorrow’s tasks, shut the laptop.'],
+plan:['Do as much as possible at school during free periods.','Agree with parents on announced contact hours.','Book fixed time for family and exercise like an official appointment.'],
+say:['"I will reply to your message tomorrow morning during school hours. Thank you for understanding."'],
+avoid:['Answering messages late at night; it sets a permanent expectation.'],
+self:'Leave your phone outside the bedroom one night this week and notice the difference.',
+help:'If work overlap causes repeated family conflict, talking to a family counsellor is a wise step.'}],
+['appr','الشعور بعدم التقدير','Feeling unappreciated',
+{v:'أن تعطي كثيراً ولا يُرى جهدك أمر مؤلم. قيمة عملك حقيقية حتى حين لا يُعبَّر عنها.',
+now:['اكتب ثلاثة أثر تركتها في طلابك هذا الفصل.','شارك إنجازاً واحداً مع منسقك أو الإدارة بشكل موجز وموثق.'],
+plan:['وثّق إنجازاتك في ملف (صور، نتائج، شهادات) فهو يفيدك في التقييم.','قدّر زملاءك أيضاً؛ ثقافة التقدير تنتشر بالقدوة.','اطلب تغذية راجعة دورية بدل انتظارها.'],
+say:['«أحببت أن أشارككم نتائج مبادرة القراءة: تحسن 70% من الطلاب.»'],
+avoid:['الانسحاب أو تقليل الجهد كردّ فعل.','مقارنة نفسك بزملائك باستمرار.'],
+self:'احتفظ بـ«دفتر الامتنان المهني»: كلمة شكر من طالب أو ولي أمر تساوي الكثير.',
+help:'إن رافق الشعورَ ظلمٌ واضح في توزيع المهام أو التقييم فناقشه رسمياً مع الإدارة.'},
+{v:'Giving a lot without your effort being seen hurts. The value of your work is real even when it is not voiced.',
+now:['Write down three impacts you had on your students this term.','Share one achievement with your coordinator or principal, briefly and with evidence.'],
+plan:['Keep a portfolio of achievements (photos, results, certificates); it helps in appraisal.','Appreciate your colleagues too; a culture of recognition spreads by example.','Ask for regular feedback instead of waiting for it.'],
+say:['"I would like to share the results of the reading initiative: 70% of students improved."'],
+avoid:['Withdrawing or reducing effort as a reaction.','Constantly comparing yourself to colleagues.'],
+self:'Keep a "professional gratitude notebook": a thank-you from a student or parent is worth a lot.',
+help:'If the feeling comes with clear unfairness in duties or appraisal, raise it formally with the administration.'}]
+]],
+['beh','😤','سلوك الطلاب','Student behaviour',[
+['prov','طالب مستفز يتعمد إثارة غضبي','A student deliberately provokes me',
+{v:'الطالب المستفز يبحث غالباً عن جمهور أو عن ردة فعلك. هدوؤك يسحب منه الجائزة التي يريدها.',
+now:['لا تردّ فوراً: خذ نفساً، وأبطئ صوتك وحركتك.','تجاهل الاستفزاز البسيط واستمر في الدرس مع نظرة هادئة.','إن تكرر: اقترب من مكانه دون كلام، ثم وجّهه بجملة قصيرة هادئة.','أجّل النقاش: «سنتحدث بعد الحصة».'],
+plan:['تحدث معه منفرداً بعد الحصة: اسأله عما يحدث معه بدل اتهامه.','ابحث عن الحاجة خلف السلوك: لفت انتباه، ملل، صعوبة في المادة، مشكلة في البيت.','أعطه دوراً إيجابياً (مساعد، قائد مجموعة) ليحصل على الانتباه بطريقة مقبولة.','امدحه فوراً عند أي سلوك جيد ولو صغيراً.','وثّق المواقف بتاريخها، وإن تكررت فاتبع إجراءات لائحة السلوك وأحِله إلى المرشد.'],
+say:['«أنا هنا لأساعدك، ولن نتجادل الآن أمام الجميع. سنتحدث بعد الحصة.»','«ألاحظ أن شيئاً يضايقك اليوم، هل تريد أن تخبرني لاحقاً؟»'],
+avoid:['السخرية أو الرد بالمثل أمام الصف.','الدخول في صراع قوة أو جدال طويل.','العقاب الجماعي أو أي إيذاء بدني أو لفظي.'],
+self:'ذكّر نفسك: «سلوكه ليس عني شخصياً»، ثم أخرج التوتر بعد الحصة بمشي قصير أو حديث مع زميل.',
+help:'إن كان الاستفزاز متكرراً أو مصحوباً بتهديد، فارفع الأمر للإدارة والمرشد فوراً ووثقه.'},
+{v:'A provocative student is often seeking an audience or your reaction. Staying calm removes the reward they want.',
+now:['Don’t respond instantly: breathe, slow your voice and movements.','Ignore minor provocation and keep teaching with a calm look.','If it repeats: move near their seat silently, then redirect with one short calm sentence.','Postpone the discussion: "We will talk after class."'],
+plan:['Talk privately after class: ask what is going on instead of accusing.','Look for the need behind the behaviour: attention, boredom, difficulty with the subject, problems at home.','Give them a positive role (helper, group leader) to get attention acceptably.','Praise any good behaviour immediately, however small.','Document incidents with dates; if they recur, follow the behaviour regulation procedures and refer to the counsellor.'],
+say:['"I’m here to help you, and we won’t argue in front of everyone. We’ll talk after class."','"I can see something is bothering you today. Would you like to tell me later?"'],
+avoid:['Sarcasm or retaliating in front of the class.','Power struggles or long arguments.','Group punishment or any physical or verbal harm.'],
+self:'Tell yourself: "This behaviour is not about me personally", then release tension after class with a short walk or a chat with a colleague.',
+help:'If provocation is repeated or includes threats, report it to the administration and counsellor immediately and document it.'}],
+['disr','طالب مشاغب يقاطع الحصة باستمرار','A disruptive student keeps interrupting',
+{v:'المقاطعة المستمرة مرهقة وتقطع تركيزك وتركيز الصف، ومعالجتها بهدوء أنجح من المواجهة.',
+now:['استخدم إشارات غير لفظية: نظرة، إشارة يد، الوقوف قرب الطالب.','نادِه باسمه ضمن سؤال عن الدرس لإعادته للمشاركة.','ذكّر بالقاعدة باختصار: «نرفع اليد للكلام».'],
+plan:['اتفق مع الصف على قواعد قليلة وواضحة ومعلّقة على الجدار.','أجلسه قريباً منك وبعيداً عن مصادر التشتيت.','قسّم الحصة إلى أنشطة قصيرة متنوعة؛ الطلاب النشيطون يحتاجون حركة.','اصنع معه اتفاقاً فردياً: هدف بسيط ومكافأة (بطاقة نجاح، كلمة لولي الأمر).','تواصل مع ولي الأمر بنبرة شراكة لا شكوى.'],
+say:['«أقدّر حماسك، احتفظ بفكرتك وسأعطيك الكلمة بعد دقيقة.»','«تذكير للجميع: نرفع اليد ونستمع لبعضنا.»'],
+avoid:['إيقاف الدرس طويلاً من أجل طالب واحد.','الإحراج أمام الزملاء.','إخراجه من الصف كحل متكرر دون خطة.'],
+self:'لا تحكم على يومك كله بسبب حصة واحدة؛ تذكّر الطلاب الذين تفاعلوا معك.',
+help:'إن استمر السلوك رغم الخطة، فأحِله للمرشد لدراسة الحالة، فقد يكون هناك صعوبة تعلم أو فرط حركة.'},
+{v:'Constant interruptions are exhausting and break your focus and the class’s. Calm handling works better than confrontation.',
+now:['Use non-verbal cues: a look, a hand signal, standing near the student.','Say their name inside a question about the lesson to pull them back in.','Restate the rule briefly: "We raise hands to speak."'],
+plan:['Agree on a few clear class rules and post them on the wall.','Seat them near you and away from distractions.','Break the lesson into short varied activities; energetic students need movement.','Make an individual agreement: a simple goal and a reward (success card, a positive note home).','Contact the parent in a partnership tone, not a complaint.'],
+say:['"I value your enthusiasm — hold that idea and I’ll give you the floor in a minute."','"Reminder for everyone: we raise hands and listen to each other."'],
+avoid:['Stopping the lesson for long because of one student.','Embarrassing them in front of peers.','Sending them out repeatedly with no plan.'],
+self:'Don’t judge your whole day by one lesson; remember the students who engaged with you.',
+help:'If the behaviour continues despite the plan, refer to the counsellor for a case study; there may be a learning difficulty or attention issue.'}],
+['defy','تحدٍّ ورفض علني للتعليمات','Open defiance and refusal',
+{v:'الرفض العلني يضعك في موقف محرج، لكن الطالب غالباً يدافع عن صورته أمام زملائه. أعطه مخرجاً كريماً.',
+now:['تجنب الإصرار الفوري أمام الجميع؛ قدّم خيارين مقبولين.','امنحه وقتاً: «فكّر دقيقة وسأعود إليك».','ابتعد قليلاً واستمر مع الصف؛ كثير من الطلاب يتراجعون حين لا يكون هناك جمهور.'],
+plan:['ناقش الموقف منفرداً لاحقاً: ما الذي جعلك ترفض؟','وضّح العواقب المتفق عليها بهدوء ونفّذها باتساق دون غضب.','ابنِ علاقة إيجابية خارج المواقف الصعبة: تحية، سؤال عن اهتماماته.','وثّق التكرار وطبّق الإجراءات التسلسلية في لائحة السلوك.'],
+say:['«يمكنك أن تبدأ بالسؤال الأول أو الثاني، اختر ما يناسبك.»','«أفهم أنك لا تريد الآن، سأعود إليك بعد دقيقتين.»'],
+avoid:['التهديد بعقوبات لا تستطيع تنفيذها.','رفع الصوت أو الاقتراب بشكل متحدٍّ.','تحويل الموقف إلى معركة كرامة.'],
+self:'التراجع التكتيكي ليس هزيمة؛ أنت تختار الوقت والمكان المناسبين للمعالجة.',
+help:'إن تكرر الرفض أو صاحبه عدوان، فاستدعِ الإدارة واتبع إجراءات لجنة إدارة السلوك.'},
+{v:'Open refusal puts you on the spot, but the student is often protecting their image in front of peers. Give them a dignified way out.',
+now:['Avoid insisting immediately in front of everyone; offer two acceptable choices.','Give time: "Think for a minute and I’ll come back to you."','Step back and continue with the class; many students back down without an audience.'],
+plan:['Discuss privately later: what made you refuse?','State agreed consequences calmly and apply them consistently without anger.','Build a positive relationship outside difficult moments: a greeting, a question about their interests.','Document repetition and apply the sequential procedures of the behaviour regulation.'],
+say:['"You can start with question one or two — your choice."','"I understand you don’t want to right now. I’ll check back in two minutes."'],
+avoid:['Threatening consequences you cannot apply.','Raising your voice or approaching in a challenging way.','Turning it into a battle of pride.'],
+self:'A tactical step back is not defeat; you are choosing the right time and place.',
+help:'If refusal recurs or comes with aggression, call the administration and follow the behaviour committee procedures.'}],
+['rude','إساءة لفظية أو قلة احترام','Verbal abuse or disrespect',
+{v:'الكلمة المسيئة تجرح، ومن حقك أن تشعر بالضيق. الرد الهادئ الحازم يحفظ هيبتك أكثر من الغضب.',
+now:['أوقف الموقف بجملة حازمة قصيرة دون إهانة مقابلة.','لا تدخل في نقاش أمام الصف؛ حدّد موعداً للحديث.','إن كانت الإساءة جسيمة فاطلب حضور الإدارة.'],
+plan:['وثّق الكلمات كما قيلت والوقت والشهود.','طبّق إجراءات لائحة السلوك حسب درجة المخالفة.','بعد هدوء الموقف أجرِ حديثاً ترميمياً: ما الذي حدث؟ من تأثر؟ كيف نصلح؟','أشرك ولي الأمر والمرشد عند التكرار.'],
+say:['«هذا الأسلوب غير مقبول في صفنا. سنكمل الدرس الآن ونتحدث لاحقاً.»'],
+avoid:['الرد بإهانة أو تهديد.','التساهل الذي يفهمه الصف كقبول للإساءة.'],
+self:'تحدّث مع زميل تثق به عن الموقف؛ التنفيس يمنع تراكم الألم.',
+help:'الإساءة المتكررة أو التهديد تُرفع للإدارة فوراً ضمن الإجراءات الرسمية.'},
+{v:'Abusive words hurt, and it is your right to feel upset. A calm, firm response protects your authority better than anger.',
+now:['Stop the moment with a short firm sentence, without insulting back.','Do not argue in front of the class; set a time to talk.','If the abuse is serious, ask the administration to attend.'],
+plan:['Document the exact words, time and witnesses.','Apply the behaviour regulation procedures according to the violation level.','Once calm, hold a restorative talk: what happened? who was affected? how do we fix it?','Involve the parent and counsellor if it recurs.'],
+say:['"That language is not acceptable in our class. We’ll continue the lesson now and talk later."'],
+avoid:['Replying with insults or threats.','Leniency that the class reads as accepting abuse.'],
+self:'Talk to a trusted colleague about it; venting prevents pain from building up.',
+help:'Repeated abuse or threats go to the administration immediately through formal procedures.'}],
+['fight','شجار بين الطلاب داخل الصف','Students fighting in class',
+{v:'الشجار موقف مقلق، وأولويتك الأولى هي سلامة الجميع وأنت منهم.',
+now:['استخدم صوتاً عالياً واضحاً وأمراً قصيراً: «توقفا الآن».','أبعد بقية الطلاب عن المكان وأرسل طالباً موثوقاً لطلب المساعدة.','افصل بين الطرفين بالكلام والمسافة، وتجنب التدخل الجسدي الخطر.','بعد التوقف: كل طرف في مكان منفصل حتى يهدأ.'],
+plan:['اسمع كل طرف على حدة بعد الهدوء، ثم وثّق.','أحِل الموقف للإدارة والمرشد وفق اللائحة، وأخبر أولياء الأمور.','نفّذ لقاءً ترميمياً بين الطرفين بإشراف المرشد عند الاستعداد.','عالج أسباب التوتر في الصف (مقاعد، مجموعات، احتكاكات متكررة).'],
+say:['«سلامتكم أهم شيء. كلٌّ يجلس في مكانه الآن، وسنحل هذا بالطريقة الصحيحة.»'],
+avoid:['الوقوف بين طالبين يتضاربان بعنف دون مساعدة.','الحكم السريع قبل سماع الطرفين.'],
+self:'بعد الموقف خذ دقائق لتهدأ؛ أثر الأدرينالين حقيقي، واشرب ماءً.',
+help:'أي إصابة تُحال للعيادة فوراً، وكل شجار يُبلَّغ للإدارة في اليوم نفسه.'},
+{v:'A fight is alarming; your first priority is everyone’s safety, including yours.',
+now:['Use a loud, clear, short command: "Stop now."','Move other students away and send a reliable student for help.','Separate the two with words and distance; avoid risky physical intervention.','Once stopped: each student in a separate place until calm.'],
+plan:['Hear each side separately once calm, then document.','Refer to the administration and counsellor per the regulation, and inform parents.','Hold a restorative meeting supervised by the counsellor when ready.','Address tension triggers in class (seating, groups, recurring friction).'],
+say:['"Your safety comes first. Everyone sit in your place now, and we’ll solve this the right way."'],
+avoid:['Standing between two students fighting violently without help.','Quick judgement before hearing both sides.'],
+self:'Afterwards take a few minutes to calm down; the adrenaline is real — drink some water.',
+help:'Any injury goes to the clinic immediately, and every fight is reported to the administration the same day.'}],
+['bully','تنمر بين الطلاب','Bullying among students',
+{v:'التنمر يؤذي الضحية والصف كله، وتدخّلك المبكر يحمي طالباً قد لا يجرؤ على الكلام.',
+now:['أوقف السلوك فوراً بوضوح: «هذا تنمر ولا نقبله».','اطمئن على الطالب المتضرر بشكل منفرد.','وثّق ما رأيته وما سمعته.'],
+plan:['أبلغ المرشد والإدارة لتطبيق سياسة مكافحة التنمر.','تحدث مع المتنمر منفرداً عن أثر فعله، وركّز على تغيير السلوك.','نفّذ أنشطة صفية عن الاحترام والتعاطف واختلاف الآخرين.','راقب الأماكن والأوقات التي يحدث فيها التنمر (الفسحة، الممرات، المجموعات الإلكترونية).'],
+say:['«كلنا هنا نستحق الأمان والاحترام. إن تعرض أحدكم لمضايقة فبابي مفتوح.»'],
+avoid:['التقليل من الأمر بعبارة «مجرد مزاح».','مواجهة الضحية والمتنمر معاً قبل تقييم الموقف.'],
+self:'تذكّر أن حمايتك لطالب واحد قد تغير مسار حياته.',
+help:'التنمر المتكرر أو الإلكتروني أو المصحوب بإيذاء يُرفع للإدارة والمرشد فوراً.'},
+{v:'Bullying harms the victim and the whole class. Early action protects a student who may not dare to speak.',
+now:['Stop it immediately and clearly: "This is bullying and we don’t accept it."','Check on the affected student privately.','Document what you saw and heard.'],
+plan:['Inform the counsellor and administration to apply the anti-bullying policy.','Talk privately with the bully about the impact, focusing on changing the behaviour.','Run class activities on respect, empathy and accepting differences.','Watch the places and times bullying happens (break, corridors, online groups).'],
+say:['"Everyone here deserves safety and respect. If anyone is being bothered, my door is open."'],
+avoid:['Minimising it as "just a joke".','Confronting victim and bully together before assessing the situation.'],
+self:'Remember that protecting one student may change the course of their life.',
+help:'Repeated, online or harmful bullying goes to the administration and counsellor immediately.'}],
+['phone','الانشغال بالهاتف أو الأجهزة أثناء الحصة','Phones and devices during class',
+{v:'الأجهزة جذابة جداً، والمعركة معها مرهقة. القواعد الواضحة والمتسقة تقلل الصدام.',
+now:['ذكّر بالقاعدة بهدوء ودون مواجهة علنية.','اطلب وضع الجهاز في المكان المخصص أو مقلوباً على الطاولة.','إن استمر، طبّق إجراء مصادرة الأجهزة المعتمد في المدرسة ووثّقه.'],
+plan:['اتفق مع الطلاب على «أوقات الجهاز» المسموحة للتعلم فقط.','اجعل الأنشطة تفاعلية بحيث لا يجد الطالب وقتاً للانشغال.','وظّف الأجهزة تعليمياً أحياناً (اختبار سريع، بحث موجّه).'],
+say:['«الهاتف الآن في الحقيبة، وسنحتاجه لاحقاً في نشاط البحث.»'],
+avoid:['أخذ الجهاز بالقوة من يد الطالب.','الاحتفاظ به خارج إجراءات المدرسة الرسمية.'],
+self:'لا تجعلها معركة شخصية؛ القاعدة هي التي تتحدث.',
+help:'اتبع نموذجَي مصادرة الأجهزة وإعادتها في لائحة السلوك، وأشرك ولي الأمر عند التكرار.'},
+{v:'Devices are very tempting, and fighting them is tiring. Clear, consistent rules reduce clashes.',
+now:['Restate the rule calmly without public confrontation.','Ask for the device to go in its place or face-down on the desk.','If it continues, apply the school’s approved confiscation procedure and document it.'],
+plan:['Agree with students on permitted "device times" for learning only.','Keep activities interactive so there is no idle time.','Use devices for learning sometimes (quick quiz, guided search).'],
+say:['"Phones in bags now — we’ll need them later for the research task."'],
+avoid:['Snatching the device from a student’s hand.','Keeping it outside the school’s formal procedure.'],
+self:'Don’t make it personal; the rule does the talking.',
+help:'Follow the device confiscation and return forms in the behaviour regulation, and involve parents if it recurs.'}],
+['apath','طالب لا مبالٍ وغير متحفز','An unmotivated, indifferent student',
+{v:'اللامبالاة غالباً قناع لإحباط أو صعوبة أو شعور بالفشل المتكرر، وليست كرهاً لك أو للمادة.',
+now:['ابدأ بمهمة صغيرة جداً يستطيع إنجازها بنجاح.','امدح الجهد لا الذكاء: «لاحظت أنك حاولت».'],
+plan:['اسأله عن اهتماماته واربط الدرس بها.','قسّم المهام إلى خطوات قصيرة مع تغذية راجعة سريعة.','أعطه خيارات في طريقة إنجاز المهمة.','تابع تقدمه بجدول مرئي يرى فيه نموه.','تحقق من وجود صعوبة تعلم أو ظرف خاص مع المرشد.'],
+say:['«أعرف أنك تستطيع، لنبدأ بالخطوة الأولى فقط معاً.»'],
+avoid:['وصفه بالكسل أمام زملائه.','مقارنته بالمتفوقين.'],
+self:'التقدم البطيء تقدم؛ احتفل بخطوة صغيرة معه.',
+help:'إن رافق اللامبالاةَ حزنٌ أو انعزال أو تغير مفاجئ، فأحِله للمرشد أو الأخصائي النفسي.'},
+{v:'Indifference is often a mask for frustration, difficulty or repeated failure — not dislike of you or the subject.',
+now:['Start with a very small task they can complete successfully.','Praise effort, not intelligence: "I noticed you tried."'],
+plan:['Ask about their interests and link the lesson to them.','Break tasks into short steps with quick feedback.','Offer choices in how to complete the task.','Track progress on a visible chart so they see their growth.','Check with the counsellor for a learning difficulty or special circumstance.'],
+say:['"I know you can do this. Let’s just start with the first step together."'],
+avoid:['Calling them lazy in front of peers.','Comparing them with top students.'],
+self:'Slow progress is progress; celebrate a small step with them.',
+help:'If indifference comes with sadness, isolation or sudden change, refer to the counsellor or school psychologist.'}],
+['shy','طالب منسحب أو خجول جداً','A withdrawn or very shy student',
+{v:'الطالب الهادئ قد يحمل قدرات كبيرة لكنه يحتاج أماناً قبل أن يشارك.',
+now:['لا تجبره على الكلام أمام الجميع فجأة.','ابدأ بمشاركة ثنائية مع زميل لطيف.'],
+plan:['استخدم وسائل مشاركة غير لفظية: بطاقات، سبورة صغيرة، كتابة.','نبّهه مسبقاً بالسؤال الذي ستطرحه عليه ليستعد.','أعطه مسؤولية صغيرة تبني ثقته.','امدحه على انفراد بلطف.'],
+say:['«سأسألك عن الفقرة الثانية بعد قليل، خذ وقتك في التفكير.»'],
+avoid:['التعليق على خجله علناً («لماذا لا تتكلم؟»).'],
+self:'بناء الثقة يحتاج وقتاً؛ كل مشاركة صغيرة إنجاز.',
+help:'إن كان الانسحاب مفاجئاً أو مصحوباً بحزن واضح، فتحدث مع المرشد.'},
+{v:'A quiet student may have great abilities but needs to feel safe before participating.',
+now:['Don’t force them to speak in front of everyone suddenly.','Start with pair sharing with a kind classmate.'],
+plan:['Use non-verbal participation: cards, mini whiteboards, writing.','Warn them in advance which question you’ll ask so they can prepare.','Give a small responsibility that builds confidence.','Praise them privately and gently.'],
+say:['"I’ll ask you about the second paragraph shortly — take your time to think."'],
+avoid:['Commenting on their shyness publicly ("Why don’t you speak?").'],
+self:'Confidence takes time; every small contribution is an achievement.',
+help:'If withdrawal is sudden or comes with clear sadness, talk to the counsellor.'}]
+]],
+['cls','🏫','إدارة الصف','Classroom management',[
+['noise','فوضى وضجيج عام في الصف','General noise and chaos in class',
+{v:'الضجيج العام يرفع التوتر بسرعة، وغالباً حله في روتين واضح لا في صوت أعلى.',
+now:['توقف عن الكلام وانتظر بصمت مع إشارة يد متفق عليها.','اخفض صوتك بدل رفعه؛ الطلاب ينصتون ليسمعوا.','أعطِ تعليمة واحدة قصيرة وواضحة.'],
+plan:['ضع روتيناً ثابتاً للدخول والانتقال بين الأنشطة.','استخدم إشارة صمت (عدّ تنازلي، جرس صغير، تصفيق بإيقاع).','حدد مستوى الصوت المطلوب لكل نشاط (همس، صوت مجموعة، صوت عرض).','كافئ الصف كمجموعة على الالتزام (نقاط، دقيقة نشاط ممتع).'],
+say:['«أحتاج انتباهكم خلال 3، 2، 1… شكراً لمن انتبه أولاً.»'],
+avoid:['الصراخ المستمر؛ يرفع الضجيج ويتعب صوتك.','التهديد العام غير المحدد.'],
+self:'احمِ صوتك: اشرب ماءً واستخدم الإشارات بدل الكلام.',
+help:'إن كانت الفوضى مستمرة في صف بعينه، اطلب زيارة دعم من المنسق أو زميل خبير.'},
+{v:'General noise raises tension fast; the fix is usually a clear routine, not a louder voice.',
+now:['Stop talking and wait silently with an agreed hand signal.','Lower your voice instead of raising it; students quiet down to hear.','Give one short, clear instruction.'],
+plan:['Set fixed routines for entering and switching activities.','Use a quiet signal (countdown, small bell, rhythmic clap).','Define the voice level for each activity (whisper, group, presentation).','Reward the class as a group for following routines (points, a fun minute).'],
+say:['"I need your attention in 3, 2, 1… thank you to those who were first."'],
+avoid:['Constant shouting; it increases noise and strains your voice.','Vague general threats.'],
+self:'Protect your voice: drink water and use signals instead of words.',
+help:'If chaos persists in one class, ask your coordinator or an experienced colleague for a support visit.'}],
+['start','صعوبة بدء الحصة وضياع الوقت','Hard to start the lesson; time gets lost',
+{v:'الدقائق الأولى تحدد مزاج الحصة كلها، وتنظيمها يوفر عليك جهداً كبيراً.',
+now:['قف عند الباب واستقبل الطلاب بتحية.','ضع «نشاط بداية» مكتوباً على السبورة يبدأ به الطلاب فوراً.'],
+plan:['اجعل نشاط البداية ثابتاً (سؤال مراجعة، لغز قصير) لمدة 3–5 دقائق.','جهّز الأدوات والأوراق قبل دخول الطلاب.','اكتب هدف الحصة وخطتها المختصرة على السبورة.'],
+say:['«أهلاً بكم، المهمة على السبورة، لديكم 3 دقائق.»'],
+avoid:['البدء بأخذ الحضور والطلاب بلا عمل.'],
+self:'بداية منظمة تعني حصة أهدأ ونهاية يوم أخف.',
+help:'شارك أفكار البداية مع زملائك في مجتمع التعلم المهني.'},
+{v:'The first minutes set the mood of the whole lesson; organising them saves you a lot of effort.',
+now:['Stand at the door and greet students.','Post a "do now" task on the board for students to start immediately.'],
+plan:['Make the starter fixed (review question, short puzzle) for 3–5 minutes.','Prepare materials before students enter.','Write the lesson goal and brief plan on the board.'],
+say:['"Welcome — the task is on the board; you have 3 minutes."'],
+avoid:['Starting with attendance while students sit idle.'],
+self:'An organised start means a calmer lesson and a lighter end of day.',
+help:'Share starter ideas with colleagues in your professional learning community.'}],
+['mixed','صف كبير العدد ومتفاوت المستويات','Large class with mixed abilities',
+{v:'تلبية حاجات الجميع في صف كبير تحدٍّ حقيقي، والهدف هو التقدم لا الكمال.',
+now:['قسّم المهمة إلى ثلاثة مستويات (أساسي، متوسط، متقدم) ودع الطلاب يختارون.','استعن بالطلاب المتقدمين كقادة مجموعات.'],
+plan:['استخدم أوراق التمايز في my zone (المستويات A/B/C).','نوّع التجميع: فردي، ثنائي، مجموعات متجانسة أحياناً ومختلطة أحياناً.','خصص دقائق لدعم مجموعة صغيرة بينما يعمل الآخرون باستقلال.','استخدم تقويماً سريعاً لتعرف من يحتاج دعماً.'],
+say:['«اختر التحدي المناسب لك اليوم، ويمكنك الانتقال للمستوى التالي متى أنهيت.»'],
+avoid:['التدريس لمستوى المتوسط فقط باستمرار.'],
+self:'لا يمكنك الوصول للجميع كل يوم؛ وزّع اهتمامك على الأسبوع.',
+help:'اطلب دعم أصحاب الهمم والمرشد للطلاب ذوي الاحتياجات الخاصة.'},
+{v:'Meeting everyone’s needs in a large class is a real challenge; the aim is progress, not perfection.',
+now:['Split the task into three levels (basic, medium, advanced) and let students choose.','Use advanced students as group leaders.'],
+plan:['Use the differentiation worksheets in my zone (levels A/B/C).','Vary grouping: individual, pairs, sometimes same-level, sometimes mixed.','Spend a few minutes supporting a small group while others work independently.','Use quick checks to see who needs support.'],
+say:['"Choose the challenge that suits you today; move up a level whenever you finish."'],
+avoid:['Always teaching only to the middle.'],
+self:'You can’t reach everyone every day; spread your attention across the week.',
+help:'Ask the SEN team and counsellor to support students with special needs.'}],
+['late','فقدان السيطرة في الحصص الأخيرة أو بعد الفسحة','Losing control in last periods or after break',
+{v:'تعب آخر اليوم وطاقة ما بعد الفسحة يجعلان هذه الحصص الأصعب، وهذا متوقع.',
+now:['ابدأ بنشاط تهدئة دقيقة واحدة (تنفس، صمت، ترتيب الطاولات).','اختصر الشرح واجعل العمل عملياً وحركياً.'],
+plan:['خطط لهذه الحصص أنشطة أكثر تفاعلاً وأقل محاضرة.','استخدم ألعاباً تعليمية قصيرة لها قواعد واضحة.','قسّم الحصة إلى مقاطع قصيرة مع فواصل حركة.'],
+say:['«دقيقة هدوء، ثم لدينا تحدٍّ سريع بين المجموعات.»'],
+avoid:['شرح طويل ومتواصل في الحصة الأخيرة.'],
+self:'أنت أيضاً متعب آخر اليوم؛ كن لطيفاً مع نفسك.',
+help:'إن كان التوزيع يضع لك حصصاً صعبة دائماً في آخر اليوم، ناقش ذلك مع مسؤول الجدول.'},
+{v:'End-of-day fatigue and post-break energy make these the hardest lessons — that is expected.',
+now:['Start with a one-minute calming activity (breathing, silence, tidying desks).','Shorten explanations and make the work hands-on and active.'],
+plan:['Plan more interactive, less lecture-based activities for these lessons.','Use short educational games with clear rules.','Break the lesson into short segments with movement breaks.'],
+say:['"One quiet minute, then a quick team challenge."'],
+avoid:['Long continuous explanations in the last period.'],
+self:'You’re tired at the end of the day too; be kind to yourself.',
+help:'If the timetable always gives you hard lessons at day’s end, discuss it with whoever builds the timetable.'}],
+['cheat','الغش في الاختبارات والواجبات','Cheating in tests and homework',
+{v:'الغش يزعجك لأنه يمس العدالة، ومعالجته بهدوء وحزم تعلّم الطالب قيمة النزاهة.',
+now:['أوقف الموقف بهدوء دون تشهير، واحتفظ بالدليل.','وثّق ما حدث وطبّق إجراءات المدرسة المعتمدة لحالات الغش.'],
+plan:['نظّم المقاعد ونوّع نماذج الأسئلة.','صمم أسئلة تقيس الفهم والتطبيق لا الحفظ فقط.','تحدث مع الطالب منفرداً عن سبب الغش (ضغط، خوف، ضعف).','علّم الطلاب مهارات المذاكرة والتنظيم.'],
+say:['«أريد أن أعرف ما تعرفه أنت، لا ما يعرفه غيرك. لنتحدث بعد الاختبار.»'],
+avoid:['الإهانة أو التشهير أمام الزملاء.','التجاهل الذي يفهمه الطلاب كتساهل.'],
+self:'لا تأخذ الأمر كإساءة شخصية؛ هو فرصة تربوية.',
+help:'حالات الغش تُعامل وفق قرار حالات الغش والاحتيال في لائحة السلوك وبالتنسيق مع الإدارة.'},
+{v:'Cheating bothers you because it touches fairness. Handling it calmly and firmly teaches integrity.',
+now:['Stop it quietly without shaming, and keep the evidence.','Document what happened and apply the school’s approved procedure for cheating.'],
+plan:['Arrange seating and vary question versions.','Design questions that test understanding and application, not just recall.','Talk privately with the student about why (pressure, fear, weakness).','Teach study and organisation skills.'],
+say:['"I want to know what you know, not what others know. Let’s talk after the test."'],
+avoid:['Insulting or shaming in front of peers.','Ignoring it, which students read as leniency.'],
+self:'Don’t take it as a personal offence; it is a teaching opportunity.',
+help:'Cheating cases follow the cheating & fraud decision in the behaviour regulation, in coordination with the administration.'}]
+]],
+['rel','🤝','العلاقات المهنية','Professional relationships',[
+['parent','ولي أمر غاضب أو كثير الشكوى','An angry or frequently complaining parent',
+{v:'ولي الأمر الغاضب غالباً قلق على ابنه. حين يشعر أنك في صف ابنه يهدأ الحوار.',
+now:['استمع دون مقاطعة حتى ينتهي، ودوّن النقاط.','اعترف بمشاعره: «أفهم قلقك».','إن كان الحديث جارحاً أو صاخباً، اقترح موعداً آخر بحضور الإدارة.'],
+plan:['جهّز أدلة موضوعية (درجات، ملاحظات، أعمال الطالب).','ابدأ بنقطة إيجابية عن الطالب ثم المشكلة ثم خطة مشتركة.','اتفق على خطوة واحدة واضحة ومتابعة بتاريخ.','وثّق اللقاء ونتائجه.'],
+say:['«كلانا يريد مصلحة ابنك، دعنا نتفق على خطة نتابعها معاً لأسبوعين.»'],
+avoid:['الدفاع المتوتر أو الجدال.','اللقاء منفرداً حين يكون ولي الأمر عدائياً.'],
+self:'لا تحمل كلماته معك إلى البيت؛ أنت قمت بدورك المهني.',
+help:'الإساءة أو التهديد من ولي أمر تُرفع للإدارة فوراً.'},
+{v:'An angry parent is usually worried about their child. When they feel you are on their child’s side, the talk calms down.',
+now:['Listen without interrupting until they finish, and take notes.','Acknowledge feelings: "I understand your concern."','If it becomes hurtful or loud, suggest another appointment with the administration present.'],
+plan:['Prepare objective evidence (grades, notes, student work).','Start with a positive point about the student, then the issue, then a shared plan.','Agree on one clear step and a dated follow-up.','Document the meeting and outcomes.'],
+say:['"We both want the best for your son. Let’s agree on a plan and follow it together for two weeks."'],
+avoid:['Tense defending or arguing.','Meeting alone when the parent is hostile.'],
+self:'Don’t carry their words home; you did your professional part.',
+help:'Abuse or threats from a parent go to the administration immediately.'}],
+['coll','خلاف مع زميل أو مع الإدارة','Conflict with a colleague or the administration',
+{v:'الخلافات في العمل طبيعية، والمهم أن تبقى مهنية وأن تُحل قبل أن تتراكم.',
+now:['انتظر حتى تهدأ قبل أن تتحدث أو تكتب رسالة.','حدد ما تريده بالضبط من الحوار.'],
+plan:['تحدث وجهاً لوجه وبشكل خاص بدل الرسائل والمجموعات.','استخدم لغة «أنا»: «أشعر بـ… عندما… وأحتاج…».','ركّز على المشكلة لا على الشخص، واقترح حلاً.','اطلب وسيطاً محايداً إن لم يُحل الأمر.'],
+say:['«أريد أن نصل لطريقة عمل مريحة لكلينا، هل لديك دقائق؟»'],
+avoid:['الحديث عن الزميل مع الآخرين.','الرسائل الغاضبة المكتوبة.'],
+self:'ليس عليك أن تحب الجميع؛ يكفي أن تعمل باحترام.',
+help:'إن تحول الخلاف إلى إساءة أو ظلم مستمر فاتبع قنوات التظلم الرسمية.'},
+{v:'Workplace disagreements are normal; what matters is keeping them professional and resolving them before they build up.',
+now:['Wait until you’re calm before speaking or writing a message.','Decide exactly what you want from the conversation.'],
+plan:['Talk face to face and privately rather than by message or group chat.','Use "I" language: "I feel… when… and I need…".','Focus on the problem, not the person, and propose a solution.','Ask for a neutral mediator if it isn’t resolved.'],
+say:['"I’d like us to find a way of working that suits us both. Do you have a few minutes?"'],
+avoid:['Talking about the colleague with others.','Angry written messages.'],
+self:'You don’t have to like everyone; working respectfully is enough.',
+help:'If the conflict turns into abuse or ongoing unfairness, use the formal grievance channels.'}],
+['new','معلم جديد يشعر بالضياع','New teacher feeling lost',
+{v:'السنة الأولى في أي مدرسة صعبة على الجميع، والشعور بالضياع جزء طبيعي من التعلم.',
+now:['اكتب أهم 5 أسئلة لديك واسأل زميلاً متمرساً.','ركّز على الأساسيات: الجدول، القواعد، الخطط.'],
+plan:['اطلب معلماً مرشداً (موجّه) من القسم.','احضر حصصاً لزملاء متميزين.','استخدم «دليل الاستخدام» في التطبيق لتعرف أدواتك.','تقبّل الأخطاء الأولى كجزء من التعلم.'],
+say:['«أنا جديد هنا، هل يمكنني حضور إحدى حصصك للتعلم منك؟»'],
+avoid:['التظاهر بأنك تعرف كل شيء.','العزلة وعدم السؤال.'],
+self:'قارن نفسك بنفسك قبل شهر، لا بزميل له 15 سنة خبرة.',
+help:'تحدث مع منسق المادة أو الإدارة إن شعرت أن الضغط يفوق قدرتك.'},
+{v:'The first year at any school is hard for everyone; feeling lost is a normal part of learning.',
+now:['Write your top 5 questions and ask an experienced colleague.','Focus on the basics: timetable, rules, plans.'],
+plan:['Ask for a mentor teacher in your department.','Observe lessons of outstanding colleagues.','Use the app’s user guide to learn your tools.','Accept early mistakes as part of learning.'],
+say:['"I’m new here — could I sit in on one of your lessons to learn from you?"'],
+avoid:['Pretending to know everything.','Isolating yourself and not asking.'],
+self:'Compare yourself with yourself a month ago, not with a colleague with 15 years of experience.',
+help:'Talk to your subject coordinator or the administration if the pressure feels beyond you.'}]
+]],
+['me','💛','أنا ومشاعري','Me & my feelings',[
+['anger','الغضب وفقدان الأعصاب أمام الطلاب','Anger and losing my temper with students',
+{v:'الغضب شعور إنساني، والمهم ما تفعله به. أن تلاحظه وتبحث عن حل دليل نضج.',
+now:['عند الشعور بالغضب: توقف، تنفس ببطء (شهيق 4 وزفير 6) ثلاث مرات.','ابتعد خطوات أو اشرب ماءً قبل أن تتكلم.','أجّل القرار أو العقوبة: «سأفكر في الأمر وأعود إليك».'],
+plan:['تعرّف على مثيراتك (التعب، الجوع، طالب معين، الضجيج) وخطط لها.','جهّز جملاً هادئة مسبقاً تقولها في المواقف الصعبة.','إن انفعلت أمام الطلاب فاعتذر عن الأسلوب مع بقاء القاعدة؛ هذا يعلمهم الكثير.'],
+say:['«أنا منزعج الآن، وسأتحدث معكم بعد أن أهدأ.»','«أعتذر عن رفع صوتي، والقاعدة ما زالت كما هي.»'],
+avoid:['اتخاذ قرارات أو عقوبات وأنت غاضب.','الألفاظ الجارحة أو أي تصرف جسدي.'],
+self:'جرّب تمرين التهدئة في الأسفل يومياً لمدة دقيقة؛ التدريب في الهدوء يساعد وقت الغضب.',
+help:'إن كان الغضب متكرراً ويصعب التحكم فيه، فبرامج إدارة الغضب أو جلسات مع مختص تساعد كثيراً.'},
+{v:'Anger is a human feeling; what matters is what you do with it. Noticing it and seeking a fix shows maturity.',
+now:['When anger rises: stop and breathe slowly (in 4, out 6) three times.','Step away or drink water before speaking.','Delay the decision or consequence: "I’ll think about it and get back to you."'],
+plan:['Know your triggers (fatigue, hunger, a certain student, noise) and plan for them.','Prepare calm sentences in advance for difficult moments.','If you lose your temper in front of students, apologise for the manner while keeping the rule; it teaches them a lot.'],
+say:['"I’m upset right now, and I’ll talk with you once I’ve calmed down."','"I’m sorry I raised my voice; the rule still stands."'],
+avoid:['Making decisions or punishments while angry.','Hurtful words or any physical action.'],
+self:'Try the calming exercise below for one minute daily; practising when calm helps when angry.',
+help:'If anger is frequent and hard to control, anger-management programmes or sessions with a professional help a lot.'}],
+['frus','الإحباط والشعور بأن جهدي بلا فائدة','Frustration; feeling my effort is useless',
+{v:'حين لا ترى نتائج سريعة يبدو الجهد ضائعاً، لكن أثر المعلم يظهر غالباً بعد سنوات.',
+now:['تذكر طالباً واحداً تحسّن بسببك هذا العام.','اختر هدفاً صغيراً قابلاً للقياس لهذا الأسبوع.'],
+plan:['قِس التقدم بالمقارنة مع نقطة البداية لا مع المثالي.','شارك نجاحاتك الصغيرة مع زميل داعم.','جدّد أسلوباً واحداً في تدريسك لكسر الروتين.','تذكّر أن بعض الأمور خارج سيطرتك؛ ركّز على ما تملكه.'],
+say:['«ما الذي أستطيع التحكم فيه هنا؟ ولنبدأ به.»'],
+avoid:['التعميم: «لا شيء ينفع».','الاستسلام للتفكير السلبي المتكرر.'],
+self:'اكتب في نهاية كل يوم شيئاً واحداً سار بشكل جيد.',
+help:'إن طال الإحباط وأثر على نومك وشهيتك ورغبتك في العمل، فتحدث مع مختص.'},
+{v:'When results don’t come quickly, effort feels wasted — but a teacher’s impact often shows years later.',
+now:['Recall one student who improved because of you this year.','Pick one small, measurable goal for this week.'],
+plan:['Measure progress against the starting point, not the ideal.','Share small successes with a supportive colleague.','Refresh one method in your teaching to break routine.','Remember some things are outside your control; focus on what you can influence.'],
+say:['"What can I control here? Let’s start with that."'],
+avoid:['Generalising: "Nothing works."','Getting stuck in repeated negative thinking.'],
+self:'At the end of each day, write one thing that went well.',
+help:'If frustration lasts and affects your sleep, appetite and will to work, speak with a professional.'}],
+['anx','القلق والتوتر المستمر وصعوبة النوم','Constant anxiety, tension and poor sleep',
+{v:'القلق المستمر متعب للجسد والعقل، وهو إشارة لتهتم بنفسك وليس عيباً فيك.',
+now:['جرّب تمرين التنفس (60 ثانية) في الأسفل.','اكتب ما يقلقك على ورقة، وبجانب كل بند: هل أستطيع فعل شيء الآن؟'],
+plan:['ثبّت موعد نوم واستيقاظ، وقلل الشاشات قبل النوم بساعة.','مارس نشاطاً بدنياً خفيفاً 20 دقيقة معظم الأيام.','قلل الكافيين بعد الظهر.','خصص «وقت قلق» محدداً 10 دقائق بدل التفكير طوال اليوم.'],
+say:['«سأتعامل مع هذا غداً في وقته، الآن وقت الراحة.»'],
+avoid:['إهمال النوم لإنجاز العمل.','الاعتماد على المنبهات أو المهدئات دون استشارة طبية.'],
+self:'قبل النوم: 3 أشياء أنا ممتن لها اليوم.',
+help:'إن استمر القلق أو اضطراب النوم أكثر من أسبوعين أو أثر على حياتك اليومية، فراجع طبيباً أو مختصاً نفسياً؛ طلب المساعدة قوة.'},
+{v:'Constant anxiety tires the body and mind. It is a signal to look after yourself, not a flaw in you.',
+now:['Try the 60-second breathing exercise below.','Write your worries on paper, and next to each: can I do something about it now?'],
+plan:['Fix your sleep and wake times, and cut screens an hour before bed.','Do 20 minutes of light physical activity most days.','Reduce caffeine after midday.','Set a fixed 10-minute "worry time" instead of worrying all day.'],
+say:['"I’ll deal with this tomorrow at the right time. Now is time to rest."'],
+avoid:['Sacrificing sleep to finish work.','Relying on stimulants or sedatives without medical advice.'],
+self:'Before sleep: 3 things I’m grateful for today.',
+help:'If anxiety or poor sleep lasts more than two weeks or affects daily life, see a doctor or mental-health professional; asking for help is strength.'}],
+['guilt','تأنيب الضمير بعد موقف صعب مع طالب','Guilt after a difficult moment with a student',
+{v:'شعورك بالذنب يعني أنك تهتم بطلابك. كل معلم يمر بمواقف يتمنى لو تصرف فيها بشكل مختلف.',
+now:['اكتب ما حدث بموضوعية: ماذا فعلت؟ ماذا كنت أريد؟','اسأل: ما الذي سأفعله بشكل مختلف المرة القادمة؟'],
+plan:['أصلح العلاقة بحديث قصير مع الطالب: «لم يعجبني ما حدث أمس، وأريد أن نبدأ من جديد».','حوّل الموقف إلى خطة: جملة جاهزة أو روتين يمنع تكراره.','سامح نفسك؛ الكمال غير مطلوب، التعلم هو المطلوب.'],
+say:['«أنا آسف على طريقتي أمس، وأنت مهم عندي.»'],
+avoid:['جلد الذات المستمر.','تجنب الطالب بعد الموقف.'],
+self:'عامل نفسك بالرحمة نفسها التي تعامل بها طالباً أخطأ.',
+help:'إن كان الموقف قد آذى الطالب فعلاً، فأشرك المرشد والإدارة لإصلاحه بالطريقة الصحيحة.'},
+{v:'Feeling guilty shows you care about your students. Every teacher has moments they wish they had handled differently.',
+now:['Write what happened objectively: what did I do? what did I want?','Ask: what will I do differently next time?'],
+plan:['Repair the relationship with a short talk: "I didn’t like what happened yesterday, and I’d like us to start again."','Turn it into a plan: a ready sentence or routine to prevent a repeat.','Forgive yourself; perfection isn’t required, learning is.'],
+say:['"I’m sorry about how I handled it yesterday — you matter to me."'],
+avoid:['Ongoing self-blame.','Avoiding the student afterwards.'],
+self:'Treat yourself with the same compassion you would show a student who made a mistake.',
+help:'If the incident actually harmed the student, involve the counsellor and administration to repair it properly.'}]
+]]
+];
+const ALL=[];C.forEach(c=>c[4].forEach(p=>ALL.push({c,p})));
+const MOODS=[['ok','😌','بخير','Fine',['appr','new','mixed'],'جميل! استثمر هذا الصفاء في التخطيط لأسبوعك، وكن سنداً لزميل يحتاجك.','Great! Use this clarity to plan your week, and support a colleague who needs you.'],
+['tired','😩','متعب','Tired',['burn','time','late'],'التعب رسالة من جسدك. خفف مهامك اليوم واختر الأهم فقط.','Tiredness is a message from your body. Lighten today and choose only what matters most.'],
+['stress','😣','مضغوط','Stressed',['load','eval','anx'],'خذ نفساً عميقاً… الضغط مؤقت، ولنرتب الأولويات معاً.','Take a deep breath… pressure is temporary; let’s sort priorities together.'],
+['angry','😠','غاضب','Angry',['anger','prov','defy'],'غضبك مفهوم. قبل أي قرار جرّب تمرين التهدئة لدقيقة واحدة.','Your anger is understandable. Before any decision, try the calming exercise for one minute.'],
+['sad','😔','محبط','Down',['frus','guilt','appr'],'أثرك أكبر مما تراه الآن. اقرأ النصائح بهدوء، ولا تتردد في الحديث مع شخص تثق به.','Your impact is bigger than you can see now. Read gently, and don’t hesitate to talk to someone you trust.']];
+const QUOTES=[['المعلم الهادئ يصنع صفاً هادئاً.','A calm teacher creates a calm class.'],['ليس عليك أن تكون مثالياً لتكون معلماً عظيماً.','You don’t have to be perfect to be a great teacher.'],['كل طالب صعب هو رسالة تحتاج من يقرؤها.','Every difficult student is a message waiting to be read.'],['اعتنِ بنفسك؛ لا يمكنك أن تسقي الآخرين من كأس فارغ.','Look after yourself; you can’t pour from an empty cup.'],['الأثر الحقيقي للمعلم يظهر بعد سنوات، فلا تستعجل الحصاد.','A teacher’s true impact shows years later — don’t rush the harvest.'],['التراجع خطوة للتفكير أقوى من الرد السريع.','Stepping back to think is stronger than a quick reply.'],['علاقتك بالطالب أهم من أي عقوبة.','Your relationship with a student matters more than any punishment.'],['يوم صعب لا يعني أنك معلم سيئ.','A hard day doesn’t make you a bad teacher.']];
+
+/* ---------- الواجهة ---------- */
+const css=document.createElement('style');css.textContent=`
+.crp{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.crp .cxh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;background:var(--c1);border-bottom:1px solid var(--bd)}.crp .cxh b{flex:1;font-size:18px;text-align:center}.crp .cxh .btn{width:auto;padding:8px 14px}
+.crp main{max-width:760px;margin:0 auto;padding:10px 12px 90px}
+.crp .hero{border-radius:22px;padding:16px;color:#fff;background:linear-gradient(150deg,#8b5cf6,#6d28d9 55%,#4c1d95);box-shadow:0 6px 0 #3b0f78,0 12px 24px rgba(109,40,217,.35);text-align:center}.crp .hero h2{margin:0 0 4px;font-size:21px}.crp .hero p{margin:0;opacity:.95;font-size:14px}.crp .hero q{display:block;margin-top:10px;font-weight:700;background:rgba(255,255,255,.15);border-radius:14px;padding:8px 10px;quotes:none}
+.crp .md{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.crp .md button{border:1px solid var(--bd);background:var(--c2);border-radius:14px;padding:8px 2px;font:inherit;font-size:12.5px;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.crp .md button span{font-size:26px}.crp .md button.on{background:linear-gradient(160deg,#c4b5fd,#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 3px 0 #5b21b6}
+.crp .mm{background:rgba(139,92,246,.12);border-inline-start:4px solid #8b5cf6;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14.5px}
+.crp .sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.crp .sug button{border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;background:#ede9fe;color:#4c1d95;cursor:pointer}
+.crp select.big{font-size:16px;font-weight:700;padding:13px;border-width:2px;border-color:#8b5cf6}
+.crp .sec{border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--c1);border:1px solid var(--bd);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.crp .sec h3{margin:-12px -14px 8px;padding:9px 14px;border-radius:16px 16px 0 0;color:#fff;font-size:16px;display:flex;gap:8px;align-items:center}
+.crp .sec ul{margin:0;padding-inline-start:20px}.crp .sec li{margin:5px 0;line-height:1.65}
+.crp .s0 h3{background:linear-gradient(160deg,#f472b6,#db2777)}.crp .s1 h3{background:linear-gradient(160deg,#fb923c,#ea580c)}.crp .s2 h3{background:linear-gradient(160deg,#34d399,#059669)}.crp .s3 h3{background:linear-gradient(160deg,#60a5fa,#2563eb)}.crp .s4 h3{background:linear-gradient(160deg,#f87171,#dc2626)}.crp .s5 h3{background:linear-gradient(160deg,#a78bfa,#7c3aed)}.crp .s6 h3{background:linear-gradient(160deg,#94a3b8,#475569)}
+.crp .say li{list-style:none;margin-inline-start:-20px;background:rgba(37,99,235,.09);border-radius:12px;padding:8px 10px;font-weight:700}
+.crp .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.crp .act button{border:0;border-radius:16px;padding:12px 6px;font:inherit;font-weight:800;color:#fff;cursor:pointer;font-size:14px}.crp .a1{background:linear-gradient(160deg,#22d3ee,#0891b2);box-shadow:0 5px 0 #155e75}.crp .a2{background:linear-gradient(160deg,#a78bfa,#7c3aed);box-shadow:0 5px 0 #4c1d95}.crp .a3{background:linear-gradient(160deg,#fbbf24,#d97706);box-shadow:0 5px 0 #92400e}.crp .a4{background:linear-gradient(160deg,#94a3b8,#64748b);box-shadow:0 5px 0 #334155}.crp .act button:active{transform:translateY(3px)}
+.crp .note{font-size:12.5px;color:var(--mu);text-align:center;margin-top:14px;line-height:1.7}
+.brz{position:fixed;inset:0;z-index:70;background:radial-gradient(circle at 50% 40%,#1e1b4b,#0b0a1f);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:18px;padding:20px;text-align:center}
+.brz .orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c4b5fd,#7c3aed 60%,#4c1d95);box-shadow:0 0 60px rgba(167,139,250,.6);transition:transform 4s ease-in-out}
+.brz b{font-size:26px}.brz small{opacity:.8;font-size:15px}.brz .btn{width:auto;padding:10px 26px}
+`;document.head.appendChild(css);
+let PNL=null,sel='',mood='';
+const find=id=>ALL.find(x=>x.p[0]===id);
+function adviceHtml(){const x=find(sel);if(!x)return '';const en=isEN(),A=en?x.p[4]:x.p[3];
+ const S=(cl,ic,t,body)=>`<div class="sec ${cl}"><h3>${ic} ${t}</h3>${body}</div>`,ul=a=>'<ul>'+a.map(s=>'<li>'+E(s)+'</li>').join('')+'</ul>';
+ return `<div class="card" style="padding:12px"><div class="mu">${x.c[1]} ${E(en?x.c[3]:x.c[2])}</div><h2 style="margin:2px 0 0">${E(en?x.p[2]:x.p[1])}</h2></div>`
+ +S('s0','🫶',T('أنت لست وحدك','You are not alone'),'<p style="margin:0">'+E(A.v)+'</p>')
+ +S('s1','⚡',T('تصرّف الآن','Act now'),ul(A.now))
+ +S('s2','🧭',T('خطة المعالجة','Your plan'),ul(A.plan))
+ +S('s3 say','🗣️',T('عبارات جاهزة تقولها','Ready-to-use phrases'),ul(A.say))
+ +S('s4','🚫',T('تجنّب','Avoid'),ul(A.avoid))
+ +S('s5','🌿',T('لنفسك','For yourself'),'<p style="margin:0">'+E(A.self)+'</p>')
+ +(A.help?S('s6','📞',T('متى تطلب الدعم','When to ask for support'),'<p style="margin:0">'+E(A.help)+'</p>'):'')
+ +`<div class="act"><button class="a1" data-cbr>🌬️ ${T('تمرين تهدئة 60 ثانية','60-second calm breathing')}</button><button class="a2" data-ccl>✨ ${T('استشارة أعمق مع Claude','Deeper advice with Claude')}</button><button class="a3" data-csh>📤 ${T('حفظ / مشاركة النصائح','Save / share the advice')}</button><button class="a4" data-cnx>🔀 ${T('مشكلة أخرى','Another problem')}</button></div>`}
+function html(){const en=isEN(),q=QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length];
+ const M=MOODS.find(m=>m[0]===mood);
+ return `<div class="cxh"><button class="btn g" data-cx>${T('→ رجوع','← Back')}</button><b>🧠 ${T('مستشارك الذكي','Your Smart Advisor')}</b><button class="btn g" data-cx>✕</button></div><main>
+ <div class="hero"><h2>🧠 ${T('مستشارك الذكي','Your Smart Advisor')}</h2><p>${T('دعم نفسي ومهني يخفف عنك الضغوط، ويقترح طرقاً عملية للتعامل مع المواقف الصعبة في الصف.','Psychological and professional support to ease pressure, with practical ways to handle difficult classroom situations.')}</p><q>💬 ${E(en?q[1]:q[0])}</q></div>
+ <div style="margin:10px 0;padding:10px 12px;border-radius:14px;background:#fff7ed;border:2px solid #fdba74;color:#7c2d12;font-size:14px;line-height:1.6">⚠️ ${T('إرشادات تربوية عامة للمساندة فقط، <b>ولا تغني عن المرشد أو الأخصائي النفسي المختص</b>. في الحالات الشديدة أو المستمرة أو أي خطر على طالب أو عليك، تواصل فوراً مع المرشد أو إدارة المدرسة.','General educational guidance for support only, <b>not a substitute for the school counselor or a qualified psychologist</b>. In severe or ongoing cases, or any risk to a student or yourself, contact the counselor or school administration immediately.')}</div>
+ <div class="card"><b>${T('كيف تشعر اليوم؟','How do you feel today?')}</b><div class="md">${MOODS.map(m=>`<button data-cm="${m[0]}" class="${mood===m[0]?'on':''}"><span>${m[1]}</span>${en?m[3]:m[2]}</button>`).join('')}</div>
+ ${M?`<div class="mm">${E(en?M[6]:M[5])}</div><div class="mu">${T('قد يفيدك:','You may find helpful:')}</div><div class="sug">${M[4].map(id=>{const x=find(id);return x?`<button data-cp="${id}">${E(en?x.p[2]:x.p[1])}</button>`:''}).join('')}</div>`:''}</div>
+ <div class="card"><b>📋 ${T('اختر ما تواجهه من القائمة','Choose what you are facing')}</b>
+ <select class="big" data-csel><option value="">${T('— اختر المشكلة أو الصعوبة —','— Choose the problem or difficulty —')}</option>${C.map(c=>`<optgroup label="${c[1]} ${E(en?c[3]:c[2])}">${c[4].map(p=>`<option value="${p[0]}" ${p[0]===sel?'selected':''}>${E(en?p[2]:p[1])}</option>`).join('')}</optgroup>`).join('')}</select>
+ ${sel?'':`<div class="mu" style="margin-top:6px">${T('تظهر لك الاستشارة والحلول فوراً بعد الاختيار.','Advice and solutions appear immediately after you choose.')}</div>`}</div>
+ <div id="cradv">${adviceHtml()}</div>
+ ${sel?'':`<div class="act"><button class="a1" data-cbr>🌬️ ${T('تمرين تهدئة 60 ثانية','60-second calm breathing')}</button><button class="a2" data-ccl>✨ ${T('اسأل Claude عن موقف خاص','Ask Claude about your situation')}</button></div>`}
+ <div class="note">🔒 ${T('خصوصيتك محفوظة: لا يُحفظ ولا يُرسل شيء عن اختياراتك.','Your privacy is protected: nothing about your choices is stored or sent.')}<br>${T('هذه إرشادات تربوية عامة ولا تغني عن المختص. إن شعرت بضيق شديد أو مستمر فتحدث مع الأخصائي النفسي أو الاجتماعي في مدرستك أو مع طبيبك.','This is general educational guidance and does not replace a professional. If you feel severe or ongoing distress, talk to your school psychologist or social worker, or your doctor.')}</div></main>`}
+function draw(top){if(!PNL)return;const y=PNL.scrollTop;PNL.innerHTML=html();PNL.scrollTop=top?0:y}
+function txtOf(){const x=find(sel);if(!x)return '';const en=isEN(),A=en?x.p[4]:x.p[3],b=a=>a.map(s=>'• '+s).join('\n');
+ return '🧠 '+T('مستشارك الذكي — مدرستي','Your Smart Advisor — My School')+'\n'+(en?x.p[2]:x.p[1])+'\n\n🫶 '+A.v+'\n\n⚡ '+T('تصرّف الآن','Act now')+'\n'+b(A.now)+'\n\n🧭 '+T('خطة المعالجة','Your plan')+'\n'+b(A.plan)+'\n\n🗣️ '+T('عبارات جاهزة','Phrases')+'\n'+b(A.say)+'\n\n🚫 '+T('تجنّب','Avoid')+'\n'+b(A.avoid)+'\n\n🌿 '+A.self+(A.help?'\n\n📞 '+A.help:'')}
+function share(){const t=txtOf();if(!t)return;if(navigator.share){navigator.share({text:t}).catch(()=>{})}else{try{navigator.clipboard.writeText(t);alert(T('نُسخ النص','Text copied'))}catch(e){prompt('',t)}}}
+function claude(){const x=find(sel),en=isEN();
+ const d=prompt(T('صف الموقف باختصار (اختياري — دون ذكر أسماء الطلاب):','Briefly describe the situation (optional — no student names):'),'');if(d===null)return;
+ const p=en?`I am a school teacher. I need practical, supportive advice${x?' about: "'+x.p[2]+'"':''}.${d?' Situation: '+d:''}\nPlease give me: 1) how to stay calm in the moment, 2) exact words I can say, 3) a short follow-up plan for the coming weeks, 4) what to avoid, 5) when to involve the counsellor or administration. Keep it concise, warm and practical, in line with positive behaviour support and without any physical or humiliating punishment.`
+ :`أنا معلم في مدرسة، وأحتاج نصيحة عملية وداعمة${x?' بخصوص: «'+x.p[1]+'»':''}.${d?' الموقف: '+d:''}\nأرجو أن تعطيني: 1) كيف أحافظ على هدوئي في اللحظة، 2) عبارات دقيقة أستطيع قولها، 3) خطة متابعة قصيرة للأسابيع القادمة، 4) ما يجب أن أتجنبه، 5) متى أُشرك المرشد أو الإدارة. اجعل الرد مختصراً ودافئاً وعملياً، ومتوافقاً مع دعم السلوك الإيجابي ودون أي عقاب بدني أو مهين.`;
+ const go=()=>{try{window.open('https://claude.ai/new','_blank')}catch(e){}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p).then(()=>{alert(T('تم نسخ الطلب. الصقه في محادثة Claude الجديدة (اضغط مطولاً ثم لصق).','Request copied. Paste it into the new Claude chat (long-press, then Paste).'));go()}).catch(()=>{prompt(T('انسخ هذا النص:','Copy this text:'),p);go()});else{prompt(T('انسخ هذا النص:','Copy this text:'),p);go()}}
+function breathe(){const b=document.createElement('div');b.className='brz';b.innerHTML=`<div class="orb" id="orb"></div><b id="bt">${T('استعد…','Get ready…')}</b><small id="bs">${T('شهيق 4 ثوانٍ · حبس 2 · زفير 6','Inhale 4s · hold 2 · exhale 6')}</small><button class="btn g" data-bx>${T('إنهاء','Finish')}</button>`;document.body.appendChild(b);
+ const orb=b.querySelector('#orb'),bt=b.querySelector('#bt'),bs=b.querySelector('#bs');let alive=true,n=0;const ph=[[T('شهيق… ','Breathe in… '),4,1.9],[T('احبس… ','Hold… '),2,1.9],[T('زفير… ','Breathe out… '),6,1]];
+ const run=async()=>{await new Promise(r=>setTimeout(r,900));while(alive&&n<5){for(const p of ph){if(!alive)return;orb.style.transitionDuration=p[1]+'s';orb.style.transform='scale('+p[2]+')';for(let s=p[1];s>0&&alive;s--){bt.textContent=p[0]+s;await new Promise(r=>setTimeout(r,1000))}}n++;bs.textContent=T('الدورة ','Round ')+n+' / 5'}
+  if(alive){bt.textContent=T('أحسنت 🌿 خذ هذا الهدوء معك','Well done 🌿 take this calm with you');orb.style.transform='scale(1.2)'}};run();
+ b.querySelector('[data-bx]').onclick=()=>{alive=false;b.remove()}}
+function open(){if(PNL)PNL.remove();PNL=document.createElement('div');PNL.className='crp';PNL.dir=isEN()?'ltr':'rtl';document.body.appendChild(PNL);document.documentElement.style.overflow='hidden';draw(true);
+ PNL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.cx!=null)close();else if(d.cm){mood=mood===d.cm?'':d.cm;draw()}
+  else if(d.cp){sel=d.cp;draw();setTimeout(()=>{const a=PNL.querySelector('#cradv');if(a)PNL.scrollTo({top:a.offsetTop-70,behavior:'smooth'})},50)}
+  else if(d.cbr!=null)breathe();else if(d.ccl!=null)claude();else if(d.csh!=null)share();
+  else if(d.cnx!=null){sel='';draw(true)}});
+ PNL.addEventListener('change',e=>{if(e.target.dataset.csel!=null){sel=e.target.value;draw();setTimeout(()=>{const a=PNL.querySelector('#cradv');if(a&&sel)PNL.scrollTo({top:a.offsetTop-70,behavior:'smooth'})},50)}})}
+function close(){if(PNL){PNL.remove();PNL=null}document.documentElement.style.overflow='';if(location.hash==='#care')history.replaceState(null,'',location.pathname+location.search)}
+window.CARE={open,close,count:ALL.length};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-care]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+const hk=()=>{if(location.hash==='#care')setTimeout(open,400)};if(document.readyState==='complete')hk();else addEventListener('load',hk);
+})();
