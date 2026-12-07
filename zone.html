@@ -1339,7 +1339,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 </script>
 <script>/* المواد العلمية والرياضية والإنجليزية: رموز ومعادلات دقيقة حتى دون كتاب */
 (function(){const SCI=/فيزياء|كيمياء|رياضيات|علوم|أحياء|احياء|إحصاء|physics|chem|math|science|biolog|calculus|algebra|geometry|statistic/i,PHY=/فيزياء|physics/i,CHE=/كيمياء|chem/i,MAT=/رياضيات|math|calculus|algebra|geometry|statistic|إحصاء/i,ENG=/english|إنجليز|انجليز/i;
- const isAr=r=>/[؀-ۿ]{12}/.test(String(r).slice(0,400));
+ const isAr=r=>(String(r).slice(0,600).match(/[؀-ۿ]/g)||[]).length>60;
  function rules(sub,r){sub=String(sub||'');if(!sub)return '';let o='';const ar=isAr(r);
   if(SCI.test(sub)){const P=PHY.test(sub),C=CHE.test(sub),M=MAT.test(sub),S=!P&&!C&&!M;
    o+=ar?`\n\nقواعد المواد العلمية والرياضية (إلزامية) — المادة: ${sub}:
