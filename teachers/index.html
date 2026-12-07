@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/lalezar.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="tt.css?v=7">
+<link rel="stylesheet" href="tt.css?v=8">
 <script>try{const t=JSON.parse(localStorage.getItem('tt_theme')||'"night"');document.documentElement.dataset.t=t==='day'?'day':'night';const l=JSON.parse(localStorage.getItem('tt_lang')||'"ar"');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 </head>
 <body>
@@ -22,12 +22,12 @@
 <div id="splash"><img class="po" src="splash.jpg" alt=""><video id="spv" src="splash.mp4" poster="splash.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="lgw"><div class="lgb"><button data-lg="ar">العربية</button><button data-lg="en">English</button></div><div class="go">اختر اللغة للدخول · Choose your language</div></div></div>
 <header class="top"><button class="ib" id="hset" aria-label="الإعدادات"></button><button class="ib" id="hmus" aria-label="الموسيقى"></button><button class="ib" id="hthm" aria-label="الوضع"></button><div class="brand" id="hbr">The Teachers</div></header>
 <main id="m"></main>
-<script src="en.js?v=1"></script>
+<script src="en.js?v=2"></script>
 <script src="../msfile.js?v=1"></script>
 <script src="../xlsold.js?v=1"></script>
 <script>
 'use strict';
-const BUILD=4;
+const BUILD=5;
 const $=s=>document.querySelector(s);
 const SHARED=new Set(['tt_theme','tt_music','tt_stt','tt_stu','tt_accts','tt_zone_owner','tt_lang','tt_ownk']);
 let CUR=null;try{const s0=sessionStorage.getItem('tt_ses'),A0=JSON.parse(localStorage.getItem('tt_accts')||'[]');if(s0&&A0.some(a=>a.id===s0))CUR=s0}catch(e){}
@@ -352,10 +352,10 @@ function logout(){try{sessionStorage.removeItem('tt_ses')}catch(e){}location.rel
 let AUTH=null;
 function authScreen(){document.body.classList.add('locked');AUTH=document.createElement('div');AUTH.id='auth';document.body.appendChild(AUTH);authHome()}
 function authHome(){const A=ACCS();
- AUTH.innerHTML=`<div class="aw"><div class="brand" style="font-size:46px">The Teachers</div><p class="mu b" style="margin:4px 0 22px">مساحتك الخاصة، محميّة برمزك</p>
+ AUTH.innerHTML=`<div class="aw"><div class="brand" data-own5 style="font-size:46px">The Teachers</div><p class="mu b" style="margin:4px 0 22px">مساحتك الخاصة، محميّة برمزك</p>
  ${A.length?`<div class="mu b" style="margin:0 0 10px;font-size:14px">اختر حسابك</div>${A.map(a=>`<button class="acc" data-acc="${a.id}"><span class="av">${esc(sh2(a.n).slice(0,1))}</span><span class="an"><b>${esc(a.n)}</b><small>${esc(a.sub||'')}</small></span><span class="ar">‹</span></button>`).join('')}`:`<div class="card" style="text-align:right"><b>أهلاً بك 👋</b><div class="mu" style="font-size:14.5px">أنشئ حسابك أولاً: اسمك ورمز من 5 أرقام. ستعود إلى عملك بهذا الرمز متى شئت، ولا يرى بياناتك غيرك.</div></div>`}
- <button class="btn w" data-anew style="margin-top:14px">＋ إنشاء حساب جديد</button><button class="lnk" data-own style="margin-top:auto;padding-top:30px">👑 أداة المالك</button></div>`;
- AUTH.onclick=e=>{const a=e.target.closest('[data-acc]');if(a){const x=ACCS().find(z=>z.id===a.dataset.acc);if(x)authLogin(x);return}if(e.target.closest('[data-anew]'))authNew();if(e.target.closest('[data-own]'))ownerTool()}}
+ <button class="btn w" data-anew style="margin-top:14px">＋ إنشاء حساب جديد</button></div>`;
+ AUTH.onclick=e=>{const a=e.target.closest('[data-acc]');if(a){const x=ACCS().find(z=>z.id===a.dataset.acc);if(x)authLogin(x);return}if(e.target.closest('[data-anew]'))authNew();if(e.target.closest('[data-own5]')){const t=Date.now();AUTH._t=(AUTH._t||[]).filter(x=>t-x<2500).concat(t);if(AUTH._t.length>=5){AUTH._t=[];ownerTool()}}}}
 function pinPad(o){/* o:{title,sub,onPin(pin,api),back} */let v='';
  AUTH.innerHTML=`<div class="aw"><button class="btn g sm" data-pback style="align-self:flex-start;flex:none">→ رجوع</button><div class="pt">${o.title}</div><div class="mu b" style="font-size:14px;min-height:22px" id="psub">${o.sub||''}</div><div class="dots" id="pdots">${'<i></i>'.repeat(5)}</div>
  <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>${o.foot||''}</div>`;
@@ -367,7 +367,7 @@ function pinPad(o){/* o:{title,sub,onPin(pin,api),back} */let v='';
 function authLogin(a){let tries=0,until=0;
  pinPad({title:'أهلاً '+esc(sh2(a.n)),sub:'اكتب رمزك المكوّن من 5 أرقام',acc:a,foot:`<button class="lnk" data-forgot>نسيت الرمز؟</button>`,onPin:async(p,api)=>{
   if(Date.now()<until){api.err('انتظر '+Math.ceil((until-Date.now())/1000)+' ثانية ثم حاول');return}
-  if(await pinHash(p,a.salt)===a.h){enter(a.id);return}tries++;if(tries>=5){until=Date.now()+30000;tries=0;api.err('محاولات كثيرة. انتظر 30 ثانية')}else api.err('الرمز غير صحيح')}})}
+  if(await pinHash(p,a.salt)===a.h){await pinEnc(a.id,p);enter(a.id);return}tries++;if(tries>=5){until=Date.now()+30000;tries=0;api.err('محاولات كثيرة. انتظر 30 ثانية')}else api.err('الرمز غير صحيح')}})}
 function authNew(){const T=sttU('t');
  AUTH.innerHTML=`<div class="aw"><button class="btn g sm" data-pback style="align-self:flex-start;flex:none">→ رجوع</button><div class="pt">حساب جديد</div>
  <div class="card" style="text-align:start;width:100%"><label class="l">اسمك كما في جدول المدرسة</label><input class="f" id="anm" list="anl" placeholder="مثل: أ. بسام محمود" autocomplete="name"><datalist id="anl">${T.map(t=>`<option>${esc(t)}</option>`).join('')}</datalist>
@@ -377,7 +377,7 @@ function authNew(){const T=sttU('t');
   if(ACCS().some(a=>nm(a.n)===nm(n))){alert('يوجد حساب بهذا الاسم على الجهاز. ادخل إليه برمزك.');authHome();return}
   let first='';const ask=()=>pinPad({title:'اختر رمزك',sub:'5 أرقام تتذكرها ولا يعرفها غيرك',back:authNew,onPin:(p,api)=>{if(/^(\d)\1{4}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p)){api.err('رمز سهل التخمين، اختر غيره');return}first=p;confirmPin()}});
   const confirmPin=()=>pinPad({title:'أعد كتابة الرمز',sub:'للتأكد',back:ask,onPin:async(p,api)=>{if(p!==first){api.err('الرمزان غير متطابقين');setTimeout(ask,900);return}
-   const id='u'+Date.now().toString(36)+uid(),salt=uid()+uid(),A=ACCS();const legacy=!A.length;A.push({id,n,sub:s,salt,h:await pinHash(p,salt),at:Date.now()});SV('tt_accts',A);
+   const id='u'+Date.now().toString(36)+uid(),salt=uid()+uid(),A=ACCS();const legacy=!A.length;A.push({id,n,sub:s,salt,h:await pinHash(p,salt),at:Date.now()});SV('tt_accts',A);await pinEnc(id,p);
    /* أول حساب يرث بيانات النسخة السابقة */
    if(legacy){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^tt_/.test(k)&&!SHARED.has(k))ks.push(k)}ks.forEach(k=>{localStorage.setItem('ttu_'+id+'_'+k.slice(3),localStorage.getItem(k));localStorage.removeItem(k)});localStorage.setItem('tt_zone_owner',id)}
    localStorage.setItem('ttu_'+id+'_sub',JSON.stringify(s));localStorage.setItem('ttu_'+id+'_tlang',JSON.stringify(tl));enter(id)}});
@@ -387,42 +387,35 @@ const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'
 const utf8b64=o=>b64u.e(new TextEncoder().encode(JSON.stringify(o))),b64utf8=s=>JSON.parse(new TextDecoder().decode(b64u.d(s)));
 const cleanCode=t=>String(t||'').replace(/[\s‎‏]/g,'');
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(()=>{});return}navigator.clipboard.writeText(t).then(()=>toast('📋 نُسخ')).catch(()=>prompt('انسخ:',t))}
-function forgot(a){if(!a)return;let rq=LS('tt_rq',{})[a.id];if(!rq||Date.now()-rq.at>48*36e5){rq={c:b64u.e(crypto.getRandomValues(new Uint8Array(9))),at:Date.now()};const R0=LS('tt_rq',{});R0[a.id]=rq;SV('tt_rq',R0)}
- const code='TT-'+utf8b64({i:a.id,n:a.n,c:rq.c});
- const b=modal(`<h2>نسيت الرمز؟</h2><div style="margin-bottom:12px">يستطيع <b>مالك التطبيق</b> استعادة رمزك دون أن تفقد شيئاً من عملك:</div>
- <div class="stp"><b>1</b><span>أرسل هذا الطلب إلى المالك</span></div><textarea class="f code" readonly rows="3" id="fgc">${code}</textarea><div class="row" style="margin-bottom:14px"><button class="btn sm" id="fgs">📤 إرسال الطلب</button><button class="btn g sm" id="fgcp">📋 نسخ</button></div>
- <div class="stp"><b>2</b><span>الصق رد المالك هنا</span></div><textarea class="f code" rows="3" id="fgr" placeholder="TTR-…"></textarea><button class="btn k w" id="fgv">🔓 تحقّق واختر رمزاً جديداً</button>
- <details style="margin-top:16px"><summary class="mu b">لا يمكن الوصول إلى المالك؟</summary><div class="mu" style="font-size:14px;margin:8px 0">الحل الآخر حذف الحساب وإنشاء حساب جديد، ثم استعادة آخر «نسخة احتياطية».</div><label class="l">للحذف اكتب كلمة: حذف</label><input class="f" id="fgx"><button class="btn r sm" id="fgd">🗑️ حذف حساب ${esc(sh2(a.n))}</button></details>
- <button class="btn g w" data-x style="margin-top:12px">إغلاق</button>`);
- b.querySelector('#fgs').onclick=()=>shareTxt(L('طلب استعادة رمز The Teachers من ','The Teachers PIN recovery request from ')+a.n+':\n'+code);
- b.querySelector('#fgcp').onclick=()=>navigator.clipboard.writeText(code).then(()=>toast('📋 نُسخ')).catch(()=>{b.querySelector('#fgc').select()});
- b.querySelector('#fgv').onclick=async()=>{const r=cleanCode(b.querySelector('#fgr').value).replace(/^.*?TTR-/,'');if(!r){alert('الصق رد المالك أولاً');return}
-  try{const k=await crypto.subtle.importKey('jwk',OWNPUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u.d(r),new TextEncoder().encode('TTR|'+a.id+'|'+rq.c));
-   if(!ok){alert('الرد غير صحيح أو يخص طلباً آخر. تأكد أنك لصقت رد المالك كاملاً.');return}}catch(e){alert('الرد غير صحيح. تأكد أنك لصقت رد المالك كاملاً.');return}
-  b.remove();let first='';const ask=()=>pinPad({title:'اختر رمزك الجديد',sub:'✅ وافق المالك على الاستعادة',back:()=>authLogin(a),onPin:(p,api)=>{if(/^(\d)\1{4}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p)){api.err('رمز سهل التخمين، اختر غيره');return}first=p;pinPad({title:'أعد كتابة الرمز',back:ask,onPin:async(p2,api2)=>{if(p2!==first){api2.err('الرمزان غير متطابقين');setTimeout(ask,900);return}
-   const A=ACCS(),x=A.find(z=>z.id===a.id);x.salt=uid()+uid();x.h=await pinHash(p2,x.salt);SV('tt_accts',A);const R0=LS('tt_rq',{});delete R0[a.id];SV('tt_rq',R0);toast('✅ تغيّر رمزك');enter(a.id)}})}});ask()};
+/* رمز كل معلم يُحفظ مشفّراً بمفتاح المالك العام، فلا يقرؤه إلا المالك من صفحته */
+const ecPub=()=>crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:OWNPUB.x,y:OWNPUB.y},{name:'ECDH',namedCurve:'P-256'},false,[]);
+async function pinEnc(id,pin){try{const e=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),bits=await crypto.subtle.deriveBits({name:'ECDH',public:await ecPub()},e.privateKey,256),k=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(pin)),ej=await crypto.subtle.exportKey('jwk',e.publicKey);
+ const A=ACCS(),a=A.find(z=>z.id===id);if(!a)return;a.pe={x:ej.x,y:ej.y,iv:b64u.e(iv),ct:b64u.e(ct)};SV('tt_accts',A)}catch(e){}}
+async function pinDec(pe,jwk){const pr=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:jwk.x,y:jwk.y,d:jwk.d},{name:'ECDH',namedCurve:'P-256'},false,['deriveBits']),pu=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:pe.x,y:pe.y},{name:'ECDH',namedCurve:'P-256'},false,[]),bits=await crypto.subtle.deriveBits({name:'ECDH',public:pu},pr,256),k=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.d(pe.iv)},k,b64u.d(pe.ct)))}
+function forgot(a){if(!a)return;const b=modal(`<h2>نسيت الرمز؟</h2><div style="margin-bottom:14px">أخبر <b>مالك التطبيق</b>، فيعرض لك رمزك من صفحته على هذا الجهاز وتواصل عملك.</div>
+ <details><summary class="mu b">لا يمكن الوصول إلى المالك؟</summary><div class="mu" style="font-size:14px;margin:8px 0">الحل الآخر حذف الحساب وإنشاء حساب جديد، ثم استعادة آخر «نسخة احتياطية».</div><label class="l">للحذف اكتب كلمة: حذف</label><input class="f" id="fgx"><button class="btn r sm" id="fgd">🗑️ حذف حساب ${esc(sh2(a.n))}</button></details>
+ <button class="btn w" data-x style="margin-top:14px">حسناً</button>`);
  b.querySelector('#fgd').onclick=()=>{if(b.querySelector('#fgx').value.trim()!=='حذف'){alert('اكتب كلمة «حذف» للتأكيد');return}accDel(a.id);b.remove();authHome();toast('حُذف الحساب')}}
-/* أداة المالك: توقيع رد الاستعادة بمفتاح المالك المحفوظ على جهازه فقط */
+/* صفحة المالك: أسماء المعلمين ورموزهم على هذا الجهاز */
 function ownerTool(){const K0=LS('tt_ownk',null);
- if(!K0){const b=modal(`<h2>👑 أداة المالك</h2><div class="mu" style="margin-bottom:12px">لاستعادة رموز المعلمين، استورد «مفتاح المالك» مرة واحدة على جهازك، واختر رمزاً من 5 أرقام يحميه.</div><button class="btn w" id="okf">📎 استيراد ملف مفتاح المالك</button><button class="btn g w" data-x style="margin-top:10px">إغلاق</button>`);
-  b.querySelector('#okf').onclick=async()=>{const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.type!=='the-teachers-owner-key'||!o.jwk||!o.jwk.d)throw 0;await crypto.subtle.importKey('jwk',o.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign'])}catch(e){alert('هذا ليس ملف مفتاح المالك');return}
+ if(!K0){const b=modal(`<h2>👑 صفحة المالك</h2><div class="mu" style="margin-bottom:12px">استورد «مفتاح المالك» مرة واحدة على هذا الجهاز، واختر رمزاً من 5 أرقام يحمي صفحتك.</div><button class="btn w" id="okf">📎 استيراد ملف مفتاح المالك</button><button class="btn g w" data-x style="margin-top:10px">إغلاق</button>`);
+  b.querySelector('#okf').onclick=async()=>{const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.type!=='the-teachers-owner-key'||!o.jwk||!o.jwk.d)throw 0}catch(e){alert('هذا ليس ملف مفتاح المالك');return}
    if(o.jwk.x!==OWNPUB.x){alert('هذا المفتاح لا يخص هذا التطبيق');return}
-   const p=prompt('اختر رمزاً من 5 أرقام لحماية أداة المالك على هذا الجهاز:');if(!/^\d{5}$/.test(p||'')){alert('الرمز 5 أرقام');return}if(prompt('أعد كتابة الرمز:')!==p){alert('غير متطابق');return}
-   const salt=uid()+uid();SV('tt_ownk',{jwk:o.jwk,salt,h:await pinHash(p,salt)});b.remove();toast('✅ أداة المالك جاهزة على هذا الجهاز');ownerTool()};return}
- const b=modal(`<h2>👑 أداة المالك</h2><label class="l">رمز المالك</label><input class="f" id="okp" type="password" inputmode="numeric" maxlength="5" autocomplete="off"><label class="l">الصق طلب المعلم</label><textarea class="f code" rows="3" id="okq" placeholder="TT-…"></textarea><div id="okw" class="b" style="margin:-4px 0 10px"></div><button class="btn w" id="oks">✍️ إنشاء رد الاستعادة</button><div id="oko"></div>
+   const p=prompt('اختر رمزاً من 5 أرقام لحماية صفحة المالك على هذا الجهاز:');if(!/^\d{5}$/.test(p||'')){alert('الرمز 5 أرقام');return}if(prompt('أعد كتابة الرمز:')!==p){alert('غير متطابق');return}
+   const salt=uid()+uid();SV('tt_ownk',{jwk:o.jwk,salt,h:await pinHash(p,salt)});b.remove();toast('✅ صفحة المالك جاهزة على هذا الجهاز');ownerTool()};return}
+ const b=modal(`<h2>👑 صفحة المالك</h2><label class="l">رمز المالك</label><input class="f" id="okp" type="password" inputmode="numeric" maxlength="5" autocomplete="off"><button class="btn w" id="oks">🔓 عرض المعلمين ورموزهم</button><div id="oko" style="margin-top:14px"></div>
  <details style="margin-top:16px"><summary class="mu b">إزالة المفتاح من هذا الجهاز</summary><button class="btn r sm" id="okd" style="margin-top:8px">🗑️ إزالة</button></details><button class="btn g w" data-x style="margin-top:12px">إغلاق</button>`);
- const rd=()=>{try{const t=cleanCode(b.querySelector('#okq').value).replace(/^.*?TT-/,'');const o=b64utf8(t);if(!o.i||!o.c)throw 0;return o}catch(e){return null}};
- b.querySelector('#okq').oninput=()=>{const o=rd();b.querySelector('#okw').innerHTML=o?'👤 '+esc(o.n||''):''};
- b.querySelector('#oks').onclick=async()=>{if(await pinHash(b.querySelector('#okp').value,K0.salt)!==K0.h){alert('رمز المالك غير صحيح');return}const o=rd();if(!o){alert('الطلب غير صحيح. الصقه كاملاً كما أرسله المعلم.');return}
-  const k=await crypto.subtle.importKey('jwk',K0.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);const sg=b64u.e(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,new TextEncoder().encode('TTR|'+o.i+'|'+o.c)));const r='TTR-'+sg;
-  b.querySelector('#oko').innerHTML=`<div class="stp" style="margin-top:14px"><b>✓</b><span>أرسل هذا الرد إلى ${esc(o.n||'المعلم')}</span></div><textarea class="f code" readonly rows="3">${r}</textarea><div class="row"><button class="btn k sm" id="okss">📤 إرسال الرد</button><button class="btn g sm" id="okcp">📋 نسخ</button></div>`;
-  b.querySelector('#okss').onclick=()=>shareTxt(r);b.querySelector('#okcp').onclick=()=>navigator.clipboard.writeText(r).then(()=>toast('📋 نُسخ'))};
+ const show=async()=>{if(await pinHash(b.querySelector('#okp').value,K0.salt)!==K0.h){alert('رمز المالك غير صحيح');return}const A=ACCS();
+  const R=await Promise.all(A.map(async a=>{let p='';if(a.pe){try{p=await pinDec(a.pe,K0.jwk)}catch(e){}}return {a,p}}));
+  b.querySelector('#oko').innerHTML=A.length?`<div class="tbw" style="margin:0"><table class="t3"><thead><tr><th>المعلم</th><th>المادة</th><th>الرمز</th></tr></thead><tbody>${R.map(x=>`<tr><td class="n"><b>${esc(x.a.n)}</b></td><td>${esc(x.a.sub||'')}</td><td>${x.p?`<b class="pinv" dir="ltr">${esc(x.p)}</b>`:'<small class="mu">يظهر بعد أول دخول له</small>'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="mu">لا توجد حسابات على هذا الجهاز.</div>'};
+ b.querySelector('#oks').onclick=show;b.querySelector('#okp').addEventListener('keydown',e=>{if(e.key==='Enter')show()});
  b.querySelector('#okd').onclick=()=>{if(!confirm('إزالة مفتاح المالك من هذا الجهاز؟'))return;SV('tt_ownk',null);b.remove()}}
 function accDel(id){const R=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ttu_'+id+'_')||k.startsWith('ttz_'+id+'_'))R.push(k)}R.forEach(k=>localStorage.removeItem(k));if(localStorage.getItem('tt_zone_owner')===id){const Z=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^ms_zone_/.test(k))Z.push(k)}Z.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tt_zone_owner')}SV('tt_accts',ACCS().filter(a=>a.id!==id))}
 function pinChange(){const a=ACC();if(!a)return;document.querySelector('.bx')&&document.querySelector('.bx').remove();authScreen();let nw='';
  const back=()=>{AUTH.remove();AUTH=null;document.body.classList.remove('locked')};
  pinPad({title:'الرمز الحالي',back,onPin:async(p,api)=>{if(await pinHash(p,a.salt)!==a.h){api.err('الرمز غير صحيح');return}
-  const ask=()=>pinPad({title:'الرمز الجديد',back,onPin:(p2,api2)=>{if(/^(\d)\1{4}$/.test(p2)||'0123456789'.includes(p2)){api2.err('رمز سهل التخمين');return}nw=p2;pinPad({title:'أعد كتابة الرمز الجديد',back,onPin:async(p3,api3)=>{if(p3!==nw){api3.err('غير متطابق');setTimeout(ask,900);return}const salt=uid()+uid(),h=await pinHash(p3,salt);setAcc(x=>{x.salt=salt;x.h=h});back();toast('✅ تغيّر رمزك')}})}});ask()}})}
+  const ask=()=>pinPad({title:'الرمز الجديد',back,onPin:(p2,api2)=>{if(/^(\d)\1{4}$/.test(p2)||'0123456789'.includes(p2)){api2.err('رمز سهل التخمين');return}nw=p2;pinPad({title:'أعد كتابة الرمز الجديد',back,onPin:async(p3,api3)=>{if(p3!==nw){api3.err('غير متطابق');setTimeout(ask,900);return}const salt=uid()+uid(),h=await pinHash(p3,salt);setAcc(x=>{x.salt=salt;x.h=h});await pinEnc(CUR,p3);back();toast('✅ تغيّر رمزك')}})}});ask()}})}
 
 /* ---------- أجندتي ---------- */
 const KC={'إجازة':'#3ddc84','موعد أكاديمي':'#ff9a1f','اختبار':'#ff3b1f','اجتماع':'#38bdf8','تسليم':'#a78bfa','شخصي':'#f472b6'};

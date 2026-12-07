@@ -1,5 +1,5 @@
 /* The Teachers — English interface. '#' stands for any number. */
-var EN={
+var EN={"أخبر":"Tell the","فيعرض لك رمزك من صفحته على هذا الجهاز وتواصل عملك.":"— they will show you your PIN from their page on this device, and you carry on.","👑 صفحة المالك":"👑 Owner page","استورد «مفتاح المالك» مرة واحدة على هذا الجهاز، واختر رمزاً من # أرقام يحمي صفحتك.":"Import the owner key once on this device and choose a #-digit PIN to protect your page.","اختر رمزاً من # أرقام لحماية صفحة المالك على هذا الجهاز:":"Choose a #-digit PIN to protect the owner page on this device:","✅ صفحة المالك جاهزة على هذا الجهاز":"✅ The owner page is ready on this device","🔓 عرض المعلمين ورموزهم":"🔓 Show teachers and their PINs","الرمز":"PIN","يظهر بعد أول دخول له":"Shown after their next sign-in","لا توجد حسابات على هذا الجهاز.":"No accounts on this device.",
 /* splash / auth */
 'اختر اللغة للدخول · Choose your language':'Choose your language · اختر اللغة','مساحتك الخاصة، محميّة برمزك':'Your private space, protected by your PIN','اختر حسابك':'Choose your account','أهلاً بك 👋':'Welcome 👋',
 'أنشئ حسابك أولاً: اسمك ورمز من # أرقام. ستعود إلى عملك بهذا الرمز متى شئت، ولا يرى بياناتك غيرك.':'Create your account first: your name and a #-digit PIN. You can come back to your work with it anytime, and no one else can see your data.',

@@ -300,3 +300,4 @@ details summary{cursor:pointer}
 
 .tile{padding-top:86px}.tile.wide{padding-top:16px}
 html[lang=en] .tile .tn{font-size:20px;line-height:1.15}
+.pinv{font:400 24px Lz,Tj,sans-serif;letter-spacing:3px;color:var(--ac)}
