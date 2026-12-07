@@ -188,3 +188,44 @@ label.l{font-weight:800;font-size:14px;color:var(--mu)}
 @media (prefers-reduced-motion:reduce){.tile{animation:none;opacity:1}#emb{display:none}}
 @media print{header.top,.noprint,#splash,#emb{display:none!important}body{background:#fff!important;color:#000}.card,.tbw,.kpi{box-shadow:none!important;border:1px solid #999!important;background:#fff!important}.graf{-webkit-mask-image:none;mask-image:none;color:#000;background:none}}
 .crp select{width:100%!important;max-width:100%!important;box-sizing:border-box;background:var(--bg2)!important;color:var(--tx)!important;border:2px solid var(--ln)!important;border-radius:14px!important;padding:12px!important;font-family:Tj,system-ui,sans-serif}
+
+/* ===== الدخول برمز ===== */
+body.locked header.top,body.locked main{display:none}
+#auth{position:fixed;inset:0;z-index:80;overflow:auto;background:inherit;background-color:var(--bg)}
+:root:not([data-t=day]) #auth{background:radial-gradient(800px 480px at 50% -10%,rgba(255,80,0,.2),transparent 60%),var(--bg)}
+#auth .aw{max-width:430px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 40px) 22px calc(30px + env(safe-area-inset-bottom,0px))}
+#auth .pt{font-family:Lz,Tj,sans-serif;font-size:30px;margin:26px 0 2px}
+.acc{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;border-radius:20px;border:2px solid var(--ink);background:linear-gradient(165deg,var(--c2),var(--c1));box-shadow:var(--shs);cursor:pointer;text-align:right;color:var(--tx)}
+:root:not([data-t=day]) .acc{border-color:#000}
+.acc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.acc .av{flex:none;width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font:400 26px Lz,Tj,sans-serif;background:linear-gradient(180deg,#ffba3a,#ff6a00);color:#1b0800;border:2px solid var(--ink)}
+.acc .an{flex:1;min-width:0}.acc .an b{display:block;font-size:17px}.acc .an small{color:var(--mu);font-weight:700}
+.acc .ar{font-size:26px;color:var(--mu)}
+.dots{display:flex;gap:16px;justify-content:center;margin:18px 0 26px;direction:ltr}
+.dots i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ac);transition:background .12s,transform .12s}
+.dots i.on{background:var(--ac);transform:scale(1.1);box-shadow:0 0 12px rgba(255,120,20,.5)}
+.dots.sh{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,78px);gap:16px 22px;justify-content:center;direction:ltr}
+.pad button{width:78px;height:78px;border-radius:50%;border:2.5px solid var(--ink);background:linear-gradient(180deg,var(--c2),var(--c1));color:var(--tx);font:400 32px Lz,Tj,sans-serif;box-shadow:0 6px 0 var(--ink);cursor:pointer}
+:root:not([data-t=day]) .pad button{border-color:#000;box-shadow:0 6px 0 #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.pad button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink);background:linear-gradient(180deg,#ffba3a,#ff6a00);color:#1b0800}
+.lnk{margin-top:26px;background:none;border:0;color:var(--mu);font-weight:800;text-decoration:underline;cursor:pointer}
+
+/* ===== أصحاب الهمم: الإشارة الزرقاء ===== */
+.st1.sen{--a:#2f8cff!important;border-right-color:#2f8cff!important}
+.snb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:#1f7cff;color:#fff;font-size:13px;margin-left:6px;vertical-align:middle}
+.snl{margin-top:4px;font-size:13px;font-weight:800;color:#3b9cff}
+:root[data-t=day] .snl{color:#1561d6}
+.senc{border-color:#1f7cff!important;box-shadow:0 8px 0 #0b3f8f!important;background:linear-gradient(165deg,rgba(31,124,255,.12),var(--c1))!important}
+.sencall{border:2px dashed #2f8cff;border-radius:14px;padding:9px 12px;margin:0 0 12px;font-weight:800;color:#3b9cff;background:rgba(31,124,255,.08)}
+.myc{cursor:pointer}.myc.on{border-color:var(--ac)!important;box-shadow:0 0 0 2px var(--ac)}
+.tgl{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;margin:0 0 12px}
+.tgl input{position:absolute;opacity:0;pointer-events:none}
+.tgl span{flex:none;width:52px;height:30px;border-radius:999px;background:var(--bg2);border:2px solid var(--ln);position:relative;transition:.2s}
+.tgl span:after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:.2s}
+.tgl input:checked+span{background:#1f7cff;border-color:#1f7cff}
+.tgl input:checked+span:after{right:25px;background:#fff}
+#prt{display:none}
+@media print{body.prtm>*:not(#prt){display:none!important}body.prtm #prt{display:block!important}#prt section{page-break-after:always}#prt h2{font:700 20px Tj,sans-serif}#prt table{width:100%;border-collapse:collapse}#prt th,#prt td{border:1px solid #999;padding:5px 8px;text-align:right;color:#000;background:#fff!important}}
+.senc .kpis{grid-template-columns:repeat(4,1fr)}.senc .kpi b{font-size:21px}
