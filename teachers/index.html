@@ -13,22 +13,23 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/lalezar.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="tt.css?v=5">
-<script>try{const t=JSON.parse(localStorage.getItem('tt_theme')||'"night"');document.documentElement.dataset.t=t==='day'?'day':'night'}catch(e){}</script>
+<link rel="stylesheet" href="tt.css?v=7">
+<script>try{const t=JSON.parse(localStorage.getItem('tt_theme')||'"night"');document.documentElement.dataset.t=t==='day'?'day':'night';const l=JSON.parse(localStorage.getItem('tt_lang')||'"ar"');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" focusable="false"><defs><linearGradient id="gF" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="44"><stop offset="0" stop-color="#ffe36a"/><stop offset=".45" stop-color="#ffa21f"/><stop offset="1" stop-color="#ff3d1c"/></linearGradient><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd447"/><stop offset=".6" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e0201a"/></linearGradient></defs></svg>
 <canvas id="emb" aria-hidden="true"></canvas>
-<div id="splash"><img class="po" src="splash.jpg" alt=""><video id="spv" src="splash.mp4" poster="splash.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="go">اضغط في أي مكان للدخول</div></div>
+<div id="splash"><img class="po" src="splash.jpg" alt=""><video id="spv" src="splash.mp4" poster="splash.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="lgw"><div class="lgb"><button data-lg="ar">العربية</button><button data-lg="en">English</button></div><div class="go">اختر اللغة للدخول · Choose your language</div></div></div>
 <header class="top"><button class="ib" id="hset" aria-label="الإعدادات"></button><button class="ib" id="hmus" aria-label="الموسيقى"></button><button class="ib" id="hthm" aria-label="الوضع"></button><div class="brand" id="hbr">The Teachers</div></header>
 <main id="m"></main>
+<script src="en.js?v=1"></script>
 <script src="../msfile.js?v=1"></script>
 <script src="../xlsold.js?v=1"></script>
 <script>
 'use strict';
-const BUILD=3;
+const BUILD=4;
 const $=s=>document.querySelector(s);
-const SHARED=new Set(['tt_theme','tt_music','tt_stt','tt_stu','tt_accts','tt_zone_owner']);
+const SHARED=new Set(['tt_theme','tt_music','tt_stt','tt_stu','tt_accts','tt_zone_owner','tt_lang','tt_ownk']);
 let CUR=null;try{const s0=sessionStorage.getItem('tt_ses'),A0=JSON.parse(localStorage.getItem('tt_accts')||'[]');if(s0&&A0.some(a=>a.id===s0))CUR=s0}catch(e){}
 const K=k=>(CUR&&/^tt_/.test(k)&&!SHARED.has(k))?'ttu_'+CUR+'_'+k.slice(3):k;
 const LS=(k,d)=>{try{const v=localStorage.getItem(K(k));return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -39,6 +40,22 @@ const AR=s=>String(s==null?'':s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.in
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+/* ===== اللغتان: العربية والإنجليزية ===== */
+const LANG=LS('tt_lang','ar')==='en'?'en':'ar',ISEN=LANG==='en';
+const L=(ar,en)=>ISEN?en:ar;
+const MISS=new Set;
+function tx1(k){if(EN[k]!=null)return EN[k];const nums=[];const k2=k.replace(/\d+(?:[.,]\d+)?/g,x=>{nums.push(x);return '#'});if(k2!==k&&EN[k2]!=null){let i=0;return EN[k2].replace(/#/g,()=>nums[i++])}
+ for(const [re,to] of ENR){const m=k.match(re);if(m)return typeof to==='function'?to(...m):k.replace(re,to)}return null}
+function tx(v){if(!ISEN||!v||!/[؀-ۿ]/.test(v))return v;const m=v.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2];let r=tx1(k);
+ if(r==null&&k.includes('\n'))return v.split('\n').map(tx).join('\n');
+ if(r==null&&/ · /.test(k)){const P=k.split(' · ');r=P.map(x=>{const y=tx(x);return y}).join(' · ')}
+ if(r==null){const a=k.match(/^([^؀-ۿA-Za-z0-9(]+)([\s\S]*?)([^؀-ۿA-Za-z0-9)%]*)$/);if(a&&(a[1]||a[3])&&a[2]){const t=tx1(a[2]);if(t!=null)r=a[1]+t+a[3]}}
+ if(r==null){MISS.add(k);return v}return m[1]+r+m[3]}
+function trDom(root){if(!ISEN||!root)return;if(root.nodeType===3){const t=tx(root.nodeValue);if(t!==root.nodeValue)root.nodeValue=t;return}if(root.nodeType!==1)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);const A=[];while(w.nextNode())A.push(w.currentNode);A.forEach(n=>{if(n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))return;const t=tx(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t});
+ [root,...root.querySelectorAll('[placeholder],[title],[aria-label]')].forEach(e=>{['placeholder','title','aria-label'].forEach(a=>{const v=e.getAttribute&&e.getAttribute(a);if(v){const t=tx(v);if(t!==v)e.setAttribute(a,t)}})})}
+if(ISEN){new MutationObserver(M=>{M.forEach(m=>{if(m.type==='characterData')trDom(m.target);else m.addedNodes.forEach(trDom)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+ const A0=window.alert.bind(window),C0=window.confirm.bind(window),P0=window.prompt.bind(window);window.alert=m=>A0(tx(String(m)));window.confirm=m=>C0(tx(String(m)));window.prompt=(m,d)=>P0(tx(String(m)),d)}
 function toast(t,ms){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),ms||2600)}
 function modal(html,cls){const b=document.createElement('div');b.className='bx '+(cls||'');b.innerHTML='<div>'+html+'</div>';b.addEventListener('click',e=>{if(e.target===b||e.target.closest('[data-x]'))b.remove()});document.body.appendChild(b);return b}
 /* عنوان جرافيتي بقطرات ثابتة لكل نص */
@@ -61,7 +78,9 @@ const ICP={
  sun:'<circle cx="24" cy="24" r="8.5"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/>',
  moon:'<path d="M38.5 29.5A16 16 0 1 1 20 8.5a12.5 12.5 0 0 0 18.5 21z"/>',
  edit:'<path d="M30 9l9 9-21 21H9v-9z"/><path d="M26 13l9 9"/>',
- now:'<circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/>'};
+ now:'<circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/>',
+ install:'<rect x="13" y="4.5" width="22" height="39" rx="5"/><path d="M24 13v14M18.5 21.5L24 27l5.5-5.5M20 37.5h8"/>',
+ share:'<path d="M24 5v24M16 12l8-8 8 8"/><path d="M16 20h-5v23h26V20h-5"/>'};
 const ic=k=>`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${ICP[k]||''}</svg>`;
 
 /* ===== الثيم والموسيقى ===== */
@@ -77,17 +96,18 @@ function musUI(){$('#hmus').style.opacity=musOn?1:.45;$('#hmus').title=musOn?'إ
 $('#hmus').onclick=()=>{musOn=!musOn;SV('tt_music',musOn?1:0);if(musOn)musPlay();else if(mus)mus.pause();musUI();toast(musOn?'🎷 الساكسفون يعمل':'🔇 أُوقفت الموسيقى')};musUI();
 document.addEventListener('pointerdown',function f(){if(musOn&&(!mus||mus.paused)&&!$('#splash'))musPlay();document.removeEventListener('pointerdown',f)},{once:false});
 
-/* ===== الشاشة الافتتاحية: مرة في كل جلسة ===== */
+/* ===== الشاشة الافتتاحية: مرة في كل جلسة، ومنها تُختار اللغة ===== */
 (function(){const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('tt_spl')==='1'}catch(e){}
  if(seen){sp.remove();return}
+ sp.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('on',b.dataset.lg===LANG));
  const v=$('#spv');v.play&&v.play().catch(()=>{});
- const go=()=>{try{sessionStorage.setItem('tt_spl','1')}catch(e){}musPlay();sp.classList.add('out');setTimeout(()=>sp.remove(),550)};
- sp.addEventListener('click',go)})();
+ const go=lg=>{try{sessionStorage.setItem('tt_spl','1')}catch(e){}if(lg&&lg!==LANG){SV('tt_lang',lg);location.reload();return}musPlay();sp.classList.add('out');setTimeout(()=>sp.remove(),550)};
+ sp.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');go(b?b.dataset.lg:null)})})();
 
 /* ===== أوقات الحصص والإجازات (من مدرستي) ===== */
 const TT_MT=[['07:25','08:10'],['08:15','09:00'],['09:05','09:50'],['10:10','10:55'],['11:00','11:45'],['11:50','12:35'],['12:50','13:35'],['13:35','14:20']],TT_F=[['07:10','07:55'],['07:55','08:40'],['08:55','09:40'],['09:40','10:35']];
-const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WD=[1,2,3,4,5],WEEKEND=[6,0];
-const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DN=ISEN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WD=[1,2,3,4,5],WEEKEND=[6,0];
+const MN=ISEN?['January','February','March','April','May','June','July','August','September','October','November','December']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const tmin=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
 const ptime=(p,d)=>(d===5?TT_F:TT_MT)[p-1];
 const nper=d=>d===5?4:8;
@@ -133,15 +153,15 @@ $('#hbr').onclick=()=>go('home');
 function back(){return `<div class="row noprint" style="margin:2px 0 10px"><button class="btn g sm" data-go="home" style="flex:none">→ الرئيسية</button></div>`}
 
 const TILES=[
- ['plan','حضّر درسك','خطة درس كاملة من كتابك','z:plan'],
- ['test','ضع اختبارك','الورقة والإجابة وجدول المواصفات','z:test'],
- ['dif','ولّد أوراق العمل','أوراق متمايزة لكل مستوى','z:dif'],
- ['tt','انظر إلى جدولك','جدولي والصفوف والمتفرغون','tt'],
- ['stu','قوائم طلابي','حسب الصف والمسار والشعبة','stu'],
- ['ag','أجندتي','مواعيد المدرسة ومواعيدي','ag'],
- ['tasks','جدول مهامي','مهامي وملاحظاتي','tasks'],
- ['grades','حلّل درجاتي','إحصاءات وجداول جاهزة','grades'],
- ['care','أريد دعماً','مستشار أكاديمي ونفسي يصغي إليك','care']];
+ ['plan','حضّر درسك','خطة درس كاملة من كتابك','z:plan',24],
+ ['test','ضع اختبارك','الورقة والإجابة وجدول المواصفات','z:test',350],
+ ['dif','ولّد أوراق العمل','أوراق متمايزة لكل مستوى','z:dif',42],
+ ['tt','انظر إلى جدولك','جدولي والصفوف والمتفرغون','tt',168],
+ ['stu','قوائم طلابي','حسب الصف والمسار والشعبة','stu',205],
+ ['ag','أجندتي','مواعيد المدرسة ومواعيدي','ag',262],
+ ['tasks','جدول مهامي','مهامي وملاحظاتي','tasks',135],
+ ['grades','حلّل درجاتي','إحصاءات وجداول جاهزة','grades',12],
+ ['care','أريد دعماً','مستشار أكاديمي ونفسي يصغي إليك','care',322]];
 
 function ringSvg(pc){const C=2*Math.PI*31;return `<svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="var(--bg2)" stroke-width="8"/><circle cx="37" cy="37" r="31" fill="none" stroke="url(#gR)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*Math.max(0,Math.min(1,pc))).toFixed(1)} ${C.toFixed(1)}"/></svg>`}
 function todayCard(){const ni=nowInfo();let pc=0,c1='',c2='',t1='',t2='';
@@ -156,8 +176,8 @@ function todayCard(){const ni=nowInfo();let pc=0,c1='',c2='',t1='',t2='';
 function vHome(){const n=me();
  return `<div class="hero">${graf(n?'أهلاً '+sh2(n):'أهلاً بك',32,1)}</div><p class="lead">${DN[new Date().getDay()]} ${new Date().getDate()} ${MN[new Date().getMonth()]} · كل ما يحتاجه يومك في مكان واحد</p>
  ${todayCard()}${bookBanner()}
- <div class="tiles">${TILES.map((t,i)=>`<div class="tile tilt${t[0]==='care'?' wide':''}" data-tile="${t[3]}" style="animation-delay:${(i*55)}ms"><span class="bd">${ic(t[0])}</span><span class="tn">${t[1]}</span><small>${t[2]}</small></div>`).join('')}</div>
- ${!n?`<div class="card" style="margin-top:22px"><b>👋 أول مرة؟</b><div class="mu">اكتب اسمك من الترس أعلى الشاشة، ثم استورد ملف «مدرستي» من «انظر إلى جدولك» لتظهر حصصك وقوائم طلابك.</div></div>`:''}`}
+ <div class="tiles">${TILES.map((t,i)=>`<div class="tile tilt${t[0]==='care'?' wide':''}" data-tile="${t[3]}" style="--h:${t[4]};animation-delay:${(i*55)}ms"><span class="bd">${ic(t[0])}</span><span class="tn">${t[1]}</span><small>${t[2]}</small></div>`).join('')}</div>
+ ${instCard()}${!n?`<div class="card" style="margin-top:22px"><b>👋 أول مرة؟</b><div class="mu">اكتب اسمك من الترس أعلى الشاشة، ثم استورد ملف «مدرستي» من «انظر إلى جدولك» لتظهر حصصك وقوائم طلابك.</div></div>`:''}`}
 function bookBanner(){const L=books();if(!L.length)return `<div class="card tilt bookb" data-go="book"><span class="bd2">${ic('book')}</span><div><b>أضف مادتك وكتابك</b><div class="mu" style="font-size:14px">ليُبنى التحضير والاختبارات وأوراق العمل على دروس كتابك</div></div></div>`;return `<div class="chips sc" style="margin:-4px 0 16px">${L.map(b=>`<span class="chip" data-go="book">📚 ${esc(b.sub)} · ${esc(b.gr)}</span>`).join('')}<span class="chip" data-go="book">＋ كتاب</span></div>`}
 function dLeft(e){const t=evStart(e)-new Date();if(t<=0)return 'جارٍ الآن';const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5);return d?`بعد ${d} يوم${h?' و'+h+' س':''}`:`بعد ${h} ساعة`}
 
@@ -292,7 +312,7 @@ function stuCard(id){const x=STU().find(s=>String(s.id)===String(id));if(!x)retu
  const on=b.querySelector('#sno');on.onchange=()=>{b.querySelector('#snx').style.display=on.checked?'':'none'};
  const save=()=>{const S=LS('tt_sen',{});S[x.id]={on:on.checked?1:0,cat:b.querySelector('#snc').value,need:b.querySelector('#snn').value.trim()};SV('tt_sen',S)};
  b.querySelector('#sns').onclick=()=>{save();b.remove();toast('✅ حُفظ');render()};
- b.querySelectorAll('[data-senws]').forEach(btn=>btn.onclick=()=>{save();const cat=b.querySelector('#snc').value;try{sessionStorage.setItem('tt_senx',JSON.stringify({on:1,cat,opts:senDef(cat),who:x.n,need:b.querySelector('#snn').value.trim()}))}catch(e){}location.href='../zone.html?tt=1&lang=ar#'+btn.dataset.senws})}
+ b.querySelectorAll('[data-senws]').forEach(btn=>btn.onclick=()=>{save();const cat=b.querySelector('#snc').value;try{sessionStorage.setItem('tt_senx',JSON.stringify({on:1,cat,opts:senDef(cat),who:x.n,need:b.querySelector('#snn').value.trim()}))}catch(e){}location.href='../zone.html?tt=1&lang='+LANG+'&clang='+(LS('tt_tlang','')||LANG)+'#'+btn.dataset.senws})}
 /* تسهيلات مقترحة لكل حالة (تُستخدم في أوراق العمل والاختبارات) */
 const SENO=['لغة مبسطة وجمل قصيرة','تقليل عدد الأسئلة','خياران فقط في الاختيار من متعدد','بنك كلمات للإكمال','مثال محلول قبل كل نوع','تجزئة المهمة إلى خطوات مرقمة','دعم بصري بالصور والرموز','خط كبير ومسافات واسعة','مطابقة وتوصيل بدل الكتابة الطويلة','أسئلة شفهية أو يقرؤها المعلم','وقت إضافي','تعزيز وتشجيع بعد كل جزء'];
 function senDef(c){const D={'صعوبات تعلم (قراءة وكتابة)':[0,3,4,6,7,8,9],'صعوبات تعلم (حساب)':[0,4,5,6,10],'اضطراب طيف التوحد':[0,5,6,7,8,11],'فرط الحركة وتشتت الانتباه':[1,5,7,10,11],'إعاقة ذهنية بسيطة / بطء تعلم':[0,1,2,3,4,6,8,11],'إعاقة بصرية (ضعف بصر)':[7,9,10],'إعاقة سمعية':[0,4,6],'إعاقة حركية':[2,8,10],'اضطرابات النطق واللغة':[0,3,6,8]}[c]||[0,4,5];return D.map(i=>SENO[i])}
@@ -305,6 +325,19 @@ async function stuXls(){const f=await pickFile('.xlsx,.xls,.csv');if(!f)return;t
 /* أصحاب الهمم في تحليل الدرجات: يُعرفون بأسمائهم من القوائم */
 function senNames(){const s=new Set;STU().forEach(x=>{if(senOf(x).on)s.add(nm(x.n))});return s}
 
+/* ===== تثبيت الأيقونة على الشاشة ===== */
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(view==='home'&&CUR)render()});
+addEventListener('appinstalled',()=>{instEv=null;SV('tt_inst',1);toast('✅ ثُبّت التطبيق على شاشتك');render()});
+const isStd=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instCard(){if(isStd())return '';return `<div class="card inst" data-inst><span class="bd2">${ic('install')}</span><div style="flex:1;min-width:0"><b>ثبّت The Teachers على شاشتك</b><div class="mu" style="font-size:13.5px">أيقونة على الهاتف أو الكمبيوتر تفتحه بلمسة، ويعمل دون إنترنت</div></div><span class="btn sm" style="flex:none">📲 تثبيت</span></div>`}
+async function install(){if(instEv){instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;return}
+ const ua=navigator.userAgent,ios=isIOS(),saf=/safari/i.test(ua)&&!/chrome|crios|fxios|edg/i.test(ua);
+ const st=ios?(saf?[['1','اضغط زر المشاركة <span class="kb">'+ic('share')+'</span> أسفل الشاشة (أو أعلاها في iPad)'],['2','مرّر القائمة واختر «إضافة إلى الشاشة الرئيسية» ➕'],['3','اضغط «إضافة» أعلى اليمين، فتظهر أيقونة The Teachers']]:[['1','افتح هذه الصفحة في متصفح Safari (التثبيت على iPhone من Safari فقط)'],['2','اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»']])
+  :/android/i.test(ua)?[['1','اضغط قائمة المتصفح ⋮ أعلى الشاشة'],['2','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»']]
+  :/mac/i.test(ua)&&saf?[['1','من شريط القوائم اختر «ملف»'],['2','اختر «إضافة إلى Dock»']]
+  :[['1','في Chrome أو Edge: اضغط أيقونة التثبيت 🖥️⬇ في نهاية شريط العنوان'],['2','أو من القائمة ⋮ اختر «تثبيت The Teachers» أو «التطبيقات ← تثبيت»']];
+ modal(`<h2>📲 ثبّت The Teachers</h2>${st.map(x=>`<div class="stp"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}<div class="mu" style="font-size:13.5px;margin:6px 0 12px">بعد التثبيت افتح التطبيق من أيقونته، وادخل برمزك كالمعتاد.</div><button class="btn w" data-x>فهمت</button>`)}
 /* ===== حسابات المعلمين: اسم + رمز من 5 أرقام، وبيانات كل معلم منفصلة ===== */
 const ACCS=()=>LS('tt_accts',[]);
 const ACC=()=>ACCS().find(a=>a.id===CUR)||null;
@@ -321,8 +354,8 @@ function authScreen(){document.body.classList.add('locked');AUTH=document.create
 function authHome(){const A=ACCS();
  AUTH.innerHTML=`<div class="aw"><div class="brand" style="font-size:46px">The Teachers</div><p class="mu b" style="margin:4px 0 22px">مساحتك الخاصة، محميّة برمزك</p>
  ${A.length?`<div class="mu b" style="margin:0 0 10px;font-size:14px">اختر حسابك</div>${A.map(a=>`<button class="acc" data-acc="${a.id}"><span class="av">${esc(sh2(a.n).slice(0,1))}</span><span class="an"><b>${esc(a.n)}</b><small>${esc(a.sub||'')}</small></span><span class="ar">‹</span></button>`).join('')}`:`<div class="card" style="text-align:right"><b>أهلاً بك 👋</b><div class="mu" style="font-size:14.5px">أنشئ حسابك أولاً: اسمك ورمز من 5 أرقام. ستعود إلى عملك بهذا الرمز متى شئت، ولا يرى بياناتك غيرك.</div></div>`}
- <button class="btn w" data-anew style="margin-top:14px">＋ إنشاء حساب جديد</button></div>`;
- AUTH.onclick=e=>{const a=e.target.closest('[data-acc]');if(a){const x=ACCS().find(z=>z.id===a.dataset.acc);if(x)authLogin(x);return}if(e.target.closest('[data-anew]'))authNew()}}
+ <button class="btn w" data-anew style="margin-top:14px">＋ إنشاء حساب جديد</button><button class="lnk" data-own style="margin-top:auto;padding-top:30px">👑 أداة المالك</button></div>`;
+ AUTH.onclick=e=>{const a=e.target.closest('[data-acc]');if(a){const x=ACCS().find(z=>z.id===a.dataset.acc);if(x)authLogin(x);return}if(e.target.closest('[data-anew]'))authNew();if(e.target.closest('[data-own]'))ownerTool()}}
 function pinPad(o){/* o:{title,sub,onPin(pin,api),back} */let v='';
  AUTH.innerHTML=`<div class="aw"><button class="btn g sm" data-pback style="align-self:flex-start;flex:none">→ رجوع</button><div class="pt">${o.title}</div><div class="mu b" style="font-size:14px;min-height:22px" id="psub">${o.sub||''}</div><div class="dots" id="pdots">${'<i></i>'.repeat(5)}</div>
  <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>${o.foot||''}</div>`;
@@ -337,20 +370,54 @@ function authLogin(a){let tries=0,until=0;
   if(await pinHash(p,a.salt)===a.h){enter(a.id);return}tries++;if(tries>=5){until=Date.now()+30000;tries=0;api.err('محاولات كثيرة. انتظر 30 ثانية')}else api.err('الرمز غير صحيح')}})}
 function authNew(){const T=sttU('t');
  AUTH.innerHTML=`<div class="aw"><button class="btn g sm" data-pback style="align-self:flex-start;flex:none">→ رجوع</button><div class="pt">حساب جديد</div>
- <div class="card" style="text-align:right;width:100%"><label class="l">اسمك كما في جدول المدرسة</label><input class="f" id="anm" list="anl" placeholder="مثل: أ. بسام محمود" autocomplete="name"><datalist id="anl">${T.map(t=>`<option>${esc(t)}</option>`).join('')}</datalist>
- <label class="l">مادتك</label><input class="f" id="asb" placeholder="مثل: العلوم"><button class="btn w" id="ago">التالي: اختر رمزك ←</button></div>
+ <div class="card" style="text-align:start;width:100%"><label class="l">اسمك كما في جدول المدرسة</label><input class="f" id="anm" list="anl" placeholder="مثل: أ. بسام محمود" autocomplete="name"><datalist id="anl">${T.map(t=>`<option>${esc(t)}</option>`).join('')}</datalist>
+ <label class="l">مادتك</label><input class="f" id="asb" placeholder="مثل: العلوم"><label class="l">لغة تدريس مادتك</label><select class="f" id="atl"><option value="ar">العربية</option><option value="en" ${ISEN?'selected':''}>English</option></select><button class="btn w" id="ago">التالي: اختر رمزك ←</button></div>
  <div class="mu" style="font-size:13px">🔒 بياناتك محفوظة على هذا الجهاز فقط ومحميّة برمزك.</div></div>`;
- AUTH.onclick=e=>{if(e.target.closest('[data-pback]')){authHome();return}if(e.target.id!=='ago')return;const n=AUTH.querySelector('#anm').value.trim(),s=AUTH.querySelector('#asb').value.trim();if(n.length<3){alert('اكتب اسمك');return}
+ AUTH.onclick=e=>{if(e.target.closest('[data-pback]')){authHome();return}if(e.target.id!=='ago')return;const n=AUTH.querySelector('#anm').value.trim(),s=AUTH.querySelector('#asb').value.trim(),tl=AUTH.querySelector('#atl').value;if(n.length<3){alert('اكتب اسمك');return}
   if(ACCS().some(a=>nm(a.n)===nm(n))){alert('يوجد حساب بهذا الاسم على الجهاز. ادخل إليه برمزك.');authHome();return}
   let first='';const ask=()=>pinPad({title:'اختر رمزك',sub:'5 أرقام تتذكرها ولا يعرفها غيرك',back:authNew,onPin:(p,api)=>{if(/^(\d)\1{4}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p)){api.err('رمز سهل التخمين، اختر غيره');return}first=p;confirmPin()}});
   const confirmPin=()=>pinPad({title:'أعد كتابة الرمز',sub:'للتأكد',back:ask,onPin:async(p,api)=>{if(p!==first){api.err('الرمزان غير متطابقين');setTimeout(ask,900);return}
    const id='u'+Date.now().toString(36)+uid(),salt=uid()+uid(),A=ACCS();const legacy=!A.length;A.push({id,n,sub:s,salt,h:await pinHash(p,salt),at:Date.now()});SV('tt_accts',A);
    /* أول حساب يرث بيانات النسخة السابقة */
    if(legacy){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^tt_/.test(k)&&!SHARED.has(k))ks.push(k)}ks.forEach(k=>{localStorage.setItem('ttu_'+id+'_'+k.slice(3),localStorage.getItem(k));localStorage.removeItem(k)});localStorage.setItem('tt_zone_owner',id)}
-   localStorage.setItem('ttu_'+id+'_sub',JSON.stringify(s));enter(id)}});
+   localStorage.setItem('ttu_'+id+'_sub',JSON.stringify(s));localStorage.setItem('ttu_'+id+'_tlang',JSON.stringify(tl));enter(id)}});
   ask()}}
-function forgot(a){if(!a)return;const b=modal(`<h2>نسيت الرمز؟</h2><div style="margin-bottom:10px">بياناتك محفوظة على هذا الجهاز فقط ومحميّة برمزك، فلا يستطيع أحد فتحها بدونه.</div><div class="mu" style="font-size:14px;margin-bottom:12px">إن لم تتذكره، فالحل حذف الحساب وإنشاء حساب جديد، ثم استعادة آخر «نسخة احتياطية» حفظتها من الإعدادات.</div><label class="l">للحذف اكتب كلمة: حذف</label><input class="f" id="fgx"><div class="row"><button class="btn r" id="fgd">🗑️ حذف حساب ${esc(sh2(a.n))}</button><button class="btn g" data-x>إلغاء</button></div>`);
+const OWNPUB={"kty":"EC","crv":"P-256","x":"cYeYAZZe-TWJ_2VojZ1dfCWrrXUWk5x-YjGVb9BAS9o","y":"Du5pClbeaFZvckrTQCKkr6mMPv_a6ug6fVHvWUw8brU"};
+const b64u={e:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
+const utf8b64=o=>b64u.e(new TextEncoder().encode(JSON.stringify(o))),b64utf8=s=>JSON.parse(new TextDecoder().decode(b64u.d(s)));
+const cleanCode=t=>String(t||'').replace(/[\s‎‏]/g,'');
+function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(()=>{});return}navigator.clipboard.writeText(t).then(()=>toast('📋 نُسخ')).catch(()=>prompt('انسخ:',t))}
+function forgot(a){if(!a)return;let rq=LS('tt_rq',{})[a.id];if(!rq||Date.now()-rq.at>48*36e5){rq={c:b64u.e(crypto.getRandomValues(new Uint8Array(9))),at:Date.now()};const R0=LS('tt_rq',{});R0[a.id]=rq;SV('tt_rq',R0)}
+ const code='TT-'+utf8b64({i:a.id,n:a.n,c:rq.c});
+ const b=modal(`<h2>نسيت الرمز؟</h2><div style="margin-bottom:12px">يستطيع <b>مالك التطبيق</b> استعادة رمزك دون أن تفقد شيئاً من عملك:</div>
+ <div class="stp"><b>1</b><span>أرسل هذا الطلب إلى المالك</span></div><textarea class="f code" readonly rows="3" id="fgc">${code}</textarea><div class="row" style="margin-bottom:14px"><button class="btn sm" id="fgs">📤 إرسال الطلب</button><button class="btn g sm" id="fgcp">📋 نسخ</button></div>
+ <div class="stp"><b>2</b><span>الصق رد المالك هنا</span></div><textarea class="f code" rows="3" id="fgr" placeholder="TTR-…"></textarea><button class="btn k w" id="fgv">🔓 تحقّق واختر رمزاً جديداً</button>
+ <details style="margin-top:16px"><summary class="mu b">لا يمكن الوصول إلى المالك؟</summary><div class="mu" style="font-size:14px;margin:8px 0">الحل الآخر حذف الحساب وإنشاء حساب جديد، ثم استعادة آخر «نسخة احتياطية».</div><label class="l">للحذف اكتب كلمة: حذف</label><input class="f" id="fgx"><button class="btn r sm" id="fgd">🗑️ حذف حساب ${esc(sh2(a.n))}</button></details>
+ <button class="btn g w" data-x style="margin-top:12px">إغلاق</button>`);
+ b.querySelector('#fgs').onclick=()=>shareTxt(L('طلب استعادة رمز The Teachers من ','The Teachers PIN recovery request from ')+a.n+':\n'+code);
+ b.querySelector('#fgcp').onclick=()=>navigator.clipboard.writeText(code).then(()=>toast('📋 نُسخ')).catch(()=>{b.querySelector('#fgc').select()});
+ b.querySelector('#fgv').onclick=async()=>{const r=cleanCode(b.querySelector('#fgr').value).replace(/^.*?TTR-/,'');if(!r){alert('الصق رد المالك أولاً');return}
+  try{const k=await crypto.subtle.importKey('jwk',OWNPUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u.d(r),new TextEncoder().encode('TTR|'+a.id+'|'+rq.c));
+   if(!ok){alert('الرد غير صحيح أو يخص طلباً آخر. تأكد أنك لصقت رد المالك كاملاً.');return}}catch(e){alert('الرد غير صحيح. تأكد أنك لصقت رد المالك كاملاً.');return}
+  b.remove();let first='';const ask=()=>pinPad({title:'اختر رمزك الجديد',sub:'✅ وافق المالك على الاستعادة',back:()=>authLogin(a),onPin:(p,api)=>{if(/^(\d)\1{4}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p)){api.err('رمز سهل التخمين، اختر غيره');return}first=p;pinPad({title:'أعد كتابة الرمز',back:ask,onPin:async(p2,api2)=>{if(p2!==first){api2.err('الرمزان غير متطابقين');setTimeout(ask,900);return}
+   const A=ACCS(),x=A.find(z=>z.id===a.id);x.salt=uid()+uid();x.h=await pinHash(p2,x.salt);SV('tt_accts',A);const R0=LS('tt_rq',{});delete R0[a.id];SV('tt_rq',R0);toast('✅ تغيّر رمزك');enter(a.id)}})}});ask()};
  b.querySelector('#fgd').onclick=()=>{if(b.querySelector('#fgx').value.trim()!=='حذف'){alert('اكتب كلمة «حذف» للتأكيد');return}accDel(a.id);b.remove();authHome();toast('حُذف الحساب')}}
+/* أداة المالك: توقيع رد الاستعادة بمفتاح المالك المحفوظ على جهازه فقط */
+function ownerTool(){const K0=LS('tt_ownk',null);
+ if(!K0){const b=modal(`<h2>👑 أداة المالك</h2><div class="mu" style="margin-bottom:12px">لاستعادة رموز المعلمين، استورد «مفتاح المالك» مرة واحدة على جهازك، واختر رمزاً من 5 أرقام يحميه.</div><button class="btn w" id="okf">📎 استيراد ملف مفتاح المالك</button><button class="btn g w" data-x style="margin-top:10px">إغلاق</button>`);
+  b.querySelector('#okf').onclick=async()=>{const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.type!=='the-teachers-owner-key'||!o.jwk||!o.jwk.d)throw 0;await crypto.subtle.importKey('jwk',o.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign'])}catch(e){alert('هذا ليس ملف مفتاح المالك');return}
+   if(o.jwk.x!==OWNPUB.x){alert('هذا المفتاح لا يخص هذا التطبيق');return}
+   const p=prompt('اختر رمزاً من 5 أرقام لحماية أداة المالك على هذا الجهاز:');if(!/^\d{5}$/.test(p||'')){alert('الرمز 5 أرقام');return}if(prompt('أعد كتابة الرمز:')!==p){alert('غير متطابق');return}
+   const salt=uid()+uid();SV('tt_ownk',{jwk:o.jwk,salt,h:await pinHash(p,salt)});b.remove();toast('✅ أداة المالك جاهزة على هذا الجهاز');ownerTool()};return}
+ const b=modal(`<h2>👑 أداة المالك</h2><label class="l">رمز المالك</label><input class="f" id="okp" type="password" inputmode="numeric" maxlength="5" autocomplete="off"><label class="l">الصق طلب المعلم</label><textarea class="f code" rows="3" id="okq" placeholder="TT-…"></textarea><div id="okw" class="b" style="margin:-4px 0 10px"></div><button class="btn w" id="oks">✍️ إنشاء رد الاستعادة</button><div id="oko"></div>
+ <details style="margin-top:16px"><summary class="mu b">إزالة المفتاح من هذا الجهاز</summary><button class="btn r sm" id="okd" style="margin-top:8px">🗑️ إزالة</button></details><button class="btn g w" data-x style="margin-top:12px">إغلاق</button>`);
+ const rd=()=>{try{const t=cleanCode(b.querySelector('#okq').value).replace(/^.*?TT-/,'');const o=b64utf8(t);if(!o.i||!o.c)throw 0;return o}catch(e){return null}};
+ b.querySelector('#okq').oninput=()=>{const o=rd();b.querySelector('#okw').innerHTML=o?'👤 '+esc(o.n||''):''};
+ b.querySelector('#oks').onclick=async()=>{if(await pinHash(b.querySelector('#okp').value,K0.salt)!==K0.h){alert('رمز المالك غير صحيح');return}const o=rd();if(!o){alert('الطلب غير صحيح. الصقه كاملاً كما أرسله المعلم.');return}
+  const k=await crypto.subtle.importKey('jwk',K0.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);const sg=b64u.e(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,new TextEncoder().encode('TTR|'+o.i+'|'+o.c)));const r='TTR-'+sg;
+  b.querySelector('#oko').innerHTML=`<div class="stp" style="margin-top:14px"><b>✓</b><span>أرسل هذا الرد إلى ${esc(o.n||'المعلم')}</span></div><textarea class="f code" readonly rows="3">${r}</textarea><div class="row"><button class="btn k sm" id="okss">📤 إرسال الرد</button><button class="btn g sm" id="okcp">📋 نسخ</button></div>`;
+  b.querySelector('#okss').onclick=()=>shareTxt(r);b.querySelector('#okcp').onclick=()=>navigator.clipboard.writeText(r).then(()=>toast('📋 نُسخ'))};
+ b.querySelector('#okd').onclick=()=>{if(!confirm('إزالة مفتاح المالك من هذا الجهاز؟'))return;SV('tt_ownk',null);b.remove()}}
 function accDel(id){const R=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ttu_'+id+'_')||k.startsWith('ttz_'+id+'_'))R.push(k)}R.forEach(k=>localStorage.removeItem(k));if(localStorage.getItem('tt_zone_owner')===id){const Z=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^ms_zone_/.test(k))Z.push(k)}Z.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tt_zone_owner')}SV('tt_accts',ACCS().filter(a=>a.id!==id))}
 function pinChange(){const a=ACC();if(!a)return;document.querySelector('.bx')&&document.querySelector('.bx').remove();authScreen();let nw='';
  const back=()=>{AUTH.remove();AUTH=null;document.body.classList.remove('locked')};
@@ -448,11 +515,11 @@ function gaStats(a){const MX=a.cols.reduce((s,c)=>s+c.max,0);const R=(a._all?a.r
  return {n,R,P,MX,ab:R.length-n,mean,med,sd,min:x[0],max:x[n-1],q1:q(.25),q3:q(.75),mode,pmean:100*mean/MX,pass:100*passN/n,passN,hist,bands,items,sorted}}
 function gaView(a){const s=gaStats(a);if(!s.n)return `${back()}${gaSenHtml(a,{pmean:0})}<div class="card empty"><span class="e">🤷</span>لا توجد درجات صالحة لبقية الطلاب.<br><br><button class="btn r sm" data-gadel="${a.id}">🗑️ حذف</button></div>`;
  const hmax=Math.max(1,...s.hist),cv=s.mean?100*s.sd/s.mean:0;
- const ins=[];ins.push(`متوسط الصف <b>${r1(s.pmean)}%</b> (${band(s.pmean)[1]})، ونسبة النجاح <b>${r1(s.pass)}%</b> (${s.passN} من ${s.n}).`);
- ins.push(cv<15?'الدرجات <b>متقاربة</b> — مستوى الصف متجانس.':cv<30?'تشتت <b>متوسط</b> في الدرجات.':'تشتت <b>كبير</b> — الصف غير متجانس ويحتاج تمايزاً واضحاً.');
+ const ins=[];ins.push(L(`متوسط الصف <b>${r1(s.pmean)}%</b> (${band(s.pmean)[1]})، ونسبة النجاح <b>${r1(s.pass)}%</b> (${s.passN} من ${s.n}).`,`Class average <b>${r1(s.pmean)}%</b> (${tx(band(s.pmean)[1])}), pass rate <b>${r1(s.pass)}%</b> (${s.passN} of ${s.n}).`));
+ ins.push(cv<15?L('الدرجات <b>متقاربة</b> — مستوى الصف متجانس.','Scores are <b>close together</b> — the class is homogeneous.'):cv<30?L('تشتت <b>متوسط</b> في الدرجات.','<b>Moderate</b> spread of scores.'):L('تشتت <b>كبير</b> — الصف غير متجانس ويحتاج تمايزاً واضحاً.','<b>Wide</b> spread — the class is mixed-ability and needs clear differentiation.'));
  if(s.mean>s.med+s.sd*.15)ins.push('المتوسط أعلى من الوسيط: قلة من الدرجات المرتفعة ترفع المتوسط.');else if(s.mean<s.med-s.sd*.15)ins.push('المتوسط أقل من الوسيط: قلة من الدرجات المنخفضة تخفض المتوسط.');
  const weak=s.P.filter(r=>r.pc<a.pass);if(weak.length)ins.push(`<b>${weak.length}</b> طالباً دون ${a.pass}% يحتاجون خطة علاجية.`);
- if(s.items.length){const hard=s.items.filter(i=>i.p<.3),poor=s.items.filter(i=>i.D<.2);if(hard.length)ins.push('أسئلة صعبة جداً: '+hard.map(i=>'<b>'+esc(i.h)+'</b>').join('، ')+'.');if(poor.length)ins.push('أسئلة ضعيفة التمييز (راجع صياغتها): '+poor.map(i=>'<b>'+esc(i.h)+'</b>').join('، ')+'.')}
+ if(s.items.length){const hard=s.items.filter(i=>i.p<.3),poor=s.items.filter(i=>i.D<.2);if(hard.length)ins.push(L('أسئلة صعبة جداً: ','Very hard questions: ')+hard.map(i=>'<b>'+esc(i.h)+'</b>').join(L('، ',', '))+'.');if(poor.length)ins.push(L('أسئلة ضعيفة التمييز (راجع صياغتها): ','Poorly discriminating questions (review wording): ')+poor.map(i=>'<b>'+esc(i.h)+'</b>').join('، ')+'.')}
  if(s.ab)ins.push(`${s.ab} غائب لم يدخلوا في الحساب.`);
  const sk={rank:r=>r.rank,n:r=>r.n,tot:r=>-r.tot,z:r=>-r.z};const rows=[...s.P].sort((p,q)=>{const f=sk[gaSort.c]||sk.rank,x=f(p),y=f(q);return (x<y?-1:x>y?1:0)*gaSort.d});
  return `${back()}<div class="row noprint" style="justify-content:space-between;margin-bottom:4px"><button class="btn g sm" data-gaback style="flex:none">→ كل التحليلات</button></div>
@@ -535,12 +602,14 @@ function pickFile(acc){return new Promise(res=>{const i=document.createElement('
 async function saveFile(blob,name){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
 
 /* ===== الإعدادات ===== */
-function settings(){const a=ACC()||{};const b=modal(`<h2>الإعدادات</h2><label class="l">اسمك كما في جدول المدرسة</label><input class="f" id="stn" value="${esc(me())}"><label class="l">مادتك</label><input class="f" id="sts" value="${esc(LS('tt_sub',''))}"><button class="btn k w" id="stsv">💾 حفظ</button>
+function settings(){const a=ACC()||{};const b=modal(`<h2>الإعدادات</h2><label class="l">اسمك كما في جدول المدرسة</label><input class="f" id="stn" value="${esc(me())}"><label class="l">مادتك</label><input class="f" id="sts" value="${esc(LS('tt_sub',''))}"><label class="l">لغة تدريس مادتك (لغة التحضير والاختبارات والأوراق)</label><select class="f" id="sttl"><option value="ar" ${(LS('tt_tlang','')||LANG)==='ar'?'selected':''}>العربية</option><option value="en" ${(LS('tt_tlang','')||LANG)==='en'?'selected':''}>English</option></select><button class="btn k w" id="stsv">💾 حفظ</button>
+ <h3 style="margin:20px 0 8px">🌐 لغة التطبيق</h3><div class="row"><button class="btn ${ISEN?'g':''} sm" data-setlg="ar">العربية</button><button class="btn ${ISEN?'':'g'} sm" data-setlg="en">English</button></div>
  <h3 style="margin:20px 0 8px">🔐 حسابي</h3><div class="row"><button class="btn g sm" id="stpin">🔑 تغيير الرمز</button><button class="btn g sm" id="stout">🚪 خروج</button></div>
  <h3 style="margin:20px 0 8px">💾 بياناتك</h3><div class="mu" style="font-size:14px;margin-bottom:8px">بياناتك محفوظة على هذا الجهاز فقط. احفظ نسخة احتياطية من وقت لآخر.</div><div class="row"><button class="btn g sm" id="stbk">📤 نسخة احتياطية</button><button class="btn g sm" id="strs">📥 استعادة</button></div>
  <div class="row" style="margin-top:12px"><button class="btn r sm" id="stdel">🗑️ حذف حسابي</button></div>
  <div class="mu" style="font-size:12.5px;margin-top:16px;text-align:center">The Teachers · v${BUILD} · مدرسة الخليل بن أحمد – الحلقة 3 – بنين</div><button class="btn g w" data-x style="margin-top:12px">إغلاق</button>`);
- b.querySelector('#stsv').onclick=()=>{const n=b.querySelector('#stn').value.trim();if(n.length<3){alert('اكتب اسمك');return}setAcc(x=>{x.n=n;x.sub=b.querySelector('#sts').value.trim()});SV('tt_sub',b.querySelector('#sts').value.trim());zoneProf();b.remove();toast('✅ حُفظ');render()};
+ b.querySelector('#stsv').onclick=()=>{const n=b.querySelector('#stn').value.trim();if(n.length<3){alert('اكتب اسمك');return}setAcc(x=>{x.n=n;x.sub=b.querySelector('#sts').value.trim()});SV('tt_sub',b.querySelector('#sts').value.trim());SV('tt_tlang',b.querySelector('#sttl').value);zoneProf();b.remove();toast('✅ حُفظ');render()};
+ b.querySelectorAll('[data-setlg]').forEach(x=>x.onclick=()=>{SV('tt_lang',x.dataset.setlg);location.reload()});
  b.querySelector('#stpin').onclick=pinChange;b.querySelector('#stout').onclick=logout;
  b.querySelector('#stdel').onclick=()=>{const t=prompt('سيُحذف حسابك وكل بياناته من هذا الجهاز نهائياً.\nللتأكيد اكتب: حذف');if((t||'').trim()!=='حذف')return;accDel(CUR);logout()};
  b.querySelector('#stbk').onclick=()=>{const o={type:'the-teachers',v:2,at:Date.now(),data:{}},pre='ttu_'+CUR+'_';for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre)&&!/_(view|tab)$/.test(k))o.data['tt_'+k.slice(pre.length)]=localStorage.getItem(k);else if(/^ms_zone_/.test(k))o.data[k]=localStorage.getItem(k)}const d=new Date();saveFile(new Blob([JSON.stringify(o)],{type:'application/json'}),`نسخة The Teachers - ${me()||'معلم'} - ${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.json`)};
@@ -554,9 +623,9 @@ function care(){if(window.CARE){CARE.open();return}const s=document.createElemen
 function render(){const V={home:vHome,tt:vTT,ag:vAG,tasks:vTasks,grades:vGrades,book:vBook,stu:vStu}[view]||vHome;$('#m').innerHTML=V();tiltBind()}
 function tiltBind(){document.querySelectorAll('.tilt').forEach(el=>{if(el._t)return;el._t=1;const mv=(x,y)=>{const r=el.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${(px*14).toFixed(2)}deg) rotateX(${(-py*12).toFixed(2)}deg) translateZ(6px)`};const rs=()=>{el.style.transform=''};
  el.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));el.addEventListener('pointerleave',rs);el.addEventListener('pointerup',()=>setTimeout(rs,120));el.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});el.addEventListener('touchend',rs)})}
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-tile],[data-go],[data-ttd],[data-tt-imp],[data-ttab],[data-slot],[data-ov-clear],[data-tcls],[data-tallby],[data-print],[data-nwd],[data-nwp],[data-nwcopy],[data-tt-who],[data-sg],[data-st],[data-ss],[data-sgo],[data-scls],[data-stx],[data-mycls],[data-mydl],[data-myprint],[data-stu],[data-stcsv],[data-stga],[data-agf],[data-evnew],[data-eved],[data-tkf],[data-tkck],[data-tked],[data-tknew],[data-ganew],[data-gaopen],[data-gaback],[data-gadel],[data-gacsv],[data-gaprint],[data-gasen],[data-gas],[data-bknew],[data-bked],[data-bktoc],[data-bkpdf],[data-bkview],#tkadd');if(!t)return;const d=t.dataset;
- if(d.tile){const v=d.tile;if(v.startsWith('z:')){location.href='../zone.html?tt=1&lang=ar#'+v.slice(2);return}if(v==='care'){care();return}go(v);return}
- if(d.go){go(d.go);return}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tile],[data-go],[data-inst],[data-ttd],[data-tt-imp],[data-ttab],[data-slot],[data-ov-clear],[data-tcls],[data-tallby],[data-print],[data-nwd],[data-nwp],[data-nwcopy],[data-tt-who],[data-sg],[data-st],[data-ss],[data-sgo],[data-scls],[data-stx],[data-mycls],[data-mydl],[data-myprint],[data-stu],[data-stcsv],[data-stga],[data-agf],[data-evnew],[data-eved],[data-tkf],[data-tkck],[data-tked],[data-tknew],[data-ganew],[data-gaopen],[data-gaback],[data-gadel],[data-gacsv],[data-gaprint],[data-gasen],[data-gas],[data-bknew],[data-bked],[data-bktoc],[data-bkpdf],[data-bkview],#tkadd');if(!t)return;const d=t.dataset;
+ if(d.tile){const v=d.tile;if(v.startsWith('z:')){location.href='../zone.html?tt=1&lang='+LANG+'&clang='+(LS('tt_tlang','')||LANG)+'#'+v.slice(2);return}if(v==='care'){care();return}go(v);return}
+ if(d.go){go(d.go);return}if(d.inst!=null){install();return}
  if(d.ttd){ttDay=+d.ttd;render();return}
  if(d.ttImp!=null){ttImport();return}
  if(d.ttab){ttTab=d.ttab;SV('tt_tab',ttTab);ttDay=-1;nwSel=null;render();return}
@@ -596,7 +665,11 @@ setInterval(()=>{if(CUR&&(view==='home'||view==='tt')){if(!document.querySelecto
 (function(){const c=$('#emb'),x=c.getContext('2d');if(!x||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let W,H,P=[];const dpr=Math.min(2,devicePixelRatio||1);
  const rs=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
  const mk=y=>({x:Math.random()*W,y:y==null?H+10:y,r:.6+Math.random()*1.8,v:.25+Math.random()*.6,w:Math.random()*6.28,a:.25+Math.random()*.55});for(let i=0;i<34;i++)P.push(mk(Math.random()*H));
- const f=()=>{if(document.hidden||document.documentElement.dataset.t==='day'){setTimeout(()=>requestAnimationFrame(f),500);return}x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.35;if(p.y<-10)Object.assign(p,mk());const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,200,90,${p.a})`);g.addColorStop(.4,`rgba(255,110,20,${p.a*.5})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.29);x.fill()}requestAnimationFrame(f)};requestAnimationFrame(f)})();
+ const HU=[24,340,205,262,150,45];P.forEach((p,i)=>p.h=HU[i%HU.length]);
+ const f=()=>{if(document.hidden){setTimeout(()=>requestAnimationFrame(f),500);return}const day=document.documentElement.dataset.t==='day';x.clearRect(0,0,W,H);
+  P.forEach((p,i)=>{p.y-=day?p.v*.45:p.v;p.w+=.02;p.x+=Math.sin(p.w)*.35;if(p.y<-60){const h=p.h;Object.assign(p,mk(H+40));p.h=h}
+   if(day){if(i%2)return;const R=p.r*9+8,g=x.createRadialGradient(p.x-R*.3,p.y-R*.3,R*.1,p.x,p.y,R);g.addColorStop(0,`hsla(${p.h},100%,85%,${p.a*.55})`);g.addColorStop(.7,`hsla(${p.h},100%,72%,${p.a*.28})`);g.addColorStop(1,`hsla(${p.h},100%,70%,0)`);x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,R,0,6.29);x.fill();return}
+   const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,200,90,${p.a})`);g.addColorStop(.4,`rgba(255,110,20,${p.a*.5})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.29);x.fill()});requestAnimationFrame(f)};requestAnimationFrame(f)})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script>
 </body>

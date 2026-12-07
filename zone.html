@@ -37,7 +37,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 @media print{html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block!important;padding:0}#pv .bar{display:none}@page{size:A4;margin:12mm}}
 [dir=ltr] #pv td,[dir=ltr] #pv th{text-align:left}[dir=ltr] #pv table:not(.ph):not(.hd) th:first-child{width:30%;word-break:normal;overflow-wrap:normal;hyphens:none}#pv .xp[dir=rtl] td,#pv .xp[dir=rtl] th{text-align:right}#pv .xp table.spec{table-layout:fixed;width:100%}#pv .xp table.spec th{white-space:normal;font-size:12px;overflow-wrap:normal;font-size:11px}#pv .xp table.spec th:first-child{width:32%;font-weight:600}#pv .xp table.spec td{text-align:center}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@400;700&display=swap"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="theme.css?v=125"><script src="msfile.js?v=125"></script><script src="sfx.js?v=125"></script></head><body>
 <header><a class="ib" href="home.html">← مدرستي</a><div class="t"><b>my zone</b><small>مساحة المعلم · محلي على جهازك</small><small style="display:block;opacity:.6">v67</small></div><button class="ib" id="thm">☀️</button></header>
-<script>/* داخل The Teachers */if(/[?&]tt=1/.test(location.search)){document.documentElement.classList.add('ttm');var _l=document.createElement('link');_l.rel='stylesheet';_l.href='teachers/zone-tt.css?v=5';document.head.appendChild(_l);var _a=document.querySelector('header a.ib');if(_a){_a.href='teachers/';_a.textContent='← The Teachers'}var _m=document.querySelector('link[rel=manifest]');if(_m)_m.href='teachers/manifest.webmanifest?v=1';document.title='The Teachers'}</script>
+<script>/* داخل The Teachers */if(/[?&]tt=1/.test(location.search)){document.documentElement.classList.add('ttm');var _l=document.createElement('link');_l.rel='stylesheet';_l.href='teachers/zone-tt.css?v=6';document.head.appendChild(_l);var _a=document.querySelector('header a.ib');if(_a){_a.href='teachers/';_a.textContent='← The Teachers'}var _m=document.querySelector('link[rel=manifest]');if(_m)_m.href='teachers/manifest.webmanifest?v=1';document.title='The Teachers'}</script>
 <main id="m"></main>
 <nav id="nv"></nav>
 <div id="pv"></div>
@@ -1336,5 +1336,35 @@ render();
   setTimeout(()=>scrollTo(0,d.y||0),60);setTimeout(()=>{try{toast('↩️ تمت استعادة عملك المفتوح كما تركته')}catch(e){}},400)}}catch(e){try{localStorage.removeItem(K)}catch(_){}}
 })();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><script src="teachers/zone-tt.js?v=2"></script>
+</script>
+<script>/* المواد العلمية والرياضية والإنجليزية: رموز ومعادلات دقيقة حتى دون كتاب */
+(function(){const SCI=/فيزياء|كيمياء|رياضيات|علوم|أحياء|احياء|إحصاء|physics|chem|math|science|biolog|calculus|algebra|geometry|statistic/i,PHY=/فيزياء|physics/i,CHE=/كيمياء|chem/i,MAT=/رياضيات|math|calculus|algebra|geometry|statistic|إحصاء/i,ENG=/english|إنجليز|انجليز/i;
+ const isAr=r=>/[؀-ۿ]{12}/.test(String(r).slice(0,400));
+ function rules(sub,r){sub=String(sub||'');if(!sub)return '';let o='';const ar=isAr(r);
+  if(SCI.test(sub)){const P=PHY.test(sub),C=CHE.test(sub),M=MAT.test(sub),S=!P&&!C&&!M;
+   o+=ar?`\n\nقواعد المواد العلمية والرياضية (إلزامية) — المادة: ${sub}:
+- اكتب كل قانون ومعادلة ورمز بدقة علمية كاملة بصيغة Unicode تُعرض مباشرة، دون LaTeX ودون علامات $: الأسس والمؤشرات حروفاً فوقية وسفلية (x²، v₀، H₂O، SO₄²⁻، 6.02 × 10²³)، والرموز × ÷ ± √ ∑ Δ π θ λ μ Ω ∞ ≤ ≥ ≠ ≈ ∝ ° → ⇌.
+- اكتب المتغيرات والرموز والوحدات بالحروف اللاتينية حتى داخل النص العربي (F = m × a)، وضع كل معادلة في سطر مستقل وابدأ السطر بالمعادلة.
+- استخدم وحدات النظام الدولي SI برموزها (m، s، kg، N، J، W، Pa، mol، K، °C) وتحقق من تجانس الوحدات.${P?`
+- الفيزياء: لكل مسألة: القانون ← التعويض بالأرقام مع الوحدات ← الناتج بوحدته ← تقريب بعدد أرقام معنوية مناسب. ميّز الكميات المتجهة من القياسية، وصف الرسوم البيانية والمخططات (قوى، دوائر، متجهات) وصفاً دقيقاً يرسمه المعلم.`:''}${C?`
+- الكيمياء: معادلات موزونة مع الحالات (s) (l) (g) (aq)، وصيغ كيميائية صحيحة، وأيونات بشحناتها (Na⁺، Cl⁻، SO₄²⁻)، واستخدم ⇌ للتفاعلات المنعكسة، والمول والتركيز بوحداتهما (mol، mol/L)، ونبّه إلى احتياطات السلامة في التجارب.`:''}${M?`
+- الرياضيات: خطوات الحل مرقمة ومبرَّرة، وأمثلة محلولة متدرجة من السهل إلى الصعب، واكتب الكسور بصيغة a/b أو ½ ¾، والدوال f(x)، والزوايا بالدرجات °، وتحقق من كل ناتج قبل كتابته.`:''}${S?`
+- العلوم: استخدم المصطلحات العلمية المعتمدة والصيغ الكيميائية والوحدات الصحيحة، واربط المفاهيم بالتجارب والملاحظات.`:''}
+- تحقق من صحة كل رقم وناتج حسابي، واجعل الأمثلة بأرقام واقعية.
+- التزم بمنهاج وزارة التربية والتعليم في الإمارات لهذه المادة والصف والمسار حتى لو لم يُرفق الكتاب، واذكر المصطلح الإنجليزي بين قوسين عند أول ذكر للمصطلح العلمي.`
+   :`\n\nSCIENCE & MATHEMATICS RULES (mandatory) — subject: ${sub}:
+- Write every law, equation and symbol with full scientific accuracy in plain Unicode that displays directly — no LaTeX, no $ signs: superscripts and subscripts as characters (x², v₀, H₂O, SO₄²⁻, 6.02 × 10²³) and symbols × ÷ ± √ ∑ Δ π θ λ μ Ω ∞ ≤ ≥ ≠ ≈ ∝ ° → ⇌.
+- Put each equation on its own line. Use SI units with their symbols (m, s, kg, N, J, W, Pa, mol, K, °C) and check unit consistency.${P?`
+- Physics: for each problem: formula → substitution with units → answer with unit → appropriate significant figures. Distinguish vectors from scalars; describe diagrams (forces, circuits, vectors) precisely for the teacher to draw.`:''}${C?`
+- Chemistry: balanced equations with state symbols (s) (l) (g) (aq), correct formulas, ions with charges (Na⁺, Cl⁻, SO₄²⁻), ⇌ for reversible reactions, moles and concentration with units (mol, mol/L), and lab safety notes.`:''}${M?`
+- Mathematics: numbered, justified solution steps; graded worked examples from easy to hard; fractions as a/b or ½ ¾; functions f(x); angles in degrees °; verify every result.`:''}${S?`
+- Science: use correct scientific terminology, formulas and units; link concepts to experiments and observations.`:''}
+- Verify every number and calculation; use realistic values.
+- Follow the UAE Ministry of Education curriculum for this subject, grade and stream even if no textbook is attached.`}
+  if(ENG.test(sub))o+=ar?`\n\nمادة اللغة الإنجليزية: اكتب المحتوى التعليمي الموجّه للطالب (النصوص والأسئلة والأمثلة والإجابات) باللغة الإنجليزية بمستوى CEFR مناسب للصف، مع مراعاة المهارات الأربع والقواعد والمفردات.`:`\n\nENGLISH LANGUAGE SUBJECT: pitch all student-facing content at a CEFR level appropriate to the grade; cover reading, writing, listening, speaking, grammar and vocabulary as relevant.`;
+  return o}
+ const sb=o=>o&&(o.subject||o.sub)||'';
+ [['aiPrompt',0],['exPrompt',0],['rmPrompt',0],['dfPrompt',0]].forEach(([n])=>{try{const f=eval(n);if(typeof f==='function')eval(n+'=function(){const r=f.apply(this,arguments);return r+rules(sb(arguments[0]),r)}')}catch(e){}});
+})();
+</script><script src="teachers/zone-tt.js?v=3"></script>
 </body></html>
