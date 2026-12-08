@@ -36,7 +36,16 @@ function senPanel(){const m=document.getElementById('m'),tb=(location.hash||'').
   const k=e.target.closest('[data-sxc]');if(k){SX.cat=k.dataset.sxc;SX.opts=(SEND[SX.cat]||[0,4,5]).map(i=>SENO[i]);sxSave();senPanel();return}
   const o=e.target.closest('[data-sxo]');if(o){const v=o.dataset.sxo,L=SX.opts||[];SX.opts=L.includes(v)?L.filter(z=>z!==v):L.concat(v);sxSave();senPanel()}};
  c.oninput=e=>{if(e.target.id==='sxw')SX.who=e.target.value.trim();if(e.target.id==='sxn')SX.need=e.target.value.trim();sxSave()}}
-function fill(){const lg=(SEL&&SEL.lang)||CLANG;if(lg){['cur','ex','rm','df'].forEach(n=>{try{const o=eval('typeof '+n+'!=="undefined"?'+n+':null');if(o&&!o.title&&!o.skill&&!o.unit&&o.lang!==lg)o.lang=lg}catch(e){}})}
+const SCH={ar:'مدرسة الخليل بن أحمد – الحلقة 3 – بنين',en:'Al Khalil bin Ahmed School – Cycle 3 – Boys'};
+/* الموسيقى في كل الصفحات، وتكمل من حيث توقفت */
+(function(){const on=()=>{try{return JSON.parse(localStorage.getItem('tt_music')||'1')===1}catch(e){return true}};let a=null;
+ const el=()=>{if(!a){a=new Audio('saxophone.mp3');a.loop=true;a.volume=.35;const t=+localStorage.getItem('tt_mpos')||0;if(t)a.addEventListener('loadedmetadata',()=>{try{a.currentTime=t%(a.duration||1e9)}catch(e){}},{once:true});setInterval(()=>{if(a&&!a.paused)localStorage.setItem('tt_mpos',a.currentTime.toFixed(1))},1500)}return a};
+ const h=document.querySelector('header');const b=document.createElement('button');b.className='ib ttmus';b.setAttribute('aria-label','music');b.innerHTML='<svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 35V10l20-4v25"/><circle cx="13.5" cy="35.5" r="5.5"/><circle cx="33.5" cy="31" r="5.5"/><path d="M19 17l20-4"/></svg>';
+ const ui=()=>{b.style.opacity=on()?1:.45};if(h){h.appendChild(b);ui()}
+ b.onclick=e=>{e.stopPropagation();const v=!on();localStorage.setItem('tt_music',v?'1':'0');if(v)el().play().catch(()=>{});else if(a)a.pause();ui()};
+ const st=()=>{if(on()&&(!a||a.paused))el().play().catch(()=>{})};st();document.addEventListener('pointerdown',st,{once:true});
+ addEventListener('pagehide',()=>{if(a)localStorage.setItem('tt_mpos',a.currentTime.toFixed(1))})})();
+function fill(){const lg=(SEL&&SEL.lang)||CLANG;['cur','ex','rm','df'].forEach(n=>{try{const o=eval('typeof '+n+'!=="undefined"?'+n+':null');if(o&&!o.school)o.school=SCH[o.lang==='en'?'en':'ar']}catch(e){}});if(lg){['cur','ex','rm','df'].forEach(n=>{try{const o=eval('typeof '+n+'!=="undefined"?'+n+':null');if(o&&!o.title&&!o.skill&&!o.unit&&o.lang!==lg)o.lang=lg}catch(e){}})}
  if(!SEL)return;const set=(o,k,v)=>{if(o&&v&&(o[k]===''||o[k]==null))o[k]=v};
  try{if(typeof cur!=='undefined'&&cur){set(cur,'subject',SEL.sub);set(cur,'grade',SEL.grn||'');set(cur,'track',SEL.track);set(cur,'unit',SEL.unit);set(cur,'title',SEL.lesson)}}catch(e){}
  try{if(typeof ex!=='undefined'&&ex){set(ex,'subject',SEL.sub);set(ex,'grade',SEL.grn||'');set(ex,'unit',SEL.unit);set(ex,'title',SEL.lesson)}}catch(e){}

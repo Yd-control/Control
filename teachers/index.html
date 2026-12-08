@@ -27,7 +27,7 @@
 <script src="xlsold.js?v=1"></script>
 <script>
 'use strict';
-const BUILD=7;
+const BUILD=8;
 const $=s=>document.querySelector(s);
 const SHARED=new Set(['tt_zth','tt_zlang','tt_zmbase','tt_zmon','tt_zmpos','tt_zmtrack','tt_zsfx','tt_mig2','tt_theme','tt_music','tt_stt','tt_stu','tt_accts','tt_zone_owner','tt_lang','tt_ownk']);
 let CUR=null;try{const s0=sessionStorage.getItem('tt_ses'),A0=JSON.parse(localStorage.getItem('tt_accts')||'[]');if(s0&&A0.some(a=>a.id===s0))CUR=s0}catch(e){}
@@ -89,7 +89,8 @@ function setTheme(t){theme=t;SV('tt_theme',t);document.documentElement.dataset.t
 setTheme(theme);
 $('#hthm').onclick=()=>{setTheme(theme==='day'?'night':'day');render()};
 let mus=null,musOn=LS('tt_music',1)===1;
-function musEl(){if(!mus){mus=new Audio('saxophone.mp3');mus.loop=true;mus.volume=.35;mus.preload='auto'}return mus}
+function musEl(){if(!mus){mus=new Audio('saxophone.mp3');mus.loop=true;mus.volume=.35;mus.preload='auto';const t=+localStorage.getItem('tt_mpos')||0;if(t)mus.addEventListener('loadedmetadata',()=>{try{mus.currentTime=t%(mus.duration||1e9)}catch(e){}},{once:true});setInterval(()=>{if(mus&&!mus.paused)localStorage.setItem('tt_mpos',mus.currentTime.toFixed(1))},1500)}return mus}
+addEventListener('pagehide',()=>{if(mus)localStorage.setItem('tt_mpos',mus.currentTime.toFixed(1))});
 function musPlay(){if(!musOn)return;musEl().play().catch(()=>{})}
 $('#hset').innerHTML=ic('gear');$('#hmus').innerHTML=ic('music');
 function musUI(){$('#hmus').style.opacity=musOn?1:.45;$('#hmus').title=musOn?'إيقاف الموسيقى':'تشغيل الموسيقى'}
@@ -575,7 +576,8 @@ const IDB=(()=>{let db=null;const op=()=>db?Promise.resolve(db):new Promise((res
  const tx=(m,f)=>op().then(d=>new Promise((res,rej)=>{const t=d.transaction('kv',m),s=t.objectStore('kv'),q=f(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
  return {get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
 const books=()=>LS('tt_books',[]);
-function zoneProf(){const p=LS('tt_zone_prof',{});p.teacher=me()||p.teacher||'';const b=books()[0];p.subject=(b&&b.sub)||LS('tt_sub','')||p.subject||'';SV('tt_zone_prof',p);try{localStorage.setItem('tt_zth',JSON.stringify(theme==='day'?'light':'dark'))}catch(e){}}
+const SCHOOL={ar:'مدرسة الخليل بن أحمد – الحلقة 3 – بنين',en:'Al Khalil bin Ahmed School – Cycle 3 – Boys'};
+function zoneProf(){const p=LS('tt_zone_prof',{});p.teacher=me()||p.teacher||'';const tl=LS('tt_tlang','')||LANG;if(!p.school||p.school===SCHOOL.ar||p.school===SCHOOL.en)p.school=SCHOOL[tl];const xp=LS('tt_zone_exprof',{});if(!xp.school||xp.school===SCHOOL.ar||xp.school===SCHOOL.en){xp.school=SCHOOL[tl];if(!xp.teacher)xp.teacher=me();SV('tt_zone_exprof',xp)}const b=books()[0];p.subject=(b&&b.sub)||LS('tt_sub','')||p.subject||'';SV('tt_zone_prof',p);try{localStorage.setItem('tt_zth',JSON.stringify(theme==='day'?'light':'dark'))}catch(e){}}
 let bkOpen=null;
 function vBook(){const L=books();
  return `${back()}${graf('مادتي وكتابي',42,2)}<p class="lead" style="margin-top:6px">أضف مادتك وكتابك المدرسي مرة واحدة، فيصير «حضّر درسك» و«ضع اختبارك» و«ولّد أوراق العمل» مبنية على دروس كتابك ونصّه.</p>
