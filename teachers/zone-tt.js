@@ -45,6 +45,37 @@ const SCH={ar:'مدرسة الخليل بن أحمد – الحلقة 3 – بن
  b.onclick=e=>{e.stopPropagation();const v=!on();localStorage.setItem('tt_music',v?'1':'0');if(v)el().play().catch(()=>{});else if(a)a.pause();ui()};
  const st=()=>{if(on()&&(!a||a.paused))el().play().catch(()=>{})};st();document.addEventListener('pointerdown',st,{once:true});
  addEventListener('pagehide',()=>{if(a)localStorage.setItem('tt_mpos',a.currentTime.toFixed(1))})})();
+/* ===== كل الخانات قوائم منسدلة ===== */
+const SUBJ={ar:['العلوم','الفيزياء','الكيمياء','الأحياء','الرياضيات','اللغة العربية','اللغة الإنجليزية','التربية الإسلامية','الدراسات الاجتماعية والتربية الأخلاقية','التصميم والتكنولوجيا','الحوسبة والتصميم الإبداعي والابتكار','التربية الرياضية والصحية','الفنون البصرية','الموسيقى'],
+ en:['Science','Physics','Chemistry','Biology','Mathematics','Arabic Language','English Language','Islamic Education','Social Studies & Moral Education','Design & Technology','Computing, Creative Design & Innovation','Physical & Health Education','Visual Arts','Music']};
+const rng=(a,b,st=1)=>{const r=[];for(let x=a;x<=b;x+=st)r.push(String(x));return r};
+function ddOpts(key,lg,full){const B=LSg('ttu_'+CUR+'_books',[]),me=(LSg('tt_accts',[]).find(a=>a.id===CUR)||{}).n||'';const U=[],Ls=[];B.forEach(b=>(b.units||[]).forEach(u=>{U.push(u.name);(u.lessons||[]).forEach(l=>Ls.push(l.name))}));
+ const cls=[...new Set((LSg('ttu_'+CUR+'_stt',null)||LSg('tt_stt',[])).map(r=>r.c).filter(Boolean))].sort();
+ switch(key){
+  case 'subject':return [...new Set(B.map(b=>b.sub).concat(SUBJ[lg]||SUBJ.ar))];
+  case 'school':return [SCH[lg]||SCH.ar];
+  case 'teacher':return me?[me]:[];
+  case 'section':return [...new Set(rng(1,12).concat(cls))];
+  case 'unit':return [...new Set(U)];
+  case 'title':return full==='e'||full==='k'?[...new Set(Ls)]:[];
+  case 'lesson':return [...new Set(Ls.concat(U))];
+  case 'dur':return full==='r'?['10','15','20','25','30','40','45']:['20','30','40','45','50','60','75','90','120','150','180'];
+  case 'weeks':return rng(1,10);
+  case 'n':return rng(3,20);
+  case 'per':return rng(1,6);
+  case 'year':{const y=new Date().getFullYear();return [(y-1)+'-'+y,y+'-'+(y+1),(y+1)+'-'+(y+2)]}
+  case 'aT':return rng(60,95,5);
+  case 'bT':return rng(30,70,5);
+  case 'tol':return rng(5,25,5);
+ }return []}
+const DDA=[['k','cur'],['e','ex'],['r','rm'],['df','df']];
+function ddRun(){const m=document.getElementById('m');if(!m)return;DDA.forEach(([a,obj])=>{m.querySelectorAll(`input[data-${a}]:not([type]),input[data-${a}][type=text]`).forEach(inp=>{const path=inp.dataset[a];if(/ws\.|items|sections|plan\.|stu/.test(path)||inp.dataset.free)return;const key=path.split('.').pop();let o=null;try{o=eval(obj)}catch(e){}const lg=(o&&o.lang==='en')?'en':'ar';
+  const L=ddOpts(key,lg,a);if(!L.length)return;const v=inp.value;const sel=document.createElement('select');sel.dataset[a]=path;sel.className=inp.className;
+  const all=v&&!L.includes(v)?[v].concat(L):L;sel.innerHTML=(v?'':`<option value="" selected>${ZEN?'— choose —':'— اختر —'}</option>`)+all.map(x=>`<option${x===v?' selected':''}>${E(x)}</option>`).join('')+`<option value="__other">${ZEN?'✏️ Other (type)…':'✏️ أخرى (اكتب)…'}</option>`;
+  inp.replaceWith(sel)})})}
+document.addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT'||t.value!=='__other')return;e.stopImmediatePropagation();const a=DDA.map(x=>x[0]).find(x=>t.dataset[x]!=null);const inp=document.createElement('input');inp.dataset[a]=t.dataset[a];inp.dataset.free='1';inp.className=t.className;inp.value='';t.replaceWith(inp);inp.focus()},true);
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.value==='__other')e.stopImmediatePropagation()},true);
+let ddT=0;new MutationObserver(()=>{clearTimeout(ddT);ddT=setTimeout(ddRun,30)}).observe(document.documentElement,{childList:true,subtree:true});
 function fill(){const lg=(SEL&&SEL.lang)||CLANG;['cur','ex','rm','df'].forEach(n=>{try{const o=eval('typeof '+n+'!=="undefined"?'+n+':null');if(o&&!o.school)o.school=SCH[o.lang==='en'?'en':'ar']}catch(e){}});if(lg){['cur','ex','rm','df'].forEach(n=>{try{const o=eval('typeof '+n+'!=="undefined"?'+n+':null');if(o&&!o.title&&!o.skill&&!o.unit&&o.lang!==lg)o.lang=lg}catch(e){}})}
  if(!SEL)return;const set=(o,k,v)=>{if(o&&v&&(o[k]===''||o[k]==null))o[k]=v};
  try{if(typeof cur!=='undefined'&&cur){set(cur,'subject',SEL.sub);set(cur,'grade',SEL.grn||'');set(cur,'track',SEL.track);set(cur,'unit',SEL.unit);set(cur,'title',SEL.lesson)}}catch(e){}
