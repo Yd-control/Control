@@ -1,5 +1,5 @@
-/* شاشة التوقف: بعد 5 دقائق بلا لمس يظهر الفيديو، ويختفي عند أول لمسة */
-(function(){var IDLE=5*60*1000,t=0,el=null,ck=0,en=document.documentElement.lang==='en';
+/* شاشة التوقف: بعد دقيقة بلا لمس يظهر الفيديو، ويختفي عند أول لمسة */
+(function(){var IDLE=60*1000,last=Date.now(),el=null,ck=0,en=document.documentElement.lang==='en';
  function clock(){if(!el)return;var d=new Date(),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),D=en?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],M=en?['January','February','March','April','May','June','July','August','September','October','November','December']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   el.querySelector('.svt').textContent=h+':'+m;el.querySelector('.svd').textContent=D[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]}
  function show(){if(el||document.getElementById('splash'))return;el=document.createElement('div');el.id='saver';
@@ -7,7 +7,8 @@
   document.body.appendChild(el);var v=el.querySelector('video');v.play&&v.play().catch(function(){});clock();ck=setInterval(clock,10000);requestAnimationFrame(function(){el&&el.classList.add('on')})}
  function hide(e){if(!el)return false;var x=el;el=null;clearInterval(ck);x.classList.remove('on');setTimeout(function(){x.remove()},450);if(e){e.preventDefault();e.stopPropagation()}return true}
  function act(e){if(el&&hide(e))return arm();arm()}
- function arm(){clearTimeout(t);t=setTimeout(show,IDLE)}
+ function arm(){last=Date.now()}
+ setInterval(function(){if(!el&&!document.hidden&&Date.now()-last>=IDLE)show()},2000);
  ['pointerdown','keydown','touchstart','wheel'].forEach(function(n){document.addEventListener(n,act,{capture:true,passive:n==='wheel'||n==='touchstart'})});
  document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#saver')){e.preventDefault();e.stopPropagation()}},true);
  document.addEventListener('scroll',arm,{passive:true,capture:true});
