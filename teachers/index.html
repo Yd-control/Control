@@ -23,7 +23,7 @@
 <header class="top"><button class="ib" id="hset" aria-label="الإعدادات"></button><button class="ib" id="hmus" aria-label="الموسيقى"></button><button class="ib" id="hthm" aria-label="الوضع"></button><div class="brand" id="hbr">The Teachers</div></header>
 <main id="m"></main>
 <script src="en.js?v=5"></script>
-<script src="msfile.js?v=2"></script>
+<script src="msfile.js?v=4"></script>
 <script src="xlsold.js?v=1"></script>
 <script>
 'use strict';
@@ -262,8 +262,9 @@ function ttWide(g){g=g.map(r=>r.map(c=>AR(c==null?'':c).trim()));const dr=g.find
  const cm=[];dc.forEach(([c,d],k)=>{const end=k+1<dc.length?dc[k+1][0]:g[pr].length;for(let j=c;j<end;j++){const m=String(g[pr][j]).match(/(\d{1,2})$/);if(m)cm.push([j,d,+m[1]])}});
  let nc=2,sc=0;for(let i=0;i<=pr;i++)g[i].forEach((c,j)=>{if(/اسم\s*المعلم|teacher\s*name/i.test(c))nc=j;if(/^المادة|^subject/i.test(c))sc=j});
  const R=[];let subj='';for(let i=pr+1;i<g.length;i++){const r=g[i];if(r[sc])subj=r[sc].replace(/[A-Za-z][A-Za-z\s\-–\/&,.()]*/g,'').trim()||r[sc];if(R.length&&!r.some(x=>x))break;const t=r[nc];if(!t||!isNaN(+t))continue;cm.forEach(([j,d,p])=>{const c=r[j];if(c&&!/^[-–—]+$/.test(c))R.push({d,p,c,s:subj,t})})}return R}
-async function ttImport(){const f=await pickFile('.json,.xlsx,.xls,.csv,application/json');if(!f)return;const rep=[];let st=[],su=null;
- if(/\.json$/i.test(f.name)||f.type==='application/json'){let o;try{o=JSON.parse(await f.text())}catch(e){alert('تعذّرت قراءة الملف');return}st=(o&&(o.stt||(o.v&&o.v.stt)))||[];su=(o&&(o.stu||(o.v&&o.v.stu)))||null}
+async function isJson(f){try{const t=(await f.slice(0,64).text()).replace(/^\uFEFF/,'').trim();return t[0]==='{'}catch(e){return false}}
+async function ttImport(){const f=await pickFile('');if(!f)return;const rep=[];let st=[],su=null;
+ if(await isJson(f)){let o;try{o=JSON.parse(await f.text())}catch(e){alert('تعذّرت قراءة الملف');return}st=(o&&(o.stt||(o.v&&o.v.stt)))||[];su=(o&&(o.stu||(o.v&&o.v.stu)))||null}
  else{try{const SH=await MSFile.sheets(f);for(const g of SH){const x=ttLong(g),y=x.length?x:ttWide(g);if(y.length>st.length)st=y}}catch(e){alert('تعذّرت قراءة الملف: '+(e.message||e));return}}
  if(Array.isArray(st)&&st.length){const seen={};st=st.filter(r=>{const k=r.d+'|'+r.p+'|'+r.c+'|'+r.t;if(seen[k])return false;seen[k]=1;return true});SV('tt_stt',st);SV('tt_my',null);rep.push(`🗓️ جدول المدرسة (${st.length} حصة)`)}
  if(su&&Array.isArray(su.list)&&su.list.length){SV('tt_stu',{at:Date.now(),src:'ملف المدرسة',list:su.list.map(x=>({id:x.id,n:x.n,gr:x.gr||'',s:x.s==null?'':String(x.s),t:x.t||'',sp:x.sp?1:0}))});rep.push(`👥 قوائم الطلاب (${su.list.length} طالب)`)}
@@ -341,14 +342,14 @@ function stuCard(id){const x=STU().find(s=>String(s.id)===String(id));if(!x)retu
 /* تسهيلات مقترحة لكل حالة (تُستخدم في أوراق العمل والاختبارات) */
 const SENO=['لغة مبسطة وجمل قصيرة','تقليل عدد الأسئلة','خياران فقط في الاختيار من متعدد','بنك كلمات للإكمال','مثال محلول قبل كل نوع','تجزئة المهمة إلى خطوات مرقمة','دعم بصري بالصور والرموز','خط كبير ومسافات واسعة','مطابقة وتوصيل بدل الكتابة الطويلة','أسئلة شفهية أو يقرؤها المعلم','وقت إضافي','تعزيز وتشجيع بعد كل جزء'];
 function senDef(c){const D={'صعوبات تعلم (قراءة وكتابة)':[0,3,4,6,7,8,9],'صعوبات تعلم (حساب)':[0,4,5,6,10],'اضطراب طيف التوحد':[0,5,6,7,8,11],'فرط الحركة وتشتت الانتباه':[1,5,7,10,11],'إعاقة ذهنية بسيطة / بطء تعلم':[0,1,2,3,4,6,8,11],'إعاقة بصرية (ضعف بصر)':[7,9,10],'إعاقة سمعية':[0,4,6],'إعاقة حركية':[2,8,10],'اضطرابات النطق واللغة':[0,3,6,8]}[c]||[0,4,5];return D.map(i=>SENO[i])}
-async function stuXls(){const f=await pickFile('.xlsx,.xls,.csv,.json,application/json');if(!f)return;
- if(/\.json$/i.test(f.name)||f.type==='application/json'){try{const o=JSON.parse(await f.text()),su=o&&(o.stu||(o.v&&o.v.stu));if(!su||!Array.isArray(su.list)||!su.list.length)throw 0;if(STU().length&&!confirm(`استبدال القوائم الحالية بـ ${su.list.length} طالباً من الملف؟`))return;SV('tt_stu',{at:Date.now(),src:'ملف المدرسة',list:su.list.map(x=>({id:x.id,n:x.n,gr:x.gr||'',s:x.s==null?'':String(x.s),t:x.t||'',sp:x.sp?1:0}))});toast('✅ '+su.list.length+' طالباً');render()}catch(e){alert('لم أجد قوائم طلاب في هذا الملف.')}return}
+async function stuXls(){const f=await pickFile('');if(!f)return;
+ if(await isJson(f)&&/"(stu|v)"/.test(await f.text())){try{const o=JSON.parse(await f.text()),su=o&&(o.stu||(o.v&&o.v.stu));if(!su||!Array.isArray(su.list)||!su.list.length)throw 0;if(STU().length&&!confirm(`استبدال القوائم الحالية بـ ${su.list.length} طالباً من الملف؟`))return;SV('tt_stu',{at:Date.now(),src:'ملف المدرسة',list:su.list.map(x=>({id:x.id,n:x.n,gr:x.gr||'',s:x.s==null?'':String(x.s),t:x.t||'',sp:x.sp?1:0}))});toast('✅ '+su.list.length+' طالباً');render()}catch(e){alert('لم أجد قوائم طلاب في هذا الملف.')}return}
  try{const SH=MSFile.sheets?await MSFile.sheets(f):[await MSFile.read(f)];let out=[];
  for(const g0 of SH){const g=g0.map(r=>r.map(c=>String(c==null?'':c).trim()));const hi=g.findIndex(r=>r.some(c=>/اسم|الاسم|name/i.test(c))&&r.some(c=>/الصف|الشعبة|grade|class|section/i.test(c)));if(hi<0)continue;const H=g[hi];
   const ix=re=>H.findIndex(c=>re.test(c));const cn=(()=>{let i=ix(/الاسم بالعربية/);if(i<0)i=ix(/اسم الطالب|^الاسم$|الاسم|name/i);return i})(),ci=ix(/رقم الطالب|الرقم|student\s*id|^id$/i),cg=ix(/الصف الدراسي|^الصف$|الصف|grade/i),cs=ix(/الشعبة|section/i),ct=ix(/المسار|track|stream/i),cp=ix(/أصحاب الهمم|همم/);
   const R=g.slice(hi+1).filter(r=>r[cn]).map((r,i)=>({id:ci>=0&&r[ci]?r[ci]:'x'+i,n:r[cn],gr:cg>=0?r[cg]:'',s:cs>=0?r[cs]:'',t:ct>=0?r[ct]:'',sp:cp>=0&&/نعم|yes|1|✓/i.test(r[cp])?1:0}));if(R.length>out.length)out=R}
  if(!out.length){alert('لم أجد أعمدة الطلاب. يلزم صف عناوين فيه: الاسم، الصف، الشعبة (والمسار اختياري).');return}
- if(STU().length&&!confirm(`استبدال القوائم الحالية بـ ${out.length} طالباً من الملف؟`))return;SV('tt_stu',{at:Date.now(),src:'ملف '+f.name,list:out});toast('✅ '+out.length+' طالباً');render()}catch(e){alert('تعذّرت قراءة الملف: '+(e.message||e))}}
+ if(STU().length&&!confirm(`استبدال القوائم الحالية بـ ${out.length} طالباً من الملف؟`))return;SV('tt_stu',{at:Date.now(),src:'ملف '+f.name,list:out});toast('✅ '+out.length+' طالباً');render()}catch(e){alert('تعذّرت قراءة الملف: '+(e.message==='xls'?'صيغة غير معروفة':(e.message||e)))}}
 /* أصحاب الهمم في تحليل الدرجات: يُعرفون بأسمائهم من القوائم */
 function senNames(){const s=new Set;STU().forEach(x=>{if(senOf(x).on)s.add(nm(x.n))});return s}
 
@@ -499,7 +500,7 @@ function gaNew(pre){const b=modal(`<h2 style="margin:0 0 8px">📊 تحليل ج
  <div class="row"><button class="btn g sm" id="gaf">📎 من ملف Excel / CSV</button><button class="btn g sm" id="gap">📋 لصق من الحافظة</button></div><button class="btn w" id="gago" style="margin-top:12px">➡️ التالي: تحديد الأعمدة</button><button class="btn g w" data-x style="margin-top:10px">إلغاء</button>`);
  const ta=b.querySelector('#gad');let grid=null;const senPre=pre&&pre.sen?new Set(pre.names.filter((n,i)=>pre.sen[i]).map(nm)):null;if(pre){b.querySelector('#gac').value=pre.cls||'';ta.value=(pre.names||[]).map(n=>n+'\t').join('\n');ta.placeholder='اكتب الدرجة بعد كل اسم، أو الصق أعمدة الدرجات من Excel';}
  b.querySelector('#gap').onclick=async()=>{try{ta.value=await navigator.clipboard.readText();grid=null}catch(e){alert('اضغط مطولاً داخل المربع واختر «لصق»')}};
- b.querySelector('#gaf').onclick=async()=>{const f=await pickFile('.xlsx,.xls,.csv,.txt');if(!f)return;try{grid=await MSFile.read(f);ta.value=grid.map(r=>r.join('\t')).join('\n');toast('✅ قُرئ الملف: '+grid.length+' صفاً')}catch(e){alert('تعذرت قراءة الملف: '+(e.message||e))}};
+ b.querySelector('#gaf').onclick=async()=>{const f=await pickFile('');if(!f)return;try{grid=await MSFile.read(f);ta.value=grid.map(r=>r.join('\t')).join('\n');toast('✅ قُرئ الملف: '+grid.length+' صفاً')}catch(e){alert('تعذرت قراءة الملف: '+(e.message||e))}};
  ta.oninput=()=>{grid=null};
  b.querySelector('#gago').onclick=()=>{const g=grid||parseGrid(ta.value);if(!g.length){alert('الصق الدرجات أولاً');return}b.remove();gaMap({title:b.querySelector('#gat').value.trim()||'تحليل درجات',cls:b.querySelector('#gac').value.trim(),sub:b.querySelector('#gas').value.trim()},g,senPre)}}
 function parseGrid(t){const L=String(t||'').replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!L.length)return[];const sep=L.some(l=>l.includes('\t'))?'\t':L.some(l=>l.includes(';'))?';':L.some(l=>l.includes(','))?',':null;

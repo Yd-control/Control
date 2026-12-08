@@ -1,5 +1,5 @@
 /* The Teachers — عامل خدمة مستقل */
-const C='tt-v5';
+const C='tt-v6';
 const SHELL=['./','index.html','studio.html','tt.css','en.js','zone-tt.js','zone-tt.css','theme.css','i18n.js','sfx.js','msfile.js','xlsold.js','care.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','splash.jpg','fonts/rakkas.woff','fonts/lalezar.woff','fonts/wetpaint.woff','fonts/tajawal-400.woff','fonts/tajawal-700.woff','fonts/tajawal-800.woff'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k.startsWith('tt-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
