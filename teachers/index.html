@@ -22,13 +22,13 @@
 <div id="splash"><img class="po" src="splash.jpg" alt=""><video id="spv" src="splash.mp4" poster="splash.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="lgw"><div class="lgb"><button data-lg="ar">العربية</button><button data-lg="en">English</button></div><div class="go">اختر اللغة للدخول · Choose your language</div></div></div>
 <header class="top"><button class="ib" id="hset" aria-label="الإعدادات"></button><button class="ib" id="hmus" aria-label="الموسيقى"></button><button class="ib" id="hthm" aria-label="الوضع"></button><div class="brand" id="hbr">The Teachers</div></header>
 <main id="m"></main>
-<script src="en.js?v=5"></script>
+<script src="en.js?v=6"></script>
 <script src="saver.js?v=2" defer></script>
 <script src="msfile.js?v=4"></script>
 <script src="xlsold.js?v=1"></script>
 <script>
 'use strict';
-const BUILD=10;
+const BUILD=11;
 const $=s=>document.querySelector(s);
 const SHARED=new Set(['tt_zth','tt_zlang','tt_zmbase','tt_zmon','tt_zmpos','tt_zmtrack','tt_zsfx','tt_mig2','tt_theme','tt_music','tt_stt','tt_stu','tt_accts','tt_zone_owner','tt_lang','tt_ownk']);
 let CUR=null;try{const s0=sessionStorage.getItem('tt_ses'),A0=JSON.parse(localStorage.getItem('tt_accts')||'[]');if(s0&&A0.some(a=>a.id===s0))CUR=s0}catch(e){}
@@ -627,13 +627,14 @@ async function saveFile(blob,name){try{const f=new File([blob],name,{type:blob.t
 /* ===== الإعدادات ===== */
 function settings(){const a=ACC()||{};const b=modal(`<h2>الإعدادات</h2><label class="l">اسمك كما في جدول المدرسة</label><input class="f" id="stn" value="${esc(me())}"><label class="l">مادتك</label><input class="f" id="sts" value="${esc(LS('tt_sub',''))}"><label class="l">لغة تدريس مادتك (لغة التحضير والاختبارات والأوراق)</label><select class="f" id="sttl"><option value="ar" ${(LS('tt_tlang','')||LANG)==='ar'?'selected':''}>العربية</option><option value="en" ${(LS('tt_tlang','')||LANG)==='en'?'selected':''}>English</option></select><button class="btn k w" id="stsv">💾 حفظ</button>
  <h3 style="margin:20px 0 8px">🌐 لغة التطبيق</h3><div class="row"><button class="btn ${ISEN?'g':''} sm" data-setlg="ar">العربية</button><button class="btn ${ISEN?'':'g'} sm" data-setlg="en">English</button></div>
+ <h3 style="margin:20px 0 8px">🐎 شاشة التوقف</h3><div class="mu" style="font-size:14px;margin-bottom:8px">تظهر بعد دقيقة دون لمس أو نقر أو كتابة.</div><button class="btn g sm" id="stsv2">👁️ اعرضها الآن</button>
  <h3 style="margin:20px 0 8px">🔐 حسابي</h3><div class="row"><button class="btn g sm" id="stpin">🔑 تغيير الرمز</button><button class="btn g sm" id="stout">🚪 خروج</button></div>
  <h3 style="margin:20px 0 8px">💾 بياناتك</h3><div class="mu" style="font-size:14px;margin-bottom:8px">بياناتك محفوظة على هذا الجهاز فقط. احفظ نسخة احتياطية من وقت لآخر.</div><div class="row"><button class="btn g sm" id="stbk">📤 نسخة احتياطية</button><button class="btn g sm" id="strs">📥 استعادة</button></div>
  <div class="row" style="margin-top:12px"><button class="btn r sm" id="stdel">🗑️ حذف حسابي</button></div>
  <div class="mu" style="font-size:12.5px;margin-top:16px;text-align:center">The Teachers · v${BUILD} · مدرسة الخليل بن أحمد – الحلقة 3 – بنين</div><button class="btn g w" data-x style="margin-top:12px">إغلاق</button>`);
  b.querySelector('#stsv').onclick=()=>{const n=b.querySelector('#stn').value.trim();if(n.length<3){alert('اكتب اسمك');return}setAcc(x=>{x.n=n;x.sub=b.querySelector('#sts').value.trim()});SV('tt_sub',b.querySelector('#sts').value.trim());SV('tt_tlang',b.querySelector('#sttl').value);zoneProf();b.remove();toast('✅ حُفظ');render()};
  b.querySelectorAll('[data-setlg]').forEach(x=>x.onclick=()=>{SV('tt_lang',x.dataset.setlg);location.reload()});
- b.querySelector('#stpin').onclick=pinChange;b.querySelector('#stout').onclick=logout;
+ b.querySelector('#stsv2').onclick=()=>{b.remove();setTimeout(()=>window.TTSaver&&TTSaver.show(),300)};b.querySelector('#stpin').onclick=pinChange;b.querySelector('#stout').onclick=logout;
  b.querySelector('#stdel').onclick=()=>{const t=prompt('سيُحذف حسابك وكل بياناته من هذا الجهاز نهائياً.\nللتأكيد اكتب: حذف');if((t||'').trim()!=='حذف')return;accDel(CUR);logout()};
  b.querySelector('#stbk').onclick=()=>{const o={type:'the-teachers',v:2,at:Date.now(),data:{}},pre='ttu_'+CUR+'_';for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre)&&!/_(view|tab)$/.test(k))o.data['tt_'+k.slice(pre.length)]=localStorage.getItem(k);else if(/^tt_zone_/.test(k))o.data[k]=localStorage.getItem(k)}const d=new Date();saveFile(new Blob([JSON.stringify(o)],{type:'application/json'}),`نسخة The Teachers - ${me()||'معلم'} - ${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.json`)};
  b.querySelector('#strs').onclick=async()=>{const f=await pickFile('.json,application/json');if(!f)return;try{const o=JSON.parse(await f.text());if(o.type!=='the-teachers'||!o.data)throw 0;if(!confirm('استعادة النسخة تستبدل بياناتك الحالية في حسابك. متابعة؟'))return;Object.entries(o.data).forEach(([k,v])=>{if(/^tt_/.test(k)&&!SHARED.has(k)&&k!=='tt_me')localStorage.setItem(K(k),v);else if(/^tt_zone_/.test(k))localStorage.setItem(k,v)});b.remove();toast('✅ تمت الاستعادة');setTimeout(()=>location.reload(),600)}catch(e){alert('هذا ليس ملف نسخة من The Teachers')}}}
