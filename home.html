@@ -192,7 +192,7 @@ window.MSPIN={async hash(p,salt){const str=salt+'|'+p;if(window.crypto&&crypto.s
  async check(r,p){const g=MSPIN.get(r),ok=!!g&&(await MSPIN.hash(p,g.s))===g.h;if(ok&&r==='admin'&&window.msAdmOk)setTimeout(()=>msAdmOk(p),0);if(!ok){const o=LS('ms_owner',null);if(o&&o.h&&(await MSPIN.hash(p,o.s))===o.h){try{sessionStorage.setItem('ms_own','1')}catch(e){}return true}}return ok},
  async set(r,p){const a=new Uint8Array(8);crypto.getRandomValues(a);const salt=[...a].map(x=>x.toString(16).padStart(2,'0')).join(''),h=await MSPIN.hash(p,salt),m=LS('ms_pins',{});m[r]={s:salt,h,u:Date.now()};SV('ms_pins',m)}};
 /* أرقام الدخول المنشورة: تشمل رقم المدير المحفوظ بالطريقة القديمة حتى يصل إلى أجهزة المدير الأخرى */
-function pinsPub(){const m=Object.assign({},LS('ms_pins',{}));if(!(m.admin&&m.admin.h)){const a=LS('ms_apin',null);if(a&&a.h)m.admin={s:a.s,h:a.h,u:a.u||Date.now()}}return m}
+function pinsPub(){const m=Object.assign({},LS('ms_pins',{}));if(!(m.admin&&m.admin.h)){const a=LS('ms_apin',null);if(a&&a.h)m.admin={s:a.s,h:a.h,u:a.u||1}}return m}
 function nav(){$('#nv').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><b>${t[2]}</b>${t[0]==='wd'&&isPriv()?({admin:'مسار الإدارة',advisor:'مسار المرشد',services:'مسار الخدمات'})[RL()]:t[1]}</button>`).join('');}
 $('#nv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='zone'){location.href='zone.html?v='+BUILD;return}tab=b.dataset.t;secOpen=null;SV('ms_tab',tab);render();scrollTo(0,0)};
 /* ===== الرئيسية ===== */
