@@ -793,7 +793,7 @@ async function cloudPull(quiet){if(!window.MSCLOUD||!MSCLOUD.on()){if(!quiet)seI
    const pn=await MSCLOUD.getCh('pins',U.pins);if(pn&&pn.v&&pn.v.pins){await applyWorld({sec:{},pins:pn.v.pins},true);seen('pins',pn.u)}}
   else{const pn=await MSCLOUD.getCh('pins',U.pins);if(pn&&pn.v&&pn.v.pins){const m=LS('ms_pins',{});let c=0;Object.keys(pn.v.pins).forEach(r=>{const x=pn.v.pins[r];if(x&&x.h&&(x.u||0)>((m[r]||{}).u||0)){m[r]=x;c++}});if(c){SV('ms_pins',m);const H=LS('ms_cloud_h',{});delete H.pins;SV('ms_cloud_h',H)}seen('pins',pn.u)}}
   const st=await MSCLOUD.getCh('stu',U.stu);if(st&&st.v&&st.v.list){add(await applyWorld({sec:{},stu:st.v},true));seen('stu',st.u)}
-  if(!labSpec()||LS('ms_lab_pullfirst',0)||!(LAB||await idbGet('lab').catch(()=>null))){if(LS('ms_lab_pullfirst',0))SV('ms_lab_pullfirst',0);const lc=await MSCLOUD.getCh('labcat',U.labcat);if(lc&&lc.v){const D=LAB||await idbGet('lab').catch(()=>null)||{preps:[],visits:[]};D.experiments=(lc.v.experiments||[]).concat((D.experiments||[]).filter(x=>x.mine&&!(lc.v.experiments||[]).some(y=>y.id===x.id)));D.materials=lc.v.materials||[];D.references=lc.v.references||[];await idbSet('lab',D);LAB=D;seen('labcat',lc.u);A.rep.push('🧪 كتالوج مختبري')}
+  if(!labSpec()||LS('ms_lab_pullfirst',0)||!(LAB||await idbGet('lab').catch(()=>null))){const pf=LS('ms_lab_pullfirst',0);if(pf)SV('ms_lab_pullfirst',0);const lc=await MSCLOUD.getCh('labcat',U.labcat);if(lc&&lc.v){if(pf)await labKeepPrev();const D=LAB||await idbGet('lab').catch(()=>null)||{preps:[],visits:[]};D.experiments=(lc.v.experiments||[]).concat((D.experiments||[]).filter(x=>x.mine&&!(lc.v.experiments||[]).some(y=>y.id===x.id)));D.materials=lc.v.materials||[];D.references=lc.v.references||[];await idbSet('lab',D);LAB=D;seen('labcat',lc.u);A.rep.push('🧪 كتالوج مختبري')}
    const lmo=await MSCLOUD.getCh('labmore',U.labmore);if(lmo&&lmo.v){const D=LAB||await idbGet('lab').catch(()=>null)||{preps:[],visits:[],experiments:[]};Object.assign(D,{weeklyRows:lmo.v.weeklyRows||[],teachers:lmo.v.teachers||[],custody:lmo.v.custody||[]});if(lmo.v.supplyPlan)D.supplyPlan=lmo.v.supplyPlan;await idbSet('lab',D);LAB=D;seen('labmore',lmo.u);A.rep.push('🧪 جدول المختبر')}
    const lp=await MSCLOUD.getCh('labph',U.labph);if(lp&&lp.v){await idbSet('labphotos',lp.v);if(window.LM)Object.assign(LM.UP,lp.v);seen('labph',lp.u);A.rep.push('📷 صور مواد المختبر')}
    const lmd=await MSCLOUD.getCh('labmsds',U.labmsds);if(lmd&&lmd.v&&lmd.v.b){await idbSet('msds',b64Arr(lmd.v.b));if(MSURL){URL.revokeObjectURL(MSURL);MSURL=null}msLoad();seen('labmsds',lmd.u);A.rep.push('📘 ملف MSDS')}
@@ -873,7 +873,7 @@ function vLab(){
  const head=sp?`<div class="card"><div class="row" style="align-items:center"><h2 style="flex:1;margin:0">🧪 مختبري</h2><span class="tag ok">👩‍🔬 أخصائي المختبر</span></div>
  ${window.MSCLOUD&&MSCLOUD.on()?cloudPill():`<button class="hb g1" data-lab-push style="width:100%;margin-top:10px"><b>🔄 حدّث بيانات المختبر لدى المعلمين</b><span>الطلبات · التحضيرات · الزيارات · التجارب · المواد — كل بيانات مختبري</span></button>
  <button class="hb g2" data-se-imp style="width:100%;margin-top:10px"><b>🔄 تحديث البيانات</b><span>استلام طلبات المعلمين الجديدة والمعدّلة</span></button>`}
- <details class="dd2"><summary class="btn g" style="list-style:none;text-align:center">⚙️ أدوات إضافية</summary><button class="btn g" data-lab-imp>📥 استيراد من النسخة المستقلة</button> ${LAB?'<button class="btn g" data-lab-exp>💾 نسخة احتياطية</button>':''}<button class="btn g" data-lab-out>🚪 الخروج من وضع أخصائي المختبر</button></details></div>`
+ <details class="dd2"><summary class="btn g" style="list-style:none;text-align:center">⚙️ أدوات إضافية</summary><button class="btn g" data-lab-imp>📥 استيراد من النسخة المستقلة</button><button class="btn g" data-lab-prev>♻️ استرجاع نسخة هذا الجهاز السابقة</button> ${LAB?'<button class="btn g" data-lab-exp>💾 نسخة احتياطية</button>':''}<button class="btn g" data-lab-out>🚪 الخروج من وضع أخصائي المختبر</button></details></div>`
  :`<div class="card"><h2 style="margin:0 0 8px">🧪 مختبري</h2>
  ${window.MSCLOUD&&MSCLOUD.on()?cloudPill()+(un?`<button class="hb g1" data-lab-send style="width:100%;margin-top:10px"><b>📤 رفع طلباتي المعلّقة (${un})</b><span>لم تُرفع تلقائياً بسبب انقطاع الإنترنت</span></button>`:''):`<button class="hb g2" data-se-imp style="width:100%"><b>🔄 تحديث البيانات</b><span>آخر الطلبات والتحضيرات وكل بيانات المختبر من أخصائي المختبر</span></button>
  ${LAB?`<button class="hb g1" data-lab-send style="width:100%;margin-top:10px"><b>📤 أرسل طلباتي لأخصائي المختبر${un?' ('+un+' جديد)':''}</b><span>بعد إضافة طلب تجربة أو تعديله أو حذفه</span></button>`:''}`}
@@ -1324,6 +1324,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  else if(d.qAtt){const f=await pickFile('application/pdf,.pdf');if(!f)return;const q=QUOTES.find(x=>x.id===d.qAtt);const ab=await f.arrayBuffer();const o={id:uid(),name:(q.kind||'عرض سعر')+' '+(q.no||'')+' - '+q.supplier,type:'PDF',size:ab.byteLength,buf:ab};await docsLoad();DOCS.push(o);await docsSave();q.docId=o.id;delete q.pdfUrl;SV('ms_quotes',QUOTES);render()}
  else if(d.qPdf){const q=QUOTES.find(x=>x.id===d.qPdf);await docsLoad();const x=DOCS.find(y=>y.id===q.docId);if(x&&x.buf)pdfView(x.buf,x.name);else if(q.pdfUrl)pdfView(q.pdfUrl,q.pdfName||q.supplier)}
  else if(d.labImp!=null)labImport();
+ else if(d.labPrev!=null)labPrevRestore();
  else if(d.cul!=null){cuL=d.cul;cuN=60;render()}
  else if(d.cus!=null){cuS=d.cus;cuN=60;render()}
  else if(d.cuMore!=null){cuN+=60;render()}
@@ -1465,6 +1466,14 @@ async function labMerge(o){let L=LAB||await idbGet('lab').catch(()=>null);
   if(o.by&&!(L.teachers||[]).includes(o.by)&&o.by!=='معلم')(L.teachers=L.teachers||[]).push(o.by);
   L._del=[...del].slice(-500);await idbSet('lab',L);LAB=L;if(n||nu||nd)updNote(o.by||'المعلم',['🧪 طلبات مختبري: جديد '+n+(nu?' · معدّل '+nu:'')+(nd?' · محذوف '+nd:'')]);render();alert('✅ تم تحديث البيانات من طلبات '+(o.by||'المعلم')+'\n• جديد: '+n+(nu?' · معدّل: '+nu:'')+(nd?' · محذوف: '+nd:''));return}
  alert('ملف مختبري غير معروف')}
+
+/* قبل أن تستبدل نسخة الخادم بيانات المختبر على جهاز قديم: تُحفظ نسخة الجهاز في ملف وعلى الجهاز */
+async function labKeepPrev(){try{const D=LAB||await idbGet('lab').catch(()=>null);if(!D||!((D.materials||[]).length||(D.experiments||[]).length||(D.preps||[]).length))return;
+ await idbSet('lab_prev',{at:Date.now(),data:D});
+ await saveFile(fclean('مدرستي - نسخة مختبري التي كانت على هذا الجهاز قبل المزامنة - '+fstamp())+'.json',JSON.stringify({app:'lab-daily',version:1,exportedAt:ymd(new Date()),data:D}),null,'💾 نسخة مختبري التي كانت على هذا الجهاز قبل أخذ نسخة الخادم — تستعيدها من مختبري ← أدوات إضافية ← «📥 استيراد من النسخة المستقلة».');
+ toast('💾 حُفظت نسخة مختبري السابقة لهذا الجهاز في ملف',5000)}catch(e){console.warn(e)}}
+async function labPrevRestore(){const x=await idbGet('lab_prev').catch(()=>null);if(!x||!x.data){alert('لا توجد نسخة سابقة محفوظة على هذا الجهاز');return}const d=x.data,c=(d.preps||[]).length+' تحضير، '+(d.visits||[]).length+' زيارة، '+(d.experiments||[]).length+' تجربة، '+(d.materials||[]).length+' مادة';
+ if(!confirm('استرجاع نسخة مختبري التي كانت على هذا الجهاز ('+new Date(x.at).toLocaleDateString('en-GB')+'):\n'+c+'\nتستبدل البيانات الحالية وتُنشر للجميع. متابعة؟'))return;await idbSet('lab',d);LAB=d;render();cloudSoon();alert('✅ استُرجعت النسخة السابقة')}
 async function labImport(){const f=await pickFile();if(!f)return;let j;
  try{const isZ=/\.zip$/i.test(f.name)||f.type==='application/zip';j=JSON.parse(isZ?await unzipJson(f):await f.text())}catch(e){alert('تعذرت قراءة الملف. إن كان مضغوطاً فجرّب فك الضغط ثم اختر ملف JSON');return}
  const d=j&&j.app==='lab-daily'?j.data:(j&&j.preps&&j.experiments?j:null);
