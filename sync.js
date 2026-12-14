@@ -7,16 +7,37 @@
 'use strict';
 const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const p=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const cfg=()=>{const c=g('ms_cloud',null);return c&&c.v===2&&c.p&&c.sid&&c.key?c:null};
-if(g('ms_cloud',null)&&!cfg())localStorage.removeItem('ms_cloud');
-/* الربط التلقائي: كل الأجهزة ترتبط بخادم المدرسة تلقائياً دون روابط أو نسخ ولصق.
-   الصلاحيات تُضبط بأرقام المسارات داخل التطبيق (المدير، المرشد، الخدمات، المختبر، الهمم). */
-const AUTO={"v":2,"p":"madrasati-f302e","sid":"auto2mp5462mwa2gvaha","key":"bPadBLyXncXdJiZXWqEaBdDzHMDsp4GeidS06jrOXE4=","pk":{"key_ops":["verify"],"ext":true,"kty":"EC","x":"9SRvTiNe8JPGIG9gJEoFkjpzcSsKZF7iDnyJ56PMr04","y":"73LEUKWe_Pm6izvKqLt97wQVaF5PFeM5yhUuHITKvcM","crv":"P-256"},"sk":{"key_ops":["sign"],"ext":true,"kty":"EC","x":"9SRvTiNe8JPGIG9gJEoFkjpzcSsKZF7iDnyJ56PMr04","y":"73LEUKWe_Pm6izvKqLt97wQVaF5PFeM5yhUuHITKvcM","crv":"P-256","d":"F8-mAoxrCm_viTsWj6beUtXcsdbSO4oF8qcQQZublTc"},"auto":1};
-function autoLink(){const c=g('ms_cloud',null);if(g('ms_cloud_unlinked',0))return '';
- if(c&&c.sid===AUTO.sid)return '';
- const mode=c&&c.sid&&c.sk?'migrate':'fresh';if(mode==='fresh')p('ms_cloud_fresh','pending');p('ms_cloud',Object.assign({},AUTO,{at:Date.now()}));p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return mode}
+/* خادم المدرسة: معرّفه فقط في الكود. مفتاح التشفير غير موجود في الكود إطلاقاً؛
+   يُحفظ على الخادم مشفّراً برمز المدرسة الذي يختاره المدير، ويكتبه كل جهاز مرة واحدة. */
+const SCH={v:2,p:'madrasati-f302e',sid:'mz4n3aabduer8munf5sf'};
+const EXPOSED=['auto2mp5462mwa2gvaha'];
+const raw=()=>{const c=g('ms_cloud',null);return c&&c.v===2&&c.p&&c.sid&&c.key?c:null};
+const cfg=()=>{const c=raw();return c&&c.sid===SCH.sid?c:null};
+if(g('ms_cloud',null)&&!raw())localStorage.removeItem('ms_cloud');
 let KC={};
-const AUTOJ=autoLink();
+const normCode=s=>String(s||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'');
+const goodCode=s=>{s=normCode(s);return s.length>=8&&/\d/.test(s)&&/[^\d]/.test(s)};
+async function codeKey(code,salt,it){const base=await crypto.subtle.importKey('raw',te.encode(normCode(code)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub64(salt),iterations:it||600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function wrapGet(){const d=await req(SCH,'GET',DOCS(SCH)+'/'+PATH(SCH,'meta','wrap'),null,true);if(!d||!d.fields)return null;try{return JSON.parse(fv(d.fields,'e'))}catch(e){return null}}
+async function wrapPut(code,c){const salt=b64(crypto.getRandomValues(new Uint8Array(16))),iv=crypto.getRandomValues(new Uint8Array(12)),it=600000;
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await codeKey(code,salt,it),te.encode(JSON.stringify({key:c.key,pk:c.pk,sk:c.sk}))));
+ await req(SCH,'PATCH',DOCS(SCH)+'/'+PATH(SCH,'meta','wrap'),{fields:{e:S(JSON.stringify({v:1,salt,iv:b64(iv),ct:b64(ct),it})),u:I(Date.now())}})}
+function adopt(c,code){const old=raw(),mode=old&&old.sid!==c.sid&&old.sk?'migrate':'fresh';if(old&&old.sid!==c.sid)p('ms_cloud_old',old);if(mode==='fresh')p('ms_cloud_fresh','pending');
+ p('ms_cloud',c);p('ms_cloud_u',{});p('ms_school_code',normCode(code));localStorage.removeItem('ms_cloud_off');localStorage.removeItem('ms_cloud_unlinked');KC={};return mode}
+/* ربط جهاز برمز المدرسة: يعيد 'fresh' أو 'migrate'، أو false إن كان الرمز خطأ */
+async function unlockCode(code){const w=await wrapGet();if(!w)throw new Error('لم يُجهَّز رمز المدرسة بعد — يجهّزه المدير من لوحة المدير');let o;
+ try{o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(w.iv)},await codeKey(code,w.salt,w.it),ub64(w.ct))))}catch(e){return false}
+ return adopt({v:2,p:SCH.p,sid:SCH.sid,key:o.key,pk:o.pk,sk:o.sk,at:Date.now()},code)}
+/* أول تجهيز (المدير): مفتاح جديد يُنشأ على الجهاز ولا يُكتب في الكود */
+async function create(code){if(!goodCode(code))throw new Error('الرمز 8 خانات على الأقل، وفيه حروف وأرقام معاً');if(await wrapGet())throw new Error('رمز المدرسة مجهّز سابقاً — اكتبه لربط جهازك');
+ const kp=await crypto.subtle.generateKey(EC,true,['sign','verify']);const c={v:2,p:SCH.p,sid:SCH.sid,key:b64(crypto.getRandomValues(new Uint8Array(32))),pk:await crypto.subtle.exportKey('jwk',kp.publicKey),sk:await crypto.subtle.exportKey('jwk',kp.privateKey),at:Date.now()};
+ const probe=rnd(8);await req(c,'PATCH',DOCS(c)+'/'+PATH(c,'meta','init'),{fields:{e:S(await enc(c,probe)),u:I(Date.now())}});
+ await wrapPut(code,c);return adopt(c,code)}
+async function rewrap(code){const c=cfg();if(!c||!c.sk)throw new Error('غير مربوط بالخادم');if(!goodCode(code))throw new Error('الرمز 8 خانات على الأقل، وفيه حروف وأرقام معاً');await wrapPut(code,c);p('ms_school_code',normCode(code));return true}
+/* حذف بيانات الخادم القديم الذي كُشف مفتاحه، بعد نقلها */
+async function wipeOld(){const o=g('ms_cloud_old',null);if(!o||!EXPOSED.includes(o.sid))return 0;let n=0;
+ for(const col of ['ch','labreq','msg','meta','bk','grd']){let tk='';do{const d=await req(o,'GET',DOCS(o)+'/'+PATH(o,col)+'?pageSize=300&mask.fieldPaths=u'+(tk?'&pageToken='+encodeURIComponent(tk):''),null,true);if(!d)break;const names=(d.documents||[]).map(x=>x.name);for(let i=0;i<names.length;i+=400){await req(o,'POST',DOCS(o)+':commit',{writes:names.slice(i,i+400).map(x=>({delete:x}))});n+=Math.min(400,names.length-i)}tk=d.nextPageToken||''}while(tk)}
+ localStorage.removeItem('ms_cloud_old');return n}
 const BASE=()=>window.MSRV_BASE||'https://firestore.googleapis.com';
 const ROOT=c=>'projects/'+c.p+'/databases/(default)/documents';
 const DOCS=c=>BASE()+'/v1/'+ROOT(c);
@@ -141,12 +162,9 @@ async function test(){const c=cfg();if(!c)return false;const d=await req(c,'GET'
 function links(){const c=cfg();if(!c)return null;const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'home.html';
  const t={v:2,p:c.p,sid:c.sid,key:c.key,pk:c.pk,exp:Date.now()+14*864e5};if(c.k)t.k=c.k;
  return {t:base+'#ms='+b64u(JSON.stringify(t)),w:c.sk?base+'#ms='+b64u(JSON.stringify(Object.assign({},t,{sk:c.sk}))):''}}
-function join(code){if(g('ms_cloud_unlinked',0))localStorage.removeItem('ms_cloud_unlinked');if(autoLink()!==null){const r=g('ms_cloud',null);return r&&r.sid===AUTO.sid?'t':false}try{const m=String(code||'').match(/ms=([A-Za-z0-9_-]+)/)||[0,String(code||'').trim()];const o=JSON.parse(ub64u(m[1]));
- if(!(o&&o.v===2&&o.p&&o.sid&&o.key))return false;if(o.exp&&Date.now()>o.exp)return 'exp';delete o.exp;o.at=Date.now();const od=g('ms_cloud',null);if(od&&od.dk&&!o.sk)o.dk=od.dk;p('ms_cloud',o);p('ms_cloud_u',{});localStorage.removeItem('ms_cloud_off');KC={};return o.sk?'w':'t'}catch(e){return false}}
-window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0),canWrite:()=>!!(cfg()&&cfg().sk&&(window.MSCLOUD_priv?MSCLOUD_priv():false)),auto:()=>!!(cfg()&&cfg().sid===AUTO.sid),unlinked:()=>!!g('ms_cloud_unlinked',0),relink(){localStorage.removeItem('ms_cloud_unlinked');const m=autoLink();if(window.MSCLOUD_onJoin)setTimeout(()=>MSCLOUD_onJoin(m||'fresh'),50);return m},canPub,mkDeleg,unlock,lock,dkeys:()=>{const c=cfg();return c&&c.dk?Object.keys(c.dk):[]},getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,putGrd,listGrd,putCtb,listCtb,rotate,bkPut,bkGet,newCode,writer:async()=>{},
- leave(){p('ms_cloud_unlinked',1);localStorage.removeItem('ms_cloud');localStorage.removeItem('ms_cloud_u');localStorage.removeItem('ms_cloud_off');KC={}}};
-/* بعد الربط التلقائي: جلب كل البيانات (والجهاز المنقول من خادم قديم يرفع بياناته أولاً) */
-if(AUTOJ)setTimeout(()=>{if(window.MSCLOUD_onJoin)MSCLOUD_onJoin(AUTOJ)},1200);
+function join(code){return cfg()?'t':false}
+window.MSCLOUD={cfg,on:()=>!!cfg()&&!g('ms_cloud_off',0)&&!g('ms_cloud_unlinked',0),paused:()=>!!cfg()&&!!g('ms_cloud_off',0)&&!g('ms_cloud_unlinked',0),canWrite:()=>!!(cfg()&&!g('ms_cloud_unlinked',0)&&cfg().sk&&(window.MSCLOUD_priv?MSCLOUD_priv():false)),needCode:()=>!cfg()&&!g('ms_cloud_unlinked',0),wrapGet,unlockCode,create,rewrap,wipeOld,goodCode,schoolCode:()=>g('ms_school_code',''),unlinked:()=>!!g('ms_cloud_unlinked',0),relink(){localStorage.removeItem('ms_cloud_unlinked');if(cfg()&&window.MSCLOUD_onJoin)setTimeout(()=>MSCLOUD_onJoin('relink'),50);return !!cfg()},canPub,mkDeleg,unlock,lock,dkeys:()=>{const c=cfg();return c&&c.dk?Object.keys(c.dk):[]},getCh,putCh,putLab,listLab,putMsg,listMsg,msgSize,setup,test,join,links,wipe,putGrd,listGrd,putCtb,listCtb,rotate,bkPut,bkGet,newCode,writer:async()=>{},
+ leave(){p('ms_cloud_unlinked',1)}};
 /* الانضمام برابط */
 try{const h=location.hash.match(/[#&]ms=([A-Za-z0-9_-]+)/);const sa=!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)),mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let sok=0;try{sok=sessionStorage.getItem('ms_sf_ok')}catch(e){}
