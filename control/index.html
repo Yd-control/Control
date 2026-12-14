@@ -194,8 +194,10 @@ const SUB=SC?{}:(()=>{const R='الرياضيات',E='اللغة الإنجلي�
  return {9:{'2026-11-25':[R,R],'2026-11-26':[E,E],'2026-12-07':[Ph,Sc],'2026-12-08':[A,A],'2026-12-09':[I,I],'2026-12-10':[S,S],'2026-12-11':[Bi,'']},
  10:{'2026-11-25':[R,R],'2026-11-26':[E,E],'2026-11-27':[Ch,''],'2026-12-07':[Ph,Sc],'2026-12-08':[A,A],'2026-12-09':[I,I],'2026-12-10':[S,S]},
  11:{'2026-11-25':[R,R],'2026-11-26':[E,E],'2026-11-27':[Ch,Ch],'2026-12-07':[Ph,''],'2026-12-08':[A,A],'2026-12-09':[I,I],'2026-12-10':[S,S],'2026-12-11':[Bi,Bi]}}})();
+/* حسب الجدول الرسمي للفصل الأول 2026-2027 (الصفوف 9–11): هذه المواد إلكترونية فقط 09:00–11:00 */
+const EONLY=['التربية الإسلامية','الدراسات الاجتماعية','الكيمياء','الأحياء'];
 function applyTbl(arr){const A0='2026-11-25',B0='2026-12-11',mm={},pp={};arr.forEach(x=>{if(x.d>=A0&&x.d<=B0){mm[x.d+x.g+x.t]=x.m;if(x.p)pp[x.d]=x.p}});
- const rest=arr.filter(x=>!(x.d>=A0&&x.d<=B0)),add=[];GR.forEach(g=>Object.entries(SUB[g]||{}).forEach(([d,v])=>TR.forEach((t,i)=>{if(v[i])add.push({d,g,t,s:v[i],m:'ورقي وإلكتروني',p:PER[0][0]})})));
+ const rest=arr.filter(x=>!(x.d>=A0&&x.d<=B0)),add=[];GR.forEach(g=>Object.entries(SUB[g]||{}).forEach(([d,v])=>TR.forEach((t,i)=>{if(v[i])add.push(EONLY.includes(v[i])?{d,g,t,s:v[i],m:'إلكتروني',tm:'09:00-11:00',p:PER[0][0]}:{d,g,t,s:v[i],m:'ورقي وإلكتروني',p:PER[0][0]})})));
  return rest.concat(add).sort((a,b)=>a.d.localeCompare(b.d)||a.g-b.g||TR.indexOf(a.t)-TR.indexOf(b.t))}
 function fixSched(){[...new Set(sched.map(x=>x.d))].forEach(d=>{const p=(sched.find(x=>x.d===d)||{}).p;GR.forEach(g=>TR.forEach(t=>{if(!sched.some(x=>x.d===d&&x.g===g&&x.t===t))sched.push({d,g,t,s:'',m:'ورقي',p})}))});sched.forEach(x=>{if(!x.m)x.m='ورقي'});sv('ctl_sched',sched)}
 if(!sched)sched=[];lsw0('ctl_v',6);
@@ -503,7 +505,7 @@ async function makeFinal(){
  }catch(e){if(!e||e.code!=='declined'){off();alert('تعذر إنشاء التقرير')}}
  finally{btn.disabled=false;btn.textContent='📊 التقرير الشامل'}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-a="fin"]'))makeFinal()});
-function typeTag(m,tm){if(tm&&m!=='إلكتروني'){const q=tm.split(' / ');const P0=`<span class="bd p">📄 ورقي ${q[0].replace(/-/g,'–')}</span>`,E0=q[1]?`<span class="bd e">💻 إلكتروني ${q[1].replace(/-/g,'–')}</span>`:'';return P0+(E0?' '+E0:'')}const P='<span class="bd p">📄 ورقي 09:00–10:30</span>',E='<span class="bd e">💻 إلكتروني 10:30–11:30</span>';return m==='ورقي'?P:m==='إلكتروني'?E:P+' '+E}
+function typeTag(m,tm){if(tm&&m==='إلكتروني')return `<span class="bd e">💻 إلكتروني ${tm.replace(/-/g,'–')}</span>`;if(tm&&m!=='إلكتروني'){const q=tm.split(' / ');const P0=`<span class="bd p">📄 ورقي ${q[0].replace(/-/g,'–')}</span>`,E0=q[1]?`<span class="bd e">💻 إلكتروني ${q[1].replace(/-/g,'–')}</span>`:'';return P0+(E0?' '+E0:'')}const P='<span class="bd p">📄 ورقي 09:00–10:30</span>',E='<span class="bd e">💻 إلكتروني 10:30–11:30</span>';return m==='ورقي'?P:m==='إلكتروني'?E:P+' '+E}
 /* v5: halls layout */
 const RM=[];if(SC){SC.rooms.forEach(r=>{const gi=Math.max(0,GR.indexOf(r.g)),ti=TR.indexOf(r.t);RM.push({k:r.k,g:r.g,t:r.t,c:'c'+[9,10,11][gi%3]+(ti===0&&TR.length>1?'a':'g'),l:r.g+' '+(ti===0&&TR.length>1?'A':'G')})})}else[[9,['12','13','14','الكافتيريا 1','الكافتيريا 2','الكافتيريا 3'],['المسرح A','المسرح B']],[10,['6','7','8','9','10','11'],['المسرح C']],[11,['1','2','3','4','5'],['المسرح D']]].forEach(([g,G,A])=>{G.forEach(k=>RM.push({k,g,t:'عام',c:'c'+g+'g',l:g+' G'}));A.forEach(k=>RM.push({k,g,t:'متقدم',c:'c'+g+'a',l:g+' A'}))});
 const SP=[['أصحاب الهمم 1','s1'],['أصحاب الهمم 2','s1'],['عن بعد','s3'],['خارج الدولة','s4']].map(([k,c])=>({k,c,l:'',sp:1}));
