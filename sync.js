@@ -15,7 +15,7 @@ const raw=()=>{const c=g('ms_cloud',null);return c&&c.v===2&&c.p&&c.sid&&c.key?c
 const cfg=()=>{const c=raw();return c&&c.sid===SCH.sid?c:null};
 if(g('ms_cloud',null)&&!raw())localStorage.removeItem('ms_cloud');
 let KC={};
-const normCode=s=>String(s||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'');
+const normCode=s=>String(s||'').normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\s+/g,'');
 const goodCode=s=>{s=normCode(s);return s.length>=8&&/\d/.test(s)&&/[^\d]/.test(s)};
 async function codeKey(code,salt,it){const base=await crypto.subtle.importKey('raw',te.encode(normCode(code)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub64(salt),iterations:it||600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function wrapGet(){const d=await req(SCH,'GET',DOCS(SCH)+'/'+PATH(SCH,'meta','wrap'),null,true);if(!d||!d.fields)return null;try{return JSON.parse(fv(d.fields,'e'))}catch(e){return null}}
