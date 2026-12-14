@@ -29,7 +29,7 @@ function status(){if(!window.MSCLOUD)return;
  if(!MSCLOUD.on()){pill('⛓️ كنترول غير متزامن — اضغط للربط','#64748b',()=>{if(MSCLOUD.relink)MSCLOUD.relink();setTimeout(cycle,800)});return}
  const t=g('ctl_sync_t',0),er=g('ctl_sync_err','');
  pill(er?'⚠️ تعذرت المزامنة — اضغط للمحاولة':'☁️ متزامن'+(t?' · '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''),er?'#dc2626':'#059669',()=>cycle(true))}
-async function link(){const v=prompt('اكتب رمز المدرسة (مرة واحدة فقط) لتتزامن هذه النسخة من كنترول مع النسخة الأخرى:','');if(!v)return;
+async function link(){const v=prompt('اكتب «رمز المدرسة» (مرة واحدة فقط) — هو الرمز الذي اخترته في مدرستي ← لوحة المدير ← ☁️ خادم مدرستي ← 🔑 رمز المدرسة، وليس معرّف Firebase:','');if(!v)return;
  try{const r=await MSCLOUD.unlockCode(v);if(!r){alert('رمز المدرسة غير صحيح');return}p('ctl_sync_h',{});alert('✅ رُبط كنترول بالخادم. جارٍ المزامنة…');cycle(true)}catch(e){alert(e.message||e)}}
 function needReload(msg){if(!touched&&Date.now()-T0<15000){(window.__rl?window.__rl():location.reload());return}
  pill('🔄 '+msg+' — اضغط للتحديث','#d97706',()=>(window.__rl?window.__rl():location.reload()))}

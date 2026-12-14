@@ -26,7 +26,10 @@ function adopt(c,code){const old=raw(),mode=old&&old.sid!==c.sid&&old.sk?'migrat
  p('ms_cloud',c);p('ms_cloud_u',{});p('ms_school_code',normCode(code));localStorage.removeItem('ms_cloud_off');localStorage.removeItem('ms_cloud_unlinked');KC={};return mode}
 /* ربط جهاز برمز المدرسة: يعيد 'fresh' أو 'migrate'، أو false إن كان الرمز خطأ */
 async function unlockCode(code){const w=await wrapGet();if(!w)throw new Error('لم يُجهَّز رمز المدرسة بعد — يجهّزه المدير من لوحة المدير');let o;
- try{o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(w.iv)},await codeKey(code,w.salt,w.it),ub64(w.ct))))}catch(e){return false}
+ /* الآيفون يكبّر أول حرف تلقائياً، فنجرّب الرمز كما كُتب ثم بحروف صغيرة */
+ const c0=normCode(code),tries=[...new Set([c0,c0.toLowerCase(),c0.charAt(0).toLowerCase()+c0.slice(1)])];
+ for(const t of tries){try{o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(w.iv)},await codeKey(t,w.salt,w.it),ub64(w.ct))));code=t;break}catch(e){}}
+ if(!o)return false;
  return adopt({v:2,p:SCH.p,sid:SCH.sid,key:o.key,pk:o.pk,sk:o.sk,at:Date.now()},code)}
 /* أول تجهيز (المدير): مفتاح جديد يُنشأ على الجهاز ولا يُكتب في الكود */
 async function create(code){if(!goodCode(code))throw new Error('الرمز 8 خانات على الأقل، وفيه حروف وأرقام معاً');if(await wrapGet())throw new Error('رمز المدرسة مجهّز سابقاً — اكتبه لربط جهازك');
