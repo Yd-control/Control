@@ -51,7 +51,8 @@ const EN={
 'متصل ✅ · رمز المدرسة والأمان':'Connected ✅ · school code & security','غير مربوط — اضغط للربط':'Not connected — tap to connect',
 'هذا الجهاز للاستلام فقط — النشر لأصحاب الأرقام.':'This device only receives — publishing needs a track PIN.',
 'استرجاع نسخة هذا الجهاز السابقة':'Restore this device’s previous copy','حُفظت نسخة مختبري السابقة لهذا الجهاز في ملف':'This device’s previous lab copy was saved to a file','لا توجد نسخة سابقة محفوظة على هذا الجهاز':'No previous copy is saved on this device','استُرجعت النسخة السابقة':'Previous copy restored',
-'نسخ الرمز':'Copy code'
+'نسخ الرمز':'Copy code',
+'حفظ ملف مدرستي الشامل':'Save the complete Madrasati file','جارٍ تجهيز ملف مدرستي الشامل…':'Preparing the complete Madrasati file…'
 };
 Object.assign(EN,{'تعذر عرض الملف هنا.':'Could not display the file here.','🔄 تحديث جديد جاهز — اضغط هنا بعد إنهاء عملك':'🔄 New update ready — tap here when you finish your work','↩️ تمت استعادة عملك المفتوح كما تركته':'↩️ Your open work was restored as you left it','لديك عمل مفتوح لم يُحفظ. هل تريد التحديث الآن؟':'You have unsaved open work. Update now?'});
 const ENP=[[/^أُضيفت إلى العهدة والمواد (.+)$/,m=>'Added to custody & materials '+m[1]],[/^إضافة (\d+) صنف$/,m=>'Add '+m[1]+' items'],[/^(\d+) مستند$/,m=>m[1]+(m[1]==='1'?' document':' documents')],[/^(\d+) مستلم$/,m=>m[1]+' received'],[/^(\d+) صنف · (\d+) قطعة$/,m=>m[1]+' items · '+m[2]+' pcs'],[/^رقم (.+)$/,m=>'No. '+m[1]],[/^خططك المحفوظة \((\d+)\)$/,m=>'Your saved plans ('+m[1]+')'],[/^اختباراتك المحفوظة \((\d+)\)$/,m=>'Your saved exams ('+m[1]+')'],[/^(.*?)الأسئلة: (\d+) سؤال · (\d+) درجة$/,m=>m[1]+'Questions: '+m[2]+' · '+m[3]+' marks'],[/^الصف (\S+)$/,m=>'Grade '+m[1]],[/^الصف: الصف (\S+)$/,m=>'Grade: '+m[1]],[/^مراحل الحصة \(المدة (\d+) دقيقة$/,m=>'Lesson phases (duration '+m[1]+' min'], // patterns: [regex, fn]
