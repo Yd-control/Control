@@ -90,15 +90,19 @@ const addBtn = (c, preset = {}, label) => canEdit(c, preset) || (can('editPlan')
 function wireAdds(root) { root.querySelectorAll('[data-add]').forEach((b) => (b.onclick = () => editEntity(b.dataset.add, null, JSON.parse(b.dataset.preset || '{}')))); }
 
 /* ---------- المرحلة 1 ---------- */
+const GRADES = ['الصف الأول', 'الصف الثاني', 'الصف الثالث', 'الصف الرابع', 'الصف الخامس', 'الصف السادس', 'الصف السابع', 'الصف الثامن', 'الصف التاسع', 'الصف العاشر', 'الصف الحادي عشر', 'الصف الثاني عشر'];
 const SCHOOL_FIELDS = [
-  { k: 'name', l: 'اسم المدرسة', type: 'text', req: true }, { k: 'country', l: 'الدولة', type: 'text' }, { k: 'ministry', l: 'الوزارة', type: 'text' },
-  { k: 'zone', l: 'النطاق', type: 'text', req: true }, { k: 'principal', l: 'مدير المدرسة', type: 'text', req: true },
-  { k: 'stage', l: 'المرحلة التعليمية', type: 'text', req: true, ph: 'مثال: الحلقة الثالثة' }, { k: 'grades', l: 'الصفوف الدراسية', type: 'text' },
-  { k: 'tracks', l: 'المسارات', type: 'text' }, { k: 'students', l: 'عدد الطلبة', type: 'number' }, { k: 'sections', l: 'عدد الشعب', type: 'number' },
+  { k: 'name', l: 'اسم المدرسة', type: 'combo', opts: [SCHOOL.school], req: true, wide: true }, { k: 'country', l: 'الدولة', type: 'combo', opts: [SCHOOL.country] }, { k: 'ministry', l: 'الوزارة', type: 'combo', opts: [SCHOOL.ministry] },
+  { k: 'zone', l: 'النطاق', type: 'combo', opts: [SCHOOL.zone], req: true }, { k: 'principal', l: 'مدير المدرسة', type: 'combo', opts: [SCHOOL.principal], req: true },
+  { k: 'stage', l: 'المرحلة التعليمية', type: 'combo', opts: ['رياض الأطفال', 'الحلقة الأولى', 'الحلقة الثانية', 'الحلقة الثالثة', 'الحلقتان الثانية والثالثة'], req: true },
+  { k: 'gender', l: 'نوع المدرسة', type: 'combo', opts: ['بنين', 'بنات', 'مشتركة'] },
+  { k: 'grades', l: 'الصفوف الدراسية', type: 'chips', opts: GRADES },
+  { k: 'tracks', l: 'المسارات', type: 'chips', opts: ['عام', 'متقدم', 'نخبة'] }, { k: 'students', l: 'عدد الطلبة', type: 'number' }, { k: 'sections', l: 'عدد الشعب', type: 'number' },
   { k: 'teachers', l: 'عدد المعلمين', type: 'number' }, { k: 'staff', l: 'عدد الإداريين والفنيين', type: 'number' },
-  { k: 'leadership', l: 'القيادة المدرسية (المنصب — الاسم، سطر لكل منصب)', type: 'textarea', req: true },
+  { k: 'leadership', l: 'القيادة المدرسية (المنصب — الاسم، سطر لكل منصب)', type: 'textarea', req: true, ph: 'مدير المدرسة — راشد عبدالله الخوري\nنائب المدير — …' },
   { k: 'vision', l: 'رؤية المدرسة', type: 'textarea' }, { k: 'mission', l: 'رسالة المدرسة', type: 'textarea' }, { k: 'values', l: 'القيم', type: 'textarea' },
-  { k: 'resources', l: 'الموارد المتاحة (المباني، المختبرات، المرافق، التقنية، الميزانية…)', type: 'textarea', req: true },
+  { k: 'resources', l: 'الموارد المتاحة', type: 'chips', opts: ['مختبرات علوم', 'مختبر حاسوب', 'مركز مصادر التعلم', 'قاعات متعددة الاستخدام', 'ملاعب وصالة رياضية', 'مسرح', 'عيادة مدرسية', 'سبورات تفاعلية', 'أجهزة حاسوب محمولة للطلبة', 'شبكة إنترنت لاسلكية', 'منصة تعلم إلكترونية', 'مقصف', 'حافلات مدرسية', 'غرفة أصحاب الهمم'], req: true },
+  { k: 'resourcesNotes', l: 'تفاصيل إضافية عن الموارد (اختياري)', type: 'textarea' },
   { k: 'notes', l: 'ملاحظات', type: 'textarea' }];
 function stage1(b) {
   const sch = setting('school'); const ed = can('editPlan') && !['review', 'approved'].includes(planStatus()) || isP();

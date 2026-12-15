@@ -42,9 +42,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;background:var(--p
 .dot.b-green,.g-bar.b-green,.stackbar .b-green,.dots .b-green{background:var(--green)}.dot.b-blue,.g-bar.b-blue,.stackbar .b-blue,.dots .b-blue{background:var(--blue)}.dot.b-red,.g-bar.b-red,.stackbar .b-red,.dots .b-red{background:var(--red)}.dot.b-gray,.g-bar.b-gray,.stackbar .b-gray,.dots .b-gray{background:var(--gray)}.dot.b-amber,.g-bar.b-amber,.dots .b-amber{background:var(--amber)}.dot.b-teal,.g-bar.b-teal,.dots .b-teal{background:var(--teal)}.dot.b-violet,.g-bar.b-violet,.dots .b-violet{background:var(--violet)}.dot.b-orange,.g-bar.b-orange,.dots .b-orange{background:var(--orange)}
 /* الترويسة */
 .lh{display:flex;align-items:center;gap:.7rem}
-.lh-mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pri),#0A5A41);color:#fff;font-size:1.5rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);position:relative;overflow:hidden;flex:none}
-.lh-mark::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:100%;height:5px;background:linear-gradient(90deg,#00732F 0 33%,#fff 33% 66%,#000 66%)}
-.lh-mark::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:6px;background:#C8102E}
+.lh-mark{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.25);object-fit:cover}
 .lh-txt{display:flex;flex-direction:column;line-height:1.3;font-size:.72rem;color:var(--mut)}
 .lh-txt b{color:var(--txt);font-size:.78rem}.lh-txt strong{color:var(--pri);font-size:.8rem}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1rem;padding:.55rem 1rem;padding-top:max(.55rem,env(safe-area-inset-top));background:color-mix(in srgb,var(--surf) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}

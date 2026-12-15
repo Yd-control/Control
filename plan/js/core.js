@@ -263,6 +263,15 @@ export function fieldHTML(f, d, c) {
     case 'number': return `<label class="fld">${lab}<input id="${id}" data-k="${f.k}" type="number" step="any" inputmode="decimal" value="${v ?? ''}">${hint}</label>`;
     case 'score': return `<label class="fld">${lab}<div class="score" data-k="${f.k}" data-type="score">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${Number(v) === n ? 'on' : ''}" data-v="${n}">${n}</button>`).join('')}</div></label>`;
     case 'date': return `<label class="fld">${lab}<input id="${id}" data-k="${f.k}" type="date" value="${v || ''}">${hint}</label>`;
+    case 'combo': {
+      const other = v && !f.opts.includes(v);
+      return `<label class="fld ${f.wide ? 'full' : ''}">${lab}<select id="${id}" data-k="${f.k}" data-type="combo"><option value="">— اختر —</option>${f.opts.map((o) => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}<option value="__o" ${other ? 'selected' : ''}>أخرى (كتابة يدوية)…</option></select><input class="pname ${other ? '' : 'hide'}" data-pn="${f.k}" placeholder="اكتب القيمة" value="${other ? esc(v) : ''}">${hint}</label>`;
+    }
+    case 'chips': {
+      const set = new Set(String(v || '').split('، ').filter(Boolean));
+      const extra = [...set].filter((x) => !f.opts.includes(x));
+      return `<div class="fld full">${lab}<div class="multi" data-k="${f.k}" data-type="chips">${[...f.opts, ...extra].map((o) => `<label class="opt"><input type="checkbox" value="${esc(o)}" ${set.has(o) ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>${hint}</div>`;
+    }
     case 'bool': return `<label class="fld chk full"><input id="${id}" data-k="${f.k}" type="checkbox" ${v ? 'checked' : ''}><span>${esc(f.l)}</span>${hint}</label>`;
     case 'select': return `<label class="fld">${lab}<select id="${id}" data-k="${f.k}"><option value="">— اختر —</option>${f.opts.map((o) => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(optLabel(f, o))}</option>`).join('')}</select>${hint}</label>`;
     case 'ref': {
@@ -297,6 +306,8 @@ export function readForm(root, fields) {
     else if (f.type === 'number') out[f.k] = el.value === '' ? null : Number(el.value);
     else if (f.type === 'score') { const on = el.querySelector('.on'); out[f.k] = on ? Number(on.dataset.v) : null; }
     else if (f.type === 'refs' || f.type === 'persons') out[f.k] = [...el.querySelectorAll('input:checked')].map((i) => i.value);
+    else if (f.type === 'combo') { out[f.k] = el.value === '__o' ? root.querySelector(`[data-pn="${f.k}"]`).value.trim() : el.value; }
+    else if (f.type === 'chips') out[f.k] = [...el.querySelectorAll('input:checked')].map((i) => i.value).join('، ');
     else if (f.type === 'person') { out[f.k] = el.value === '__n' ? (root.querySelector(`[data-pn="${f.k}"]`).value.trim() ? 'n:' + root.querySelector(`[data-pn="${f.k}"]`).value.trim() : '') : el.value; }
     else out[f.k] = el.value.trim();
   }
@@ -311,7 +322,7 @@ export function wireForm(root, onChange) {
     b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); onChange();
   });
   root.addEventListener('change', (e) => {
-    if (e.target.dataset.type === 'person') { const pn = root.querySelector(`[data-pn="${e.target.dataset.k}"]`); pn.classList.toggle('hide', e.target.value !== '__n'); if (e.target.value === '__n') pn.focus(); }
+    if (e.target.dataset.type === 'person' || e.target.dataset.type === 'combo') { const pn = root.querySelector(`[data-pn="${e.target.dataset.k}"]`); const on = e.target.value === '__n' || e.target.value === '__o'; pn.classList.toggle('hide', !on); if (on) pn.focus(); }
     onChange();
   });
   root.addEventListener('input', (e) => { if (e.target.matches('input[type=text],textarea,input[type=number],[data-pn]')) onChange(true); });

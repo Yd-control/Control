@@ -14,7 +14,7 @@ document.documentElement.dataset.theme = theme;
 function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('kp_theme', t); renderThemeBtn(); }
 function renderThemeBtn() { const b = $('#themeBtn'); if (b) b.innerHTML = ic(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon') + `<span class="hide-sm">${document.documentElement.dataset.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}</span>`; }
 
-const letterhead = () => `<div class="lh"><div class="lh-mark">${ic('school')}</div><div class="lh-txt"><b>${SCHOOL.country}</b><span>${SCHOOL.ministry}</span><span>${SCHOOL.school}</span><strong>الخطة التشغيلية للعام الدراسي ${SCHOOL.year}</strong></div></div>`;
+const letterhead = () => `<div class="lh"><img class="lh-mark" src="icons/mark-128.png" alt=""><div class="lh-txt"><b>${SCHOOL.country}</b><span>${SCHOOL.ministry}</span><span>${SCHOOL.school}</span><strong>الخطة التشغيلية للعام الدراسي ${SCHOOL.year}</strong></div></div>`;
 
 /* ---------- الإقلاع ---------- */
 async function boot() {
