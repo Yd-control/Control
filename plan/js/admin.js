@@ -24,8 +24,8 @@ export function usersView(main) {
 function userForm(u) {
   const teams = sortBy(col('teams'));
   const body = `<form class="grid-form" id="uf">
-    <label class="fld"><span>الاسم الكامل<i class="req">*</i></span><input id="nm" value="${esc(u?.name || '')}"></label>
-    <label class="fld"><span>اسم المستخدم<i class="req">*</i></span><input id="un" dir="ltr" autocapitalize="none" value="${esc(u?.username || '')}" ${u ? 'disabled' : ''} placeholder="ahmed"></label>
+    <label class="fld"><span>الاسم الكامل<i class="reqm">*</i></span><input id="nm" value="${esc(u?.name || '')}"></label>
+    <label class="fld"><span>اسم المستخدم<i class="reqm">*</i></span><input id="un" dir="ltr" autocapitalize="none" value="${esc(u?.username || '')}" ${u ? 'disabled' : ''} placeholder="ahmed"></label>
     <label class="fld"><span>الدور</span><select id="rl">${Object.entries(ROLES).filter(([k]) => k !== 'principal' || u?.role === 'principal').map(([k, v]) => `<option value="${k}" ${u?.role === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label class="fld"><span>الفريق/اللجنة</span><select id="tm"><option value="">—</option>${teams.map((t) => `<option value="${t.id}" ${u?.team === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
     ${!u ? `<label class="fld"><span>رمز PIN (5 أرقام أو حروف)</span><div class="row"><input id="pn" dir="ltr" maxlength="5" value="${genPin()}" class="pin"><button type="button" class="btn sm" id="gp">توليد</button></div></label>` : ''}

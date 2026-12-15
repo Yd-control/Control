@@ -255,7 +255,7 @@ export function personOptions(f, val) {
 }
 export function fieldHTML(f, d, c) {
   const v = d[f.k] ?? (d.id ? undefined : f.def);
-  const id = 'f_' + f.k; const req = f.req ? '<i class="req">*</i>' : '';
+  const id = 'f_' + f.k; const req = f.req ? '<i class="reqm">*</i>' : '';
   const lab = `<span>${esc(f.l)}${req}</span>`;
   const hint = f.hint ? `<small class="hint">${esc(f.hint)}</small>` : '';
   switch (f.type) {

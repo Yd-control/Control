@@ -23,7 +23,7 @@ h1{font-size:1.45rem}h2{font-size:1.15rem}h3{font-size:1.02rem}h4{font-size:.95r
 code{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;background:var(--pri-soft);color:var(--pri);padding:.05rem .4rem;border-radius:6px;direction:ltr;display:inline-block}
 .ic{display:inline-flex;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}.ic svg{width:100%;height:100%}
 .muted{color:var(--mut)}.small{font-size:.85rem}.hide{display:none!important}
-.req{color:var(--red);font-style:normal;margin-inline-start:2px}
+.reqm{color:var(--red);font-style:normal;margin-inline-start:2px}
 .nd{color:var(--mut);font-size:.85rem;font-weight:500}
 /* أزرار */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surf);cursor:pointer;font-weight:600;font-size:.9rem;transition:transform .12s,box-shadow .15s,background .15s;white-space:nowrap;color:var(--txt);text-decoration:none}
