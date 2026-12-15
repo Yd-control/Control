@@ -218,7 +218,9 @@ function softRender() {
   if (a && main.contains(a) && a.matches('input,textarea,select')) { main.dataset.dirty = '1'; a.addEventListener('blur', () => { if (main.dataset.dirty) { delete main.dataset.dirty; softRender(); } }, { once: true }); return; }
   const y = window.scrollY; const r = parseHash(); const fn = r.view === 'home' ? dashboard : VIEWS[r.view];
   const open = new Set([...main.querySelectorAll('details[open]>summary')].map((x) => x.textContent.replace(/\d+/g, '').trim()));
+  const scrolls = [...main.querySelectorAll('.multi,.tbl-wrap,.stepper,.rep-list,.chips-bar')].map((x) => [x.scrollTop, x.scrollLeft]);
   try { fn(main, r); } catch (e) { console.error(e); }
+  main.querySelectorAll('.multi,.tbl-wrap,.stepper,.rep-list,.chips-bar').forEach((x, i) => { if (scrolls[i]) { x.scrollTop = scrolls[i][0]; x.scrollLeft = scrolls[i][1]; } });
   main.querySelectorAll('details>summary').forEach((x) => { if (open.has(x.textContent.replace(/\d+/g, '').trim())) x.parentElement.open = true; });
   window.scrollTo({ top: y });
 }

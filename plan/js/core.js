@@ -270,7 +270,7 @@ export function fieldHTML(f, d, c) {
     case 'chips': {
       const set = new Set(String(v || '').split('، ').filter(Boolean));
       const extra = [...set].filter((x) => !f.opts.includes(x));
-      return `<div class="fld full">${lab}<div class="multi" data-k="${f.k}" data-type="chips">${[...f.opts, ...extra].map((o) => `<label class="opt"><input type="checkbox" value="${esc(o)}" ${set.has(o) ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>${hint}</div>`;
+      return `<div class="fld full">${lab}<div class="multi chips" data-k="${f.k}" data-type="chips">${[...f.opts, ...extra].map((o) => `<label class="opt"><input type="checkbox" value="${esc(o)}" ${set.has(o) ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>${hint}</div>`;
     }
     case 'bool': return `<label class="fld chk full"><input id="${id}" data-k="${f.k}" type="checkbox" ${v ? 'checked' : ''}><span>${esc(f.l)}</span>${hint}</label>`;
     case 'select': return `<label class="fld">${lab}<select id="${id}" data-k="${f.k}"><option value="">— اختر —</option>${f.opts.map((o) => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(optLabel(f, o))}</option>`).join('')}</select>${hint}</label>`;

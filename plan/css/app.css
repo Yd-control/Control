@@ -135,6 +135,7 @@ a.stat:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 .fld .row{display:flex;gap:.4rem}
 .pin{letter-spacing:.5em;text-align:center;font-weight:700;font-size:1.2rem!important;text-transform:none}
 .multi{display:flex;flex-wrap:wrap;gap:.35rem;max-height:200px;overflow:auto;padding:.4rem;border:1px solid var(--line);border-radius:10px;background:var(--surf2)}
+.multi.chips{max-height:none;overflow:visible}
 .multi .opt{display:flex;align-items:center;gap:.35rem;padding:.25rem .55rem;border:1px solid var(--line);border-radius:8px;background:var(--surf);font-weight:400;font-size:.84rem;cursor:pointer}
 .multi .opt:has(input:checked){border-color:var(--pri);background:var(--pri-soft)}.multi input{accent-color:var(--pri)}
 .score{display:flex;gap:.3rem}.score button{flex:1;padding:.45rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surf2);cursor:pointer;font-weight:700}.score button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
