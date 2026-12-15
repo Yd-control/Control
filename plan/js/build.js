@@ -96,19 +96,22 @@ const SCHOOL_FIELDS = [
   { k: 'zone', l: 'النطاق', type: 'combo', opts: [SCHOOL.zone], req: true }, { k: 'principal', l: 'مدير المدرسة', type: 'combo', opts: [SCHOOL.principal], req: true },
   { k: 'stage', l: 'المرحلة التعليمية', type: 'combo', opts: ['رياض الأطفال', 'الحلقة الأولى', 'الحلقة الثانية', 'الحلقة الثالثة', 'الحلقتان الثانية والثالثة'], req: true },
   { k: 'gender', l: 'نوع المدرسة', type: 'combo', opts: ['بنين', 'بنات', 'مشتركة'] },
-  { k: 'grades', l: 'الصفوف الدراسية', type: 'chips', opts: GRADES },
-  { k: 'tracks', l: 'المسارات', type: 'chips', opts: ['عام', 'متقدم', 'نخبة'] }, { k: 'students', l: 'عدد الطلبة', type: 'number' }, { k: 'sections', l: 'عدد الشعب', type: 'number' },
+  { k: 'grades', l: 'الصفوف الدراسية', type: 'fixed', value: 'الصف التاسع، الصف العاشر، الصف الحادي عشر، الصف الثاني عشر' },
+  { k: 'tracks', l: 'المسارات', type: 'fixed', value: 'المسار العام، المسار المتقدم' }, { k: 'students', l: 'عدد الطلبة', type: 'number' }, { k: 'sections', l: 'عدد الشعب', type: 'number' },
   { k: 'teachers', l: 'عدد المعلمين', type: 'number' }, { k: 'staff', l: 'عدد الإداريين والفنيين', type: 'number' },
   { k: 'leadership', l: 'القيادة المدرسية (المنصب — الاسم، سطر لكل منصب)', type: 'textarea', req: true, ph: 'مدير المدرسة — راشد عبدالله الخوري\nنائب المدير — …' },
   { k: 'vision', l: 'رؤية المدرسة', type: 'textarea' }, { k: 'mission', l: 'رسالة المدرسة', type: 'textarea' }, { k: 'values', l: 'القيم', type: 'textarea' },
-  { k: 'resources', l: 'الموارد المتاحة', type: 'chips', opts: ['مختبرات علوم', 'مختبر حاسوب', 'مركز مصادر التعلم', 'قاعات متعددة الاستخدام', 'ملاعب وصالة رياضية', 'مسرح', 'عيادة مدرسية', 'سبورات تفاعلية', 'أجهزة حاسوب محمولة للطلبة', 'شبكة إنترنت لاسلكية', 'منصة تعلم إلكترونية', 'مقصف', 'حافلات مدرسية', 'غرفة أصحاب الهمم'], req: true },
-  { k: 'resourcesNotes', l: 'تفاصيل إضافية عن الموارد (اختياري)', type: 'textarea' },
+  { k: 'resources', l: 'الموارد المتاحة في المدرسة', type: 'fixed', value: 'مختبرات علوم، مختبر حاسوب، مركز مصادر التعلم، قاعات متعددة الاستخدام، ملاعب وصالة رياضية، مسرح، عيادة مدرسية، سبورات تفاعلية، أجهزة حاسوب محمولة للطلبة، شبكة إنترنت لاسلكية، منصة تعلم إلكترونية، مقصف، حافلات مدرسية، غرفة أصحاب الهمم' },
+  { k: 'resourcesNotes', l: 'موارد جديدة أو إضافية', type: 'textarea', ph: 'اكتب أي مورد غير موجود في القائمة أعلاه، مورداً في كل سطر' },
   { k: 'notes', l: 'ملاحظات', type: 'textarea' }];
 function stage1(b) {
   const sch = setting('school'); const ed = can('editPlan') && !['review', 'approved'].includes(planStatus()) || isP();
   b.innerHTML = `<section class="panel"><h3>${ic('school')} البيانات الأساسية والقيادة والموارد</h3><form class="grid-form" id="schf">${SCHOOL_FIELDS.map((f) => fieldHTML(f, { id: 1, ...sch }, 'settings')).join('')}</form><div class="savestate" id="schs"></div></section>
   <section class="panel"><div class="ph"><h3>${ic('users')} الفرق واللجان</h3>${addBtn('teams')}</div><p class="muted">تظهر الفرق في قوائم «المسؤول» في جميع المراحل، ويمكن ربط حسابات المستخدمين بها.</p>${entityCards('teams', sortBy(col('teams')), { sub: (d) => `<small>${esc(d.kind || '')}${d.leader ? ' · الرئيس: ' + esc(refLabel(d.leader)) : ''}</small>` })}</section>`;
   const f = b.querySelector('#schf'); const st = b.querySelector('#schs');
+  const fixed = Object.fromEntries(SCHOOL_FIELDS.filter((x) => x.type === 'fixed').map((x) => [x.k, x.value]));
+  if (!sch.stage) fixed.stage = 'الحلقة الثالثة'; if (!sch.gender) fixed.gender = 'بنين';
+  if (ed && Object.entries(fixed).some(([k, v]) => sch[k] !== v)) S.backend.set('settings/school', fixed).catch(() => {});
   if (!ed) f.querySelectorAll('input,textarea,select').forEach((x) => (x.disabled = true));
   else wireForm(f, debounce(async () => { st.textContent = 'جارٍ الحفظ…'; await S.backend.set('settings/school', { ...readForm(f, SCHOOL_FIELDS), updatedAt: nowISO(), updatedByName: S.me.name }); audit('تعديل', 'settings', 'school', 'بيانات المدرسة'); st.innerHTML = ic('check') + ' حُفظ تلقائياً'; }, 900));
   wireCards(b); wireAdds(b);

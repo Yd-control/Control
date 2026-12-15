@@ -267,6 +267,7 @@ export function fieldHTML(f, d, c) {
       const other = v && !f.opts.includes(v);
       return `<label class="fld ${f.wide ? 'full' : ''}">${lab}<select id="${id}" data-k="${f.k}" data-type="combo"><option value="">— اختر —</option>${f.opts.map((o) => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}<option value="__o" ${other ? 'selected' : ''}>أخرى (كتابة يدوية)…</option></select><input class="pname ${other ? '' : 'hide'}" data-pn="${f.k}" placeholder="اكتب القيمة" value="${other ? esc(v) : ''}">${hint}</label>`;
     }
+    case 'fixed': return `<div class="fld full">${lab}<div class="fixed-list" data-k="${f.k}" data-type="fixed">${f.value.split('، ').map((o) => `<span class="fx">${ic('check')}${esc(o)}</span>`).join('')}</div>${hint}</div>`;
     case 'chips': {
       const set = new Set(String(v || '').split('، ').filter(Boolean));
       const extra = [...set].filter((x) => !f.opts.includes(x));
@@ -306,6 +307,7 @@ export function readForm(root, fields) {
     else if (f.type === 'number') out[f.k] = el.value === '' ? null : Number(el.value);
     else if (f.type === 'score') { const on = el.querySelector('.on'); out[f.k] = on ? Number(on.dataset.v) : null; }
     else if (f.type === 'refs' || f.type === 'persons') out[f.k] = [...el.querySelectorAll('input:checked')].map((i) => i.value);
+    else if (f.type === 'fixed') out[f.k] = f.value;
     else if (f.type === 'combo') { out[f.k] = el.value === '__o' ? root.querySelector(`[data-pn="${f.k}"]`).value.trim() : el.value; }
     else if (f.type === 'chips') out[f.k] = [...el.querySelectorAll('input:checked')].map((i) => i.value).join('، ');
     else if (f.type === 'person') { out[f.k] = el.value === '__n' ? (root.querySelector(`[data-pn="${f.k}"]`).value.trim() ? 'n:' + root.querySelector(`[data-pn="${f.k}"]`).value.trim() : '') : el.value; }

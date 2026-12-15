@@ -135,6 +135,7 @@ a.stat:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 .fld .row{display:flex;gap:.4rem}
 .pin{letter-spacing:.5em;text-align:center;font-weight:700;font-size:1.2rem!important;text-transform:none}
 .multi{display:flex;flex-wrap:wrap;gap:.35rem;max-height:200px;overflow:auto;padding:.4rem;border:1px solid var(--line);border-radius:10px;background:var(--surf2)}
+.fixed-list{display:flex;flex-wrap:wrap;gap:.35rem;padding:.5rem;border:1px solid var(--line);border-radius:10px;background:var(--surf2)}.fx{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .6rem;border-radius:8px;background:var(--pri-soft);color:var(--pri);font-weight:500;font-size:.85rem}
 .multi.chips{max-height:none;overflow:visible}
 .multi .opt{display:flex;align-items:center;gap:.35rem;padding:.25rem .55rem;border:1px solid var(--line);border-radius:8px;background:var(--surf);font-weight:400;font-size:.84rem;cursor:pointer}
 .multi .opt:has(input:checked){border-color:var(--pri);background:var(--pri-soft)}.multi input{accent-color:var(--pri)}
