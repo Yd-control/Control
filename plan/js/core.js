@@ -207,6 +207,8 @@ export function modal({ title, body, actions = [], wide, onClose }) {
   if (!actions.length) ft.remove();
   wrap.querySelector('[data-x]').onclick = close;
   wrap.addEventListener('mousedown', (e) => { if (e.target === wrap) close(); });
+  const esc_ = (e) => { if (e.key === 'Escape' && document.querySelectorAll('.modal-wrap:not(.out)').length && [...document.querySelectorAll('.modal-wrap:not(.out)')].pop() === wrap) { document.removeEventListener('keydown', esc_); close(); } };
+  document.addEventListener('keydown', esc_);
   document.body.appendChild(wrap); document.body.classList.add('noscroll');
   return { close, el: wrap, body: mb };
 }

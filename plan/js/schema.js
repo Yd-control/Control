@@ -6,7 +6,7 @@ export const SCHOOL = {
   schoolShort: 'الخليل بن أحمد الحلقة الثالثة ـ بنين',
   zone: '8.5',
   principal: 'راشد عبدالله الخوري',
-  year: '\u20662026–2027\u2069',
+  year: '\u20662026-2027\u2069',
   yearFile: '2026-2027',
 };
 
