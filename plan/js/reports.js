@@ -4,6 +4,7 @@ import { SCHOOL, ENT, STATUS, KPI_STATUS, SWOT_T, PLAN_STATUS, TERMS } from './s
 import { kpiEval, actProgress, initProgress, ogProgress, sgProgress, isOverdue, readings, planCompletion, derivedPlanStatus, overallProgress } from './calc.js';
 import { prioScore } from './build.js';
 import { COLN } from './admin.js';
+import { evalReportRows, COMPONENTS, weights, BANDS } from './eval.js';
 
 const CDN = { xlsx: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js', docx: 'https://cdn.jsdelivr.net/npm/docx@9.16.2/dist/index.iife.js' };
 const loaded = {};
@@ -74,7 +75,13 @@ export const REPORTS = [
   { k: 'appr', t: 'تقرير الاعتمادات والملاحظات', f: approvals },
   { k: 'imp', t: 'تقرير الإجراءات التصحيحية', f: improve },
   { k: 'late', t: 'تقرير المهام المتأخرة', f: late },
+  { k: 'eval', t: 'تقرير تقييم المعلمين', f: evalRep, who: () => S.me.role === 'principal' || S.me.role === 'coordinator' },
 ];
+function evalRep() {
+  const rows = evalReportRows(); const w = weights();
+  return [H('أساس التقييم', [KV(Object.entries(COMPONENTS).map(([k, c]) => [`${c.t} (${w[k]}%)`, c.d])), P('المستويات: ' + BANDS.map((b) => `${b.t} (${b.min}–${b.max === 5 ? 5 : b.max})`).join('، '))]),
+    H('تقييم المعلمين', [emptyRows(rows.map((x, i) => [i + 1, x.p.name, x.r.score === null ? '—' : x.r.score.toFixed(2), x.r.band ? x.r.band.t : 'لا توجد بيانات بعد', ...Object.keys(COMPONENTS).map((k) => (x.r.comps[k] ? (x.r.comps[k].v * 5).toFixed(2) : '—'))]), ['#', 'المعلم', 'التقييم /5', 'المستوى', ...Object.values(COMPONENTS).map((c) => c.t)])])];
+}
 const titleOf = (r) => (r.term ? `${r.t} — ${S.repTerm || TERMS[0]}` : r.t);
 const fileName = (r, ext) => safeName(`${titleOf(r)} - مدرسة الخليل بن أحمد - ${SCHOOL.yearFile} - ${todayStr()}.${ext}`);
 
@@ -144,9 +151,10 @@ async function toDOCX(r, secs) {
 /* ---------- الواجهة ---------- */
 export function reportsView(main, r) {
   if (!can('reports')) { main.innerHTML = empty('لا تملك صلاحية الاطلاع على التقارير'); return; }
-  const cur = REPORTS.find((x) => x.k === r.q.r);
+  const LIST = REPORTS.filter((x) => !x.who || x.who());
+  const cur = LIST.find((x) => x.k === r.q.r);
   main.innerHTML = `<section class="hero slim"><div><h1>${ic('reports')} مركز التقارير</h1><p>معاينة وطباعة وتصدير بصيغ PDF وExcel وWord مع اسم المدرسة والعام الدراسي والتاريخ</p></div></section>
-  <div class="rep-layout"><nav class="rep-list">${REPORTS.map((x, i) => `<a class="${cur?.k === x.k ? 'on' : ''}" href="#/reports?r=${x.k}"><span class="num">${i + 1}</span>${x.t}</a>`).join('')}</nav><div class="rep-view" id="rv">${cur ? '' : empty('اختر تقريراً من القائمة لمعاينته وتصديره')}</div></div>`;
+  <div class="rep-layout"><nav class="rep-list">${LIST.map((x, i) => `<a class="${cur?.k === x.k ? 'on' : ''}" href="#/reports?r=${x.k}"><span class="num">${i + 1}</span>${x.t}</a>`).join('')}</nav><div class="rep-view" id="rv">${cur ? '' : empty('اختر تقريراً من القائمة لمعاينته وتصديره')}</div></div>`;
   if (!cur) return;
   const rv = main.querySelector('#rv'); const secs = cur.f(); const html = toHTML(cur, secs); const ex = can('export');
   rv.innerHTML = `<div class="rep-bar">${cur.term ? `<select id="rterm">${TERMS.map((t) => `<option ${t === (S.repTerm || TERMS[0]) ? 'selected' : ''}>${t}</option>`).join('')}</select>` : ''}

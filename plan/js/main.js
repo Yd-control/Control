@@ -4,6 +4,7 @@ import { S, col, byId, setting, esc, ic, toast, modal, on, subscribeAll, can, is
 import { SCHOOL, PLAN_STATUS, STATUS, OFFICIAL_DATES } from './schema.js';
 import { planCompletion, derivedPlanStatus, overallProgress, alerts, isOverdue, kpiEval } from './calc.js';
 import { VIEWS } from './views.js';
+import { myEvalCard, animateCounters, canSeeEval } from './eval.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
@@ -133,6 +134,7 @@ export const NAV = [
   { k: 'calendar', t: 'الرزنامة', ic: 'cal', c: 'c9' },
   { k: 'ops', t: 'غرفة العمليات', ic: 'ops', c: 'c10', exec: true },
   { k: 'improve', t: 'التحسين المستمر', ic: 'improve', c: 'c11' },
+  { k: 'eval', t: 'تقييم المعلمين', ic: 'trendUp', c: 'c9', hide: () => !canSeeEval() },
   { k: 'corr', t: 'المراسلات', ic: 'corr', c: 'c12', hide: () => S.me.role === 'reader' },
   { k: 'reports', t: 'التقارير', ic: 'reports', c: 'c13', hide: () => !can('reports') },
   { k: 'users', t: 'المستخدمون والصلاحيات', ic: 'users', c: 'c14', hide: () => !isP() },
@@ -268,7 +270,9 @@ function dashboard(main) {
       <a class="btn sm ghost" href="#/calendar">${ic('cal')} الرزنامة التشغيلية</a>
     </section>
   </div>
+  ${myEvalCard()}
   ${approved && n('kpis') ? `<section class="panel"><h2>${ic('kpi')} حالة المؤشرات</h2>${kpiBar(kc)}</section>` : ''}`;
+  animateCounters(main);
 }
 function kpiBar(kc) {
   const parts = [['achieved', 'محقق', 'green'], ['ontrack', 'على المسار', 'blue'], ['below', 'دون المستهدف', 'red'], ['nodata', 'لم تدخل بياناته بعد', 'gray']];

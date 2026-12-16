@@ -112,7 +112,7 @@ export function execUpdate(id) {
       let st = w.querySelector('#xs').value; let p = Number(w.querySelector('#xp').value);
       if (st === 'done') p = 100; if (p === 100 && st !== 'stalled') st = 'done'; if (p > 0 && p < 100 && st === 'approved') st = 'inprogress';
       if (st === 'stalled' && !w.querySelector('#xr').value.trim()) { toast('اذكر سبب التعثر', 'err'); return false; }
-      await save('activities', { status: st, progress: p, execNotes: w.querySelector('#xn').value.trim(), output: w.querySelector('#xo').value.trim(), stallReason: w.querySelector('#xr').value.trim(), execUpdatedAt: nowISO() }, { id, action: 'تحديث التنفيذ' });
+      await save('activities', { status: st, progress: p, execNotes: w.querySelector('#xn').value.trim(), output: w.querySelector('#xo').value.trim(), stallReason: w.querySelector('#xr').value.trim(), ...(a.status === 'done' && st === 'done' ? {} : { execUpdatedAt: nowISO() }) }, { id, action: 'تحديث التنفيذ' });
       toast('حُفظ تحديث التنفيذ');
       if (st === 'stalled' && can('manageOps') && (await confirmDlg('النشاط متعثر. هل تريد إنشاء إجراء تحسين له الآن؟', { ok: 'إنشاء إجراء' }))) editEntity('improvements', null, { problem: `تعثر النشاط: ${a.name}`, cause: w.querySelector('#xr').value.trim(), sourceType: 'نشاط متأخر', sourceRef: 'activities:' + id, status: 'مفتوح' });
     } },
