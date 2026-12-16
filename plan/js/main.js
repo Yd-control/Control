@@ -4,6 +4,7 @@ import { S, col, byId, setting, esc, ic, toast, modal, on, subscribeAll, can, is
 import { SCHOOL, PLAN_STATUS, STATUS, OFFICIAL_DATES } from './schema.js';
 import { planCompletion, derivedPlanStatus, overallProgress, alerts, isOverdue, kpiEval } from './calc.js';
 import { VIEWS } from './views.js';
+import { MARK } from './mark.js';
 import { myEvalCard, animateCounters, canSeeEval } from './eval.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -15,7 +16,7 @@ document.documentElement.dataset.theme = theme;
 function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('kp_theme', t); renderThemeBtn(); }
 function renderThemeBtn() { const b = $('#themeBtn'); if (b) b.innerHTML = ic(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon') + `<span class="hide-sm">${document.documentElement.dataset.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}</span>`; }
 
-const letterhead = () => `<div class="lh"><img class="lh-mark" src="icons/mark-128.png?v=2" alt=""><div class="lh-txt"><b>${SCHOOL.country}</b><span>${SCHOOL.ministry}</span><span>${SCHOOL.school}</span><strong>الخطة التشغيلية للعام الدراسي ${SCHOOL.year}</strong></div></div>`;
+const letterhead = () => `<div class="lh"><img class="lh-mark" src="${MARK}" alt="ALKHALIL PLAN"><div class="lh-txt"><b>${SCHOOL.country}</b><span>${SCHOOL.ministry}</span><span>${SCHOOL.school}</span><strong>الخطة التشغيلية للعام الدراسي ${SCHOOL.year}</strong></div></div>`;
 
 /* ---------- الإقلاع ---------- */
 async function boot() {
