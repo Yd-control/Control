@@ -150,6 +150,17 @@ service cloud.firestore {
       allow delete: if isP();
     }
 
+    // ---------- teacher evaluation: criteria & levels ----------
+    match /criteria/{id} { allow read: if active(); allow write: if isP() || perm('editPlan'); }
+    match /tprogress/{id} {
+      allow read: if active();
+      allow create, update: if isP() || isCoord() || (active() && role() == 'lead')
+        || (writer() && newd().personId == pid()
+            && newd().get('level', 0) == (resource == null ? 0 : resource.data.get('level', 0))
+            && newd().get('status', '') == 'pending');
+      allow delete: if isP();
+    }
+
     // ---------- evidence & files ----------
     match /evidence/{id} {
       allow read: if active();

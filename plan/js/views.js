@@ -4,4 +4,5 @@ import { goalsView, initiativesView, activitiesView, approvalsView, kpisView, ev
 import { usersView, auditView, settingsView } from './admin.js';
 import { reportsView } from './reports.js';
 import { evalView } from './eval.js';
-export const VIEWS = { build: buildView, goals: goalsView, initiatives: initiativesView, activities: activitiesView, approvals: approvalsView, kpis: kpisView, evidence: evidenceView, calendar: calendarView, ops: opsView, improve: improveView, corr: corrView, reports: reportsView, eval: evalView, users: usersView, audit: auditView, settings: settingsView };
+import { pathView } from './path.js';
+export const VIEWS = { build: buildView, goals: goalsView, initiatives: initiativesView, activities: activitiesView, approvals: approvalsView, kpis: kpisView, evidence: evidenceView, calendar: calendarView, ops: opsView, improve: improveView, corr: corrView, reports: reportsView, eval: evalView, path: pathView, users: usersView, audit: auditView, settings: settingsView };

@@ -259,8 +259,25 @@ function respFields() { // حقول مصفوفة المسؤوليات (المر�
   ];
 }
 
+ENT.criteria = { t: 'معايير تقييم المعلمين', one: 'معيار', code: 'CR', fields: [
+  { k: 'code', l: 'الرمز', type: 'text' },
+  { k: 'goal', l: 'الهدف', type: 'textarea', req: true },
+  { k: 'name', l: 'المعيار', type: 'textarea', req: true },
+  { k: 'appliesAll', l: 'ينطبق على جميع المعلمين', type: 'bool', def: true },
+  { k: 'teachers', l: 'المعلمون المعنيون (إن لم ينطبق على الجميع)', type: 'persons', usersOnly: true },
+  { k: 'weight', l: 'الوزن (%)', type: 'number', req: true, def: 10 },
+  { k: 'kind', l: 'نوع المعيار', type: 'select', opts: ['رقمي', 'وصفي'], req: true, hint: 'الرقمي: يقترح التطبيق المستوى تلقائياً من القيمة المدخلة. الوصفي: يحدده المراجع بعد الاطلاع على الدليل' },
+  { k: 'unit', l: 'وحدة القياس (للرقمي)', type: 'combo', opts: ['%', 'عدد', 'درجة', 'ساعة', 'درس', 'نشاط', 'طالب'] },
+  { k: 'direction', l: 'اتجاه القيمة (للرقمي)', type: 'select', opts: ['up', 'down'], optLabel: (v) => (v === 'down' ? 'الأقل أفضل' : 'الأعلى أفضل'), def: 'up' },
+  { k: 'l1', l: 'المطلوب للمستوى 1', type: 'textarea' }, { k: 't1', l: 'حد المستوى 1 (للرقمي)', type: 'number' },
+  { k: 'l2', l: 'المطلوب للمستوى 2', type: 'textarea' }, { k: 't2', l: 'حد المستوى 2 (للرقمي)', type: 'number' },
+  { k: 'l3', l: 'المطلوب للمستوى 3', type: 'textarea' }, { k: 't3', l: 'حد المستوى 3 (للرقمي)', type: 'number' },
+  { k: 'l4', l: 'المطلوب للمستوى 4', type: 'textarea' }, { k: 't4', l: 'حد المستوى 4 (للرقمي)', type: 'number' },
+  { k: 'l5', l: 'المطلوب للمستوى 5', type: 'textarea' }, { k: 't5', l: 'حد المستوى 5 (للرقمي)', type: 'number' },
+  { k: 'evidence', l: 'الأدلة المطلوبة', type: 'textarea' },
+  { k: 'due', l: 'الموعد', type: 'date' }] };
 export const PLAN_COLS = ['teams', 'domains', 'swot', 'gaps', 'priorities', 'sgoals', 'ogoals', 'initiatives', 'activities', 'kpis'];
-export const OPS_COLS = ['events', 'tasks', 'requests', 'evidence', 'correspondence', 'improvements'];
+export const OPS_COLS = ['events', 'tasks', 'requests', 'evidence', 'correspondence', 'improvements', 'criteria', 'tprogress'];
 export const STRUCT_COLS = ['domains', 'swot', 'gaps', 'priorities', 'sgoals', 'ogoals']; // مقفلة بعد الاعتماد إلا للمدير
 
 export const STAGES = [

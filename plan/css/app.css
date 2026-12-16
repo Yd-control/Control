@@ -344,3 +344,19 @@ details.sub summary{cursor:pointer;font-weight:600;display:flex;gap:.4rem;align-
 .ev-legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}.ev-legend span{display:inline-flex;align-items:center;gap:.35rem;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.82rem}.ev-legend i{width:12px;height:12px;border-radius:50%}.ev-legend small{color:var(--mut)}
 .ev-val{font-size:1.1rem;font-variant-numeric:tabular-nums}
 .ev-tbl tr.off{opacity:.55}
+/* مسار المعلم */
+.next-step{display:flex;gap:1rem;align-items:center;padding:1rem 1.2rem;border-radius:var(--r);margin-bottom:1rem;background:linear-gradient(135deg,var(--pri),#0A5A41);color:#fff;box-shadow:var(--sh2)}
+.next-step>div{flex:1}.next-step small{opacity:.8;display:block}.next-step b{font-size:1.05rem}.next-step p{margin:.3rem 0 0;font-size:.9rem;opacity:.95}
+.next-step .ns-ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.4rem;flex:none}
+.next-step .btn{background:#fff;color:var(--pri)}
+.crit{border:1px solid var(--line);border-radius:12px;padding:.8rem;margin-bottom:.7rem;background:var(--surf2)}
+.crit header{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.5rem}.crit header b{flex:1;min-width:200px}
+.lv-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:.4rem 0}
+.lv-steps span{text-align:center;padding:.35rem 0;border-radius:8px;background:var(--line);color:var(--mut);font-weight:700;font-size:.85rem;transition:background .3s}
+.lv-steps span.on:nth-child(1){background:#C8102E;color:#fff}.lv-steps span.on:nth-child(2){background:#EA6A12;color:#fff}.lv-steps span.on:nth-child(3){background:#E0B000;color:#fff}.lv-steps span.on:nth-child(4){background:#4CAF50;color:#fff}.lv-steps span.on:nth-child(5){background:#0B6E4F;color:#fff}
+.lv-steps span.pend{outline:2px dashed var(--amber);outline-offset:-2px;color:var(--amber)}
+.lv-now{display:flex;gap:1rem;flex-wrap:wrap;font-size:.88rem;color:var(--mut)}.lv-now b{color:var(--txt)}
+.lv-next{display:flex;gap:.4rem;align-items:flex-start;margin:.5rem 0;padding:.5rem .7rem;border-radius:10px;background:var(--gold-soft);font-size:.9rem}
+.lv-sug{font-size:1.1rem;color:var(--pri)}
+.tbl tr.done td{background:color-mix(in srgb,var(--green) 8%,transparent)}
+.tabs .cnt{background:var(--red);color:#fff;font-style:normal;font-size:.72rem;padding:0 .45rem;border-radius:999px}

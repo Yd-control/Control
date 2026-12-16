@@ -134,6 +134,7 @@ export const NAV = [
   { k: 'calendar', t: 'الرزنامة', ic: 'cal', c: 'c9' },
   { k: 'ops', t: 'غرفة العمليات', ic: 'ops', c: 'c10', exec: true },
   { k: 'improve', t: 'التحسين المستمر', ic: 'improve', c: 'c11' },
+  { k: 'path', t: 'مساري', ic: 'goals', c: 'c3', hide: () => ['principal', 'reader'].includes(S.me.role) },
   { k: 'eval', t: 'تقييم المعلمين', ic: 'trendUp', c: 'c9', hide: () => !canSeeEval() },
   { k: 'corr', t: 'المراسلات', ic: 'corr', c: 'c12', hide: () => S.me.role === 'reader' },
   { k: 'reports', t: 'التقارير', ic: 'reports', c: 'c13', hide: () => !can('reports') },
@@ -175,9 +176,10 @@ function renderNav() {
   const side = $('#side'); if (!side) return;
   const cur = (location.hash.slice(2).split(/[/?]/)[0]) || 'home';
   const pend = col('requests').filter((r) => r.status === 'pending').length;
+  const tpend = canSeeEval() ? col('tprogress').filter((p) => p.status === 'pending').length : 0;
   const approved = ['approved', 'revision'].includes(setting('plan').status);
   side.innerHTML = `<div class="nav-user"><b>${esc(S.me.name)}</b><span>${esc(roleName(S.me.role))}</span></div>` + NAV.filter((n) => !(n.hide && n.hide())).map((n) =>
-    `<a href="#/${n.k}" class="nav-i ${cur === n.k ? 'on' : ''}"><span class="tile ${n.c}">${ic(n.ic)}</span><span>${n.t}</span>${n.k === 'approvals' && pend && isP() ? `<em class="cnt">${pend}</em>` : ''}${n.exec && !approved ? `<i class="lockdot" title="يُفعّل بعد اعتماد الخطة">${ic('lock')}</i>` : ''}</a>`).join('') +
+    `<a href="#/${n.k}" class="nav-i ${cur === n.k ? 'on' : ''}"><span class="tile ${n.c}">${ic(n.ic)}</span><span>${n.t}</span>${n.k === 'approvals' && pend && isP() ? `<em class="cnt">${pend}</em>` : ''}${n.k === 'eval' && tpend ? `<em class="cnt">${tpend}</em>` : ''}${n.exec && !approved ? `<i class="lockdot" title="يُفعّل بعد اعتماد الخطة">${ic('lock')}</i>` : ''}</a>`).join('') +
     `<a class="nav-i" href="javascript:void 0" id="navOut"><span class="tile c0">${ic('logout')}</span><span>تسجيل الخروج</span></a>`;
   $('#navOut').onclick = logout;
 }

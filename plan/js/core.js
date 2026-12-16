@@ -92,6 +92,7 @@ export function canEdit(c, d) {
   if (!S.me || S.me.role === 'reader' || S.me.active === false) return false;
   if (isP()) return true;
   if (['correspondence', 'events', 'tasks', 'improvements'].includes(c)) return can('manageOps') || (d && d.id && isMine(d));
+  if (c === 'criteria') return can('editPlan');
   const ps = planStatus();
   if (STRUCT_COLS.includes(c) || c === 'teams' || c === 'kpis') return can('editPlan') && !['review', 'approved'].includes(ps);
   if (c === 'initiatives' || c === 'activities') {

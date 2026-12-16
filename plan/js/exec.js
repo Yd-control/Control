@@ -282,7 +282,7 @@ export function kpiDetail(id) {
 }
 
 /* ================= الأدلة ================= */
-const REF_TYPES = { sgoals: 'هدف استراتيجي', ogoals: 'هدف تشغيلي', initiatives: 'مبادرة', activities: 'نشاط', kpis: 'مؤشر', improvements: 'إجراء تحسين', correspondence: 'مراسلة', general: 'عام' };
+const REF_TYPES = { tprogress: 'معيار تقييم معلم', sgoals: 'هدف استراتيجي', ogoals: 'هدف تشغيلي', initiatives: 'مبادرة', activities: 'نشاط', kpis: 'مؤشر', improvements: 'إجراء تحسين', correspondence: 'مراسلة', general: 'عام' };
 export function evidenceList(evs) {
   if (!evs.length) return '<p class="muted small">لا توجد ملفات مرفقة</p>';
   return `<ul class="files">${evs.map((e) => `<li><span class="fi ${(e.mime || '').includes('pdf') ? 'pdf' : (e.mime || '').startsWith('image') ? 'img' : 'doc'}">${ic('file')}</span><div><b>${esc(e.title || e.fileName)}</b><small>${esc(e.kind || '')} · ${esc(e.uploadedByName || '')} · ${fmtShort(e.at)} · ${fmtNum((e.size || 0) / 1024, 0)} ك.ب</small></div><button class="btn sm" data-open-file="${e.fileId}">${ic('eye')} فتح</button>${(isP() || e.uploadedBy === S.me.personId || S.me.role === 'coordinator') ? `<button class="icon-btn sm danger" data-del-ev="${e.id}">${ic('trash')}</button>` : ''}</li>`).join('')}</ul>`;
@@ -291,14 +291,16 @@ export function wireEvidence(root) {
   root.querySelectorAll('[data-open-file]').forEach((b) => (b.onclick = () => openFile(b.dataset.openFile)));
   root.querySelectorAll('[data-del-ev]').forEach((b) => (b.onclick = async () => { const e = byId('evidence', b.dataset.delEv); if (!(await confirmDlg(`حذف الدليل «${e.title || e.fileName}»؟`, { danger: true, ok: 'حذف' }))) return; await remove('evidence', e.id); try { await deleteFile(e.fileId); } catch (x) { console.warn(x); } b.closest('li').remove(); toast('حُذف الدليل'); }));
 }
+const refTitle = (t, id) => { if (t === 'tprogress') { const [pid, cid] = String(id).split('_'); return `${byId('criteria', cid)?.name || 'معيار'} — ${people().find((x) => x.personId === pid)?.name || ''}`; } return entTitle(t, byId(t, id)); };
 export function uploadEvidence(preset = {}) {
-  const refOpts = (t) => (t === 'general' ? [] : sortBy(col(t)));
+  const fixedRef = preset.refType === 'tprogress';
+  const refOpts = (t) => (t === 'general' || t === 'tprogress' ? [] : sortBy(col(t)));
   const body = `<form class="grid-form" id="uf">
     <label class="fld full"><span>الملفات (PDF، صور، مستندات — حتى 8 ميجابايت للملف)</span><input type="file" id="uff" multiple accept=".pdf,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"></label>
     <label class="fld"><span>العنوان</span><input id="ut" placeholder="يُستخدم اسم الملف إن تُرك فارغاً"></label>
     <label class="fld"><span>نوع الدليل</span><select id="uk">${EVIDENCE_KIND.map((k) => `<option>${k}</option>`).join('')}</select></label>
-    <label class="fld"><span>مرتبط بـ</span><select id="urt">${Object.entries(REF_TYPES).map(([k, v]) => `<option value="${k}" ${preset.refType === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-    <label class="fld"><span>العنصر</span><select id="uri"></select></label>
+    ${fixedRef ? `<div class="fld full"><span>مرتبط بـ</span><b>${esc(refTitle('tprogress', preset.refId))}</b><input type="hidden" id="urt" value="tprogress"><input type="hidden" id="uri" value="${esc(preset.refId)}"></div>` : `<label class="fld"><span>مرتبط بـ</span><select id="urt">${Object.entries(REF_TYPES).filter(([k]) => k !== 'tprogress').map(([k, v]) => `<option value="${k}" ${preset.refType === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    <label class="fld"><span>العنصر</span><select id="uri"></select></label>`}
     <label class="fld full"><span>ملاحظات</span><textarea id="un" rows="2"></textarea></label></form><div class="upl-prog"></div>`;
   const m = modal({ title: 'رفع دليل أو شاهد', body, actions: [{ t: 'رفع', cls: 'primary', icon: 'upload', fn: async (c, w) => {
     const files = [...w.querySelector('#uff').files]; if (!files.length) { toast('اختر ملفاً واحداً على الأقل', 'err'); return false; }
@@ -311,7 +313,8 @@ export function uploadEvidence(preset = {}) {
     }
     toast(`رُفع ${files.length} ملف`);
   } }, { t: 'إلغاء' }] });
-  const w = m.el; const fill = () => { const t = w.querySelector('#urt').value; w.querySelector('#uri').innerHTML = t === 'general' ? '<option value="">—</option>' : `<option value="">— اختر —</option>` + refOpts(t).map((d) => `<option value="${d.id}" ${preset.refId === d.id ? 'selected' : ''}>${esc(entTitle(t, d))}</option>`).join(''); };
+  const w = m.el; if (fixedRef) { w.querySelector('#uff').onchange = (e) => { const big = [...e.target.files].filter((f) => f.size > MAX_FILE); if (big.length) toast(`ملفات أكبر من 8 ميجابايت: ${big.map((f) => f.name).join('، ')}`, 'err'); }; return; }
+  const fill = () => { const t = w.querySelector('#urt').value; w.querySelector('#uri').innerHTML = t === 'general' ? '<option value="">—</option>' : `<option value="">— اختر —</option>` + refOpts(t).map((d) => `<option value="${d.id}" ${preset.refId === d.id ? 'selected' : ''}>${esc(entTitle(t, d))}</option>`).join(''); };
   w.querySelector('#urt').onchange = fill; fill();
   w.querySelector('#uff').onchange = (e) => { const big = [...e.target.files].filter((f) => f.size > MAX_FILE); if (big.length) toast(`ملفات أكبر من 8 ميجابايت: ${big.map((f) => f.name).join('، ')}`, 'err'); };
 }
@@ -323,7 +326,7 @@ export function evidenceView(main, r) {
   main.innerHTML = head('مكتبة الأدلة والشواهد', 'evidence', 'كل ملف مرتبط بالهدف أو المبادرة أو النشاط أو المؤشر الذي يخصه', can('uploadEvidence') && S.me.role !== 'reader' ? `<button class="btn primary" id="upl">${ic('upload')} رفع دليل</button>` : '') +
     (reqInit.length ? `<details class="sub"><summary>${ic('shield')} متطلبات التوثيق للمبادرات التي تتطلب أدلة (${reqInit.length})</summary><ul class="list">${reqInit.map((i) => { const p = evidenceCheck('initiatives', i.id); return `<li><a href="#/initiatives?id=${i.id}">${esc(entTitle('initiatives', i))}</a>${p.length ? chip('ناقص: ' + p.join('؛ '), 'red') : chip('مستوفاة', 'green')}</li>`; }).join('')}</ul></details>` : '') +
     `<div class="filters"><input id="fq" placeholder="بحث في العناوين والملاحظات" value="${esc(q)}"><select id="fk"><option value="">كل الأنواع</option>${EVIDENCE_KIND.map((x) => `<option ${x === k ? 'selected' : ''}>${x}</option>`).join('')}</select><select id="ft"><option value="">كل الارتباطات</option>${Object.entries(REF_TYPES).map(([x, v]) => `<option value="${x}" ${x === t ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-    ${evs.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>الدليل</th><th>النوع</th><th>مرتبط بـ</th><th>رفعه</th><th>التاريخ</th><th>الحجم</th><th></th></tr></thead><tbody>${evs.map((e) => `<tr><td><b>${esc(e.title)}</b><small class="muted d">${esc(e.fileName)}</small></td><td>${esc(e.kind || '')}</td><td>${esc(REF_TYPES[e.refType] || '')}: ${esc(e.refId ? entTitle(e.refType, byId(e.refType, e.refId)) || '(محذوف)' : '—')}</td><td>${esc(e.uploadedByName || '')}</td><td>${fmtShort(e.at)}</td><td>${fmtNum((e.size || 0) / 1024, 0)} ك.ب</td><td class="act-btns"><button class="btn sm" data-open-file="${e.fileId}">${ic('eye')} فتح</button>${(isP() || e.uploadedBy === S.me.personId || S.me.role === 'coordinator') ? `<button class="icon-btn sm danger" data-del-ev="${e.id}">${ic('trash')}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('لا توجد أدلة مطابقة')}`;
+    ${evs.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>الدليل</th><th>النوع</th><th>مرتبط بـ</th><th>رفعه</th><th>التاريخ</th><th>الحجم</th><th></th></tr></thead><tbody>${evs.map((e) => `<tr><td><b>${esc(e.title)}</b><small class="muted d">${esc(e.fileName)}</small></td><td>${esc(e.kind || '')}</td><td>${esc(REF_TYPES[e.refType] || '')}: ${esc(e.refId ? refTitle(e.refType, e.refId) || '(محذوف)' : '—')}</td><td>${esc(e.uploadedByName || '')}</td><td>${fmtShort(e.at)}</td><td>${fmtNum((e.size || 0) / 1024, 0)} ك.ب</td><td class="act-btns"><button class="btn sm" data-open-file="${e.fileId}">${ic('eye')} فتح</button>${(isP() || e.uploadedBy === S.me.personId || S.me.role === 'coordinator') ? `<button class="icon-btn sm danger" data-del-ev="${e.id}">${ic('trash')}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('لا توجد أدلة مطابقة')}`;
   const nav = () => { location.hash = `#/evidence?k=${encodeURIComponent(main.querySelector('#fk').value)}&t=${main.querySelector('#ft').value}&q=${encodeURIComponent(main.querySelector('#fq').value)}`; };
   main.querySelector('#fk').onchange = nav; main.querySelector('#ft').onchange = nav; main.querySelector('#fq').onchange = nav;
   const u = main.querySelector('#upl'); if (u) u.onclick = () => uploadEvidence();

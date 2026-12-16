@@ -1,6 +1,7 @@
 // تقييم المعلم (0–5) حسب التزامه بما يُطلب منه وتنفيذ الجانب المكلف به في الخطة ورفعه للأدلة
 import { S, col, byId, setting, esc, ic, toast, empty, chip, isP, can, people, roleName, todayStr, fmtNum, fmtShort, nowISO, audit, modal, confirmDlg } from './core.js';
 import { actProgress, readings } from './calc.js';
+import { criteriaScore, critFor, criteriaTab, requestsTab, importTab, isReviewer } from './path.js';
 
 export const BANDS = [
   { min: 0, max: 1.49, t: 'غير مقبول', c: '#C8102E' },
@@ -12,12 +13,13 @@ export const BANDS = [
 export const bandOf = (v) => (v === null || v === undefined ? null : BANDS.find((b) => Math.round(v * 100) / 100 <= b.max) || BANDS[4]);
 
 export const COMPONENTS = {
+  criteria: { t: 'أهداف المعلم ومعاييره', d: 'المتوسط الموزون لمستوياته المعتمدة (0–5) في الأهداف والمعايير المحددة له' },
   exec: { t: 'تنفيذ الأنشطة المسندة', d: 'نسبة الإنجاز الفعلية مقارنة بالمتوقع حتى اليوم (حسب المدة المنقضية من كل نشاط)' },
   commit: { t: 'الالتزام بالمواعيد', d: 'الأنشطة والمهام التي حلّ موعدها: مكتملة في موعدها = كاملة، متأخرة الإنجاز = نصف، غير منجزة = صفر' },
   evidence: { t: 'رفع الأدلة والشواهد', d: 'الأنشطة التي بدأ تنفيذها أو تتطلب أدلة ولها دليل مرفوع واحد على الأقل' },
   kpi: { t: 'إدخال نتائج المؤشرات', d: 'المؤشرات المسند إليه إدخالها وحلّ موعد قياسها، وأُدخلت نتيجتها' },
 };
-export const DEFAULT_WEIGHTS = { exec: 40, commit: 25, evidence: 20, kpi: 15 };
+export const DEFAULT_WEIGHTS = { criteria: 100, exec: 40, commit: 25, evidence: 20, kpi: 15 };
 export const weights = () => ({ ...DEFAULT_WEIGHTS, ...(setting('evaluation').weights || {}) });
 
 const assignedTo = (d, pid) => d.owner === 'u:' + pid || (d.assignees || []).includes(pid);
@@ -59,6 +61,7 @@ export function evaluate(pid) {
     const ok = kDue.filter((k) => { const ds = String(k.measureDates || '').split(/\s+/).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x) && x <= t).sort(); const last = ds.pop(); const rs = readings(k); return last ? rs.some((r) => String(r.date) >= last || dayOf(r.at) >= last) : rs.length > 0; }).length;
     comps.kpi = { v: ok / kDue.length, n: kDue.length, detail: `${ok} من ${kDue.length} مؤشر أُدخلت نتيجته` };
   }
+  const cr = criteriaScore(pid); if (cr) comps.criteria = cr;
   const w = weights(); const keys = Object.keys(comps).filter((k) => (w[k] || 0) > 0);
   const tw = keys.reduce((s, k) => s + Number(w[k]), 0);
   const score = keys.length && tw ? Math.round(((keys.reduce((s, k) => s + comps[k].v * Number(w[k]), 0) / tw) * 5) * 100) / 100 : null;
@@ -95,6 +98,7 @@ export function myEvalCard() {
   const r = evaluate(S.me.personId);
   return `<section class="panel ev-card"><div class="ph"><h2>${ic('trendUp')} تقييمي في تنفيذ الخطة</h2></div>
     ${gauge(r.score, { big: true })}
+    <div class="btns" style="margin-top:.6rem"><a class="btn primary sm" href="#/path">${ic('right')} مساري: الخطوة التالية نحو المستوى 5</a></div>
     <details class="sub"><summary>${ic('info')} كيف يُحسب تقييمي؟</summary>${breakdown(r)}</details></section>`;
 }
 
@@ -102,6 +106,12 @@ export function myEvalCard() {
 export const canSeeEval = () => isP() || S.me?.role === 'coordinator' || S.me?.role === 'lead';
 export function evalView(main, r) {
   if (!canSeeEval()) { main.innerHTML = empty('هذه الصفحة للمدير والمنسق ورؤساء الفرق'); return; }
+  const tab = r.q.tab || 'board';
+  if (tab !== 'board') {
+    const pend = col('tprogress').filter((p) => p.status === 'pending').length;
+    main.innerHTML = `<section class="hero slim"><div><h1>${ic('trendUp')} تقييم المعلمين</h1><p>المعايير ومستوياتها وطلبات الاعتماد والاستيراد</p></div></section>${evalTabs(tab, pend)}<div id="evT"></div>`;
+    const b = main.querySelector('#evT'); ({ crit: criteriaTab, req: requestsTab, imp: importTab }[tab] || criteriaTab)(b); return;
+  }
   let list = people().filter((p) => !['principal', 'reader'].includes(p.role));
   if (S.me.role === 'lead') list = list.filter((p) => p.team && p.team === S.me.team);
   const rows = list.map((p) => ({ p, r: evaluate(p.personId) }));
@@ -110,11 +120,11 @@ export function evalView(main, r) {
   const withS = rows.filter((x) => x.r.score !== null); const avg = withS.length ? withS.reduce((s, x) => s + x.r.score, 0) / withS.length : null;
   const dist = BANDS.map((b) => ({ b, n: withS.filter((x) => x.r.band === b).length }));
   const w = weights();
-  main.innerHTML = `<section class="hero slim"><div><h1>${ic('trendUp')} تقييم المعلمين</h1><p>تقييم من 0 إلى 5 حسب التزام كل معلم بما يُطلب منه، وتنفيذه الجانب المكلف به في الخطة، ورفعه للأدلة</p></div>${isP() ? `<div class="hero-act"><button class="btn" id="evW">${ic('settings')} أوزان المعايير</button></div>` : ''}</section>
+  main.innerHTML = `<section class="hero slim"><div><h1>${ic('trendUp')} تقييم المعلمين</h1><p>تقييم من 0 إلى 5 حسب التزام كل معلم بما يُطلب منه، وتنفيذه الجانب المكلف به في الخطة، ورفعه للأدلة، ومستوياته في أهدافه ومعاييره</p></div>${isP() ? `<div class="hero-act"><button class="btn" id="evW">${ic('settings')} أوزان المعايير</button></div>` : ''}</section>${evalTabs('board', col('tprogress').filter((p) => p.status === 'pending').length)}
   <div class="ev-legend">${BANDS.map((b) => `<span><i style="background:${b.c}"></i>${b.t} <small>(${b.min}–${b.max === 5 ? 5 : b.max})</small> <b>${dist.find((d) => d.b === b).n}</b></span>`).join('')}</div>
   <section class="panel"><div class="ph"><h3>${ic('kpi')} متوسط تقييم المعلمين</h3><small class="muted">${withS.length} من ${rows.length} لديهم بيانات</small></div>${gauge(avg === null ? null : Math.round(avg * 100) / 100, { big: true })}</section>
   <div class="chips-bar"><a class="fchip ${sort === 'score' ? 'on' : ''}" href="#/eval?s=score">ترتيب حسب التقييم</a><a class="fchip ${sort === 'name' ? 'on' : ''}" href="#/eval?s=name">ترتيب حسب الاسم</a><span class="muted small">الأوزان: ${Object.entries(COMPONENTS).map(([k, c]) => `${c.t} ${w[k]}%`).join(' · ')}</span></div>
-  ${rows.length ? `<div class="tbl-wrap"><table class="tbl ev-table"><thead><tr><th>#</th><th>المعلم</th><th>الدور / الفريق</th><th style="min-width:260px">التقييم</th><th>القيمة</th><th>المستوى</th><th></th></tr></thead><tbody>${rows.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.p.name)}</b></td><td><small>${esc(roleName(x.p.role))}${x.p.team ? ' · ' + esc(byId('teams', x.p.team)?.name || '') : ''}</small></td><td>${gauge(x.r.score)}</td><td><b class="ev-val">${x.r.score === null ? '—' : x.r.score.toFixed(2)}</b></td><td>${x.r.band ? `<span class="badge" style="background:${x.r.band.c}22;color:${x.r.band.c}">${x.r.band.t}</span>` : '<span class="nd">لا توجد بيانات بعد</span>'}</td><td><button class="icon-btn sm" data-det="${x.p.personId}" title="التفاصيل">${ic('eye')}</button></td></tr>`).join('')}</tbody></table></div>` : empty('لا يوجد معلمون بحسابات بعد', 'أضف حسابات الكادر من «المستخدمون والصلاحيات»')}`;
+  ${rows.length ? `<div class="tbl-wrap"><table class="tbl ev-table"><thead><tr><th>#</th><th>المعلم</th><th>الدور / الفريق</th><th style="min-width:260px">التقييم</th><th>القيمة</th><th>المستوى</th><th></th></tr></thead><tbody>${rows.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.p.name)}</b></td><td><small>${esc(roleName(x.p.role))}${x.p.team ? ' · ' + esc(byId('teams', x.p.team)?.name || '') : ''}</small></td><td>${gauge(x.r.score)}</td><td><b class="ev-val">${x.r.score === null ? '—' : x.r.score.toFixed(2)}</b></td><td>${x.r.band ? `<span class="badge" style="background:${x.r.band.c}22;color:${x.r.band.c}">${x.r.band.t}</span>` : '<span class="nd">لا توجد بيانات بعد</span>'}</td><td class="act-btns"><button class="icon-btn sm" data-det="${x.p.personId}" title="التفاصيل">${ic('eye')}</button><a class="icon-btn sm" href="#/path?p=${x.p.personId}" title="مسار المعلم">${ic('right')}</a></td></tr>`).join('')}</tbody></table></div>` : empty('لا يوجد معلمون بحسابات بعد', 'أضف حسابات الكادر من «المستخدمون والصلاحيات»')}`;
   animateCounters(main);
   main.querySelectorAll('[data-det]').forEach((b) => (b.onclick = () => { const p = list.find((x) => x.personId === b.dataset.det); const rr = evaluate(p.personId); const m = modal({ title: `تقييم ${p.name}`, wide: true, body: `${gauge(rr.score, { big: true })}<p class="muted small">المسند إليه: ${rr.counts.acts} نشاط · ${rr.counts.tasks} مهمة · ${rr.counts.kpis} مؤشر</p>${breakdown(rr)}` }); animateCounters(m.el); }));
   const ew = main.querySelector('#evW'); if (ew) ew.onclick = weightsDialog;
@@ -129,4 +139,8 @@ function weightsDialog() {
 /* ---------- نموذج التقرير ---------- */
 export function evalReportRows() {
   return people().filter((p) => !['principal', 'reader'].includes(p.role)).map((p) => ({ p, r: evaluate(p.personId) })).sort((a, b) => (b.r.score ?? -1) - (a.r.score ?? -1));
+}
+
+function evalTabs(tab, pend) {
+  return `<div class="tabs"><a class="${tab === 'board' ? 'on' : ''}" href="#/eval">${ic('kpi')} لوحة التقييم</a><a class="${tab === 'crit' ? 'on' : ''}" href="#/eval?tab=crit">${ic('goals')} الأهداف والمعايير</a><a class="${tab === 'req' ? 'on' : ''}" href="#/eval?tab=req">${ic('approve')} طلبات المستوى${pend ? ` <em class="cnt">${pend}</em>` : ''}</a>${isP() ? `<a class="${tab === 'imp' ? 'on' : ''}" href="#/eval?tab=imp">${ic('upload')} الاستيراد</a>` : ''}</div>`;
 }

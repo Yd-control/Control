@@ -148,6 +148,8 @@ export function alerts() {
   for (const k of col('kpis')) for (const dt of String(k.measureDates || '').split(/\s+/).filter(Boolean)) { const d = daysBetween(t, dt); if (d >= 0 && d <= 10 && (isMine(k) || me.role === 'principal' || me.role === 'coordinator')) out.push({ lvl: 'amber', when: dt, t: `موعد قياس: ${k.name}`, sub: `بعد ${d} يوم`, link: '#/kpis' }); }
   for (const x of col('tasks')) if (x.status !== 'مكتملة' && x.due && (isMine(x) || me.role === 'principal')) { const d = daysBetween(t, x.due); if (d <= 3) out.push({ lvl: d < 0 ? 'red' : 'amber', when: x.due, t: `مهمة: ${x.title}`, sub: d < 0 ? 'متأخرة' : d === 0 ? 'اليوم' : `بعد ${d} يوم`, link: '#/activities?tab=tasks' }); }
   for (const r of col('requests')) if (r.status === 'returned' || r.status === 'needinfo') if (r.submittedBy === me.personId) out.push({ lvl: 'orange', when: r.updatedAt, t: `أُعيد إليك: ${r.title}`, sub: r.history?.slice(-1)[0]?.note || '', link: '#/approvals' });
+  for (const p of col('tprogress')) if (p.personId === me.personId && p.status === 'returned') out.push({ lvl: 'orange', when: p.reviewedAt, t: `أُعيد طلب المستوى: ${byId('criteria', p.criterionId)?.name || ''}`, sub: p.note || '', link: '#/path' });
+  if (['principal', 'coordinator', 'lead'].includes(me.role)) { const n = col('tprogress').filter((p) => p.status === 'pending').length; if (n) out.push({ lvl: 'amber', when: todayStr(), t: `${n} طلب مستوى معلم بانتظار المراجعة`, sub: 'تقييم المعلمين ← طلبات المستوى', link: '#/eval?tab=req' }); }
   return out.sort((a, b) => String(a.when).localeCompare(String(b.when)));
 }
 
