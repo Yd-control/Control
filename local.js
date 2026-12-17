@@ -14,7 +14,7 @@ async function viewPdf(blob,filename,file,url){
  v.querySelector('#pvb').onclick=()=>{v.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
  const sb=v.querySelector('#pvs');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:filename})}catch(e){}};
  try{
-  let lib,pre='lib/';try{lib=await import(new URL(pre+'pdf.min.mjs',location.href).href)}catch(e){pre='';lib=await import(new URL('pdf.min.mjs',location.href).href)}
+  let lib,pre='';for(const p of ['','../','lib/']){try{lib=await import(new URL(p+'pdf.min.mjs',location.href).href);pre=p;break}catch(e){}}if(!lib)throw new Error('pdf lib')
   lib.GlobalWorkerOptions.workerSrc=new URL(pre+'pdf.worker.min.mjs',location.href).href;
   const doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise,box=v.querySelector('#pvc');box.innerHTML='';
   const W=Math.min(box.clientWidth-20,900);
