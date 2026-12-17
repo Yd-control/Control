@@ -154,7 +154,8 @@ body{background:radial-gradient(1100px 560px at 85% -8%,rgba(99,102,241,.28),tra
 <h2>📅 اختبارات اليوم <span class="prog" id="dl"></span></h2>
 <div class="card">
  <div class="row" style="margin-bottom:12px">
-  <input type="date" id="vd">
+  <input type="date" id="vd" min="2026-11-25">
+  <button class="btn g" data-a="firstBtn">⏮ أول يوم اختبار</button>
   <button class="btn g" data-a="todayBtn">اليوم</button>
   <button class="btn" data-a="review">✅ صفحة التصحيح والمراجعة</button>
   <button class="btn s" data-a="sched">⚙️ إدارة جدول الاختبارات</button>
@@ -254,6 +255,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]')
  if(a==='theme'){const r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;$('#thm').textContent=n==='dark'?'☀️':'🌙';sv('ctl_th',n);try{localStorage.setItem('ms_th',JSON.stringify(n))}catch(e){}}
  else if(a==='snd'){sound=!sound;sv('ctl_snd',sound);$('#snd').textContent=sound?'🔊':'🔇';if(window.MSFX)MSFX.set(sound)}
  else if(a==='close'){$('#bx').classList.remove('full');close()}
+ else if(a==='firstBtn'){const L=dayList($('#vd').value);if(L[0]){$('#vd').value=L[0];renderToday();renderCats()}}
  else if(a==='todayBtn'){$('#vd').value=nearD(dayList(ymd(new Date())),ymd(new Date()));renderToday();renderCats()}
  else if(a==='up'){cur.cat=D.k;$('#fi').value='';$('#fi').click()}
  else if(a==='cmp'){const im=$('#pimg');const p=im.src===cur.proc;im.src=p?cur.orig:cur.proc;t.textContent=p?'✨ عرض المعالجة':'👁️ مقارنة بالأصل'}
@@ -886,12 +888,13 @@ function showGuide(){ckd=ckd||defDay();const y=$('#ov').scrollTop;
  open(head('📖 الدليل')+admTabs('gd')+`<div class="card hero"><b>دليل تنظيم وإدارة الاختبارات المدرسية 2026/2027</b><div class="prog">ملخص عملي مرتب حسب الحاجة اليومية. الأحدث من تعاميم الوزارة يُقدَّم عند الاختلاف.</div></div>`+S.map(s=>dt('g_'+s[0],`<span class="nb">${s[1]}</span><span class="st">${s[2]}${s[0]==='ck'?`<small>${ckDone(ckd)} / ${GCN}</small>`:''}</span>`,s[3],s[4])).join(''));$('#ov').scrollTop=y}
 /* dashboard + search */
 function dayExams(d){const m={};sched.filter(r=>r.d===d&&r.s).forEach(r=>{(m[r.s]=m[r.s]||[]).push(r.g+(r.t==='متقدم'?'A':'G'))});return Object.entries(m).map(([s,g])=>`<span class="chip"><b>${esc(s)}</b> ${[...new Set(g)].sort().join(' · ')}</span>`).join('')}
-const dayList=d=>[...new Set([...(refreshOD(),OD),...sched.map(x=>x.d).filter(x=>x<'2027-01-01')])].filter(Boolean).sort();
+const OD1=['2026-11-25','2026-11-26','2026-11-27','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11'],isKh=()=>!SC||/الخليل/.test(SC.name||'');
+const dayList=d=>{return [...new Set([...(refreshOD(),OD),...(isKh()?OD1:[]),...sched.map(x=>x.d),...Object.keys(abs).map(k=>k.split('|')[0]),...halls.flatMap(h=>(h.ev||[]).map(e=>e.d))])].filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||'')&&x<'2027-01-01').sort()};
 function goDay(v){if(!v)return;$('#vd').value=v;renderToday();renderCats()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a=dprev],[data-a=dnext]');if(!t)return;const v=$('#vd').value,L=dayList(v),n=t.dataset.a==='dnext'?L.find(x=>x>v):[...L].reverse().find(x=>x<v);if(n){ok();goDay(n)}else off()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a=dprev],[data-a=dnext],[data-a=dfirst]');if(!t)return;const v=$('#vd').value,L=dayList(v),n=t.dataset.a==='dfirst'?L[0]:t.dataset.a==='dnext'?L.find(x=>x>v):[...L].reverse().find(x=>x<v);if(n){ok();goDay(n)}else off()});
 document.addEventListener('change',e=>{if(e.target.id==='dsel')goDay(e.target.value)});
 function dashHTML(){const d=$('#vd').value,tn=halls.reduce((a,h)=>a+h.st.length,0),ab=Object.keys(abs).filter(k=>k.startsWith(d+'|')).length,inOD=(refreshOD(),OD).includes(d),miss=inOD&&X.obs.length?ORD.filter(k=>k!=='اللجنة الخاصة'&&!obsFor(k,d).length).length:null;
- return `<div class="dash"><div class="dh dn"><button type="button" class="dnb" data-a="dprev" title="اليوم السابق">▶</button><select id="dsel">${dayList(d).map(x=>`<option value="${x}" ${x===d?'selected':''}>${fmt(x)}</option>`).join('')}</select><button type="button" class="dnb" data-a="dnext" title="اليوم التالي">◀</button></div><div class="dx">${dayExams(d)||'<span class="prog">لا اختبار في هذا اليوم</span>'}</div><div class="tiles"><button data-a="abst"><b>${ab}</b><small>غائب من ${tn}</small></button><button data-a="obs"><b>${miss===null?'—':miss}</b><small>قاعة بلا ملاحظ</small></button><button data-a="evs"><b>${halls.reduce((a,h)=>a+(h.ev||[]).filter(e=>e.d===d&&e.open).length,0)}</b><small>حوادث مفتوحة</small></button><button data-a="gd"><b>${ckDone(d)}/${GCN}</b><small>قائمة الإغلاق</small></button></div></div>`}
+ return `<div class="dash"><div class="dh dn"><button type="button" class="dnb" data-a="dfirst" title="أول يوم اختبار" style="width:auto;padding:0 10px;font-size:13px;font-weight:700">⏮ أول يوم</button><button type="button" class="dnb" data-a="dprev" title="اليوم السابق">▶</button><select id="dsel">${dayList(d).map(x=>`<option value="${x}" ${x===d?'selected':''}>${fmt(x)}</option>`).join('')}</select><button type="button" class="dnb" data-a="dnext" title="اليوم التالي">◀</button></div><div class="dx">${dayExams(d)||'<span class="prog">لا اختبار في هذا اليوم</span>'}</div><div class="tiles"><button data-a="abst"><b>${ab}</b><small>غائب من ${tn}</small></button><button data-a="obs"><b>${miss===null?'—':miss}</b><small>قاعة بلا ملاحظ</small></button><button data-a="evs"><b>${halls.reduce((a,h)=>a+(h.ev||[]).filter(e=>e.d===d&&e.open).length,0)}</b><small>حوادث مفتوحة</small></button><button data-a="gd"><b>${ckDone(d)}/${GCN}</b><small>قائمة الإغلاق</small></button></div></div>`}
 function searchRes(){const q=($('#gs').value||'').trim(),o=$('#sr');if(q.length<2){o.innerHTML='';return}
  const d=$('#vd').value,qq=q.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه'),nz=s=>s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');let r=[];
  halls.forEach(h=>h.st.forEach(s=>{if(r.length<8&&(nz(s.name).includes(qq)||String(s.id).includes(q)))r.push([h,s])}));
