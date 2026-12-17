@@ -15,7 +15,7 @@ const raw=()=>{const c=g('ms_cloud',null);return c&&c.v===2&&c.p&&c.sid&&c.key?c
 const cfg=()=>{const c=raw();return c&&c.sid===SCH.sid?c:null};
 if(g('ms_cloud',null)&&!raw())localStorage.removeItem('ms_cloud');
 let KC={};
-const normCode=s=>String(s||'').normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\s+/g,'');
+const normCode=s=>String(s||'').normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\u2010-\u2015\u2212\u2043\uFE58\uFE63\uFF0D_]/g,'-').replace(/["'«»“”‘’`]/g,'').replace(/\s+/g,'');
 const goodCode=s=>{s=normCode(s);return s.length>=8&&/\d/.test(s)&&/[^\d]/.test(s)};
 async function codeKey(code,salt,it){const base=await crypto.subtle.importKey('raw',te.encode(normCode(code)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub64(salt),iterations:it||600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function wrapGet(){const d=await req(SCH,'GET',DOCS(SCH)+'/'+PATH(SCH,'meta','wrap'),null,true);if(!d||!d.fields)return null;try{return JSON.parse(fv(d.fields,'e'))}catch(e){return null}}
@@ -27,7 +27,7 @@ function adopt(c,code){const old=raw(),mode=old&&old.sid!==c.sid&&old.sk?'migrat
 /* ربط جهاز برمز المدرسة: يعيد 'fresh' أو 'migrate'، أو false إن كان الرمز خطأ */
 async function unlockCode(code){const w=await wrapGet();if(!w)throw new Error('لم يُجهَّز رمز المدرسة بعد — يجهّزه المدير من لوحة المدير');let o;
  /* الآيفون يكبّر أول حرف تلقائياً، فنجرّب الرمز كما كُتب ثم بحروف صغيرة */
- const c0=normCode(code),tok=(String(code||'').normalize('NFKC').match(/[A-Za-z0-9]{8,}/g)||[]).filter(goodCode),tries=[...new Set([c0,c0.toLowerCase(),c0.charAt(0).toLowerCase()+c0.slice(1)].concat(tok,tok.map(x=>x.toLowerCase())))];
+ const c0=normCode(code),tok=(String(code||'').normalize('NFKC').match(/[A-Za-z0-9]{8,}/g)||[]).filter(goodCode),nd=c0.replace(/-/g,''),dash=nd.length===12?nd.slice(0,4)+'-'+nd.slice(4,8)+'-'+nd.slice(8):nd,tries=[...new Set([c0,c0.toLowerCase(),c0.charAt(0).toLowerCase()+c0.slice(1),c0.toUpperCase(),nd,nd.toLowerCase(),dash,dash.toLowerCase()].concat(tok,tok.map(x=>x.toLowerCase())))].filter(Boolean);
  for(const t of tries){try{o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(w.iv)},await codeKey(t,w.salt,w.it),ub64(w.ct))));code=t;break}catch(e){}}
  if(!o)return false;
  return adopt({v:2,p:SCH.p,sid:SCH.sid,key:o.key,pk:o.pk,sk:o.sk,at:Date.now()},code)}
