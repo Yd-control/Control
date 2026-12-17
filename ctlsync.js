@@ -37,7 +37,7 @@ function needReload(msg){if(!touched&&Date.now()-T0<15000){(window.__rl?window._
 async function cycle(force){if(!window.MSCLOUD||!MSCLOUD.on()){status();return}if(busy){pending=true;return}busy=true;
  try{let changed=false,docChanged=false;
   const H=g('ctl_sync_h',{}),cur=snap();const dirty=new Set(Object.keys(cur).filter(k=>H[k]!==hs(cur[k])));Object.keys(H).forEach(k=>{if(!(k in cur))dirty.add(k)});
-  const first=!Object.keys(H).length;
+  const first=!Object.keys(H).length,empty0=!hasData();if(first&&empty0)pill('⏳ جارٍ جلب بيانات كنترول من الخادم…','#0e7490');
   const r=await MSCLOUD.getCh('ctlx',force?0:g('ctl_sync_u',0));
   if(r&&r.v&&r.v.ls){const S=r.v.ls;
    for(const k of Object.keys(S)){if(dirty.has(k)&&!(first&&!hasData()))continue;if(localStorage.getItem(k)!==S[k]){localStorage.setItem(k,S[k]);changed=true}H[k]=hs(S[k])}
@@ -53,7 +53,10 @@ async function cycle(force){if(!window.MSCLOUD||!MSCLOUD.on()){status();return}i
   const dl2=await docsAll().catch(()=>[]),dfp2=hs(JSON.stringify(dl2.map(x=>[x.id,JSON.stringify(x).length])));
   if(dl2.length&&dfp2!==g('ctl_sync_dfp','')){const pk=await docsPack();if(!pk.big){const u=await MSCLOUD.putCh('ctlxd',{docs:pk.docs,at:Date.now()});p('ctl_sync_du',u)}p('ctl_sync_dfp',dfp2)}
   p('ctl_sync_t',Date.now());p('ctl_sync_err','');
-  if(changed||docChanged)needReload('وصل تحديث من نسخة كنترول الأخرى');else status()}
+  if((changed||docChanged)&&empty0&&hasData()){(window.__rl?window.__rl():location.reload());return}
+  if(changed||docChanged)needReload('وصل تحديث من نسخة كنترول الأخرى');
+  else if(empty0&&!(r&&r.v&&r.v.ls)){p('ctl_sync_none',1);pill('ℹ️ الخادم لا يحتوي بيانات كنترول بعد — افتح كنترول على الجهاز الذي فيه بياناتك ليرفعها، ثم أعد فتح هذه الصفحة','#b45309',()=>cycle(true))}
+  else status()}
  catch(e){p('ctl_sync_err',String(e&&e.message||e));status()}
  finally{busy=false;if(pending){pending=false;setTimeout(cycle,500)}}}
 
