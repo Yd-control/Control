@@ -55,7 +55,7 @@ async function makeBackup(full){
  if(full)out.docs=await idbAll();
  return out}
 async function saveBackup(full){
- const d=await makeBackup(full),name='control-'+(full?'full':'light')+'-'+new Date().toISOString().slice(0,10)+'.json',json=JSON.stringify(d);
+ const d=await makeBackup(full),name='نسخة كنترول الاحتياطية '+(full?'الكاملة':'الخفيفة')+' '+new Date().toISOString().slice(0,10)+'.json',json=JSON.stringify(d);
  await dl.save({filename:name,data:new TextEncoder().encode(json),after:()=>W('ctl_lastbk',Date.now())});return true}
 
 function fromCloud(d){ /* تحويل نسخة السحابة القديمة إلى بيانات محلية */
