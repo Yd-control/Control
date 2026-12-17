@@ -9,7 +9,8 @@ const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(
 const p=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 /* خادم المدرسة: معرّفه فقط في الكود. مفتاح التشفير غير موجود في الكود إطلاقاً؛
    يُحفظ على الخادم مشفّراً برمز المدرسة الذي يختاره المدير، ويكتبه كل جهاز مرة واحدة. */
-const SCH={v:2,p:'madrasati-f302e',sid:'mz4n3aabduer8munf5sf'};
+/* 2026-12-17: مسار جديد لأن رمز المسار السابق ضاع ولا جهاز يملك مفتاحه؛ بيانات المسار السابق لم تُحذف */
+const SCH={v:2,p:'madrasati-f302e',sid:'83fypsnr58329yjugguj'};
 const EXPOSED=['auto2mp5462mwa2gvaha'];
 const raw=()=>{const c=g('ms_cloud',null);return c&&c.v===2&&c.p&&c.sid&&c.key?c:null};
 const cfg=()=>{const c=raw();return c&&c.sid===SCH.sid?c:null};
