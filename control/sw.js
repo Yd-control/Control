@@ -1,4 +1,4 @@
-const V='control-solo-2612171832',SHELL=['./','index.html','local.js','guide.html','diag.html','theme.css','sfx.js','msfile.js','xlsold.js','app-icon-192.png','app-icon-512.png','apple-touch-icon.png','manifest.webmanifest'];
+const V='control-solo-2612171844',SHELL=['./','index.html','local.js','guide.html','diag.html','theme.css','sfx.js','msfile.js','xlsold.js','app-icon-192.png','app-icon-512.png','apple-touch-icon.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(/version\.json$/.test(u.pathname))return;if(r.method!=='GET'||/\.(mp3|mp4|m4a|mov)$/i.test(u.pathname)||r.headers.has('range'))return;
